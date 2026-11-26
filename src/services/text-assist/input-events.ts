@@ -1,17 +1,5 @@
 import type { TextInputSnapshot, TextMutation } from './types'
 
-export const snippetStartMutation = (snapshot: TextInputSnapshot): TextMutation => {
-  // Die Wortgrenzenregel von SnippetService übernehmen, einschließlich Unicode-Buchstaben und kombinierender Zeichen.
-  const previous = Array.from(snapshot.text.slice(0, snapshot.selectionStart)).at(-1) ?? ''
-  const replacement = /[\p{L}\p{M}\p{N}_]/u.test(previous) ? ' @' : '@'
-  return {
-    start: snapshot.selectionStart,
-    end: snapshot.selectionEnd,
-    replacement,
-    cursor: snapshot.selectionStart + replacement.length,
-  }
-}
-
 export const sameInputSnapshot = (before: TextInputSnapshot | null, after: TextInputSnapshot): boolean =>
   before !== null
   && before.text === after.text

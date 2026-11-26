@@ -50,6 +50,7 @@ declare module 'vue' {
     DodoQuickieTemplate: typeof import('./src/components/quickies/DodoQuickieTemplate.vue')['default']
     DodoSendAction: typeof import('./src/components/dongle/DodoSendAction.vue')['default']
     DodoStateItem: typeof import('./src/components/protocol/DodoStateItem.vue')['default']
+    DodoTemplatePopover: typeof import('./src/components/text-assist/DodoTemplatePopover.vue')['default']
     DodoTextAreaBlocks: typeof import('./src/components/protocol/DodoTextAreaBlocks.vue')['default']
     DodoTextAssistEntriesModal: typeof import('./src/components/text-assist/DodoTextAssistEntriesModal.vue')['default']
     DodoTextAssistEntryList: typeof import('./src/components/text-assist/DodoTextAssistEntryList.vue')['default']

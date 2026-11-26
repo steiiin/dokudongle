@@ -111,6 +111,13 @@
               <IonIcon :src="arrowRedo" slot="icon-only"></IonIcon>
             </IonButton>
           </IonButtons>
+          <div v-if="templateNodes.length" class="dd-template-trigger-wrap">
+            <IonButton class="dd-template-trigger" color="primary" fill="solid"
+              :disabled="!canOpenTemplates" aria-haspopup="menu" :aria-expanded="isTemplateOpen"
+              @pointerdown.prevent="templatePointerActivation = true" @mousedown.prevent @click="openTemplates">
+              Vorlagen
+            </IonButton>
+          </div>
           <IonButtons slot="end">
             <IonButton
               :aria-label="selectedDictionaryText ? 'Auswahl zum Wörterbuch hinzufügen' : 'Eigenes Wörterbuch'"
@@ -132,6 +139,9 @@
         </IonToolbar>
         <DodoTextSuggestionHost />
       </IonFooter>
+      <DodoTemplatePopover :is-open="isTemplateOpen" :anchor-event="templateAnchorEvent"
+        :nodes="templateNodes" :keyboard-navigation="templateKeyboardNavigation"
+        @close="closeTemplates" @select="insertTemplate" @retain-editor-focus="retainTemplateEditorFocus" />
     </IonModal>
 
     <component v-if="activeQuickieComponent"
@@ -167,13 +177,15 @@ import { IonRippleEffect, toastController } from '@ionic/vue'
 import { isMaterialMode } from '@/utils/ripple'
 
 import DodoTextSuggestionHost from '@/components/text-assist/DodoTextSuggestionHost.vue'
+import DodoTemplatePopover from '@/components/text-assist/DodoTemplatePopover.vue'
+import { templateInsertion, templatesForContext, type TextTemplate } from '@/services/text-assist/templates'
 import { DATA_Quickies, type Quickie } from '@/data/quickies'
 import { setInputSuggestionsDisabled } from '@/plugins/input-suggestions'
 import { provideTextSuggestionScope } from '@/services/text-assist/text-suggestions'
 import { EnhanceableText } from '@/types/protocol/input'
 import { textAssistService, type TextInputSnapshot, type TextMutation, type TextSuggestion, type UserDictionaryEntry } from '@/services/text-assist'
 import { isCompletionDelimiter, isDictionaryEntry, wordAroundCursor } from '@/services/text-assist/text'
-import { sameInputSnapshot, snapshotBeforeInput, snippetStartMutation, undoAfterBackwardDeletion } from '@/services/text-assist/input-events'
+import { sameInputSnapshot, snapshotBeforeInput, undoAfterBackwardDeletion } from '@/services/text-assist/input-events'
 
 const rippleEnabled = isMaterialMode()
 
@@ -242,6 +254,15 @@ let assistInputsInFlight = 0
 const assistSessionId = `dodo-textarea-${Date.now()}-${Math.random().toString(36).slice(2)}`
 const suggestionOwner = Symbol(assistSessionId)
 const suggestionScope = provideTextSuggestionScope()
+const templateNodes = computed(() => templatesForContext(props.assistContextId))
+const isTemplateOpen = ref(false)
+const templateAnchorEvent = ref<Event>()
+const templateKeyboardNavigation = ref(false)
+let templatePointerActivation = false
+let templateSnapshot: TextInputSnapshot | null = null
+const canOpenTemplates = computed(() => isTextAssistReady.value && isTextAssistAvailable.value
+  && !isComposing.value && !isApplyingAssistMutation.value && !props.modelValue.isEnhancing
+  && !isDictionaryOpen.value && !isQuickieModalOpen.value)
 
 const isDictionaryOpen = ref(false)
 const isDictionaryBusy = ref(false)
@@ -257,9 +278,6 @@ const selectedDictionaryText = computed(() => {
 
 const isQuickieModalOpen = ref(false)
 const activeQuickie = ref<Quickie | null>(null)
-const canStartSnippet = computed(() => isEditing.value && isTextAssistReady.value && isTextAssistAvailable.value
-  && !isComposing.value && !isApplyingAssistMutation.value && !props.modelValue.isEnhancing
-  && !isDictionaryOpen.value && !isQuickieModalOpen.value)
 
 // ############################################################################
 
@@ -331,6 +349,9 @@ const handleModalDidPresent = async () => {
 }
 
 const closeModal = () => {
+  isTemplateOpen.value = false
+  templateSnapshot = null
+  textAssistService.cancelLocationFollowUp(assistSessionId)
   assistRevision += 1
   stopObservingTextarea()
   saveDraft()
@@ -485,7 +506,7 @@ const applyAssistMutation = async (mutation: TextMutation) => {
 }
 
 const refreshTextSuggestions = async () => {
-  if (!isTextAssistAvailable.value || !isEditing.value || isComposing.value || isDictionaryOpen.value) {
+  if (!isTextAssistAvailable.value || !isEditing.value || isComposing.value || isDictionaryOpen.value || isTemplateOpen.value) {
     textSuggestions.value = []
     return
   }
@@ -511,7 +532,7 @@ const processAssistInput = async (before: TextInputSnapshot, event: InputEvent, 
       after,
       inputType: event.inputType || 'insertText',
       data: event.data,
-    })
+    }, {}, 'default', { isCurrent: () => revision === assistRevision })
     if (revision !== assistRevision) return
     if (update.mutation) await applyAssistMutation(update.mutation)
     if (revision === assistRevision) textSuggestions.value = update.suggestions
@@ -558,6 +579,10 @@ const scheduleTypingSnapshot = () => {
 }
 
 const handleBeforeInput = (event: InputEvent) => {
+  if (isTemplateOpen.value) {
+    isTemplateOpen.value = false
+    templateSnapshot = null
+  }
   const current = snapshotTextarea()
   const before = snapshotBeforeInput(current, lastInputSnapshot, event.inputType)
   pendingBeforeInput.value = before
@@ -605,10 +630,7 @@ const handleFocus = async () => {
   lastInputSnapshot = snapshotTextarea()
   setSuggestionSuppression(true)
   isEditing.value = true
-  suggestionScope.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) }, {
-    enabled: canStartSnippet,
-    start: () => { void startSnippet() },
-  })
+  suggestionScope.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) })
   const revision = assistRevision
 
   const updated = cloneModelValue()
@@ -620,6 +642,7 @@ const handleFocus = async () => {
 }
 
 const handleBlur = () => {
+  textAssistService.cancelLocationFollowUp(assistSessionId)
   assistRevision += 1
   pendingBeforeInput.value = null
   lastInputSnapshot = null
@@ -663,7 +686,7 @@ const handleCompositionEnd = async (event: CompositionEvent) => {
 }
 
 const handleSelectionInteraction = (event: Event) => {
-  if (isApplyingAssistMutation.value || isComposing.value) return
+  if (isApplyingAssistMutation.value || isComposing.value || isTemplateOpen.value) return
   if (event instanceof KeyboardEvent && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) return
   void rememberCursorPosition()
   if (assistInputsInFlight > 0) return
@@ -694,17 +717,6 @@ const applyTextSuggestion = async (suggestion: TextSuggestion) => {
   assistRevision += 1
   if (mutation) await applyAssistMutation(mutation)
   await refreshTextSuggestions()
-}
-
-const startSnippet = async () => {
-  const textarea = inputTextarea.value
-  if (!canStartSnippet.value || !textarea || document.activeElement !== textarea || textarea.disabled || textarea.readOnly) return
-  const snapshot = snapshotTextarea()
-  const revision = ++assistRevision
-  pendingBeforeInput.value = null
-  textAssistService.invalidateSession(assistSessionId, snapshot)
-  await applyAssistMutation(snippetStartMutation(snapshot))
-  if (revision === assistRevision) await refreshTextSuggestions()
 }
 
 const commitOpenEditIfNeeded = () => {
@@ -833,6 +845,9 @@ const removeDictionaryWord = async (word: string) => {
 //#region Toolbar
 
 const undo = () => {
+  assistRevision += 1
+  textAssistService.cancelLocationFollowUp(assistSessionId)
+  textSuggestions.value = []
   commitOpenEditIfNeeded()
 
   const updated = cloneModelValue()
@@ -843,6 +858,9 @@ const undo = () => {
 }
 
 const redo = () => {
+  assistRevision += 1
+  textAssistService.cancelLocationFollowUp(assistSessionId)
+  textSuggestions.value = []
   commitOpenEditIfNeeded()
 
   const updated = cloneModelValue()
@@ -896,6 +914,80 @@ const deleteText = async () => {
 
 //#region Quickies
 
+const openTemplates = (event: MouseEvent) => {
+  if (!canOpenTemplates.value || !templateNodes.value.length) return
+  if (isTemplateOpen.value) { closeTemplates(); return }
+  templateSnapshot = snapshotTextarea()
+  templateKeyboardNavigation.value = !templatePointerActivation && event.detail === 0
+  templatePointerActivation = false
+  // Ionic positions against the button, rather than the pointer coordinates.
+  templateAnchorEvent.value = { target: event.currentTarget } as unknown as Event
+  assistRevision += 1
+  // Flush pending typing before Ionic's blur/focus presentation lifecycle, so
+  // both handlers see the same model and preserve its undo history.
+  clearTypingSnapshotTimeout()
+  createTypingSnapshot()
+  textAssistService.cancelLocationFollowUp(assistSessionId)
+  textAssistService.invalidateSession(assistSessionId)
+  textSuggestions.value = []
+  isTemplateOpen.value = true
+}
+
+const closeTemplates = async () => {
+  isTemplateOpen.value = false
+  const saved = templateSnapshot
+  templateSnapshot = null
+  if (!isModalOpen.value || isDictionaryOpen.value || isQuickieModalOpen.value) return
+  await nextTick()
+  const textarea = inputTextarea.value
+  if (!textarea) return
+  textarea.focus({ preventScroll: true })
+  if (saved && saved.text === draft.value) {
+    textarea.setSelectionRange(saved.selectionStart, saved.selectionEnd)
+    rememberCursorPosition()
+  }
+  await refreshTextSuggestions()
+}
+
+const retainTemplateEditorFocus = () => {
+  const textarea = inputTextarea.value
+  if (!isModalOpen.value || !textarea || !templateSnapshot) return
+  textarea.focus({ preventScroll: true })
+  textarea.setSelectionRange(templateSnapshot.selectionStart, templateSnapshot.selectionEnd)
+}
+
+const insertTemplate = async (template: TextTemplate) => {
+  const snapshot = templateSnapshot
+  if (!snapshot || snapshot.text !== draft.value || !canOpenTemplates.value) return
+  const mutation = templateInsertion(snapshot, template)
+  const textarea = inputTextarea.value
+  textarea?.focus({ preventScroll: true })
+  assistRevision += 1
+  textAssistService.invalidateSession(assistSessionId)
+  pendingBeforeInput.value = null
+  clearTypingSnapshotTimeout()
+  const updated = cloneModelValue()
+  updated.commitEdit(snapshot.text)
+  draft.value = snapshot.text.slice(0, mutation.start) + mutation.replacement + snapshot.text.slice(mutation.end)
+  updated.setText(draft.value)
+  updated.beginEdit()
+  emitUpdated(updated)
+  templateSnapshot = null
+  isTemplateOpen.value = false
+  isEditing.value = true
+  isApplyingAssistMutation.value = true
+  if (textarea) {
+    textarea.value = draft.value
+    textarea.setSelectionRange(mutation.cursor, mutation.cursor)
+  }
+  lastCursorStart.value = lastCursorEnd.value = mutation.cursor
+  lastInputSnapshot = snapshotTextarea()
+  if (template.followUp === 'locations') textAssistService.startLocationFollowUp(assistSessionId, lastInputSnapshot)
+  await setCursorPosition(mutation.cursor)
+  await refreshTextSuggestions()
+  setTimeout(() => { isApplyingAssistMutation.value = false }, 0)
+}
+
 const activeQuickieComponent = computed(() => {
   if (!activeQuickie.value) { return null }
   return activeQuickie.value.component
@@ -947,6 +1039,7 @@ const acceptQuickieDialog = async (insertedText: string) => {
 //#endregion
 
 onBeforeUnmount(() => {
+  textAssistService.cancelLocationFollowUp(assistSessionId)
   assistRevision += 1
   document.removeEventListener('selectionchange', handleDocumentSelectionChange)
   stopObservingTextarea()
@@ -1058,6 +1151,28 @@ defineExpose({
   width: calc(100% + 2*16px);
   padding-inline: 16px;
   margin-top: 2px;
+}
+
+.dd-template-trigger-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.dd-template-trigger {
+  flex: 0 0 auto;
+  width: auto;
+  pointer-events: auto;
+  margin: 4px 0;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --border-radius: 10px;
+  font-weight: 600;
+  text-transform: none;
 }
 
 .dd-modal-textarea,

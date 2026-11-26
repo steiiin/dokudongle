@@ -43,6 +43,11 @@ interface InputProcessingOptions {
   isCurrent?: () => boolean
 }
 
+interface LocationFollowUp {
+  prefix: string
+  suffix: string
+}
+
 export class TextAssistService {
   private readonly settings: TextAssistSettingsService
   readonly repository: TextAssistStateRepositoryLike
@@ -56,6 +61,69 @@ export class TextAssistService {
   private initialization?: Promise<void>
   private readonly suggestionsAwaitingDelimiter = new Set<string>()
   private readonly acceptedLocationText = new Map<string, string>()
+  private readonly locationFollowUps = new Map<string, LocationFollowUp>()
+
+  startLocationFollowUp(sessionId: string, snapshot: TextInputSnapshot): void {
+    this.cancelLocationFollowUp(sessionId)
+    if (snapshot.isComposing || snapshot.selectionStart !== snapshot.selectionEnd) return
+    this.invalidateSession(sessionId)
+    this.locationFollowUps.set(sessionId, {
+      prefix: snapshot.text.slice(0, snapshot.selectionStart),
+      suffix: snapshot.text.slice(snapshot.selectionEnd),
+    })
+  }
+
+  cancelLocationFollowUp(sessionId: string): void {
+    this.locationFollowUps.delete(sessionId)
+  }
+
+  private followUpQuery(sessionId: string, snapshot: TextInputSnapshot): { start: number; end: number; text: string } | null {
+    const range = this.locationFollowUps.get(sessionId)
+    if (!range) return null
+    const start = range.prefix.length
+    const end = snapshot.text.length - range.suffix.length
+    if (end < start || !snapshot.text.startsWith(range.prefix) || !snapshot.text.endsWith(range.suffix)
+      || snapshot.selectionStart !== snapshot.selectionEnd
+      || snapshot.selectionStart < start || snapshot.selectionEnd > end) {
+      this.cancelLocationFollowUp(sessionId)
+      return null
+    }
+    return { start, end, text: snapshot.text.slice(start, end) }
+  }
+
+  private followUpSuggestions(sessionId: string, snapshot: TextInputSnapshot): TextSuggestion[] {
+    const query = this.followUpQuery(sessionId, snapshot)
+    if (!query) return []
+    return this.snippets.getLocationSuggestions(query.text).map(suggestion => ({
+      ...suggestion, id: `follow-up:${suggestion.id}`, start: query.start, end: query.end,
+    }))
+  }
+
+  private async processLocationFollowUp(change: TextInputChange, options: InputProcessingOptions): Promise<TextAssistUpdate> {
+    const before = this.followUpQuery(change.sessionId, change.before)
+    const after = this.followUpQuery(change.sessionId, change.after)
+    if (!before || !after) return { suggestions: [] }
+    const delimiter = Array.from(after.text).find(isCompletionDelimiter)
+    if (!delimiter) return { suggestions: this.followUpSuggestions(change.sessionId, change.after).slice(0, 5) }
+
+    // Only a single typed delimiter completes a query; pasted text is preserved.
+    const canComplete = change.inputType.startsWith('insert') && change.before.selectionStart === before.end
+      && change.after.selectionStart === after.end && after.text === before.text + delimiter
+      && !!before.text.trim()
+    const matches = canComplete ? this.snippets.getLocationSuggestions(before.text) : []
+    this.cancelLocationFollowUp(change.sessionId)
+    let mutation: TextMutation | undefined
+    if (matches.length === 1) {
+      mutation = {
+        start: before.start, end: before.end, replacement: matches[0].replacement,
+        cursor: before.start + matches[0].replacement.length + delimiter.length,
+      }
+      this.recordSuggestionUsage(change.contextId, change.before, { ...matches[0], start: before.start, end: before.end })
+      options.onMutation?.(mutation)
+    }
+    const snapshot = mutation ? this.snapshotAfterMutation(change.after, mutation) : change.after
+    return { mutation, suggestions: await this.getSuggestions(change.sessionId, change.contextId, snapshot) }
+  }
 
   constructor(repository: TextAssistStateRepositoryLike = new TextAssistStateRepository()) {
     this.repository = repository
@@ -93,6 +161,10 @@ export class TextAssistService {
     await this.initialize()
     if (options.isCurrent?.() === false) return { suggestions: [] }
     if (change.before.isComposing || change.after.isComposing) return { suggestions: [] }
+
+    if (mode === 'default' && this.locationFollowUps.has(change.sessionId)) {
+      return this.processLocationFollowUp(change, options)
+    }
 
     if (mode === 'locations') {
       this.invalidateAutomaticSession(change.sessionId)
@@ -190,7 +262,13 @@ export class TextAssistService {
   }
 
   async getSuggestions(sessionId: string, contextId: string, snapshot: TextInputSnapshot, mode: ImeMode = 'default'): Promise<TextSuggestion[]> {
+    const followUp = this.locationFollowUps.get(sessionId)
     await this.initialize()
+    if (followUp !== this.locationFollowUps.get(sessionId)) return []
+    if (mode === 'default' && followUp) {
+      if (snapshot.isComposing) return []
+      return this.followUpSuggestions(sessionId, snapshot).slice(0, 5)
+    }
     if (mode === 'locations') {
       if (this.isLocationSuppressed(sessionId, snapshot.text) || snapshot.isComposing
         || snapshot.selectionStart !== snapshot.selectionEnd) return []
@@ -220,6 +298,14 @@ export class TextAssistService {
     suggestion: TextSuggestion,
     mode: ImeMode = 'default',
   ): TextMutation | null {
+    if (mode === 'default' && suggestion.id.startsWith('follow-up:')) {
+      if (snapshot.isComposing) return null
+      const current = this.followUpSuggestions(sessionId, snapshot).find(candidate => candidate.id === suggestion.id)
+      if (!current) return null
+      this.cancelLocationFollowUp(sessionId)
+      this.recordSuggestionUsage(contextId, snapshot, current)
+      return { start: current.start, end: current.end, replacement: current.replacement, cursor: current.start + current.replacement.length }
+    }
     if (mode === 'locations') {
       if (snapshot.isComposing || snapshot.selectionStart !== snapshot.selectionEnd || suggestion.type !== 'snippet') return null
       const current = this.snippets.getLocationSuggestions(snapshot.text).find(candidate => candidate.id === suggestion.id)
@@ -268,6 +354,8 @@ export class TextAssistService {
   }
 
   invalidateSession(sessionId: string, snapshot?: TextInputSnapshot, preserveSuggestionSuppression = false): void {
+    if (!snapshot) this.cancelLocationFollowUp(sessionId)
+    else if (!preserveSuggestionSuppression) this.followUpQuery(sessionId, snapshot)
     if (snapshot) this.isLocationSuppressed(sessionId, snapshot.text)
     else this.acceptedLocationText.delete(sessionId)
     if (!preserveSuggestionSuppression) this.suggestionsAwaitingDelimiter.delete(sessionId)
@@ -278,6 +366,7 @@ export class TextAssistService {
   }
 
   releaseSession(sessionId: string, snapshot: TextInputSnapshot): void {
+    this.cancelLocationFollowUp(sessionId)
     this.invalidateSession(sessionId, snapshot)
     this.acceptedLocationText.delete(sessionId)
   }
