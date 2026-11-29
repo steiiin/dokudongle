@@ -1,3 +1,9 @@
+import defaultShortcuts from '../../../src/assets/text-assist/default-shortcuts.json'
+import defaultLocations from '../../../src/assets/text-assist/default-snippets.json'
+
+const shortcutCount = Object.keys(defaultShortcuts).length
+const locationCount = defaultLocations.length
+
 describe('Spellchecker settings on mobile', () => {
   for (const width of [320, 375, 1024]) {
     it(`manages persistent shortcuts and locations at ${width}px`, () => {
@@ -46,7 +52,7 @@ describe('Spellchecker settings on mobile', () => {
       open('Shortcut-Ersetzungen')
       cy.contains('ion-modal:visible ion-button', 'Zurücksetzen').click()
       answerAlert('Zurücksetzen')
-      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', 5)
+      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', shortcutCount)
       cy.contains('ion-modal:visible ion-button', 'Neuer Shortcut').click()
       fill('Shortcut', 'mobil')
       fill('Ersetzung', 'Mobiler Wunschtext')
@@ -75,9 +81,9 @@ describe('Spellchecker settings on mobile', () => {
         answerAlert('Löschen')
         cy.get('ion-modal:visible form').should('not.exist')
       }
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < shortcutCount + 1; i++) {
         deleteFirst(i === 0)
-        cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', 5 - i)
+        cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', shortcutCount - i)
       }
       cy.contains('ion-modal:visible ion-button', 'Standard-Shortcuts wiederherstellen').should('have.attr', 'color', 'primary')
       close()
@@ -89,13 +95,13 @@ describe('Spellchecker settings on mobile', () => {
       cy.get('ion-modal:visible .text-assist-entry-list').should('not.exist')
       cy.contains('ion-modal:visible ion-button', 'Standard-Shortcuts wiederherstellen').click()
       answerAlert('Zurücksetzen')
-      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', 5)
+      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', shortcutCount)
       close()
 
       open('Orts-Snippets')
       cy.contains('ion-modal:visible ion-button', 'Zurücksetzen').click()
       answerAlert('Zurücksetzen')
-      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', 13)
+      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', locationCount)
       cy.contains('ion-modal:visible ion-button', 'Neues Snippet').click()
       cy.get('ion-modal:visible .text-assist-entry-list').should('not.exist')
       cy.screenshot(`spellchecker-location-form-${width}`)
@@ -104,7 +110,7 @@ describe('Spellchecker settings on mobile', () => {
       fill('Kategorie (optional)', 'test')
       cy.contains('ion-modal:visible ion-button', 'Speichern').click()
       cancelReset()
-      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', 14)
+      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', locationCount + 1)
       cy.get('ion-modal:visible ion-accordion').should('have.length', 2)
       cy.contains('ion-modal:visible ion-accordion ion-item[slot=header]', 'test').click()
       cy.contains('ion-modal:visible .text-assist-entry-list ion-item', 'Mobiler Ort').should('be.visible').and('contain.text', 'mobil, ziel')
@@ -118,13 +124,13 @@ describe('Spellchecker settings on mobile', () => {
       cy.contains('ion-modal:visible .text-assist-entry-list ion-item ion-label', 'Mobiler Ort').click()
       fill('Bezeichnung', 'Bearbeiteter Ort')
       cy.contains('ion-modal:visible ion-button', 'Speichern').click()
-      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', 14)
+      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', locationCount + 1)
       cy.contains('ion-modal:visible ion-accordion ion-item[slot=header]', 'test').click()
       cy.contains('ion-modal:visible .text-assist-entry-list ion-item', 'Bearbeiteter Ort').should('be.visible')
       cy.contains('ion-modal:visible ion-accordion ion-item[slot=header]', 'hospital').click()
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < locationCount + 1; i++) {
         deleteFirst(i === 0)
-        cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', 13 - i)
+        cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', locationCount - i)
       }
       cy.contains('ion-modal:visible ion-button', 'Standard-Orts-Snippets wiederherstellen').should('have.attr', 'color', 'primary')
       close()
@@ -136,7 +142,7 @@ describe('Spellchecker settings on mobile', () => {
       cy.get('ion-modal:visible .text-assist-entry-list').should('not.exist')
       cy.contains('ion-modal:visible ion-button', 'Standard-Orts-Snippets wiederherstellen').click()
       answerAlert('Zurücksetzen')
-      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', 13)
+      cy.get('ion-modal:visible .text-assist-entry-list ion-item').should('have.length', locationCount)
       close()
     })
   }

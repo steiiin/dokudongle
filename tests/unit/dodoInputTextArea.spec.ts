@@ -1,3 +1,5 @@
+import { createPinia, setActivePinia } from 'pinia'
+import { useTemplateSettingsStore } from '@/store/template-settings'
 import { IonButton, IonModal, toastController } from '@ionic/vue'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import { nextTick } from 'vue'
@@ -20,6 +22,8 @@ import { EnhanceableText } from '@/types/protocol/input'
 vi.mock('@/plugins/input-suggestions', () => ({
   setInputSuggestionsDisabled: vi.fn().mockResolvedValue(undefined),
 }))
+
+beforeEach(() => setActivePinia(createPinia()))
 
 const mountTextarea = (modelValue = new EnhanceableText(''), attachTo?: HTMLElement, hint?: string) => shallowMount(DodoInputTextArea, {
   ...(attachTo ? { attachTo } : {}),
@@ -154,6 +158,38 @@ describe('DodoInputTextArea native textarea', () => {
         expect(candidates).toHaveLength(5)
         expect(candidates.every(item => item.id.startsWith('follow-up:'))).toBe(true)
       }
+    } finally { wrapper.unmount() }
+  })
+
+  test('reacts to saved catalogs, hides empty categories and uses custom suggestions', async () => {
+    const settings = useTemplateSettingsStore()
+    const wrapper = mountTextarea(new EnhanceableText(''), document.body)
+    try {
+      await wrapper.setProps({ assistContextId: 'situation' })
+      wrapper.vm.openModal()
+      await flushPromises()
+      expect(wrapper.find('.dd-template-trigger').exists()).toBe(false)
+      settings.config.fields.situation = [{ kind: 'category', id: 'empty', label: 'Empty', children: [] }]
+      await nextTick()
+      expect(wrapper.find('.dd-template-trigger').exists()).toBe(false)
+      const template = { kind: 'template' as const, id: 'custom', label: 'Custom', text: 'Befund:', followUp: { kind: 'words' as const, words: ['wach', 'ansprechbar'] } }
+      settings.config.fields.situation.push(template)
+      await nextTick()
+      const textarea = wrapper.get<HTMLTextAreaElement>('textarea').element
+      textarea.focus()
+      const button = wrapper.get('.dd-template-trigger').getComponent(IonButton)
+      await vi.waitFor(() => expect(button.props('disabled')).toBe(false))
+      button.vm.$emit('click', new MouseEvent('click'))
+      await nextTick()
+      const popover = wrapper.getComponent(DodoTemplatePopover)
+      expect(popover.props('nodes')).toEqual([template])
+      popover.vm.$emit('select', template)
+      await flushPromises()
+      expect(textarea.value).toBe('Befund: ')
+      expect(wrapper.getComponent(DodoTextSuggestionPanel).props('suggestions').map(item => item.label)).toEqual(['wach', 'ansprechbar'])
+      settings.config.fields.situation = []
+      await nextTick()
+      expect(wrapper.find('.dd-template-trigger').exists()).toBe(false)
     } finally { wrapper.unmount() }
   })
 

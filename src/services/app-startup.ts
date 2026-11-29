@@ -6,6 +6,7 @@ import { reactive, readonly, watch, type DeepReadonly } from 'vue'
 import { useDokuStore } from '@/store/doku'
 import { initStorage } from '@/store/persistence'
 import { useOutputSettingsStore } from '@/store/output-settings'
+import { useTemplateSettingsStore } from '@/store/template-settings'
 
 export type StartupStatus = 'loading' | 'ready' | 'error'
 
@@ -77,6 +78,7 @@ const defaultDependencies: AppStartupDependencies = {
   initializeStorage: async () => {
     await initStorage()
     await useOutputSettingsStore().hydrate()
+    await useTemplateSettingsStore().hydrate()
   },
   registerAppStateChange,
   scheduleAfterPaint,

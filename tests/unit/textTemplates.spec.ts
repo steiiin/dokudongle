@@ -152,3 +152,50 @@ describe('bounded location follow-up', () => {
     expect(new SnippetService().getSuggestions('Ziel @radebe', 12)).toMatchObject([{ replacement: 'KH Radebeul', start: 5 }])
   })
 })
+
+describe('custom template follow-ups', () => {
+  const own = () => {
+    const state = setup('Befund ', ' danach')
+    state.service.startTemplateFollowUp('a', state.snap(''), { kind: 'words', words: ['wach', 'ansprechbar', 'wach und orientiert', ' schläfrig ', 'bewusstlos', 'stabil', 'wach'] })
+    return state
+  }
+  test('adds a separator for follow-up templates without altering literal template whitespace', () => {
+    const mutation = templateInsertion(snapshot('Ende', 0), { ...plain, text: 'Befund:', followUp: { kind: 'words', words: ['wach'] } })
+    expect(apply('Ende', mutation)).toBe('Befund:  Ende')
+    expect(mutation.cursor).toBe('Befund: '.length)
+  })
+  test('keeps list order for tied matches and inserts full phrases only in the bounded range', async () => {
+    const { service, snap, suggestions, normal, prefix, suffix } = own()
+    expect((await suggestions()).map(item => item.label)).toEqual(['wach', 'ansprechbar', 'wach und orientiert', 'schläfrig', 'bewusstlos'])
+    const matches = await suggestions('wach')
+    expect(matches.map(item => item.label)).toEqual(['wach', 'wach und orientiert'])
+    const mutation = service.applySuggestion('a', 'situation', snap('wach'), matches[1])!
+    expect(apply(snap('wach').text, mutation)).toBe(prefix + 'wach und orientiert' + suffix)
+    expect(normal).not.toHaveBeenCalled()
+    expect(service.applySuggestion('a', 'situation', snap('wach'), matches[1])).toBeNull()
+  })
+  test('completes a unique match on delimiter; leaves ambiguous queries and pastes alone', async () => {
+    const first = own()
+    expect((await first.input('ans', 'ans ')).mutation?.replacement).toBe('ansprechbar')
+    expect(first.correct).not.toHaveBeenCalled()
+    expect(first.normal).toHaveBeenCalledOnce()
+    const ambiguous = own()
+    expect((await ambiguous.input('wach', 'wach ')).mutation).toBeUndefined()
+    expect(ambiguous.normal).toHaveBeenCalledOnce()
+    const pasted = own()
+    expect((await pasted.input('', 'ans mehr', { inputType: 'insertFromPaste' })).mutation).toBeUndefined()
+    const pastedDelimiter = own()
+    expect((await pastedDelimiter.input('ans', 'ans ', { inputType: 'insertFromPaste' })).mutation).toBeUndefined()
+  })
+  test('defers composition, isolates sessions, cancels outside its range and rejects earlier-session candidates', async () => {
+    const { service, snap, suggestions, normal } = own()
+    expect(await service.getSuggestions('a', 'situation', { ...snap(''), isComposing: true })).toEqual([])
+    const candidate = (await suggestions('ans'))[0]
+    expect(service.applySuggestion('b', 'situation', snap('ans'), candidate)).toBeNull()
+    service.startTemplateFollowUp('a', snap(''), { kind: 'words', words: ['changed'] })
+    expect(service.applySuggestion('a', 'situation', snap('ans'), candidate)).toBeNull()
+    service.invalidateSession('a', snapshot(snap('').text, 0))
+    expect(await suggestions('ans')).toEqual([])
+    expect(normal).toHaveBeenCalledOnce()
+  })
+})

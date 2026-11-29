@@ -177,8 +177,9 @@ import { IonRippleEffect, toastController } from '@ionic/vue'
 import { isMaterialMode } from '@/utils/ripple'
 
 import DodoTextSuggestionHost from '@/components/text-assist/DodoTextSuggestionHost.vue'
+import { useTemplateSettingsStore } from '@/store/template-settings'
 import DodoTemplatePopover from '@/components/text-assist/DodoTemplatePopover.vue'
-import { templateInsertion, templatesForContext, type TextTemplate } from '@/services/text-assist/templates'
+import { templateInsertion, visibleTemplates, type TemplateContextId, type TextTemplate } from '@/services/text-assist/templates'
 import { DATA_Quickies, type Quickie } from '@/data/quickies'
 import { setInputSuggestionsDisabled } from '@/plugins/input-suggestions'
 import { provideTextSuggestionScope } from '@/services/text-assist/text-suggestions'
@@ -254,7 +255,8 @@ let assistInputsInFlight = 0
 const assistSessionId = `dodo-textarea-${Date.now()}-${Math.random().toString(36).slice(2)}`
 const suggestionOwner = Symbol(assistSessionId)
 const suggestionScope = provideTextSuggestionScope()
-const templateNodes = computed(() => templatesForContext(props.assistContextId))
+const templateSettings = useTemplateSettingsStore()
+const templateNodes = computed(() => visibleTemplates(templateSettings.config.fields[props.assistContextId as TemplateContextId] ?? []))
 const isTemplateOpen = ref(false)
 const templateAnchorEvent = ref<Event>()
 const templateKeyboardNavigation = ref(false)
@@ -982,7 +984,7 @@ const insertTemplate = async (template: TextTemplate) => {
   }
   lastCursorStart.value = lastCursorEnd.value = mutation.cursor
   lastInputSnapshot = snapshotTextarea()
-  if (template.followUp === 'locations') textAssistService.startLocationFollowUp(assistSessionId, lastInputSnapshot)
+  if (template.followUp) textAssistService.startTemplateFollowUp(assistSessionId, lastInputSnapshot, template.followUp)
   await setCursorPosition(mutation.cursor)
   await refreshTextSuggestions()
   setTimeout(() => { isApplyingAssistMutation.value = false }, 0)

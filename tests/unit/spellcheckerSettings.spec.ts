@@ -1,3 +1,4 @@
+import DodoTemplateSettingsModal from '@/components/text-assist/DodoTemplateSettingsModal.vue'
 import { IonAccordion, IonAccordionGroup, IonButton, IonInput, IonItem, IonModal } from '@ionic/vue'
 import { alertController } from '@ionic/core'
 import { flushPromises, shallowMount } from '@vue/test-utils'
@@ -43,8 +44,8 @@ describe('spellchecker settings card', () => {
   test('opens each editor and reuses dictionary actions', async () => {
     const wrapper = shallowMount(SpellcheckerSettingsCard, { global: { renderStubDefaultSlot: true } })
     const items = wrapper.findAllComponents(IonItem)
-    expect(items.map(item => item.text())).toEqual(['Eigenes Wörterbuch', 'Shortcut-Ersetzungen', 'Orts-Snippets'])
-    expect(wrapper.findAll('ion-icon-stub')).toHaveLength(3)
+    expect(items.map(item => item.text())).toEqual(['Eigenes Wörterbuch', 'Shortcut-Ersetzungen', 'Orts-Snippets', 'Text-Vorlagen'])
+    expect(wrapper.findAll('ion-icon-stub')).toHaveLength(4)
     await items[0].trigger('click')
     await flushPromises()
     const dictionary = wrapper.getComponent(DodoUserDictionaryModal)
@@ -62,6 +63,8 @@ describe('spellchecker settings card', () => {
     dictionary.vm.$emit('close')
     await items[1].trigger('click')
     expect(wrapper.findAllComponents(DodoTextAssistEntriesModal).map(modal => [modal.props('kind'), modal.props('isOpen')])).toEqual([['shortcuts', true], ['locations', false]])
+    await items[3].trigger('click')
+    expect(wrapper.getComponent(DodoTemplateSettingsModal).props('isOpen')).toBe(true)
     await items[2].trigger('click')
     expect(wrapper.findAllComponents(DodoTextAssistEntriesModal).map(modal => modal.props('isOpen'))).toEqual([false, true])
   })

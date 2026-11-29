@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { IonButton, IonIcon, IonItem, IonLabel, IonList, IonListHeader, IonPopover, createAnimation } from '@ionic/vue'
+import { IonIcon, IonItem, IonLabel, IonList, IonPopover, createAnimation } from '@ionic/vue'
 import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons'
 import type { TemplateCategory, TemplateNode, TextTemplate } from '@/services/text-assist/templates'
 
@@ -77,6 +77,8 @@ onBeforeUnmount(() => {
   window.visualViewport?.removeEventListener('resize', updatePosition)
 })
 
+watch(() => props.nodes, () => { path.value = []; void nextTick(updatePosition) })
+
 watch(() => props.isOpen, (open) => {
   if (!open) return
   path.value = []
@@ -109,7 +111,7 @@ const onWillPresent = () => {
 const menuItems = () => Array.from(menu.value?.querySelectorAll<HTMLIonItemElement>('.dd-template-items ion-item') ?? [])
 const itemButton = (item?: HTMLIonItemElement) => item?.shadowRoot?.querySelector<HTMLButtonElement>('button')
 const focusFirstIfNavigating = () => {
-  if (navigating.value) itemButton(menuItems()[0])?.focus()
+  if (navigating.value) itemButton(menuItems()[path.value.length ? 1 : 0] ?? menuItems()[0])?.focus()
 }
 const onPresented = () => {
   updatePosition()
@@ -133,6 +135,7 @@ const goBack = (event?: MouseEvent) => {
 const onKeydown = (event: KeyboardEvent) => {
   navigating.value = true
   const rows = menuItems()
+  if (!rows.length) return
   // document.activeElement is the ion-item host when its native button is focused.
   const index = rows.indexOf(document.activeElement as HTMLIonItemElement)
   if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
@@ -144,7 +147,7 @@ const onKeydown = (event: KeyboardEvent) => {
     event.preventDefault()
     goBack()
     void nextTick(focusFirstIfNavigating)
-  } else if (event.key === 'ArrowRight' && items.value[index]?.kind === 'category') {
+  } else if (event.key === 'ArrowRight' && items.value[index - (path.value.length ? 1 : 0)]?.kind === 'category') {
     event.preventDefault()
     itemButton(rows[index])?.click()
   } else if (event.key === 'Escape') {

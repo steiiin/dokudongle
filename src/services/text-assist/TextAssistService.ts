@@ -1,3 +1,4 @@
+import { normalizeTemplateWords, type TemplateFollowUp } from './templates'
 import { TextAssistSettingsService } from './TextAssistSettingsService'
 import { AutocorrectService } from './AutocorrectService'
 import { ImeAutocorrectService } from './ImeAutocorrectService'
@@ -43,7 +44,9 @@ interface InputProcessingOptions {
   isCurrent?: () => boolean
 }
 
-interface LocationFollowUp {
+interface ActiveTemplateFollowUp {
+  source: TemplateFollowUp
+  id: number
   prefix: string
   suffix: string
 }
@@ -61,31 +64,42 @@ export class TextAssistService {
   private initialization?: Promise<void>
   private readonly suggestionsAwaitingDelimiter = new Set<string>()
   private readonly acceptedLocationText = new Map<string, string>()
-  private readonly locationFollowUps = new Map<string, LocationFollowUp>()
+  private readonly templateFollowUps = new Map<string, ActiveTemplateFollowUp>()
+  private followUpRevision = 0
 
   startLocationFollowUp(sessionId: string, snapshot: TextInputSnapshot): void {
-    this.cancelLocationFollowUp(sessionId)
+    this.startTemplateFollowUp(sessionId, snapshot, 'locations')
+  }
+
+  startTemplateFollowUp(sessionId: string, snapshot: TextInputSnapshot, source: TemplateFollowUp): void {
+    this.cancelTemplateFollowUp(sessionId)
     if (snapshot.isComposing || snapshot.selectionStart !== snapshot.selectionEnd) return
     this.invalidateSession(sessionId)
-    this.locationFollowUps.set(sessionId, {
+    this.templateFollowUps.set(sessionId, {
+      source: source === 'locations' ? source : { kind: 'words', words: normalizeTemplateWords(source.words) },
+      id: ++this.followUpRevision,
       prefix: snapshot.text.slice(0, snapshot.selectionStart),
       suffix: snapshot.text.slice(snapshot.selectionEnd),
     })
   }
 
   cancelLocationFollowUp(sessionId: string): void {
-    this.locationFollowUps.delete(sessionId)
+    this.cancelTemplateFollowUp(sessionId)
+  }
+
+  cancelTemplateFollowUp(sessionId: string): void {
+    this.templateFollowUps.delete(sessionId)
   }
 
   private followUpQuery(sessionId: string, snapshot: TextInputSnapshot): { start: number; end: number; text: string } | null {
-    const range = this.locationFollowUps.get(sessionId)
+    const range = this.templateFollowUps.get(sessionId)
     if (!range) return null
     const start = range.prefix.length
     const end = snapshot.text.length - range.suffix.length
     if (end < start || !snapshot.text.startsWith(range.prefix) || !snapshot.text.endsWith(range.suffix)
       || snapshot.selectionStart !== snapshot.selectionEnd
       || snapshot.selectionStart < start || snapshot.selectionEnd > end) {
-      this.cancelLocationFollowUp(sessionId)
+      this.cancelTemplateFollowUp(sessionId)
       return null
     }
     return { start, end, text: snapshot.text.slice(start, end) }
@@ -94,12 +108,28 @@ export class TextAssistService {
   private followUpSuggestions(sessionId: string, snapshot: TextInputSnapshot): TextSuggestion[] {
     const query = this.followUpQuery(sessionId, snapshot)
     if (!query) return []
-    return this.snippets.getLocationSuggestions(query.text).map(suggestion => ({
-      ...suggestion, id: `follow-up:${suggestion.id}`, start: query.start, end: query.end,
+    const followUp = this.templateFollowUps.get(sessionId)!
+    return this.followUpMatches(followUp.source, query.text).map(suggestion => ({
+      ...suggestion, id: `follow-up:${followUp.id}:${suggestion.id}`, start: query.start, end: query.end,
     }))
   }
 
-  private async processLocationFollowUp(change: TextInputChange, options: InputProcessingOptions): Promise<TextAssistUpdate> {
+  private followUpMatches(source: TemplateFollowUp, text: string): TextSuggestion[] {
+    if (source === 'locations') return this.snippets.getLocationSuggestions(text)
+    const query = normalizeKey(text.trim())
+    return source.words.map((word, index) => {
+      const key = normalizeKey(word)
+      const score = !query ? 70 : key.startsWith(query) ? 100
+        : key.split(/\s+/u).some(part => part.startsWith(query)) ? 90 : key.includes(query) ? 80 : 0
+      return {
+        id: `template-word:${index}`, label: word, replacement: word,
+        type: 'phrase' as const, source: 'template' as const,
+        score, start: 0, end: text.length,
+      }
+    }).filter(item => item.score > 0).sort((a, b) => b.score - a.score)
+  }
+
+  private async processTemplateFollowUp(change: TextInputChange, options: InputProcessingOptions): Promise<TextAssistUpdate> {
     const before = this.followUpQuery(change.sessionId, change.before)
     const after = this.followUpQuery(change.sessionId, change.after)
     if (!before || !after) return { suggestions: [] }
@@ -107,11 +137,14 @@ export class TextAssistService {
     if (!delimiter) return { suggestions: this.followUpSuggestions(change.sessionId, change.after).slice(0, 5) }
 
     // Only a single typed delimiter completes a query; pasted text is preserved.
-    const canComplete = change.inputType.startsWith('insert') && change.before.selectionStart === before.end
+    const canComplete = change.inputType.startsWith('insert')
+      && change.inputType !== 'insertFromPaste' && change.inputType !== 'insertFromDrop'
+      && change.before.selectionStart === before.end
       && change.after.selectionStart === after.end && after.text === before.text + delimiter
       && !!before.text.trim()
-    const matches = canComplete ? this.snippets.getLocationSuggestions(before.text) : []
-    this.cancelLocationFollowUp(change.sessionId)
+    const source = this.templateFollowUps.get(change.sessionId)!.source
+    const matches = canComplete ? this.followUpMatches(source, before.text) : []
+    this.cancelTemplateFollowUp(change.sessionId)
     let mutation: TextMutation | undefined
     if (matches.length === 1) {
       mutation = {
@@ -162,8 +195,8 @@ export class TextAssistService {
     if (options.isCurrent?.() === false) return { suggestions: [] }
     if (change.before.isComposing || change.after.isComposing) return { suggestions: [] }
 
-    if (mode === 'default' && this.locationFollowUps.has(change.sessionId)) {
-      return this.processLocationFollowUp(change, options)
+    if (mode === 'default' && this.templateFollowUps.has(change.sessionId)) {
+      return this.processTemplateFollowUp(change, options)
     }
 
     if (mode === 'locations') {
@@ -262,9 +295,9 @@ export class TextAssistService {
   }
 
   async getSuggestions(sessionId: string, contextId: string, snapshot: TextInputSnapshot, mode: ImeMode = 'default'): Promise<TextSuggestion[]> {
-    const followUp = this.locationFollowUps.get(sessionId)
+    const followUp = this.templateFollowUps.get(sessionId)
     await this.initialize()
-    if (followUp !== this.locationFollowUps.get(sessionId)) return []
+    if (followUp !== this.templateFollowUps.get(sessionId)) return []
     if (mode === 'default' && followUp) {
       if (snapshot.isComposing) return []
       return this.followUpSuggestions(sessionId, snapshot).slice(0, 5)

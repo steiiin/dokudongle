@@ -11,7 +11,7 @@ const openTemplates = () => {
   cy.get('.dd-template-menu').should('be.visible')
   editor().should('be.focused')
   cy.contains('.dd-template-items ion-item', 'Ergebnis').click()
-  cy.get('.dd-template-menu ion-list-header').should('contain.text', 'Ergebnis')
+  cy.get('.dd-template-menu ion-list').should('have.attr', 'aria-label', 'Ergebnis')
 }
 const choose = (label: string) => {
   cy.contains('.dd-template-items ion-item', label).click()
@@ -48,7 +48,7 @@ describe('Contextual text templates', () => {
         cy.get('.dd-template-items').should(($items) => {
           expect($items[0].scrollHeight).to.be.greaterThan($items[0].clientHeight)
         }).scrollTo('bottom')
-        cy.get('.dd-template-menu ion-list-header').should('be.visible').and('contain.text', 'Viele Vorlagen')
+        cy.get('.dd-template-menu ion-list').should('have.attr', 'aria-label', 'Viele Vorlagen')
         cy.contains('.dd-template-items ion-item', 'Vorlage 24').should('be.visible')
         cy.get('.dd-template-menu').should(($menu) => {
           const bounds = $menu[0].getBoundingClientRect()
@@ -82,8 +82,8 @@ describe('Contextual text templates', () => {
       openTemplates()
       // Opening immediately after typing must retain the committed text/model.
       cy.get('.dd-modal-toolbar ion-buttons[slot="end"] ion-button').should('have.length', 2)
-      cy.get('.dd-template-menu ion-list-header ion-button').shadow().find('button').click()
-      cy.get('.dd-template-menu ion-list-header').should('contain.text', 'Vorlagen')
+      cy.get('.dd-template-menu ion-item.small-header').click()
+      cy.get('.dd-template-menu ion-list').should('have.attr', 'aria-label', 'Vorlagen')
       editor().should('be.focused')
       cy.contains('.dd-template-items ion-item', 'Ergebnis').click()
       cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').should('be.visible')
@@ -117,11 +117,11 @@ describe('Contextual text templates', () => {
     cy.contains('.dd-template-items ion-item', 'Ergebnis').shadow().find('button').should('be.focused').trigger('keydown', { key: 'ArrowRight', composed: true, force: true })
     cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').shadow().find('button').should('be.focused').trigger('keydown', { key: 'ArrowDown', composed: true, force: true })
     cy.contains('.dd-template-items ion-item', 'Zielklinik').shadow().find('button').should('be.focused').trigger('keydown', { key: 'Home', composed: true, force: true })
-    cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').shadow().find('button').should('be.focused')
+    cy.contains('.dd-template-items ion-item.small-header', 'Ergebnis').shadow().find('button').should('be.focused')
       .trigger('keydown', { key: 'End', composed: true, force: true })
     cy.contains('.dd-template-items ion-item', 'Zielklinik').shadow().find('button').should('be.focused')
       .trigger('keydown', { key: 'ArrowDown', composed: true, force: true })
-    cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').shadow().find('button').should('be.focused')
+    cy.contains('.dd-template-items ion-item.small-header', 'Ergebnis').shadow().find('button').should('be.focused')
       .trigger('keydown', { key: 'ArrowUp', composed: true, force: true })
     cy.contains('.dd-template-items ion-item', 'Zielklinik').shadow().find('button').should('be.focused')
       .trigger('keydown', { key: 'ArrowLeft', composed: true, force: true })
