@@ -10,16 +10,62 @@ const openTemplates = () => {
   cy.get('.dd-template-trigger').click()
   cy.get('.dd-template-menu').should('be.visible')
   editor().should('be.focused')
-  cy.contains('[role="menuitem"]', 'Ergebnis').click()
-  cy.get('.dd-template-menu header').should('contain.text', 'Ergebnis')
+  cy.contains('.dd-template-items ion-item', 'Ergebnis').click()
+  cy.get('.dd-template-menu ion-list-header').should('contain.text', 'Ergebnis')
 }
 const choose = (label: string) => {
-  cy.contains('[role="menuitem"]', label).click()
+  cy.contains('.dd-template-items ion-item', label).click()
   cy.get('.dd-template-menu').should('not.exist')
   editor().should('be.focused')
 }
 
 describe('Contextual text templates', () => {
+  for (const width of [320, 1024]) {
+    for (const dark of [false, true]) {
+      it(`uses Ionic theme colors and scrolls long lists at ${width}px in ${dark ? 'dark' : 'light'} mode`, () => {
+        cy.viewport(width, width === 320 ? 480 : 812)
+        cy.visit(`/tests/e2e/fixtures/dodoTemplatePopover.html${dark ? '?dark' : ''}`)
+        cy.get('#template-trigger').click()
+        cy.contains('.dd-template-items ion-item', 'Viele Vorlagen').click()
+        cy.get('#editor').should('be.focused')
+        cy.get('.dd-template-items ion-item').first().shadow().find('button').should(($button) => {
+          const doc = $button[0].ownerDocument
+          const view = doc.defaultView!
+          const reference = doc.querySelector('#theme-reference ion-item')!.shadowRoot!.querySelector('button')!
+          const actualStyle = view.getComputedStyle($button[0])
+          const referenceStyle = view.getComputedStyle(reference)
+          expect(actualStyle.backgroundColor).to.equal(referenceStyle.backgroundColor)
+          expect(actualStyle.color).to.equal(referenceStyle.color)
+          expect(actualStyle.backgroundColor).not.to.equal(actualStyle.color)
+          expect(actualStyle.getPropertyValue('--background-hover')).to.equal(referenceStyle.getPropertyValue('--background-hover'))
+        })
+        cy.get('.dd-template-list').should(($list) => {
+          const doc = $list[0].ownerDocument
+          const view = doc.defaultView!
+          expect(view.getComputedStyle($list[0]).backgroundColor)
+            .to.equal(view.getComputedStyle(doc.querySelector('#theme-reference')!).backgroundColor)
+        })
+        cy.get('.dd-template-items').should(($items) => {
+          expect($items[0].scrollHeight).to.be.greaterThan($items[0].clientHeight)
+        }).scrollTo('bottom')
+        cy.get('.dd-template-menu ion-list-header').should('be.visible').and('contain.text', 'Viele Vorlagen')
+        cy.contains('.dd-template-items ion-item', 'Vorlage 24').should('be.visible')
+        cy.get('.dd-template-menu').should(($menu) => {
+          const bounds = $menu[0].getBoundingClientRect()
+          const anchor = $menu[0].ownerDocument.querySelector('#template-trigger')!.getBoundingClientRect()
+          expect(bounds.top).to.be.at.least(12)
+          expect(bounds.bottom).to.be.at.most(anchor.top)
+          expect(bounds.left).to.be.at.least(0)
+          expect(bounds.right).to.be.at.most(width)
+        })
+        cy.screenshot(`template-list-${width}-${dark ? 'dark' : 'light'}`)
+        cy.contains('.dd-template-items ion-item', 'Vorlage 24').click()
+        cy.get('.dd-template-menu').should('not.exist')
+        cy.get('#editor').should('have.value', 'Text 24').and('be.focused')
+      })
+    }
+  }
+
   for (const width of [320, 1024]) {
     it(`centers the toolbar and inserts after a word at ${width}px`, () => {
       cy.viewport(width, 812)
@@ -36,10 +82,11 @@ describe('Contextual text templates', () => {
       openTemplates()
       // Opening immediately after typing must retain the committed text/model.
       cy.get('.dd-modal-toolbar ion-buttons[slot="end"] ion-button').should('have.length', 2)
-      cy.get('[aria-label="Zurück zu den Vorlagen"]').click()
-      cy.get('.dd-template-menu header').should('contain.text', 'Vorlagen')
-      cy.contains('[role="menuitem"]', 'Ergebnis').click()
-      cy.contains('[role="menuitem"]', 'Verbleib vor Ort').should('be.visible')
+      cy.get('.dd-template-menu ion-list-header ion-button').shadow().find('button').click()
+      cy.get('.dd-template-menu ion-list-header').should('contain.text', 'Vorlagen')
+      editor().should('be.focused')
+      cy.contains('.dd-template-items ion-item', 'Ergebnis').click()
+      cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').should('be.visible')
         .parent().should('have.css', 'opacity', '1').and('not.have.class', 'template-forward-enter-active')
       cy.get('.dd-template-menu').should(($menu) => {
         const bounds = $menu[0].getBoundingClientRect()
@@ -66,10 +113,20 @@ describe('Contextual text templates', () => {
       $button[0].focus()
       $button[0].click() // Native keyboard-style activation has detail=0 and no pointer events.
     })
-    cy.contains('[role="menuitem"]', 'Ergebnis').should('be.focused').trigger('keydown', { key: 'ArrowRight' })
-    cy.contains('[role="menuitem"]', 'Verbleib vor Ort').should('be.focused').trigger('keydown', { key: 'ArrowDown' })
-    cy.contains('[role="menuitem"]', 'Zielklinik').should('be.focused').trigger('keydown', { key: 'Home' })
-    cy.contains('[role="menuitem"]', 'Verbleib vor Ort').should('be.focused').type('{enter}')
+    // Slotted labels cover shadow buttons in Cypress hit-testing. Verify focus before sending keys directly.
+    cy.contains('.dd-template-items ion-item', 'Ergebnis').shadow().find('button').should('be.focused').trigger('keydown', { key: 'ArrowRight', composed: true, force: true })
+    cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').shadow().find('button').should('be.focused').trigger('keydown', { key: 'ArrowDown', composed: true, force: true })
+    cy.contains('.dd-template-items ion-item', 'Zielklinik').shadow().find('button').should('be.focused').trigger('keydown', { key: 'Home', composed: true, force: true })
+    cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').shadow().find('button').should('be.focused')
+      .trigger('keydown', { key: 'End', composed: true, force: true })
+    cy.contains('.dd-template-items ion-item', 'Zielklinik').shadow().find('button').should('be.focused')
+      .trigger('keydown', { key: 'ArrowDown', composed: true, force: true })
+    cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').shadow().find('button').should('be.focused')
+      .trigger('keydown', { key: 'ArrowUp', composed: true, force: true })
+    cy.contains('.dd-template-items ion-item', 'Zielklinik').shadow().find('button').should('be.focused')
+      .trigger('keydown', { key: 'ArrowLeft', composed: true, force: true })
+    cy.contains('.dd-template-items ion-item', 'Ergebnis').shadow().find('button').should('be.focused').type('{enter}', { force: true })
+    cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').shadow().find('button').should('be.focused').type('{enter}', { force: true })
     editor().should('be.focused').and('have.value', 'Verbleib vor Ort')
   })
 
@@ -106,7 +163,7 @@ describe('Contextual text templates', () => {
     editor().should('have.value', 'Patient').and('be.focused')
     cy.get('.dd-template-trigger').click()
     cy.get('.dd-template-menu').should('be.visible')
-    cy.get('.dd-template-menu [role="menuitem"]').focus().trigger('keydown', { key: 'Escape' })
+    cy.get('.dd-template-menu .dd-template-items ion-item').shadow().find('button').focus().should('be.focused').trigger('keydown', { key: 'Escape', composed: true, force: true })
     cy.get('.dd-template-menu').should('not.exist')
     cy.get('ion-modal.dd-input-modal ion-button[title="Zurück"]').click()
     cy.contains('ion-button', 'Situation').then(($button) => { $button[0].scrollIntoView({ block: 'center' }) }).click({ scrollBehavior: false })

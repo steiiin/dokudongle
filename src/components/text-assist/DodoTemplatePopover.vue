@@ -7,32 +7,30 @@
     class="dd-template-popover" @will-present="onWillPresent" @did-present="onPresented" @did-dismiss="emit('close')"
   >
     <div ref="menu" class="dd-template-menu" @keydown="onKeydown">
-      <header>
-        <button v-if="path.length" type="button" aria-label="Zurück zu den Vorlagen"
-          @pointerdown.prevent="pointerActivation = true" @mousedown.prevent @click="goBack($event)">
-          <IonIcon :icon="chevronBackOutline" aria-hidden="true" />
-        </button>
-        <strong>{{ currentCategory?.label ?? 'Vorlagen' }}</strong>
-      </header>
-      <Transition :name="direction === 'forward' ? 'template-forward' : 'template-back'" mode="out-in"
-        @after-enter="focusFirstIfNavigating">
-        <div :key="currentCategory?.id ?? 'root'" class="dd-template-items" role="menu"
-          :aria-label="currentCategory?.label ?? 'Vorlagen'">
-          <button v-for="item in items" :key="item.id" type="button" role="menuitem"
-            :aria-haspopup="item.kind === 'category' ? 'menu' : undefined"
-            @pointerdown.prevent="pointerActivation = true" @mousedown.prevent @click="choose(item, $event)">
-            <span>{{ item.label }}</span>
-            <IonIcon v-if="item.kind === 'category'" :icon="chevronForwardOutline" aria-hidden="true" />
-          </button>
-        </div>
-      </Transition>
+      <IonList lines="none" class="dd-template-list" :aria-label="currentCategory?.label ?? 'Vorlagen'">
+        <Transition :name="direction === 'forward' ? 'template-forward' : 'template-back'" mode="out-in"
+          @after-enter="focusFirstIfNavigating">
+          <div :key="currentCategory?.id ?? 'root'" class="dd-template-items">
+            <IonItem v-if="path.length" button :detail="false" class="small-header"
+              @pointerdown.prevent="pointerActivation = true" @mousedown.prevent @click="goBack($event)">
+              <IonLabel>{{ currentCategory?.label }}</IonLabel>
+              <IonIcon slot="start" :icon="chevronBackOutline" aria-hidden="true" />
+            </IonItem>
+            <IonItem v-for="item in items" :key="item.id" button :detail="false"
+              @pointerdown.prevent="pointerActivation = true" @mousedown.prevent @click="choose(item, $event)">
+              <IonLabel class="ion-text-wrap">{{ item.label }}</IonLabel>
+              <IonIcon v-if="item.kind === 'category'" slot="end" :icon="chevronForwardOutline" aria-hidden="true" />
+            </IonItem>
+          </div>
+        </Transition>
+      </IonList>
     </div>
   </IonPopover>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { IonIcon, IonPopover, createAnimation } from '@ionic/vue'
+import { IonButton, IonIcon, IonItem, IonLabel, IonList, IonListHeader, IonPopover, createAnimation } from '@ionic/vue'
 import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons'
 import type { TemplateCategory, TemplateNode, TextTemplate } from '@/services/text-assist/templates'
 
@@ -108,10 +106,15 @@ const onWillPresent = () => {
   // Restore it synchronously during presentation for pointer navigation.
   if (!props.keyboardNavigation) emit('retain-editor-focus')
 }
+const menuItems = () => Array.from(menu.value?.querySelectorAll<HTMLIonItemElement>('.dd-template-items ion-item') ?? [])
+const itemButton = (item?: HTMLIonItemElement) => item?.shadowRoot?.querySelector<HTMLButtonElement>('button')
 const focusFirstIfNavigating = () => {
-  if (navigating.value) menu.value?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus()
+  if (navigating.value) itemButton(menuItems()[0])?.focus()
 }
-const onPresented = () => { focusFirstIfNavigating() }
+const onPresented = () => {
+  updatePosition()
+  focusFirstIfNavigating()
+}
 const choose = (item: TemplateNode, event: MouseEvent) => {
   navigating.value = !pointerActivation && event.detail === 0
   pointerActivation = false
@@ -129,20 +132,21 @@ const goBack = (event?: MouseEvent) => {
 }
 const onKeydown = (event: KeyboardEvent) => {
   navigating.value = true
-  const buttons = Array.from(menu.value?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]') ?? [])
-  const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
+  const rows = menuItems()
+  // document.activeElement is the ion-item host when its native button is focused.
+  const index = rows.indexOf(document.activeElement as HTMLIonItemElement)
   if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
     event.preventDefault()
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
-      : (index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length
-    buttons[next]?.focus()
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? rows.length - 1
+      : (index + (event.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length
+    itemButton(rows[next])?.focus()
   } else if (event.key === 'ArrowLeft' && path.value.length) {
     event.preventDefault()
     goBack()
     void nextTick(focusFirstIfNavigating)
   } else if (event.key === 'ArrowRight' && items.value[index]?.kind === 'category') {
     event.preventDefault()
-    buttons[index]?.click()
+    itemButton(rows[index])?.click()
   } else if (event.key === 'Escape') {
     event.preventDefault()
     event.stopPropagation()
@@ -161,17 +165,12 @@ const onKeydown = (event: KeyboardEvent) => {
   bottom: var(--template-bottom);
   left: var(--template-left);
 }
-.dd-template-menu { overflow: hidden; padding: 6px; }
-header { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px; }
-button {
-  border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
-  min-height: 44px; border-radius: 8px;
-}
-button:focus-visible { outline: 2px solid var(--ion-color-primary); outline-offset: -2px; }
-button:hover { background: var(--ion-color-step-100, #eee); }
-header button { display: grid; place-items: center; width: 36px; }
-.dd-template-items { overflow-y: auto; max-height: calc(var(--max-height) - 56px); }
-.dd-template-items button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 14px; text-align: start; }
+.dd-template-menu { overflow: hidden; }
+.dd-template-list { display: flex; flex-direction: column; max-height: var(--max-height); }
+ion-list-header { flex-shrink: 0; }
+/* Keep the back button's Ionic sizing despite the app's global ion-button flex rule. */
+ion-list-header ion-button { flex: initial; }
+.dd-template-items { overflow-y: auto; min-height: 0; }
 .template-forward-enter-active, .template-forward-leave-active,
 .template-back-enter-active, .template-back-leave-active { transition: transform 120ms ease, opacity 120ms ease; }
 .template-forward-enter-from, .template-back-leave-to { transform: translateX(24px); opacity: 0; }
@@ -180,4 +179,6 @@ header button { display: grid; place-items: center; width: 36px; }
   .template-forward-enter-active, .template-forward-leave-active,
   .template-back-enter-active, .template-back-leave-active { transition: none; }
 }
+
+.small-header { font-size: 0.8em; }
 </style>

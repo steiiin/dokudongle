@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { IonPopover } from '@ionic/vue'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import DodoTemplatePopover from '@/components/text-assist/DodoTemplatePopover.vue'
 import { templatesForContext } from '@/services/text-assist/templates'
 
@@ -25,34 +25,37 @@ describe('template popover', () => {
   test('navigates categories, goes back, selects leaves and resets when reopened', async () => {
     const wrapper = mountMenu()
     await wrapper.setProps({ isOpen: true })
-    expect(wrapper.get('header').text()).toBe('Vorlagen')
-    await wrapper.get('[role="menuitem"]').trigger('click')
-    expect(wrapper.get('header').text()).toBe('Ergebnis')
-    expect(wrapper.findAll('[role="menuitem"]').map(item => item.text())).toEqual(['Verbleib vor Ort', 'Zielklinik'])
-    await wrapper.get('[aria-label="Zurück zu den Vorlagen"]').trigger('click')
-    expect(wrapper.get('header').text()).toBe('Vorlagen')
-    await wrapper.get('[role="menuitem"]').trigger('click')
-    await wrapper.findAll('[role="menuitem"]')[1].trigger('click')
+    expect(wrapper.get('ion-list-header').text()).toBe('Vorlagen')
+    await wrapper.get('ion-item').trigger('click')
+    expect(wrapper.get('ion-list-header').text()).toBe('Ergebnis')
+    expect(wrapper.findAll('ion-item').map(item => item.text())).toEqual(['Verbleib vor Ort', 'Zielklinik'])
+    await wrapper.get('ion-list-header ion-button').trigger('click')
+    expect(wrapper.get('ion-list-header').text()).toBe('Vorlagen')
+    await wrapper.get('ion-item').trigger('click')
+    await wrapper.findAll('ion-item')[1].trigger('click')
     expect(wrapper.emitted('select')).toMatchObject([[{ text: 'Zielklinik ', followUp: 'locations' }]])
     await wrapper.setProps({ isOpen: false })
     await wrapper.setProps({ isOpen: true })
-    expect(wrapper.get('header').text()).toBe('Vorlagen')
+    expect(wrapper.get('ion-list-header').text()).toBe('Vorlagen')
     wrapper.unmount()
   })
 
   test('preserves pointer focus and supports keyboard navigation and dismissal', async () => {
     const wrapper = mountMenu()
     await wrapper.setProps({ isOpen: true })
-    const first = wrapper.get<HTMLButtonElement>('[role="menuitem"]')
+    const first = wrapper.get<HTMLIonItemElement>('ion-item')
     const pointer = new Event('pointerdown', { bubbles: true, cancelable: true })
     first.element.dispatchEvent(pointer)
     expect(pointer.defaultPrevented).toBe(true)
+    await vi.waitFor(() => expect(first.element.shadowRoot?.querySelector('button')).toBeTruthy())
     wrapper.getComponent(IonPopover).vm.$emit('didPresent')
     expect(document.activeElement).toBe(first.element)
+    expect(first.element.shadowRoot?.activeElement).toBe(first.element.shadowRoot?.querySelector('button'))
     await first.trigger('keydown', { key: 'ArrowRight' })
     await flushPromises()
-    const rows = wrapper.findAll<HTMLButtonElement>('[role="menuitem"]')
-    rows[0].element.focus()
+    const rows = wrapper.findAll<HTMLIonItemElement>('ion-item')
+    await vi.waitFor(() => expect(rows[0].element.shadowRoot?.querySelector('button')).toBeTruthy())
+    rows[0].element.shadowRoot!.querySelector('button')!.focus()
     await rows[0].trigger('keydown', { key: 'ArrowDown' })
     expect(document.activeElement).toBe(rows[1].element)
     await rows[1].trigger('keydown', { key: 'Home' })
