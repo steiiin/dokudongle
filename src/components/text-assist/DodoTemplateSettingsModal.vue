@@ -83,7 +83,7 @@
             @ionInput="editing.followUp.words = ($event.detail.value ?? '').split('\n')" />
         </template>
         <p v-if="!valid" role="status">Bitte {{ editing.kind === 'category' ? 'einen Kategorienamen eingeben' : 'Bezeichnung, Vorlagentext und gegebenenfalls Wortliste vollständig ausfüllen' }}.</p>
-        <IonButton v-if="!isNew" class="delete-entry" type="button" fill="clear" color="danger" :disabled="busy"
+        <IonButton v-if="!isNew" class="delete-entry" type="button" fill="outline" color="danger" :disabled="busy"
           :aria-label="`${editing.label} entfernen`" @click="remove">
           <IonIcon slot="start" :icon="trashOutline" aria-hidden="true" />Löschen
         </IonButton>

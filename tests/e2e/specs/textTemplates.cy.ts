@@ -7,7 +7,7 @@ const openCourse = () => {
   editor().clear()
 }
 const openTemplates = () => {
-  cy.get('.dd-template-trigger').click()
+  cy.get('.dd-template-trigger').should('have.prop', 'disabled', false).click()
   cy.get('.dd-template-menu').should('be.visible')
   editor().should('be.focused')
   cy.contains('.dd-template-items ion-item', 'Ergebnis').click()
@@ -74,9 +74,11 @@ describe('Contextual text templates', () => {
       editor().type('Patient Ende')
       cy.get('.dd-template-trigger').should(($trigger) => {
         const button = $trigger[0].getBoundingClientRect()
-        expect(button.width).to.be.lessThan(120)
-        const toolbar = $trigger[0].closest('ion-toolbar')!.getBoundingClientRect()
+        expect(button.width).to.equal(56)
+        expect(button.height).to.equal(56)
+        const toolbar = $trigger[0].closest('.dd-modal-actions')!.querySelector('ion-toolbar')!.getBoundingClientRect()
         expect(Math.abs((button.left + button.right) / 2 - (toolbar.left + toolbar.right) / 2)).to.be.lessThan(2)
+        expect(Math.abs((button.top + button.bottom) / 2 - toolbar.top)).to.be.lessThan(2)
       })
       editor().then(($textarea) => { $textarea[0].setSelectionRange(3, 3) })
       openTemplates()
@@ -109,10 +111,11 @@ describe('Contextual text templates', () => {
   it('supports keyboard navigation and restores the editor after selection', () => {
     cy.visit('/tabs/doku')
     openCourse()
-    cy.get('.dd-template-trigger').shadow().find<HTMLButtonElement>('button').then(($button) => {
-      $button[0].focus()
-      $button[0].click() // Native keyboard-style activation has detail=0 and no pointer events.
-    })
+    cy.get('.dd-template-trigger').shadow().find<HTMLButtonElement>('button')
+      .should('not.be.disabled').and('have.attr', 'aria-label', 'Vorlagen').then(($button) => {
+        $button[0].focus()
+        $button[0].click() // Native keyboard-style activation has detail=0 and no pointer events.
+      })
     // Slotted labels cover shadow buttons in Cypress hit-testing. Verify focus before sending keys directly.
     cy.contains('.dd-template-items ion-item', 'Ergebnis').shadow().find('button').should('be.focused').trigger('keydown', { key: 'ArrowRight', composed: true, force: true })
     cy.contains('.dd-template-items ion-item', 'Verbleib vor Ort').shadow().find('button').should('be.focused').trigger('keydown', { key: 'ArrowDown', composed: true, force: true })

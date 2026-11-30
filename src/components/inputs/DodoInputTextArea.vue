@@ -94,49 +94,52 @@
 
         </div>
       </IonContent>
-      <IonFooter>
-        <IonToolbar v-if="resolvedQuickies.length>0">
+      <IonFooter :class="{ 'ion-no-border': templateNodes.length && !modelValue.isEnhancing }">
+        <IonToolbar v-if="resolvedQuickies.length>0" :class="{ 'dd-quickies-before-actions': !modelValue.isEnhancing }">
           <IonButton v-for="quickie in resolvedQuickies"
             :key="quickie.key" fill="clear"
             @click="openQuickie(quickie)">
             {{ quickie.label }}
           </IonButton>
         </IonToolbar>
-        <IonToolbar class="dd-modal-toolbar" v-if="!modelValue.isEnhancing">
-          <IonButtons slot="start">
-            <IonButton @click="undo" :disabled="!modelValue.canUndo">
-              <IonIcon :src="arrowUndo" slot="icon-only"></IonIcon>
-            </IonButton>
-            <IonButton @click="redo" :disabled="!modelValue.canRedo">
-              <IonIcon :src="arrowRedo" slot="icon-only"></IonIcon>
-            </IonButton>
-          </IonButtons>
+        <div v-if="!modelValue.isEnhancing" class="dd-modal-actions" :class="{ 'has-templates': templateNodes.length }">
+          <IonToolbar class="dd-modal-toolbar">
+            <IonButtons slot="start">
+              <IonButton @click="undo" :disabled="!modelValue.canUndo">
+                <IonIcon :src="arrowUndo" slot="icon-only"></IonIcon>
+              </IonButton>
+              <IonButton @click="redo" :disabled="!modelValue.canRedo">
+                <IonIcon :src="arrowRedo" slot="icon-only"></IonIcon>
+              </IonButton>
+            </IonButtons>
+            <IonButtons slot="end">
+              <IonButton
+                :aria-label="selectedDictionaryText ? 'Auswahl zum Wörterbuch hinzufügen' : 'Eigenes Wörterbuch'"
+                :title="selectedDictionaryText ? 'Auswahl zum Wörterbuch hinzufügen' : 'Eigenes Wörterbuch'"
+                :disabled="isDictionaryBusy || isComposing || !isTextAssistReady || !isTextAssistAvailable"
+                @pointerdown.prevent
+                @click="handleDictionaryAction"
+              >
+                <span v-if="selectedDictionaryText" slot="icon-only" class="dd-dictionary-add-icon" aria-hidden="true">
+                  <IonIcon :src="bookOutline" />
+                  <IonIcon :src="add" class="dd-dictionary-add-plus" />
+                </span>
+                <IonIcon v-else :src="bookOutline" slot="icon-only" aria-hidden="true" />
+              </IonButton>
+              <IonButton @click="deleteText" v-if="!modelValue.isEmpty">
+                <IonIcon :src="trashBin" color="danger" slot="icon-only"></IonIcon>
+              </IonButton>
+            </IonButtons>
+          </IonToolbar>
           <div v-if="templateNodes.length" class="dd-template-trigger-wrap">
             <IonButton class="dd-template-trigger" color="primary" fill="solid"
+              aria-label="Vorlagen" title="Vorlagen"
               :disabled="!canOpenTemplates" aria-haspopup="menu" :aria-expanded="isTemplateOpen"
               @pointerdown.prevent="templatePointerActivation = true" @mousedown.prevent @click="openTemplates">
-              Vorlagen
+              <IonIcon :icon="extensionPuzzleOutline" slot="icon-only" aria-hidden="true" />
             </IonButton>
           </div>
-          <IonButtons slot="end">
-            <IonButton
-              :aria-label="selectedDictionaryText ? 'Auswahl zum Wörterbuch hinzufügen' : 'Eigenes Wörterbuch'"
-              :title="selectedDictionaryText ? 'Auswahl zum Wörterbuch hinzufügen' : 'Eigenes Wörterbuch'"
-              :disabled="isDictionaryBusy || isComposing || !isTextAssistReady || !isTextAssistAvailable"
-              @pointerdown.prevent
-              @click="handleDictionaryAction"
-            >
-              <span v-if="selectedDictionaryText" slot="icon-only" class="dd-dictionary-add-icon" aria-hidden="true">
-                <IonIcon :src="bookOutline" />
-                <IonIcon :src="add" class="dd-dictionary-add-plus" />
-              </span>
-              <IonIcon v-else :src="bookOutline" slot="icon-only" aria-hidden="true" />
-            </IonButton>
-            <IonButton @click="deleteText" v-if="!modelValue.isEmpty">
-              <IonIcon :src="trashBin" color="danger" slot="icon-only"></IonIcon>
-            </IonButton>
-          </IonButtons>
-        </IonToolbar>
+        </div>
         <DodoTextSuggestionHost />
       </IonFooter>
       <DodoTemplatePopover :is-open="isTemplateOpen" :anchor-event="templateAnchorEvent"
@@ -171,7 +174,7 @@ import DodoTextAreaBlocks from '@/components/protocol/DodoTextAreaBlocks.vue'
 import { composeTextAreaText, type RenderedTextAreaBlock } from '@/types/blocks/text-area-block'
 
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useSlots, watch } from 'vue'
-import { chevronBackOutline, add, alertCircle, arrowRedo, arrowUndo, bookOutline, caretUpCircleOutline, helpCircleOutline, trashBin } from 'ionicons/icons'
+import { chevronBackOutline, add, alertCircle, arrowRedo, arrowUndo, bookOutline, caretUpCircleOutline, helpCircleOutline, trashBin, extensionPuzzleOutline } from 'ionicons/icons'
 import { alertController } from '@ionic/core'
 import { IonRippleEffect, toastController } from '@ionic/vue'
 import { isMaterialMode } from '@/utils/ripple'
@@ -1148,33 +1151,61 @@ defineExpose({
   width: 100%;
 }
 
+.dd-modal-actions {
+  position: relative;
+  margin-top: 2px;
+}
+
+/* The nested action toolbar owns the footer's bottom safe-area padding. */
+.dd-input-modal .dd-quickies-before-actions {
+  padding-bottom: 0;
+}
+
+.dd-modal-actions.has-templates {
+  padding-top: 34px;
+  background: var(--ion-background-color, #fff);
+}
+
 .dd-modal-toolbar {
   margin-inline: -16px;
   width: calc(100% + 2*16px);
   padding-inline: 16px;
-  margin-top: 2px;
+}
+
+.has-templates .dd-modal-toolbar {
+  --background: var(--ion-toolbar-background, var(--ion-background-color-step-50, #f7f7f7));
 }
 
 .dd-template-trigger-wrap {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 11;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--ion-background-color, #fff);
   pointer-events: none;
 }
 
 .dd-template-trigger {
   flex: 0 0 auto;
-  width: auto;
+  width: 56px;
+  height: 56px;
   pointer-events: auto;
-  margin: 4px 0;
-  --padding-start: 12px;
-  --padding-end: 12px;
-  --border-radius: 10px;
-  font-weight: 600;
-  text-transform: none;
+  margin: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  --border-radius: 50%;
+  --box-shadow: 0 3px 8px rgb(0 0 0 / 24%);
+}
+
+.dd-template-trigger ion-icon {
+  font-size: 24px;
 }
 
 .dd-modal-textarea,
@@ -1188,7 +1219,6 @@ defineExpose({
   margin: 0;
   padding: 0 0 8px;
   border: 0;
-  border-bottom: 1px solid var(--ion-color-primary);
   border-radius: 0;
   outline: none;
   background: transparent;
@@ -1239,7 +1269,6 @@ defineExpose({
 
 .dd-modal-textarea:focus {
   caret-color: var(--ion-color-primary);
-  box-shadow: 0 1px 0 var(--ion-color-primary);
 }
 
 .dd-modal-textarea:disabled {
