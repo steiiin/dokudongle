@@ -1,3 +1,4 @@
+import { createPinia, setActivePinia } from 'pinia'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import { defineComponent, nextTick, onMounted, ref } from 'vue'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
@@ -62,6 +63,7 @@ const backspace = (input: NativeInput, mode: EditMode, isComposing = false) => {
 }
 
 beforeEach(async () => {
+  setActivePinia(createPinia())
   vi.spyOn(DefaultGermanSpellChecker.prototype, 'correct')
     .mockImplementation(async word => !['ha', 'Krankehaus'].includes(word))
   vi.spyOn(DefaultGermanSpellChecker.prototype, 'suggest')

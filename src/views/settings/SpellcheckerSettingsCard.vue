@@ -1,6 +1,6 @@
 <template>
   <IonCard data-testid="spellchecker-settings">
-    <IonCardHeader><IonCardTitle>Rechtschreibprüfung</IonCardTitle></IonCardHeader>
+    <IonCardHeader><IonCardTitle>Eingabeunterstützung</IonCardTitle></IonCardHeader>
     <IonCardContent class="with-list">
       <IonList lines="full">
         <IonItem button detail @click="openDictionary">
@@ -9,8 +9,11 @@
         <IonItem button detail @click="activeModal = 'shortcuts'">
           <IonIcon slot="start" :icon="swapHorizontalOutline" /><IonLabel>Shortcut-Ersetzungen</IonLabel>
         </IonItem>
-        <IonItem button detail @click="activeModal = 'locations'" lines="none">
+        <IonItem button detail @click="activeModal = 'locations'">
           <IonIcon slot="start" :icon="locationOutline" /><IonLabel>Orts-Snippets</IonLabel>
+        </IonItem>
+        <IonItem button detail @click="activeModal = 'templates'" lines="none">
+          <IonIcon slot="start" :icon="documentsOutline" /><IonLabel>Text-Vorlagen</IonLabel>
         </IonItem>
       </IonList>
     </IonCardContent>
@@ -19,16 +22,18 @@
     @close="activeModal = null" @add="addWord" @remove="removeWord" />
   <DodoTextAssistEntriesModal kind="shortcuts" :is-open="activeModal === 'shortcuts'" @close="activeModal = null" />
   <DodoTextAssistEntriesModal kind="locations" :is-open="activeModal === 'locations'" @close="activeModal = null" />
+  <DodoTemplateSettingsModal :is-open="activeModal === 'templates'" @close="activeModal = null" />
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { bookOutline, locationOutline, swapHorizontalOutline } from 'ionicons/icons'
+import { bookOutline, documentsOutline, locationOutline, swapHorizontalOutline } from 'ionicons/icons'
+import DodoTemplateSettingsModal from '@/components/text-assist/DodoTemplateSettingsModal.vue'
 import DodoUserDictionaryModal from '@/components/text-assist/DodoUserDictionaryModal.vue'
 import DodoTextAssistEntriesModal from '@/components/text-assist/DodoTextAssistEntriesModal.vue'
 import { textAssistService, type UserDictionaryEntry } from '@/services/text-assist'
 
-const activeModal = ref<'dictionary' | 'shortcuts' | 'locations' | null>(null)
+const activeModal = ref<'dictionary' | 'shortcuts' | 'locations' | 'templates' | null>(null)
 const entries = ref<UserDictionaryEntry[]>([])
 const busy = ref(false)
 const error = ref('')
