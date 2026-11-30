@@ -1,3 +1,5 @@
+import { createPinia, setActivePinia } from 'pinia'
+import { useTemplateSettingsStore } from '@/store/template-settings'
 import { IonButton, IonModal, toastController } from '@ionic/vue'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import { nextTick } from 'vue'
@@ -5,6 +7,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { textAssistService } from '@/services/text-assist'
 import DodoUserDictionaryModal from '@/components/text-assist/DodoUserDictionaryModal.vue'
+import DodoTemplatePopover from '@/components/text-assist/DodoTemplatePopover.vue'
+import { templatesForContext, type TemplateCategory } from '@/services/text-assist/templates'
 import DodoHint from '@/components/ui/DodoHint.vue'
 import DodoInputTextArea from '@/components/inputs/DodoInputTextArea.vue'
 import DodoTextAreaBlocks from '@/components/protocol/DodoTextAreaBlocks.vue'
@@ -18,6 +22,8 @@ import { EnhanceableText } from '@/types/protocol/input'
 vi.mock('@/plugins/input-suggestions', () => ({
   setInputSuggestionsDisabled: vi.fn().mockResolvedValue(undefined),
 }))
+
+beforeEach(() => setActivePinia(createPinia()))
 
 const mountTextarea = (modelValue = new EnhanceableText(''), attachTo?: HTMLElement, hint?: string) => shallowMount(DodoInputTextArea, {
   ...(attachTo ? { attachTo } : {}),
@@ -112,109 +118,137 @@ describe('DodoInputTextArea native textarea', () => {
   })
 
   test.each([
-    ['', 0, 0, '@', 1],
-    ['Ziel', 4, 4, 'Ziel @', 6],
-    ['Ziel Alt Ende', 5, 8, 'Ziel @ Ende', 6],
-  ])('starts an undoable snippet in %j without losing focus', async (text, start, end, expected, cursor) => {
-    let finishOldRequest!: (value: []) => void
-    const getSuggestions = vi.spyOn(textAssistService, 'getSuggestions').mockImplementationOnce(() =>
-      new Promise(resolve => { finishOldRequest = resolve }))
+    ['Patient Ende', 3, 3, 0, 'Patient Verbleib vor Ort Ende'],
+    ['Alt Ende', 0, 3, 0, 'Verbleib vor Ort Ende'],
+    ['', 0, 0, 1, 'Zielklinik '],
+  ])('inserts a template into %j as a separate undo step', async (text, start, end, index, expected) => {
     const wrapper = mountTextarea(new EnhanceableText(text), document.body)
     try {
+      expect(wrapper.find('.dd-template-trigger').exists()).toBe(false)
+      await wrapper.setProps({ assistContextId: 'treatment.tasks' })
       wrapper.vm.openModal()
       await flushPromises()
       const textarea = wrapper.get<HTMLTextAreaElement>('textarea').element
-      textarea.setSelectionRange(start, end)
       textarea.focus()
+      textarea.setSelectionRange(start, end)
       await flushPromises()
       await wrapper.setProps({ modelValue: lastModelUpdate(wrapper) })
-      const button = wrapper.get('[aria-label="Textbaustein einfügen"]')
-      await vi.waitFor(() => expect((button.element as HTMLButtonElement).disabled).toBe(false))
+      const button = wrapper.get('.dd-template-trigger')
+      await vi.waitFor(() => expect(button.getComponent(IonButton).props('disabled')).toBe(false))
       await button.trigger('pointerdown')
-      await button.trigger('click')
+      button.getComponent(IonButton).vm.$emit('click', new MouseEvent('click'))
+      await nextTick()
+      const popover = wrapper.getComponent(DodoTemplatePopover)
+      expect(popover.props('isOpen')).toBe(true)
+      expect(textarea.selectionStart).toBe(start)
+      const category = templatesForContext('treatment.tasks')[0] as TemplateCategory
+      popover.vm.$emit('select', category.children[index])
       await flushPromises()
       expect(textarea.value).toBe(expected)
-      expect(textarea.selectionStart).toBe(cursor)
-      expect(textarea.selectionEnd).toBe(cursor)
       expect(document.activeElement).toBe(textarea)
-      const panel = wrapper.getComponent(DodoTextSuggestionPanel)
-      await vi.waitFor(() => expect(panel.props('suggestions').length).toBeGreaterThan(0))
-      finishOldRequest([])
-      await flushPromises()
-      expect(panel.props('suggestions').length).toBeGreaterThan(0)
-      expect(wrapper.find('[aria-label="Textbaustein einfügen"]').exists()).toBe(false)
-      const snippet = panel.props('suggestions')[0]
-      await panel.get('button').trigger('click')
-      await flushPromises()
-      const expanded = expected.slice(0, cursor - 1) + snippet.replacement + expected.slice(cursor)
-      expect(textarea.value).toBe(expanded)
-      expect(panel.props('suggestions')).toEqual([])
-      await vi.waitFor(() => expect(wrapper.get<HTMLButtonElement>('[aria-label="Textbaustein einfügen"]').element.disabled).toBe(false))
-      textarea.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
-      textarea.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '' }))
-      await flushPromises()
-      expect(panel.props('suggestions')).toEqual([])
-      textarea.blur()
-      await flushPromises()
-      expect(wrapper.find('.dd-suggestion-panel').exists()).toBe(false)
+      expect(popover.props('isOpen')).toBe(false)
       const updated = lastModelUpdate(wrapper)
-      expect(updated.value).toBe(expanded)
+      expect(updated.value).toBe(expected)
       updated.undo()
       expect(updated.value).toBe(text)
-    } finally {
-      wrapper.unmount()
-      getSuggestions.mockRestore()
-    }
-  })
-
-  test('disables the snippet button during composition and enhancement', async () => {
-    const wrapper = mountTextarea(new EnhanceableText(''), document.body)
-    try {
-      wrapper.vm.openModal()
-      await flushPromises()
-      const textarea = wrapper.get<HTMLTextAreaElement>('textarea').element
-      textarea.focus()
-      textarea.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
-      await flushPromises()
-      const button = wrapper.get<HTMLButtonElement>('[aria-label="Textbaustein einfügen"]')
-      expect(button.element.disabled).toBe(true)
-      await button.trigger('click')
-      expect(textarea.value).toBe('')
-      textarea.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '' }))
-      await vi.waitFor(() => expect(button.element.disabled).toBe(false))
-      const enhancing = new EnhanceableText('')
-      enhancing.isEnhancing = true
-      await wrapper.setProps({ modelValue: enhancing })
-      expect(button.element.disabled).toBe(true)
-      await button.trigger('click')
-      expect(textarea.value).toBe('')
+      updated.redo()
+      expect(updated.value).toBe(expected)
+      const candidates = wrapper.getComponent(DodoTextSuggestionPanel).props('suggestions')
+      if (index === 1) {
+        expect(candidates).toHaveLength(5)
+        expect(candidates.every(item => item.id.startsWith('follow-up:'))).toBe(true)
+      }
     } finally { wrapper.unmount() }
   })
 
-  test('keeps the snippet button disabled until assistance is ready', async () => {
-    let ready!: () => void
-    const initialize = vi.spyOn(textAssistService, 'initialize').mockImplementationOnce(() => new Promise(resolve => { ready = resolve }))
-    const suggestions = vi.spyOn(textAssistService, 'getSuggestions').mockResolvedValue([])
+  test('reacts to saved catalogs, hides empty categories and uses custom suggestions', async () => {
+    const settings = useTemplateSettingsStore()
     const wrapper = mountTextarea(new EnhanceableText(''), document.body)
     try {
+      await wrapper.setProps({ assistContextId: 'situation' })
       wrapper.vm.openModal()
+      await flushPromises()
+      expect(wrapper.find('.dd-template-trigger').exists()).toBe(true)
+      settings.config.fields.situation = [{ kind: 'category', id: 'empty', label: 'Empty', children: [] }]
+      await nextTick()
+      expect(wrapper.find('.dd-template-trigger').exists()).toBe(false)
+      const template = { kind: 'template' as const, id: 'custom', label: 'Custom', text: 'Befund:', followUp: { kind: 'words' as const, words: ['wach', 'ansprechbar'] } }
+      settings.config.fields.situation.push(template)
       await nextTick()
       const textarea = wrapper.get<HTMLTextAreaElement>('textarea').element
       textarea.focus()
+      const button = wrapper.get('.dd-template-trigger').getComponent(IonButton)
+      await vi.waitFor(() => expect(button.props('disabled')).toBe(false))
+      button.vm.$emit('click', new MouseEvent('click'))
       await nextTick()
-      const button = wrapper.get<HTMLButtonElement>('[aria-label="Textbaustein einfügen"]')
-      expect(button.element.disabled).toBe(true)
+      const popover = wrapper.getComponent(DodoTemplatePopover)
+      expect(popover.props('nodes')).toEqual([template])
+      popover.vm.$emit('select', template)
+      await flushPromises()
+      expect(textarea.value).toBe('Befund: ')
+      expect(wrapper.getComponent(DodoTextSuggestionPanel).props('suggestions').map(item => item.label)).toEqual(['wach', 'ansprechbar'])
+      settings.config.fields.situation = []
+      await nextTick()
+      expect(wrapper.find('.dd-template-trigger').exists()).toBe(false)
+    } finally { wrapper.unmount() }
+  })
+
+  test('commits preceding typing separately and restores selection after menu cancellation', async () => {
+    const wrapper = mountTextarea(new EnhanceableText(''), document.body)
+    try {
+      await wrapper.setProps({ assistContextId: 'treatment.tasks' })
+      wrapper.vm.openModal()
+      await flushPromises()
+      const textarea = wrapper.get<HTMLTextAreaElement>('textarea').element
+      textarea.focus()
+      await vi.waitFor(() => expect(wrapper.get('.dd-template-trigger').getComponent(IonButton).props('disabled')).toBe(false))
+      await wrapper.get('textarea').setValue('Neu')
+      textarea.setSelectionRange(1, 1)
+      wrapper.get('.dd-template-trigger').getComponent(IonButton).vm.$emit('click', new MouseEvent('click'))
+      await nextTick()
+      const popover = wrapper.getComponent(DodoTemplatePopover)
+      popover.vm.$emit('close')
+      await flushPromises()
+      expect(textarea.value).toBe('Neu')
+      expect(textarea.selectionStart).toBe(1)
+      wrapper.get('.dd-template-trigger').getComponent(IonButton).vm.$emit('click', new MouseEvent('click'))
+      await nextTick()
+      popover.vm.$emit('select', (templatesForContext('treatment.tasks')[0] as TemplateCategory).children[0])
+      await flushPromises()
+      const updated = lastModelUpdate(wrapper)
+      expect(updated.value).toBe('Neu Verbleib vor Ort')
+      updated.undo()
+      expect(updated.value).toBe('Neu')
+      updated.undo()
+      expect(updated.value).toBe('')
+    } finally { wrapper.unmount() }
+  })
+
+  test('disables templates during composition and while initialization is pending', async () => {
+    let ready!: () => void
+    const initialize = vi.spyOn(textAssistService, 'initialize').mockImplementationOnce(() => new Promise(resolve => { ready = resolve }))
+    const wrapper = mountTextarea(new EnhanceableText(''), document.body)
+    try {
+      await wrapper.setProps({ assistContextId: 'treatment.tasks' })
+      wrapper.vm.openModal()
+      await nextTick()
+      const trigger = wrapper.get('.dd-template-trigger')
+      expect(trigger.getComponent(IonButton).props('disabled')).toBe(true)
       ready()
       await flushPromises()
-      expect(button.element.disabled).toBe(false)
-      textarea.blur()
+      expect(trigger.getComponent(IonButton).props('disabled')).toBe(false)
+      const textarea = wrapper.get<HTMLTextAreaElement>('textarea').element
+      textarea.focus()
+      textarea.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
       await nextTick()
-      expect(wrapper.find('.dd-suggestion-panel').exists()).toBe(false)
-    } finally {
-      wrapper.unmount()
-      initialize.mockRestore()
-      suggestions.mockRestore()
-    }
+      expect(trigger.getComponent(IonButton).props('disabled')).toBe(true)
+      await trigger.trigger('click')
+      expect(wrapper.getComponent(DodoTemplatePopover).props('isOpen')).toBe(false)
+      const enhanced = new EnhanceableText('')
+      enhanced.isEnhancing = true
+      await wrapper.setProps({ modelValue: enhanced })
+      expect(wrapper.find('.dd-template-trigger').exists()).toBe(false)
+    } finally { wrapper.unmount(); initialize.mockRestore() }
   })
 
   test('renders optional help through the shared hint', () => {

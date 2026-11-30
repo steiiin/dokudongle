@@ -23,7 +23,7 @@ import { setInputSuggestionsDisabled } from '@/plugins/input-suggestions'
 import { useTextSuggestionScope } from '@/services/text-assist/text-suggestions'
 
 import { textAssistService } from '@/services/text-assist'
-import { sameInputSnapshot, snapshotBeforeInput, snippetStartMutation, undoAfterBackwardDeletion } from '@/services/text-assist/input-events'
+import { sameInputSnapshot, snapshotBeforeInput, undoAfterBackwardDeletion } from '@/services/text-assist/input-events'
 import type { ImeDictionary, ImeMode } from '@/services/text-assist'
 import type { TextInputSnapshot } from '@/services/text-assist'
 import type { TextMutation } from '@/services/text-assist'
@@ -69,8 +69,6 @@ let textAssistInitialization: Promise<void> | null = null
 
 const imeEnabled = computed(() => props.imeDictionary !== undefined || props.imeMode === 'locations')
 const imeOperational = computed(() => imeEnabled.value && isTextAssistAvailable.value)
-const canStartSnippet = computed(() => imeOperational.value && isTextAssistReady.value
-  && props.imeMode !== 'locations' && !isComposing.value && !isApplyingAssistMutation.value)
 const imeConfigurationSignature = computed(() => !imeEnabled.value
   ? null
   : JSON.stringify([props.imeMode ?? 'default', props.imeDictionary]))
@@ -237,17 +235,6 @@ const applyTextSuggestion = async (suggestion: TextSuggestion) => {
   await refreshTextSuggestions()
 }
 
-const startSnippet = async () => {
-  const input = nativeInput.value
-  if (!canStartSnippet.value || !input || document.activeElement !== input || input.disabled || input.readOnly) return
-  const snapshot = snapshotInput()
-  const revision = ++assistRevision
-  pendingBeforeInput.value = null
-  textAssistService.invalidateSession(assistSessionId, snapshot)
-  await applyAssistMutation(snippetStartMutation(snapshot), snapshot.text)
-  if (revision === assistRevision) await refreshTextSuggestions()
-}
-
 const handleBeforeInput = (event: InputEvent) => {
   if (!imeOperational.value) return
 
@@ -290,10 +277,7 @@ const handleFocus = () => {
   if (!imeOperational.value) return
   lastInputSnapshot = snapshotInput()
   setSuggestionSuppression(true)
-  suggestionScope?.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) }, props.imeMode === 'locations' ? undefined : {
-    enabled: canStartSnippet,
-    start: () => { void startSnippet() },
-  })
+  suggestionScope?.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) })
   void refreshTextSuggestions()
 }
 

@@ -1,19 +1,6 @@
 <template>
-  <div v-if="suggestions.length || hasSnippetStart" class="dd-suggestion-panel"
-    :role="suggestions.length ? 'listbox' : undefined" aria-label="Textvorschläge">
-    <button
-      v-if="!suggestions.length && hasSnippetStart"
-      type="button"
-      class="dd-suggestion"
-      :class="{ 'dd-ripple-surface': rippleEnabled, 'ion-activatable': rippleEnabled && canStartSnippet }"
-      aria-label="Textbaustein einfügen"
-      :disabled="!canStartSnippet"
-      @pointerdown.prevent
-      @click="emit('start-snippet')"
-    >
-      @
-      <IonRippleEffect v-if="rippleEnabled && canStartSnippet" aria-hidden="true" />
-    </button>
+  <div v-if="suggestions.length" class="dd-suggestion-panel"
+    role="listbox" aria-label="Textvorschläge">
     <button
       v-for="suggestion in suggestions"
       :key="suggestion.id"
@@ -39,13 +26,10 @@ const rippleEnabled = isMaterialMode()
 
 defineProps<{
   suggestions: TextSuggestion[]
-  hasSnippetStart?: boolean
-  canStartSnippet?: boolean
 }>()
 
 const emit = defineEmits<{
   (event: 'select', suggestion: TextSuggestion): void
-  (event: 'start-snippet'): void
 }>()
 
 const selectSuggestion = (suggestion: TextSuggestion) => emit('select', suggestion)

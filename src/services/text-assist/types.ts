@@ -103,7 +103,7 @@ export interface WordSuggestion extends BaseTextSuggestion {
 
 export interface PhraseSuggestion extends BaseTextSuggestion {
   type: 'phrase'
-  source: 'learned' | 'dictionary'
+  source: 'learned' | 'dictionary' | 'template'
 }
 
 export interface SnippetSuggestion extends BaseTextSuggestion {
