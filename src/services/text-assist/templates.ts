@@ -1,3 +1,4 @@
+import defaultTemplates from '@/assets/text-assist/default-templates'
 import type { TextInputSnapshot, TextMutation } from './types'
 import { normalizeKey, wordAroundCursor } from './text'
 
@@ -29,16 +30,7 @@ export interface TemplateCategory {
 
 export type TemplateNode = TextTemplate | TemplateCategory
 
-const catalog: Readonly<Record<string, readonly TemplateNode[]>> = {
-  'treatment.tasks': [{
-    kind: 'category', id: 'result', label: 'Ergebnis', children: [
-      { kind: 'template', id: 'remain', label: 'Verbleib vor Ort', text: 'Verbleib vor Ort' },
-      { kind: 'template', id: 'hospital', label: 'Zielklinik', text: 'Zielklinik ', followUp: 'locations' },
-    ],
-  }],
-}
-
-export const templatesForContext = (contextId: string): readonly TemplateNode[] => catalog[contextId] ?? []
+export const templatesForContext = (contextId: string): readonly TemplateNode[] => defaultTemplates[contextId] ?? []
 
 // Also works on Vue proxies; structuredClone does not.
 export const cloneTemplates = (nodes: readonly TemplateNode[]): TemplateNode[] => nodes.map(node => node.kind === 'category'

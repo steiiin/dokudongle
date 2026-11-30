@@ -168,7 +168,7 @@ describe('DodoInputTextArea native textarea', () => {
       await wrapper.setProps({ assistContextId: 'situation' })
       wrapper.vm.openModal()
       await flushPromises()
-      expect(wrapper.find('.dd-template-trigger').exists()).toBe(false)
+      expect(wrapper.find('.dd-template-trigger').exists()).toBe(true)
       settings.config.fields.situation = [{ kind: 'category', id: 'empty', label: 'Empty', children: [] }]
       await nextTick()
       expect(wrapper.find('.dd-template-trigger').exists()).toBe(false)

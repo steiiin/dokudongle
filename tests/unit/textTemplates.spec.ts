@@ -13,8 +13,14 @@ const plain: TextTemplate = { kind: 'template', id: 'remain', label: 'Verbleib v
 const location: TextTemplate = { kind: 'template', id: 'hospital', label: 'Zielklinik', text: 'Zielklinik ', followUp: 'locations' }
 
 describe('template catalog and insertion', () => {
-  test('only exposes the starter menu in Verlauf', () => {
-    expect(templatesForContext('situation')).toEqual([])
+  test('exposes the starter menus in Situation and Verlauf', () => {
+    expect(templatesForContext('situation')).toMatchObject([{
+      kind: 'template', label: 'Bei Eintreffen', text: 'Bei Eintreffen ',
+      followUp: { kind: 'words', words: [
+        'sitzend', 'liegend', 'in Rückenlage', 'in Bauchlage', 'stehend',
+        'in Stabiler Seitenlage', 'in Embryonalstellung', 'im Fahrzeug',
+      ] },
+    }])
     expect(templatesForContext('treatment.tasks')).toMatchObject([{
       kind: 'category', label: 'Ergebnis', children: [plain, location],
     }])

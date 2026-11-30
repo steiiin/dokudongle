@@ -8,7 +8,7 @@ import DodoTemplateSettingsModal from '@/components/text-assist/DodoTemplateSett
 import DodoTemplateTree from '@/components/text-assist/DodoTemplateTree.vue'
 import { useTemplateSettingsStore } from '@/store/template-settings'
 import { saveStoredValue } from '@/store/persistence'
-import { templateRows, type TemplateNode } from '@/services/text-assist/templates'
+import { templateRows, templatesForContext, type TemplateNode } from '@/services/text-assist/templates'
 
 vi.mock('@/store/persistence', () => ({ loadStoredValue: vi.fn(), saveStoredValue: vi.fn() }))
 vi.mock('@ionic/core', async original => ({ ...await original<typeof import('@ionic/core')>(), alertController: { create: vi.fn() } }))
@@ -82,6 +82,7 @@ describe('template settings editor', () => {
   })
 
   test('creates nested entries with immediate persistence and normalized suggestions', async () => {
+    useTemplateSettingsStore().config.fields.situation = []
     const w = mountEditor()
     await open(w)
     await button(w, 'Kategorie hinzufügen').trigger('click')
@@ -141,6 +142,7 @@ describe('template settings editor', () => {
   })
 
   test('retains failed-save inputs and disables conflicting actions while saving', async () => {
+    useTemplateSettingsStore().config.fields.situation = []
     const w = mountEditor()
     await open(w)
     await button(w, 'Vorlage hinzufügen').trigger('click')
@@ -201,7 +203,7 @@ describe('template settings editor', () => {
     await button(w, 'Standard wiederherstellen').trigger('click')
     await flushPromises()
     expect(ids()).toEqual(['result', 'remain', 'hospital'])
-    expect(settings.config.fields.situation).toEqual([])
+    expect(settings.config.fields.situation).toEqual(templatesForContext('situation'))
   })
 })
 

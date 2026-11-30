@@ -79,10 +79,11 @@ describe('persistent template settings', () => {
   test('publishes only after successful save, retains old state on failure, and permits retry', async () => {
     const store = useTemplateSettingsStore()
     let finish!: () => void
+    const original = cloneTemplates(store.config.fields.situation)
     vi.mocked(saveStoredValue).mockImplementationOnce(() => new Promise<void>(resolve => { finish = resolve }))
     const pending = store.saveField('situation', tree())
     expect(store.saving).toBe(true)
-    expect(store.config.fields.situation).toEqual([])
+    expect(store.config.fields.situation).toEqual(original)
     await expect(store.saveField('situation', [])).rejects.toThrow('bereits')
     finish()
     await pending
