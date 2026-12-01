@@ -1,25 +1,11 @@
 <template>
   <IonCard>
     <IonCardHeader>
-      <IonCardTitle>Aufklärung</IonCardTitle>
+      <IonCardTitle lang="de">{{ title }}</IonCardTitle>
     </IonCardHeader>
     <IonCardContent>
 
-      <DodoInputSelect
-        v-model="store.doku.redflags.noTransportType"
-        label="Aufklärung" :lines="isModeNormal ? 'none' : 'full'"
-        :options="[
-          { value: '', label: 'Nicht Notwendig' },
-          { value: 'BvO', label: 'Behandlung vor Ort' },
-          { value: 'Verweigerung', label: 'Verweigerung' },
-        ]">
-      </DodoInputSelect>
-
-      <template v-if="!isModeNormal">
-
-        <DodoInputRedflags v-model="store.doku.redflags" />
-
-      </template>
+      <DodoInputRedflags v-model="store.doku.redflags" />
 
     </IonCardContent>
   </IonCard>
@@ -36,7 +22,8 @@ const store = useDokuStore()
 
 // ############################################################################
 
-const isModeNormal = computed(() => store.doku.redflags.noTransportType == '')
+const title = computed(() => store.doku.redflags.noTransportType === 'Verweigerung'
+  ? 'Aufklärung (Transport\u00adverweigerung)' : 'Aufklärung (BvO)')
 
 // ############################################################################
 
@@ -50,8 +37,10 @@ watch(() => [
   store.doku.redflags.removedMajorSignalIds.length,
   store.doku.redflags.removedMinorSignalIds.length,
   store.doku.redflags.disableMinorBlock
-], async (oldV, newV) => {
+], async (newV, oldV) => {
 
+  // Flavor changes happen at the top of the form; keep the user's position there.
+  if (!store.context.requireRedflags || !newV[3] || newV[3] !== oldV[3]) return
   const changed = oldV.toString() != newV.toString()
   if (!changed) { return }
   await tryScrollingToBottom()
@@ -59,3 +48,9 @@ watch(() => [
 })
 
 </script>
+
+<style scoped>
+ion-card-title {
+  hyphens: manual;
+}
+</style>

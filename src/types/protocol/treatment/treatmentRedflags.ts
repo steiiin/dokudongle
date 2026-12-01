@@ -31,6 +31,8 @@ export interface RedflagSelectionResolution {
 export class TreatmentRedflags {
 
   public noTransportType: '' | RedflagApplication
+  // Remember which mode retained details belong to while the flavor is inactive.
+  public lastNoTransportType: '' | RedflagApplication
 
   public choosenScenarios: Array<LegacyRedflagScenario>
   public scenarioSelections: RedflagScenarioSelection[]
@@ -48,6 +50,7 @@ export class TreatmentRedflags {
   constructor()
   {
     this.noTransportType = ''
+    this.lastNoTransportType = ''
     this.choosenScenarios = []
     this.scenarioSelections = []
     this.choosenSignals = []

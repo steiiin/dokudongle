@@ -47,6 +47,7 @@ describe('RedFlags persistence compatibility', () => {
     }
     const expected = flags.getRedflagBlock()
     const raw = copy(protocol)
+    delete (raw.redflags as Partial<TreatmentRedflags>).lastNoTransportType
     if (mode === 'legacy') {
       for (const key of ['scenarioSelections', 'removedMajorSignalIds', 'removedMinorSignalIds'] as const) {
         delete (raw.redflags as Partial<TreatmentRedflags>)[key]
@@ -58,9 +59,11 @@ describe('RedFlags persistence compatibility', () => {
     const store = useDokuStore()
     await store.hydrateFromStorage()
     expect(store.doku.redflags).toBeInstanceOf(TreatmentRedflags)
+    expect(store.doku.redflags.lastNoTransportType).toBe('BvO')
     expect(store.doku.redflags.getRedflagBlock()).toBe(expected)
     expect(store.protocolHistory).toHaveLength(2)
     for (const entry of store.protocolHistory) {
+      expect(entry.doku.redflags.lastNoTransportType).toBe('BvO')
       expect(entry.doku.redflags.getRedflagBlock()).toBe(expected)
       expect(entry.doku.redflags.scenarioSelections).toEqual(flags.scenarioSelections)
     }
@@ -76,6 +79,71 @@ describe('RedFlags persistence compatibility', () => {
     expect(await restarted.restoreProtocolFromHistory('history')).toBe(true)
     expect(restarted.doku.redflags.getRedflagBlock()).toBe(expected)
     expect(restarted.doku.redflags.scenarioSelections).toEqual(flags.scenarioSelections)
+  })
+
+  test.each([
+    ['BvO', true], ['BvO', false], ['Verweigerung', true], ['Verweigerung', false],
+  ] as const)('round-trips mode memory and details for %s (active: %s) through restart and history', async (mode, active) => {
+    const store = useDokuStore()
+    store.setNoTransportType(mode)
+    store.doku.redflags.consent = 'Fähig'
+    store.doku.redflags.choosenSignals = [{ id: 'custom', text: 'Persisted warning' }]
+    store.doku.redflags.disableMinorBlock = true
+    if (!active) store.setNoTransportType('')
+    const expectedFlags = copy(store.doku.redflags)
+    const expectedText = store.generatedProtocol
+    await store.persistToStorage()
+    const saved = copy(vi.mocked(saveDokuState).mock.lastCall![0])
+    saved.protocolHistory = [{ id: 'saved-mode', archivedAt: '2026-11-30T10:00:00.000Z', doku: copy(saved.doku) }]
+    setActivePinia(createPinia())
+    vi.mocked(loadDokuState).mockResolvedValueOnce(saved)
+    vi.mocked(loadTemporaryProtocolState).mockResolvedValueOnce({
+      schemaVersion: 1, savedAt: '2026-11-30T11:00:00.000Z', doku: copy(saved.doku),
+    })
+    const restarted = useDokuStore()
+    await restarted.hydrateFromStorage()
+    expect(copy(restarted.doku.redflags)).toEqual(expectedFlags)
+    expect(restarted.generatedProtocol).toBe(expectedText)
+    expect(restarted.protocolHistory).toHaveLength(2)
+    for (const entry of restarted.protocolHistory) {
+      expect(copy(entry.doku.redflags)).toEqual(expectedFlags)
+    }
+    expect(await restarted.restoreProtocolFromHistory('saved-mode')).toBe(true)
+    expect(copy(restarted.doku.redflags)).toEqual(expectedFlags)
+    restarted.setNoTransportType(mode)
+    expect(copy(restarted.doku.redflags)).toEqual({ ...expectedFlags, noTransportType: mode })
+    expect(restarted.generatedProtocol).toContain('Persisted warning')
+    restarted.setNoTransportType('')
+    await restarted.persistToStorage()
+    const inactive = copy(vi.mocked(saveDokuState).mock.lastCall![0])
+    setActivePinia(createPinia())
+    vi.mocked(loadDokuState).mockResolvedValueOnce(inactive)
+    const secondRestart = useDokuStore()
+    await secondRestart.hydrateFromStorage()
+    const other = mode === 'BvO' ? 'Verweigerung' : 'BvO'
+    secondRestart.setNoTransportType(other)
+    expect(secondRestart.doku.redflags).toEqual(Object.assign(new TreatmentRedflags(), {
+      noTransportType: other, lastNoTransportType: other, consent: 'Fähig',
+    }))
+    expect(secondRestart.generatedProtocol).not.toContain('Persisted warning')
+  })
+
+  test.each(['BvO', 'Verweigerung'] as const)('does not infer a mode or discard inactive legacy contents before selecting %s', async mode => {
+    const raw = copy(resetProtocol())
+    raw.redflags.choosenSignals = [{ id: 'custom', text: 'Legacy warning' }]
+    raw.redflags.disableMinorBlock = true
+    delete (raw.redflags as Partial<TreatmentRedflags>).lastNoTransportType
+    vi.mocked(loadDokuState).mockResolvedValueOnce({ schemaVersion: 1, doku: raw })
+    const store = useDokuStore()
+    await store.hydrateFromStorage()
+    expect(store.doku.redflags.lastNoTransportType).toBe('')
+    expect(store.doku.redflags.noTransportType).toBe('')
+    expect(store.generatedProtocol).not.toContain('Legacy warning')
+    store.setNoTransportType(mode)
+    expect(store.doku.redflags.lastNoTransportType).toBe(mode)
+    expect(store.doku.redflags.choosenSignals).toEqual(raw.redflags.choosenSignals)
+    expect(store.doku.redflags.disableMinorBlock).toBe(true)
+    expect(store.generatedProtocol).toContain('Legacy warning')
   })
 
   test('preserves unknown and wrongly assigned IDs without dropping the rest of a saved protocol', async () => {

@@ -45,6 +45,7 @@ import { Protocol, ProtocolContext, ProtocolCourse, ProtocolFlavors, ProtocolVer
 import { DisabilityNeuro, DisabilityPsych, DisabilityVision, ExposureAbdominal, ExposureExcretions } from '@/types/protocol/abcde'
 import { isNonVerbalProtocol } from '@/types/protocol/assessment'
 import { EnhanceableText } from '@/types/protocol/input'
+import { TreatmentRedflags } from '@/types/protocol/treatment/treatmentRedflags'
 import { SampleContactsItem, SampleMedicationItem } from '@/types/protocol/sample'
 
 import { breakDoku, multiline, placeholder, prefix } from '@/utils/text'
@@ -353,6 +354,10 @@ function hydrateProtocolUnchecked(input: unknown): Protocol | null {
     headacheDetails.location = headacheDetails.location.filter(location => location !== WOUND_LOCATION)
   }
   const redflagsInput = isRecord(normalizedInput.redflags) ? normalizedInput.redflags : {}
+  // Active legacy selections already identify the mode of their retained details.
+  if (hydratedProtocol.redflags.noTransportType) {
+    hydratedProtocol.redflags.lastNoTransportType = hydratedProtocol.redflags.noTransportType
+  }
   const legacyAttendant = redflagsInput.attendant
   if (samplerInput.representation === undefined && isRecord(legacyAttendant)
     && legacyAttendant.active === true && typeof legacyAttendant.value === 'string' && legacyAttendant.value.trim()) {
@@ -1128,6 +1133,20 @@ export const useDokuStore = defineStore('doku', {
     resetAbdominal() {
       this.doku.xabcdE.abdominal.value = new ExposureAbdominal()
       this.doku.textAreaBlocks.bauchschmerz = createBauchschmerzBlockState()
+    },
+    setNoTransportType(mode: TreatmentRedflags['noTransportType']) {
+      const current = this.doku.redflags
+      const previousMode = current.noTransportType || current.lastNoTransportType
+      if (mode && previousMode && mode !== previousMode) {
+        this.doku.redflags = Object.assign(new TreatmentRedflags(), {
+          consent: current.consent,
+          noTransportType: mode,
+          lastNoTransportType: mode,
+        })
+      } else {
+        current.noTransportType = mode
+        current.lastNoTransportType = mode || previousMode
+      }
     },
     setFlavor(key: keyof ProtocolFlavors, enabled: boolean) {
       if (key === 'reanimation') {

@@ -8,6 +8,8 @@ import DodoInputSelect from '@/components/inputs/DodoInputSelect.vue'
 import DodoInputTextOptional from '@/components/inputs/DodoInputTextOptional.vue'
 import DodoInputRedflags from '@/components/inputs/DodoInputRedflags.vue'
 import { ConsentMedTask } from '@/types/lists/saamed'
+import { ProtocolCourse } from '@/types/protocol'
+import { TreatmentRedflags } from '@/types/protocol/treatment/treatmentRedflags'
 import { useDokuStore } from '@/store/doku'
 import { tryScrollingToBottom } from '@/utils/input'
 import TasksContainerCard from '@/views/doku/TasksContainerCard.vue'
@@ -123,7 +125,7 @@ describe('task cards', () => {
     expect(invasive.isVisible()).toBe(medications || consent)
     expect(invasive.findComponent(TaskInterventionsCard).isVisible()).toBe(medications)
     expect(invasive.findComponent(TaskConsentCard).isVisible()).toBe(consent)
-    expect(wrapper.findComponent(TaskRedflagsCard).isVisible()).toBe(consent)
+    expect(wrapper.findComponent(TaskRedflagsCard).exists()).toBe(false)
     expect(wrapper.findComponent(TaskCourseCard).isVisible()).toBe(true)
     expect(store.generatedProtocol.includes('[VERLAUF]')).toBe(mandatory)
     store.doku.treatment.setText('Verlauf dokumentiert')
@@ -175,26 +177,53 @@ describe('task cards', () => {
     medications.unmount()
   })
 
-  test('explanation modes omit the old attendant field and retain redflags and scrolling', async () => {
+  test.each(['standard', 'einweisung', 'reanimation', 'verlegung', 'no_emergency_call', 'nef'] as const)(
+    'only mounts an active explanation in the supported %s context', async flavor => {
+      const store = useDokuStore()
+      const wrapper = shallowMount(TasksContainerCard, { global })
+      expect(wrapper.findComponent(TaskRedflagsCard).exists()).toBe(false)
+      if (flavor === 'nef') store.doku.course = ProtocolCourse.NEF_VOR_ORT
+      else if (flavor !== 'standard') store.setFlavor(flavor, true)
+      // Exercise the context gate even when an incompatible saved mode remains set.
+      store.setNoTransportType('BvO')
+      await nextTick()
+      expect(wrapper.findComponent(TaskRedflagsCard).exists())
+        .toBe(['standard', 'einweisung', 'reanimation'].includes(flavor))
+      store.setNoTransportType('')
+      await nextTick()
+      expect(wrapper.findComponent(TaskRedflagsCard).exists()).toBe(false)
+      wrapper.unmount()
+    },
+  )
+
+  test('flavors determine explanation titles and input without moving the page on a mode change', async () => {
     const store = useDokuStore()
     store.doku.redflags.consent = 'Zeitkritisch'
+    store.setNoTransportType('BvO')
     const wrapper = shallowMount(TaskRedflagsCard, { global })
-    expect(wrapper.findAllComponents(DodoInputSelect)).toHaveLength(1)
-    const mode = wrapper.getComponent(DodoInputSelect)
-    expect(wrapper.findComponent(DodoInputRedflags).exists()).toBe(false)
-    mode.vm.$emit('update:modelValue', 'BvO')
-    await nextTick()
+    expect(wrapper.findAllComponents(DodoInputSelect)).toHaveLength(0)
+    expect(wrapper.getComponent(IonCardTitle).text()).toBe('Aufklärung (BvO)')
     expect(wrapper.findComponent(DodoInputTextOptional).exists()).toBe(false)
     expect(wrapper.getComponent(DodoInputRedflags).props('modelValue')).toEqual(store.doku.redflags)
-    expect(tryScrollingToBottom).toHaveBeenCalled()
-    mode.vm.$emit('update:modelValue', 'Verweigerung')
+    expect(tryScrollingToBottom).not.toHaveBeenCalled()
+    const updated = Object.assign(new TreatmentRedflags(), store.doku.redflags, {
+      choosenSignals: [{ id: 'custom', text: 'Test warning' }],
+    })
+    wrapper.getComponent(DodoInputRedflags).vm.$emit('update:modelValue', updated)
     await nextTick()
-    expect(store.doku.redflags.noTransportType).toBe('Verweigerung')
+    expect(store.doku.redflags.choosenSignals).toEqual(updated.choosenSignals)
+    expect(tryScrollingToBottom).toHaveBeenCalledOnce()
+    vi.mocked(tryScrollingToBottom).mockClear()
+    store.setNoTransportType('Verweigerung')
+    await nextTick()
+    expect(wrapper.getComponent(IonCardTitle).text().replaceAll('\u00ad', '')).toBe('Aufklärung (Transportverweigerung)')
     expect(wrapper.findComponent(DodoInputTextOptional).exists()).toBe(false)
     expect(wrapper.findComponent(DodoInputRedflags).exists()).toBe(true)
-    mode.vm.$emit('update:modelValue', '')
+    expect(wrapper.findComponent(DodoInputSelect).exists()).toBe(false)
+    expect(tryScrollingToBottom).not.toHaveBeenCalled()
+    store.setNoTransportType('')
     await nextTick()
-    expect(wrapper.findComponent(DodoInputRedflags).exists()).toBe(false)
+    expect(tryScrollingToBottom).not.toHaveBeenCalled()
     expect(store.doku.redflags.consent).toBe('Zeitkritisch')
     wrapper.unmount()
   })

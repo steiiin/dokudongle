@@ -109,6 +109,8 @@ describe('Verlegung and Einweisung flavors', () => {
       'Trauma',
       'Reanimation',
       'Non-Verbal / Unkooperativ',
+      'Verweigerung',
+      'Behandlung am Ort',
     ])
     expect(wrapper.findAllComponents(DodoToggleChip).slice(0, 3)
       .every((chip) => chip.props('color') === 'primary')).toBe(true)
@@ -125,11 +127,49 @@ describe('Verlegung and Einweisung flavors', () => {
       'Trauma',
       'Reanimation',
       'Non-Verbal / Unkooperativ',
+      'Verweigerung',
+      'Behandlung am Ort',
     ])
 
     store.setFlavor('reanimation', true)
     await nextTick()
-    expect(flavorLabels(wrapper)).toEqual(['Einweisung', 'Trauma', 'Reanimation'])
+    expect(flavorLabels(wrapper)).toEqual(['Einweisung', 'Trauma', 'Reanimation', 'Verweigerung', 'Behandlung am Ort'])
+    wrapper.unmount()
+  })
+
+  test.each([
+    ['Verweigerung', 'Verweigerung', 'Behandlung am Ort'],
+    ['BvO', 'Behandlung am Ort', 'Verweigerung'],
+  ] as const)('toggles the green %s flavor and hides only its alternative', async (mode, label, other) => {
+    const store = useDokuStore()
+    const wrapper = mountFlavors()
+    const chip = () => wrapper.findAllComponents(DodoToggleChip).find(entry => entry.text() === label)!
+    expect(chip().props('color')).toBe('success')
+    expect(chip().props('modelValue')).toBe(false)
+    chip().vm.$emit('update:modelValue', true)
+    await nextTick()
+    expect(store.doku.redflags.noTransportType).toBe(mode)
+    expect(chip().props('modelValue')).toBe(true)
+    expect(flavorLabels(wrapper)).not.toContain(other)
+    expect(flavorLabels(wrapper)).toContain('Non-Verbal / Unkooperativ')
+    chip().vm.$emit('update:modelValue', false)
+    await nextTick()
+    expect(store.doku.redflags.noTransportType).toBe('')
+    expect(flavorLabels(wrapper)).toContain(other)
+    expect(chip().props('modelValue')).toBe(false)
+    wrapper.unmount()
+  })
+
+  test.each(['no_emergency_call', 'verlegung', 'nef'] as const)('hides explanation flavors for %s', async flavor => {
+    const store = useDokuStore()
+    const wrapper = mountFlavors()
+    store.setNoTransportType('BvO')
+    if (flavor === 'nef') store.doku.course = ProtocolCourse.NEF_VOR_ORT
+    else store.setFlavor(flavor, true)
+    await nextTick()
+    expect(flavorLabels(wrapper)).not.toContain('Verweigerung')
+    expect(flavorLabels(wrapper)).not.toContain('Behandlung am Ort')
+    wrapper.unmount()
   })
 
   test('uses the Verlegung context, generated blocks, and optional treatment', () => {

@@ -21,11 +21,13 @@ export function visibleDokuGroups(course: ProtocolCourse, context: Pick<Protocol
 }
 
 function groupValues(protocol: UnwrapRef<Protocol>): Record<DokuGroupId, unknown[]> {
+  const redflagDetails = Object.fromEntries(Object.entries(protocol.redflags)
+    .filter(([key]) => key !== 'noTransportType' && key !== 'lastNoTransportType'))
   const values: Record<DokuGroupId, unknown[]> = {
-    einsatz: [protocol.ident, protocol.course, protocol.flavors, protocol.setting, protocol.situation],
+    einsatz: [protocol.ident, protocol.course, protocol.flavors, protocol.redflags.noTransportType, protocol.setting, protocol.situation],
     abcde: [protocol.Xabcde, protocol.xAbcde, protocol.xaBcde, protocol.xabCde, protocol.xabcDe, protocol.xabcdE],
     sampler: [protocol.sampler],
-    aufgaben: [protocol.saatreats, protocol.saamed, protocol.treatment, protocol.redflags],
+    aufgaben: [protocol.saatreats, protocol.saamed, protocol.treatment, redflagDetails],
   }
 
   for (const source of TEXT_AREA_BLOCK_SOURCES) {

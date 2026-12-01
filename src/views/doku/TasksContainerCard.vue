@@ -7,7 +7,7 @@
       <TaskConsentCard v-show="ctx.requireRedflags" />
     </DodoContainerCard>
     <TaskCourseCard />
-    <TaskRedflagsCard v-show="ctx.requireRedflags" />
+    <TaskRedflagsCard v-if="ctx.requireRedflags && store.doku.redflags.noTransportType" />
 
   </DodoContainerCard>
 </template>

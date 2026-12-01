@@ -49,6 +49,26 @@ describe('documentation group state', () => {
     expect(editedDokuGroups(protocol)).toEqual(unchanged)
   })
 
+  test('assigns the explanation flavor to Einsatz, its details to Aufgaben, and ignores its remembered mode', () => {
+    const store = useDokuStore()
+    const edited = computed(() => editedDokuGroups(store.doku))
+    store.setNoTransportType('BvO')
+    expect(edited.value).toEqual({ ...unchanged, einsatz: true })
+    store.setNoTransportType('')
+    expect(edited.value).toEqual(unchanged)
+    store.setNoTransportType('BvO')
+    store.doku.redflags.choosenSignals = [{ id: 'custom', text: 'Warning' }]
+    expect(edited.value).toEqual({ ...unchanged, einsatz: true, aufgaben: true })
+    store.setNoTransportType('')
+    expect(edited.value).toEqual({ ...unchanged, aufgaben: true })
+    store.setNoTransportType('Verweigerung')
+    expect(edited.value).toEqual({ ...unchanged, einsatz: true })
+    store.doku.redflags.consent = 'Fähig'
+    expect(edited.value).toEqual({ ...unchanged, einsatz: true, aufgaben: true })
+    store.setNoTransportType('')
+    expect(edited.value).toEqual({ ...unchanged, aufgaben: true })
+  })
+
   test('assigns structured details to their editors and activation to the destination', () => {
     const protocol = resetProtocol()
     protocol.textAreaBlocks.verlegung.values.START = 'Hospital'

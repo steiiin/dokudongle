@@ -256,6 +256,7 @@ describe('RedFlags scenario selection', () => {
   test('scrolls when a child is replaced without changing the number of selected scenarios', async () => {
     setActivePinia(createPinia())
     const store = useDokuStore()
+    store.setNoTransportType('BvO')
     store.doku.redflags.scenarioSelections = [{ scenarioId: 'synkope-bvo', subscenarioIds: ['synkope-bvo-orthostatisch'] }]
     shallowMount(TaskRedflagsCard, { global: { renderStubDefaultSlot: true } })
     vi.mocked(tryScrollingToBottom).mockClear()

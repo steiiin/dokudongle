@@ -36,11 +36,22 @@
 
       </ion-item>
 
-      <ion-item lines="none" class="flavor-row" v-if="visibleFlavors.nonVerbal">
+      <ion-item lines="none" class="flavor-row"
+        v-if="visibleFlavors.nonVerbal || visibleFlavors.verweigerung || visibleFlavors.bvo">
 
-        <DodoToggleChip :model-value="store.doku.flavors.non_verbal" color="success"
+        <DodoToggleChip v-if="visibleFlavors.nonVerbal" :model-value="store.doku.flavors.non_verbal" color="success"
           @update:modelValue="setFlavor('non_verbal', $event)">
           Non-Verbal / Unkooperativ
+        </DodoToggleChip>
+
+        <DodoToggleChip v-if="visibleFlavors.verweigerung" :model-value="store.doku.redflags.noTransportType === 'Verweigerung'"
+          color="success" @update:modelValue="store.setNoTransportType($event ? 'Verweigerung' : '')">
+          Verweigerung
+        </DodoToggleChip>
+
+        <DodoToggleChip v-if="visibleFlavors.bvo" :model-value="store.doku.redflags.noTransportType === 'BvO'"
+          color="success" @update:modelValue="store.setNoTransportType($event ? 'BvO' : '')">
+          Behandlung am Ort
         </DodoToggleChip>
 
       </ion-item>
@@ -78,6 +89,8 @@ const visibleFlavors = computed(() => {
     trauma: !isNoEmergencyCallSelected && !isVerlegungSelected,
     reanimation: !isNoEmergencyCallSelected && !isVerlegungSelected,
     nonVerbal: !isNoEmergencyCallSelected && !isReanimationSelected,
+    verweigerung: store.context.requireRedflags && store.doku.redflags.noTransportType !== 'BvO',
+    bvo: store.context.requireRedflags && store.doku.redflags.noTransportType !== 'Verweigerung',
   }
 })
 
@@ -96,6 +109,9 @@ ion-list { padding: 0 }
   --inner-padding-end: 0;
   --padding-start: 0;
   --padding-end: 0;
+}
+
+.flavor-row::part(container) {
   flex-wrap: wrap;
   gap: 8px;
 }
