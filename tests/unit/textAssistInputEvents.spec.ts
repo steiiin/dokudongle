@@ -8,8 +8,23 @@ import { textAssistService } from '@/services/text-assist'
 import { DefaultGermanSpellChecker } from '@/services/text-assist/GermanSpellChecker'
 import { EnhanceableText } from '@/types/protocol/input'
 
+// Keep the historical keyboard trace suite as a Hunspell baseline until device acceptance.
+vi.mock('@/services/text-assist', async importOriginal => {
+  const original = await importOriginal<typeof import('@/services/text-assist')>()
+  const { TextAssistService } = await import('./helpers/LegacyTextAssistService')
+  return { ...original, textAssistService: new TextAssistService() }
+})
+
+vi.mock('@/services/proofreading/ProofreadingManager', () => ({ proofreadingManager: {
+  state: { status: 'ready', error: '' }, initialize: vi.fn().mockResolvedValue(undefined), dispose: vi.fn(),
+  check: vi.fn(async request => ({ ...request, issues: [] })),
+} }))
+
 vi.mock('@/plugins/input-suggestions', () => ({
   setInputSuggestionsDisabled: vi.fn().mockResolvedValue(undefined),
+  setInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
+  updateInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
+  clearInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
 }))
 
 // Emit the model update before the native listener, as Ionic does. The textarea

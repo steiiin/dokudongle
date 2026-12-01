@@ -73,12 +73,11 @@
               class="dd-modal-textarea"
               :placeholder="placeholder"
               :disabled="modelValue.isEnhancing"
-              :readonly="!isTextAssistReady"
               rows="1"
               autocomplete="off"
-              autocorrect="off"
-              autocapitalize="off"
-              :spellcheck="false"
+              :autocorrect="proof.suppressNative.value ? 'off' : 'on'"
+              :autocapitalize="proof.suppressNative.value ? 'off' : 'sentences'"
+              :spellcheck="!proof.suppressNative.value"
               @focus="handleFocus"
               @blur="handleBlur"
               @input="handleInput"
@@ -90,6 +89,8 @@
               @keyup="handleSelectionInteraction"
               @scroll="syncTextareaMirror"
             />
+            <DodoProofreading :input="inputTextarea" :issues="proof.issues.value" :active="proof.active.value" :status="proof.status.status"
+              @replace="(issue, replacement) => proof.session.replace(issue, replacement)" @ignore="issue => proof.session.ignore(issue)" @add-word="proof.addWord" @retry="proof.retry" />
           </div>
 
         </div>
@@ -184,7 +185,8 @@ import { useTemplateSettingsStore } from '@/store/template-settings'
 import DodoTemplatePopover from '@/components/text-assist/DodoTemplatePopover.vue'
 import { templateInsertion, visibleTemplates, type TemplateContextId, type TextTemplate } from '@/services/text-assist/templates'
 import { DATA_Quickies, type Quickie } from '@/data/quickies'
-import { setInputSuggestionsDisabled } from '@/plugins/input-suggestions'
+import { useProofreadingInput } from '@/services/proofreading/useProofreadingInput'
+import DodoProofreading from './DodoProofreading.vue'
 import { provideTextSuggestionScope } from '@/services/text-assist/text-suggestions'
 import { EnhanceableText } from '@/types/protocol/input'
 import { textAssistService, type TextInputSnapshot, type TextMutation, type TextSuggestion, type UserDictionaryEntry } from '@/services/text-assist'
@@ -349,7 +351,6 @@ const handleModalDidPresent = async () => {
   })
   if (inputTextarea.value) textareaResizeObserver.observe(inputTextarea.value)
   await updateTextareaLayout()
-  await textAssistInitialization
   if (isModalPresented) focusTextarea()
 }
 
@@ -364,7 +365,6 @@ const closeModal = () => {
   textSuggestions.value = []
   suggestionScope.clear(suggestionOwner)
   void textAssistService.flush()
-  setSuggestionSuppression(false)
   isModalOpen.value = false
   lastCursorStart.value = 0
   lastCursorEnd.value = 0
@@ -373,10 +373,6 @@ const closeModal = () => {
 
 
 //#region Textarea
-
-const setSuggestionSuppression = (disabled: boolean) => {
-  void setInputSuggestionsDisabled(disabled)
-}
 
 const syncTextareaMirror = () => {
   const textarea = inputTextarea.value
@@ -445,7 +441,6 @@ const stopObservingTextarea = () => {
 }
 
 const focusTextarea = () => {
-  setSuggestionSuppression(true)
   if (focusTimeout) clearTimeout(focusTimeout)
   focusTimeout = setTimeout(() => {
     focusTimeout = null
@@ -492,6 +487,27 @@ const snapshotTextarea = (): TextInputSnapshot => {
     isComposing: isComposing.value,
   }
 }
+
+const proof = useProofreadingInput({
+  id: assistSessionId, enabled: computed(() => !props.modelValue.isEnhancing), input: inputTextarea, text: draft,
+  snapshot: snapshotTextarea,
+  apply: snapshot => {
+    clearTypingSnapshotTimeout()
+    createTypingSnapshot()
+    assistRevision++
+    draft.value = snapshot.text
+    if (inputTextarea.value) {
+      inputTextarea.value.value = snapshot.text
+      inputTextarea.value.setSelectionRange(snapshot.selectionStart, snapshot.selectionEnd)
+    }
+    lastCursorStart.value = snapshot.selectionStart
+    lastCursorEnd.value = snapshot.selectionEnd
+    lastInputSnapshot = snapshot
+    pendingBeforeInput.value = null
+    createTypingSnapshot()
+    void nextTick(syncTextareaMirror)
+  },
+})
 
 const applyAssistMutation = async (mutation: TextMutation) => {
   isApplyingAssistMutation.value = true
@@ -540,7 +556,11 @@ const processAssistInput = async (before: TextInputSnapshot, event: InputEvent, 
     }, {}, 'default', { isCurrent: () => revision === assistRevision })
     if (revision !== assistRevision) return
     if (update.mutation) await applyAssistMutation(update.mutation)
-    if (revision === assistRevision) textSuggestions.value = update.suggestions
+    if (revision === assistRevision) {
+      textSuggestions.value = update.suggestions
+      proof.changed({ sessionId: assistSessionId, contextId: props.assistContextId, before, after: snapshotTextarea(),
+        inputType: event.inputType || 'insertText', data: event.data })
+    }
   }
   finally {
     assistInputsInFlight -= 1
@@ -584,6 +604,7 @@ const scheduleTypingSnapshot = () => {
 }
 
 const handleBeforeInput = (event: InputEvent) => {
+  if (event.defaultPrevented) return
   if (isTemplateOpen.value) {
     isTemplateOpen.value = false
     templateSnapshot = null
@@ -595,6 +616,8 @@ const handleBeforeInput = (event: InputEvent) => {
   if (current.selectionStart !== current.selectionEnd) return
   if (event.isComposing || isComposing.value) return
   if (event.inputType !== 'deleteContentBackward' || !event.cancelable) return
+
+  if (proof.session.undo(true, before)) { event.preventDefault(); pendingBeforeInput.value = null; return }
 
   const mutation = textAssistService.handleBackspace(assistSessionId, before)
   if (!mutation) return
@@ -621,6 +644,8 @@ const handleInput = (event: Event) => {
     textSuggestions.value = []
     return
   }
+  if (proof.session.undoAfterDeletion(before, after, inputEvent.inputType)) return
+  proof.session.observe(after.text)
   const mutation = undoAfterBackwardDeletion(before, after, inputEvent.inputType, snapshot =>
     textAssistService.handleBackspace(assistSessionId, snapshot))
   if (mutation) {
@@ -633,7 +658,6 @@ const handleInput = (event: Event) => {
 
 const handleFocus = async () => {
   lastInputSnapshot = snapshotTextarea()
-  setSuggestionSuppression(true)
   isEditing.value = true
   suggestionScope.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) })
   const revision = assistRevision
@@ -656,7 +680,6 @@ const handleBlur = () => {
   textAssistService.invalidateSession(assistSessionId, snapshotTextarea())
   textSuggestions.value = []
   suggestionScope.clear(suggestionOwner)
-  setSuggestionSuppression(false)
   isEditing.value = false
 
   const updated = cloneModelValue()
@@ -696,6 +719,7 @@ const handleSelectionInteraction = (event: Event) => {
   void rememberCursorPosition()
   if (assistInputsInFlight > 0) return
   const snapshot = snapshotTextarea()
+  proof.session.selectionChanged(snapshot)
   if (sameInputSnapshot(lastInputSnapshot, snapshot)) return
   lastInputSnapshot = snapshot
   assistRevision += 1
@@ -850,6 +874,7 @@ const removeDictionaryWord = async (word: string) => {
 //#region Toolbar
 
 const undo = () => {
+  if (proof.session.undo()) return
   assistRevision += 1
   textAssistService.cancelLocationFollowUp(assistSessionId)
   textSuggestions.value = []
@@ -1052,7 +1077,6 @@ onBeforeUnmount(() => {
   textAssistService.invalidateSession(assistSessionId, snapshotTextarea())
   suggestionScope.clear(suggestionOwner)
   void textAssistService.flush()
-  setSuggestionSuppression(false)
 })
 
 defineExpose({
@@ -1217,7 +1241,7 @@ defineExpose({
   height: 100%;
   min-height: 0;
   margin: 0;
-  padding: 0 0 8px;
+  padding: 0 0 24px;
   border: 0;
   border-radius: 0;
   outline: none;

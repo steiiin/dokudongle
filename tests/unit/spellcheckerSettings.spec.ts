@@ -1,3 +1,4 @@
+import { createPinia, setActivePinia } from 'pinia'
 import DodoTemplateSettingsModal from '@/components/text-assist/DodoTemplateSettingsModal.vue'
 import { IonAccordion, IonAccordionGroup, IonButton, IonInput, IonItem, IonModal } from '@ionic/vue'
 import { alertController } from '@ionic/core'
@@ -21,6 +22,7 @@ vi.mock('@/services/text-assist', () => ({ textAssistService: {
 } }))
 const location = { id: 'local', trigger: '@', label: 'Ort', replacement: 'Zielort', keywords: ['ziel'], category: 'hospital' }
 beforeEach(() => {
+  setActivePinia(createPinia())
   vi.resetAllMocks()
   alert.present.mockResolvedValue(undefined)
   alert.onDidDismiss.mockResolvedValue({ role: 'confirm' })
@@ -43,7 +45,7 @@ const fill = async (wrapper: ModalWrapper, label: string, text: string) => {
 describe('spellchecker settings card', () => {
   test('opens each editor and reuses dictionary actions', async () => {
     const wrapper = shallowMount(SpellcheckerSettingsCard, { global: { renderStubDefaultSlot: true } })
-    const items = wrapper.findAllComponents(IonItem)
+    const items = wrapper.findAllComponents(IonItem).filter(item => item.text() !== 'App: Deutsch mit medizinischem WörterbuchBetriebssystem / Tastatur')
     expect(items.map(item => item.text())).toEqual(['Eigenes Wörterbuch', 'Shortcut-Ersetzungen', 'Orts-Snippets', 'Text-Vorlagen'])
     expect(wrapper.findAll('ion-icon-stub')).toHaveLength(4)
     await items[0].trigger('click')

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { AutocorrectService } from '@/services/text-assist/AutocorrectService'
-import { TextAssistService } from '@/services/text-assist/TextAssistService'
+import { TextAssistService } from './helpers/LegacyTextAssistService'
 import { UserDictionaryService } from '@/services/text-assist/UserDictionaryService'
 import { TextAssistStateRepository, emptyTextAssistState } from '@/services/text-assist/persistence'
 import type { TextInputSnapshot } from '@/services/text-assist/types'

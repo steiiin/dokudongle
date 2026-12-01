@@ -16,11 +16,24 @@ import { TextAreaBlock } from '@/types/blocks/text-area-block'
 import DodoTextSuggestionPanel from '@/components/text-assist/DodoTextSuggestionPanel.vue'
 import DodoQuickieTemplate from '@/components/quickies/DodoQuickieTemplate.vue'
 import { QU_SIT_Verlegung } from '@/data/quickies'
-import { setInputSuggestionsDisabled } from '@/plugins/input-suggestions'
+import { setInputSuggestionsDisabled, setInputSuggestionsOwner, clearInputSuggestionsOwner } from '@/plugins/input-suggestions'
 import { EnhanceableText } from '@/types/protocol/input'
+
+vi.mock('@/services/proofreading/ProofreadingManager', () => ({ proofreadingManager: {
+  state: { status: 'ready', error: '' }, initialize: vi.fn().mockResolvedValue(undefined), dispose: vi.fn(),
+  check: vi.fn(async request => ({ ...request, issues: request.segments.flatMap((segment: { text: string; start: number }) =>
+    Array.from(segment.text.matchAll(/Patietn|Krankehaus|DokuDongel/g), match => ({
+      start: segment.start + match.index!, end: segment.start + match.index! + match[0].length,
+      original: match[0], replacements: match[0] === 'Patietn' ? ['Patient'] : match[0] === 'Krankehaus' ? ['Krankenhaus', 'Kranke Haus'] : [],
+      ruleId: 'GERMAN_SPELLER_RULE', kind: 'spelling', message: 'Schreibweise prüfen', action: 'suggest',
+    }))) })),
+} }))
 
 vi.mock('@/plugins/input-suggestions', () => ({
   setInputSuggestionsDisabled: vi.fn().mockResolvedValue(undefined),
+  setInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
+  updateInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
+  clearInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
 }))
 
 beforeEach(() => setActivePinia(createPinia()))
@@ -483,9 +496,8 @@ describe('DodoInputTextArea native textarea', () => {
     await textarea.trigger('blur')
     wrapper.unmount()
 
-    expect(setInputSuggestionsDisabled).toHaveBeenNthCalledWith(1, true)
-    expect(setInputSuggestionsDisabled).toHaveBeenNthCalledWith(2, false)
-    expect(setInputSuggestionsDisabled).toHaveBeenNthCalledWith(3, false)
+    expect(setInputSuggestionsOwner).toHaveBeenCalledWith(expect.any(String), true)
+    expect(clearInputSuggestionsOwner).toHaveBeenCalled()
   })
 
   test('inserts quickie text at the current selection without removing line breaks', async () => {
@@ -576,7 +588,7 @@ describe('DodoInputTextArea native textarea', () => {
     wrapper.unmount()
   })
 
-  test('corrects on punctuation in the middle without moving the caret to the end', async () => {
+  test('marks ambiguous spelling on punctuation without moving the caret', async () => {
     const wrapper = mountTextarea(new EnhanceableText('Krankehaus Rest'), document.body)
     const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
     textarea.element.focus()
@@ -598,8 +610,8 @@ describe('DodoInputTextArea native textarea', () => {
     }))
 
     await vi.waitFor(() => {
-      expect(textarea.element.value).toBe('Krankenhaus, Rest')
-      expect(textarea.element.selectionStart).toBe(12)
+      expect(textarea.element.value).toBe('Krankehaus, Rest')
+      expect(textarea.element.selectionStart).toBe(11)
     })
     wrapper.unmount()
   })

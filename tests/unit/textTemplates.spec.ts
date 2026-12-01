@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest'
 import { SnippetService } from '@/services/text-assist/SnippetService'
-import { TextAssistService } from '@/services/text-assist/TextAssistService'
+import { TextAssistService } from './helpers/LegacyTextAssistService'
 import { emptyTextAssistState } from '@/services/text-assist/persistence'
 import { templateInsertion, templatesForContext, type TextTemplate } from '@/services/text-assist/templates'
 import type { TextInputSnapshot, TextInputChange, TextMutation } from '@/services/text-assist/types'

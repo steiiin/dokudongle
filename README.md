@@ -50,3 +50,52 @@ cd android
 `firmware:prepare` aktualisiert Paket und Manifeste zusammen. Auch Änderungen an den Quellpfaden oder am Build-Skript ändern den Fingerprint und können eine neue Firmware-Version auslösen. Pakete und Prüfsummen nicht manuell anpassen.
 
 Grafikvorlagen in `resources/` werden mit `npx capacitor-assets generate --android` verarbeitet. Sie gehören nicht in `public/`, da dort Dateien unverändert mit der App ausgeliefert werden.
+
+## Lokale Textprüfung
+
+Unter **Eingabeunterstützung → Textprüfung** stehen „App: Deutsch mit medizinischem Wörterbuch“ und „Betriebssystem / Tastatur“ zur Wahl. Neue und bestehende Installationen verwenden standardmäßig die App. Die separate Einstellung `proofreading_settings_v1` verändert keine bestehenden Wörterbücher, Shortcuts oder Lernstände. Im Systemmodus werden Worker und Markierungen beendet und die nativen Tastaturfunktionen freigegeben. Ihre Verfügbarkeit hängt von der Tastaturkonfiguration ab. Ein Moduswechsel während einer IME-Komposition wird nach deren Ende wirksam.
+
+Die App verwendet **LingoTweaker 0.2.8** in einem gemeinsamen Web Worker. Der erste Fokus eines geprüften Feldes startet ihn; Protokolltexte verlassen das Gerät nicht. Die leichte Textassistenz lädt unabhängig davon. Eingaben, Shortcuts, Ortsbausteine, Vorlagen und Benutzerwortvervollständigung bleiben auch bei einem langsamen oder ausgefallenen Worker verfügbar. Die Statusanzeige bietet bei Ladefehlern einen erneuten Versuch.
+
+Freitext-Textareas und bisher assistierte Textfelder werden geprüft. `DodoInputText` sowie die Text-/Auswahl-Wrapper bieten eine unabhängige optionale `proofreading`-Prop. Ohne Angabe gilt die bisherige Assistenzkonfiguration. Telefon-, Zahlen-, E-Mail-, URL- und reine Ortsfelder behalten ihre spezialisierte Verarbeitung.
+
+Nach Shortcut-/Snippet-Ersetzung und Feldformatierung prüft die App bei Leerzeichen, Interpunktion oder Zeilenumbruch den betroffenen Bereich zwischen Punkt, Semikolon, Umbruch und Textgrenzen. Abkürzungen, Datumsangaben, Dezimalzahlen und Initialen werden zusammengehalten. Paste, Löschen und bereits vorhandener Text werden zunächst nur markiert. Jeder Editor hält eine laufende und eine zusammengefasste Folgeprüfung; Textrevision, Feldkennung und Einstellungsgeneration verhindern das Anwenden überholter Ergebnisse. Engine-Positionen werden von UTF-8-Bytes nach UTF-16 umgerechnet.
+
+Automatische Schreibkorrekturen benötigen einen eindeutigen besten Kandidaten mit Distanz 1 und mindestens fünf Zeichen oder eine eindeutige Änderung der Groß-/Kleinschreibung. Grammatik-Automatik beschränkt sich auf ausdrücklich freigegebene, getestete Regeln; Kontextkorrekturen setzen einen abgeschlossenen Bereich voraus. Zahlen, Einheiten, Negationen, Kürzel und akzeptierte Fachwörter sind geschützt. Gleich gute Kandidaten bleiben Vorschläge. Diese Entscheidung ist eine App-Heuristik, keine Wahrscheinlichkeit der Engine.
+
+Markierte Stellen lassen sich antippen. Der Vorschlagsdialog bietet Ersetzungen, Ignorieren und bei Schreibfehlern „Zum Wörterbuch“. Mit **Alt+P**, Pfeiltasten, Enter und Escape lässt er sich bei erhaltenem Eingabefokus bedienen. Mehrere kompatible Änderungen bilden eine rücknehmbare Transaktion; Strg/Cmd+Z, unmittelbare Rücktaste und die Undo-Schaltfläche des Freitexteditors berücksichtigen sie. Wiederholt zurückgewiesene Schreibkorrekturen werden weiterhin gelernt.
+
+### Reproduzierbares Sprachpaket
+
+Python 3 und die per `npm ci` installierten Pakete genügen:
+
+```sh
+npm run proofreading:prepare
+npm run proofreading:check
+npm run test:proofreading-build
+npm run proofreading:benchmark
+```
+
+`predev` und `prebuild` erstellen das Paket automatisch. `scripts/proofreading.py` prüft Versionen und SHA-256 des deutschen Ursprungspakets, entfernt AT-/CH-Ressourcen sowie Stil-/Picky-Regeln und erhält die vollständigen de-DE-, POS- und Synthesewörterbücher. Die medizinischen Hunspell-Flags aus `medical.de.dic` werden anhand der gepinnten Affixdatei explizit aufgelöst: derzeit 78 Einträge und 86 Formen. Unbekannte Affixregeln brechen den Build ab. `medical-forms.json` speist auch Vorschläge und Fachwortschutz. Benutzerwörter und Wortgruppen bleiben im bisherigen lokalen Speicher und benötigen keinen Engine-Neustart.
+
+Die erzeugten, nach Inhalt benannten Assets liegen unter `public/proofreading/0.2.8/`; `manifest.json` enthält Prüfsummen, Größen und Eingabefingerprint. Beide werden vor der Auslieferung erzeugt, nicht eingecheckt. Der Worker lädt ausschließlich diese App-Assets und prüft die unkomprimierten SHA-256-Werte. Der Vite-Loader entfernt die ungenutzte Standard-WASM-URL, damit kein zweites WASM-Binary ausgeliefert wird.
+
+Quellen: [LingoTweaker v0.2.8](https://github.com/fiduswriter/LingoTweaker/tree/v0.2.8), npm `lingotweaker-wasm@0.2.8`, `lingotweaker-data-de@0.2.8`, medizinische App-Wortliste und `dictionary-de@3.0.0` für deren Affixauflösung. Ursprungspaket-SHA-256: `25f6618e45a0bce2686e7bd96a1e0097f0a61c6a33e838d604780cc84f8e131c`.
+
+Die Engine steht unter LGPL-2.1-or-later; die deutschen Wörterbuchdaten behalten ihre eigenen Bedingungen, unter anderem GPL-2.0-or-later/GPL-3.0-or-later für igerman98/frami, CC-BY-SA-4.0 für die Morphy-basierten POS-Daten und Apache-2.0 für jWordSplitter. Die unveränderten upstream-Hinweise und Lizenztexte liegen unter `scripts/proofreading-licenses/` und werden mit den READMEs/COPYING-Dateien des Datenpakets als `notices.*.txt` ausgeliefert. Dort erwähnte upstream-Freigaben beziehen sich auf das upstream-Projekt.
+
+### Messung und Geräteabnahme
+
+Lokale Referenzmessung auf Linux x64 mit Node 24 (synthetische Texte, keine Gerätemessung):
+
+| Kennzahl | LingoTweaker-Protokollprofil | Bisheriges Hunspell |
+| --- | --- | --- |
+| Deutsche Daten | 11.52 MB gzip, upstream 21.97 MB gzip | 0.84 MB unkomprimierte Wörterbuch-/Affixdateien |
+| WASM-Asset | 4.43 MB gzip | 0.44 MB gzip |
+| Initialisierung | ca. 6.1 s + 31 ms WASM-Instanziierung | ca. 68 ms |
+| Warme kurze Textprüfung | ca. 5–14 ms | ca. 37 ms für einen Vorschlagsaufruf |
+| WASM-Speicher nach Testfällen | ca. 420 MiB | ca. 17.4 MiB |
+
+Die Verfahren prüfen unterschiedlich viel; diese Zahlen sind kein identischer Funktionsvergleich. Eine weitere Messung bei parallel laufenden Tests und Build ergab 11.8 s Initialisierung. LingoTweaker startet hier deutlich langsamer und benötigt erheblichen Speicher. Verbindlich bleibt die sofortige Editierbarkeit unabhängig vom Worker. `proofreading:benchmark` prüft gleichzeitig echte Engine-Treffer, medizinische Flexionsformen und Regelkompilierung.
+
+Die historische Hunspell-Implementierung und ihre Tests bleiben als explizit injizierte Vergleichsbasis erhalten. Der normale App-Dienst importiert sie nicht zur Laufzeit. Vollständiges Entfernen folgt erst nach Android-Geräteabnahme: reale Tastaturen, Komposition, Fokus/Selektion, Popover bei Scrollen und Zoom, Moduswechsel bei laufender Prüfung sowie kalter/warmer Start und Speicher auf Zielgeräten. Automatisierte Java-Tests ersetzen diese Abnahme nicht.

@@ -37,7 +37,7 @@
       :label="'↳ ' + customLabel"
       :placeholder="customPlaceholder"
       :label-color="labelColor"
-      :ime-dictionary="imeDictionary"
+      :ime-dictionary="imeDictionary" :proofreading="proofreading"
       :assist-context-id="assistContextId"
       @leaved-empty="handleEmpty"
     />
@@ -61,7 +61,7 @@ export type OptionInput = SelectValue | SelectOption
 
 // ############################################################################
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   modelValue: SelectValue
   label: string
   labelColor?: string
@@ -73,10 +73,11 @@ const props = defineProps<{
   customOptionLabel?: string
   customLabel?: string
   customPlaceholder?: string
-  imeDictionary?: ImeDictionary,
+  proofreading?: boolean
+    imeDictionary?: ImeDictionary,
   assistContextId?: string,
   lines?: 'full' | 'inset' | 'none'
-}>()
+}>(), { proofreading: undefined })
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: SelectValue): void

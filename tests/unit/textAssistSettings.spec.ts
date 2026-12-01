@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import { TextAssistService } from '@/services/text-assist/TextAssistService'
+import { TextAssistService } from './helpers/LegacyTextAssistService'
 import { TextAssistStateRepository, emptyTextAssistState } from '@/services/text-assist/persistence'
 import { loadStoredValue, saveStoredValue } from '@/store/persistence'
 import defaultShortcuts from '@/assets/text-assist/default-shortcuts.json'

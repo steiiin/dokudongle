@@ -3,6 +3,18 @@
     <IonCardHeader><IonCardTitle>Eingabeunterstützung</IonCardTitle></IonCardHeader>
     <IonCardContent class="with-list">
       <IonList lines="full">
+        <IonItem>
+          <IonSelect label="Textprüfung" label-placement="stacked" interface="alert"
+            :value="proofreadingSettings.selectedMode" :disabled="savingMode"
+            @ionChange="changeProofreadingMode($event.detail.value)">
+            <IonSelectOption value="app">App: Deutsch mit medizinischem Wörterbuch</IonSelectOption>
+            <IonSelectOption value="system">Betriebssystem / Tastatur</IonSelectOption>
+          </IonSelect>
+        </IonItem>
+        <IonItem v-if="proofreadingSettings.selectedMode === 'system'">
+          <IonNote>Verwendet die Korrekturfunktionen deiner Tastatur. Verfügbarkeit und Verhalten hängen von deren Einstellungen ab. Shortcuts und Textbausteine bleiben verfügbar.</IonNote>
+        </IonItem>
+        <IonItem v-if="modeError"><IonNote color="danger">{{ modeError }}</IonNote></IonItem>
         <IonItem button detail @click="openDictionary">
           <IonIcon slot="start" :icon="bookOutline" /><IonLabel>Eigenes Wörterbuch</IonLabel>
         </IonItem>
@@ -26,7 +38,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { useProofreadingSettingsStore } from '@/store/proofreading-settings'
+import type { ProofreadingMode } from '@/services/proofreading/types'
 import { bookOutline, documentsOutline, locationOutline, swapHorizontalOutline } from 'ionicons/icons'
 import DodoTemplateSettingsModal from '@/components/text-assist/DodoTemplateSettingsModal.vue'
 import DodoUserDictionaryModal from '@/components/text-assist/DodoUserDictionaryModal.vue'
@@ -34,6 +48,17 @@ import DodoTextAssistEntriesModal from '@/components/text-assist/DodoTextAssistE
 import { textAssistService, type UserDictionaryEntry } from '@/services/text-assist'
 
 const activeModal = ref<'dictionary' | 'shortcuts' | 'locations' | 'templates' | null>(null)
+const proofreadingSettings = useProofreadingSettingsStore()
+const savingMode = ref(false)
+const modeError = ref('')
+onMounted(() => { void proofreadingSettings.hydrate().catch(() => { modeError.value = 'Die Einstellung konnte nicht geladen werden.' }) })
+const changeProofreadingMode = async (mode: ProofreadingMode) => {
+  savingMode.value = true
+  modeError.value = ''
+  try { await proofreadingSettings.setMode(mode) }
+  catch { modeError.value = 'Die Einstellung konnte nicht gespeichert werden.' }
+  finally { savingMode.value = false }
+}
 const entries = ref<UserDictionaryEntry[]>([])
 const busy = ref(false)
 const error = ref('')

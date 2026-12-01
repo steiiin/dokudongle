@@ -1,4 +1,5 @@
 <template>
+  <div class="dd-input-text-wrap" :class="{ 'has-proofreading': proofreadingEnabled }">
   <IonInput class="dd-input-text"
     ref="inputRef"
     v-model="inputValue"
@@ -6,20 +7,23 @@
     :placeholder="placeholder ?? 'Text eingeben ...'"
     :inputmode="inputmode"
     :style="inputStyle"
-    :readonly="imeEnabled && !isTextAssistReady"
-    :autocomplete="imeOperational ? 'off' : undefined"
-    :autocorrect="imeOperational ? 'off' : undefined"
-    :autocapitalize="imeOperational ? 'off' : undefined"
-    :spellcheck="imeOperational ? false : undefined"
+    :autocomplete="proof.suppressNative.value ? 'off' : undefined"
+    :autocorrect="proof.suppressNative.value ? 'off' : 'on'"
+    :autocapitalize="proof.suppressNative.value ? 'off' : 'sentences'"
+    :spellcheck="!proof.suppressNative.value"
     @ionBlur="handleBlur">
   </IonInput>
+  <DodoProofreading :input="nativeInput" :issues="proof.issues.value" :active="proof.active.value" :status="proof.status.status"
+    @replace="(issue, replacement) => proof.session.replace(issue, replacement)" @ignore="issue => proof.session.ignore(issue)" @add-word="proof.addWord" @retry="proof.retry" />
+  </div>
 </template>
 
 <script setup lang="ts">
 
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { gainFocus } from '@/utils/input'
-import { setInputSuggestionsDisabled } from '@/plugins/input-suggestions'
+import { useProofreadingInput } from '@/services/proofreading/useProofreadingInput'
+import DodoProofreading from './DodoProofreading.vue'
 import { useTextSuggestionScope } from '@/services/text-assist/text-suggestions'
 
 import { textAssistService } from '@/services/text-assist'
@@ -31,16 +35,17 @@ import type { TextSuggestion } from '@/services/text-assist'
 
 // ############################################################################
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   modelValue: string,
   label?: string,
   placeholder?: string,
   labelColor?: string,
   inputmode?: 'text' | 'numeric' | 'decimal' | 'tel' | 'search' | 'email' | 'url',
+  proofreading?: boolean,
   imeDictionary?: ImeDictionary,
   imeMode?: ImeMode,
   assistContextId?: string,
-}>()
+}>(), { proofreading: undefined })
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void,
@@ -63,7 +68,6 @@ const suggestionOwner = Symbol(assistSessionId)
 const suggestionScope = useTextSuggestionScope()
 let assistRevision = 0
 let assistInputsInFlight = 0
-let suggestionsSuppressed = false
 let componentUnmounted = false
 let textAssistInitialization: Promise<void> | null = null
 
@@ -123,12 +127,6 @@ const inputStyle = computed(() => {
 
 const currentValue = (): string => nativeInput.value?.value ?? props.modelValue ?? ''
 
-const setSuggestionSuppression = (disabled: boolean) => {
-  if (suggestionsSuppressed === disabled) return
-  suggestionsSuppressed = disabled
-  void setInputSuggestionsDisabled(disabled)
-}
-
 const handleBlur = () => {
 
   const draft = currentValue()
@@ -151,6 +149,31 @@ const snapshotInput = (): TextInputSnapshot => {
     isComposing: isComposing.value,
   }
 }
+
+const proofreadingEnabled = computed(() => (props.proofreading ?? imeEnabled.value)
+  && props.imeMode !== 'locations' && !props.imeDictionary?.autocorrect?.includes('phone')
+  && !['tel', 'numeric', 'decimal', 'email', 'url'].includes(props.inputmode ?? 'text'))
+const proof = useProofreadingInput({
+  id: assistSessionId, enabled: proofreadingEnabled, input: nativeInput, text: computed(() => props.modelValue),
+  snapshot: snapshotInput, words: computed(() => props.imeDictionary?.words ?? []),
+  apply: snapshot => {
+    const input = nativeInput.value
+    if (!input) return
+    assistRevision++
+    isApplyingAssistMutation.value = true
+    input.value = snapshot.text
+    inputRef.value.$el.value = snapshot.text
+    input.setSelectionRange(snapshot.selectionStart, snapshot.selectionEnd)
+    lastInputSnapshot = snapshot
+    pendingBeforeInput.value = null
+    emit('update:modelValue', snapshot.text)
+    void nextTick(() => { isApplyingAssistMutation.value = false })
+  },
+})
+const checkInput = (before: TextInputSnapshot, event: InputEvent) => proof.changed({
+  sessionId: assistSessionId, contextId: props.assistContextId ?? 'single-line', before,
+  after: snapshotInput(), inputType: event.inputType || 'insertText', data: event.data,
+})
 
 const updateTextSuggestions = (suggestions: TextSuggestion[]) => {
   suggestionScope?.update(suggestionOwner, suggestions)
@@ -197,6 +220,7 @@ const processAssistInput = async (before: TextInputSnapshot, event: InputEvent, 
     })
     if (revision !== assistRevision) return
     updateTextSuggestions(update.suggestions)
+    checkInput(before, event)
   }
   finally {
     assistInputsInFlight -= 1
@@ -236,7 +260,8 @@ const applyTextSuggestion = async (suggestion: TextSuggestion) => {
 }
 
 const handleBeforeInput = (event: InputEvent) => {
-  if (!imeOperational.value) return
+  if (event.defaultPrevented) return
+  if (!imeOperational.value && !proofreadingEnabled.value) return
 
   const current = snapshotInput()
   const before = snapshotBeforeInput(current, lastInputSnapshot, event.inputType)
@@ -244,6 +269,8 @@ const handleBeforeInput = (event: InputEvent) => {
   // Eine native IME-Auswahl wird nach dem Löschen geprüft, ohne den Löschvorgang abzubrechen.
   if (current.selectionStart !== current.selectionEnd) return
   if (event.isComposing || isComposing.value || event.inputType !== 'deleteContentBackward' || !event.cancelable) return
+
+  if (proof.session.undo(true, before)) { event.preventDefault(); pendingBeforeInput.value = null; return }
 
   const mutation = textAssistService.handleBackspace(assistSessionId, before)
   if (!mutation) return
@@ -255,7 +282,7 @@ const handleBeforeInput = (event: InputEvent) => {
 }
 
 const handleInput = (event: Event) => {
-  if (!imeOperational.value) return
+  if (!imeOperational.value && !proofreadingEnabled.value) return
 
   const inputEvent = event as InputEvent
   const after = snapshotInput()
@@ -263,6 +290,8 @@ const handleInput = (event: Event) => {
   pendingBeforeInput.value = null
   lastInputSnapshot = after
   if (inputEvent.isComposing || isComposing.value) return
+  if (proof.session.undoAfterDeletion(before, after, inputEvent.inputType)) return
+  proof.session.observe(after.text)
   const mutation = undoAfterBackwardDeletion(before, after, inputEvent.inputType, snapshot =>
     textAssistService.handleBackspace(assistSessionId, snapshot))
   if (mutation) {
@@ -270,13 +299,13 @@ const handleInput = (event: Event) => {
     void applyAssistMutation(mutation, after.text).then(refreshTextSuggestions)
     return
   }
-  void processAssistInput(before, inputEvent, after)
+  if (imeOperational.value) void processAssistInput(before, inputEvent, after)
+  else checkInput(before, inputEvent)
 }
 
 const handleFocus = () => {
   if (!imeOperational.value) return
   lastInputSnapshot = snapshotInput()
-  setSuggestionSuppression(true)
   suggestionScope?.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) })
   void refreshTextSuggestions()
 }
@@ -297,11 +326,10 @@ const handleNativeBlur = () => {
   isComposing.value = false
   textAssistService.invalidateSession(assistSessionId, snapshotInput())
   suggestionScope?.clear(suggestionOwner)
-  setSuggestionSuppression(false)
 }
 
 const handleCompositionStart = () => {
-  if (!imeOperational.value) return
+  if (!imeOperational.value && !proofreadingEnabled.value) return
   compositionBefore.value = snapshotInput()
   isComposing.value = true
   pendingBeforeInput.value = null
@@ -311,16 +339,15 @@ const handleCompositionStart = () => {
 }
 
 const handleCompositionEnd = (event: CompositionEvent) => {
-  if (!imeOperational.value) return
+  if (!imeOperational.value && !proofreadingEnabled.value) return
   isComposing.value = false
   const before = compositionBefore.value ?? snapshotInput()
   compositionBefore.value = null
   const after = snapshotInput()
   lastInputSnapshot = after
-  void processAssistInput(before, {
-    inputType: 'insertCompositionText',
-    data: event.data,
-  } as InputEvent, after)
+  const inputEvent = { inputType: 'insertCompositionText', data: event.data } as InputEvent
+  if (imeOperational.value) void processAssistInput(before, inputEvent, after)
+  else checkInput(before, inputEvent)
 }
 
 const handleSelectionInteraction = (event: Event) => {
@@ -329,6 +356,7 @@ const handleSelectionInteraction = (event: Event) => {
     && !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
   if (assistInputsInFlight > 0) return
   const snapshot = snapshotInput()
+  proof.session.selectionChanged(snapshot)
   if (sameInputSnapshot(lastInputSnapshot, snapshot)) return
   lastInputSnapshot = snapshot
   assistRevision += 1
@@ -375,8 +403,7 @@ watch(
     }
     isTextAssistReady.value = true
     suggestionScope?.clear(suggestionOwner)
-    setSuggestionSuppression(false)
-  },
+    },
   { immediate: true },
 )
 
@@ -395,7 +422,6 @@ onBeforeUnmount(() => {
   if (nativeInput.value) removeNativeInputListeners(nativeInput.value)
   textAssistService.releaseSession(assistSessionId, snapshotInput())
   suggestionScope?.clear(suggestionOwner)
-  setSuggestionSuppression(false)
 })
 
 const setFocus = async () => { gainFocus(inputRef) }
@@ -409,6 +435,8 @@ defineExpose({
 </script>
 
 <style>
+.dd-input-text-wrap { position: relative; flex: 1; min-width: 0; width: 100%; }
+.dd-input-text-wrap.has-proofreading { padding-bottom: 20px; }
 
 ion-input.dd-input-text .native-input {
   text-align: right !important;
