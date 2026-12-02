@@ -5,7 +5,7 @@
     </IonCardHeader>
     <IonCardContent>
 
-      <DodoInputRedflags v-model="store.doku.redflags" />
+      <DodoInputRedflags v-model="store.doku.redflags" @selection-open-change="onSelectionOpenChange" />
 
     </IonCardContent>
   </IonCard>
@@ -27,6 +27,15 @@ const title = computed(() => store.doku.redflags.noTransportType === 'Verweigeru
 
 // ############################################################################
 
+let selectionOpen = false
+let scrollPending = false
+const onSelectionOpenChange = (open: boolean) => {
+  selectionOpen = open
+  if (open || !scrollPending) return
+  scrollPending = false
+  if (store.context.requireRedflags && store.doku.redflags.noTransportType) void tryScrollingToBottom()
+}
+
 watch(() => [
   store.doku.redflags.choosenScenarios.length,
   JSON.stringify(store.doku.redflags.scenarioSelections),
@@ -40,9 +49,16 @@ watch(() => [
 ], async (newV, oldV) => {
 
   // Flavor changes happen at the top of the form; keep the user's position there.
-  if (!store.context.requireRedflags || !newV[3] || newV[3] !== oldV[3]) return
+  if (!store.context.requireRedflags || !newV[3] || newV[3] !== oldV[3]) {
+    scrollPending = false
+    return
+  }
   const changed = oldV.toString() != newV.toString()
   if (!changed) { return }
+  if (selectionOpen) {
+    scrollPending = true
+    return
+  }
   await tryScrollingToBottom()
 
 })
