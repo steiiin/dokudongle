@@ -53,7 +53,7 @@ Grafikvorlagen in `resources/` werden mit `npx capacitor-assets generate --andro
 
 ## Lokale Textprüfung
 
-Unter **Eingabeunterstützung → Textprüfung** stehen „App: Deutsch mit medizinischem Wörterbuch“ und „Betriebssystem / Tastatur“ zur Wahl. Neue und bestehende Installationen verwenden standardmäßig die App. Die separate Einstellung `proofreading_settings_v1` verändert keine bestehenden Wörterbücher, Shortcuts oder Lernstände. Im Systemmodus werden Worker und Markierungen beendet und die nativen Tastaturfunktionen freigegeben. Ihre Verfügbarkeit hängt von der Tastaturkonfiguration ab. Ein Moduswechsel während einer IME-Komposition wird nach deren Ende wirksam.
+Unter **Eingabeunterstützung → Grammatik & Rechtschreibprüfung** schaltet ein Toggle zwischen App-Prüfung (ein: Deutsch mit medizinischem Wörterbuch) und Betriebssystem-/Tastaturprüfung (aus) um. Neue und bestehende Installationen verwenden standardmäßig die App. Die separate Einstellung `proofreading_settings_v1` verändert keine bestehenden Wörterbücher, Shortcuts oder Lernstände. Im Systemmodus werden Worker und Markierungen beendet und die nativen Tastaturfunktionen freigegeben. Ihre Verfügbarkeit hängt von der Tastaturkonfiguration ab. Ein Moduswechsel während einer IME-Komposition wird nach deren Ende wirksam.
 
 Die App verwendet **LingoTweaker 0.2.8** in einem gemeinsamen Web Worker. Der erste Fokus eines geprüften Feldes startet ihn; Protokolltexte verlassen das Gerät nicht. Die leichte Textassistenz lädt unabhängig davon. Eingaben, Shortcuts, Ortsbausteine, Vorlagen und Benutzerwortvervollständigung bleiben auch bei einem langsamen oder ausgefallenen Worker verfügbar. Die Statusanzeige bietet bei Ladefehlern einen erneuten Versuch.
 
