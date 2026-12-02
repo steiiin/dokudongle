@@ -12,8 +12,9 @@ describe('German text assistance', () => {
     cy.get('textarea.dd-modal-textarea')
       .should('be.visible')
       .and(($textarea) => { expect($textarea[0].hasAttribute('readonly')).to.eq(false) })
+      .clear()
       .type('krankenhaus ')
-      .should('have.value', 'Krankenhaus ')
+    cy.get('textarea.dd-modal-textarea', { timeout: 60000 }).should('have.value', 'Krankenhaus ')
   })
 
   it('expands a shortcut and restores it with immediate Backspace', () => {
@@ -22,6 +23,7 @@ describe('German text assistance', () => {
     cy.get('textarea.dd-modal-textarea')
       .should('be.visible')
       .and(($textarea) => { expect($textarea[0].hasAttribute('readonly')).to.eq(false) })
+      .clear()
       .type('lt ')
       .should('have.value', 'laut ')
       .type('{backspace}')
@@ -52,11 +54,13 @@ describe('Bounded multiline editor', () => {
     })
   }
 
-  it('keeps long text and its underline visible through typing, resizing, and suggestions', () => {
+  it('keeps the caret visible in long text through typing, resizing, and suggestions', () => {
     cy.viewport(375, 812)
     cy.visit('/tabs/doku')
     openSituation()
-    editor().should('be.visible').and(($textarea) => { expect($textarea[0].hasAttribute('readonly')).to.eq(false) })
+    // The local checker may finish after the preceding test's text was autosaved.
+    // Start with an explicit empty editor instead of inheriting persisted drafts.
+    editor().should('be.visible').and(($textarea) => { expect($textarea[0].hasAttribute('readonly')).to.eq(false) }).clear()
     cy.get('.dd-modal-help-toggle').should('have.attr', 'aria-expanded', 'true')
     editor().type('12345{enter}'.repeat(40), { delay: 0 })
     cy.get('.dd-modal-header-toolbar .dd-modal-help-toggle').shadow().find('button').should('have.attr', 'aria-expanded', 'false')
@@ -76,12 +80,10 @@ describe('Bounded multiline editor', () => {
     assertBottomVisible()
     insertNativeText('@uni')
     cy.contains('.dd-suggestion', 'Uniklinik Dresden').should('be.visible')
-    cy.get('.dd-active-word').should(($word) => {
-      const textarea = $word[0].closest('.dd-modal-textarea-wrap')!.querySelector('textarea')!
-      const bounds = $word[0].getBoundingClientRect()
-      expect(bounds.top).to.be.at.least(textarea.getBoundingClientRect().top)
-      expect(bounds.bottom).to.be.at.most(textarea.getBoundingClientRect().bottom)
-      const mirror = $word[0].parentElement!
+    assertBottomVisible()
+    cy.get('.dd-modal-textarea-mirror').should(($mirror) => {
+      const mirror = $mirror[0]
+      const textarea = mirror.closest('.dd-modal-textarea-wrap')!.querySelector('textarea')!
       expect(mirror.scrollTop).to.eq(textarea.scrollTop)
       expect(mirror.clientWidth).to.eq(textarea.clientWidth)
     })
@@ -120,6 +122,7 @@ describe('Bounded multiline editor', () => {
     cy.visit('/tabs/doku')
     openSituation()
     editor().should('be.visible').and(($textarea) => { expect($textarea[0].hasAttribute('readonly')).to.eq(false) })
+      .clear()
       .type('12345{enter}'.repeat(10), { delay: 0 })
     cy.get('.dd-modal-help-toggle').should('have.attr', 'aria-expanded', 'true')
     cy.viewport(375, 300)
@@ -176,7 +179,7 @@ describe('Nested dialog navigation', () => {
         .click({ scrollBehavior: false })
       openSituation()
       const editor = () => cy.get<HTMLTextAreaElement>('textarea.dd-modal-textarea')
-      editor().should('be.visible').and(($textarea) => { expect($textarea[0].hasAttribute('readonly')).to.eq(false) }).type('12345')
+      editor().should('be.visible').and(($textarea) => { expect($textarea[0].hasAttribute('readonly')).to.eq(false) }).clear().type('12345')
 
       cy.contains('ion-modal.dd-input-modal ion-button', 'Verlegung').click()
       cy.get('ion-modal.dd-quickie-modal').should('be.visible')

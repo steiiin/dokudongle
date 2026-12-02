@@ -31,10 +31,14 @@ public class DodoCapacitorWebView extends CapacitorWebView {
     @Override
     public InputConnection onCreateInputConnection(EditorInfo outAttrs) {
         InputConnection inputConnection = super.onCreateInputConnection(outAttrs);
-        if (suggestionsDisabled) {
-            outAttrs.inputType = suppressSuggestions(outAttrs.inputType);
-        }
+        // Always start from the fresh WebView connection. System mode must not
+        // retain the visible-password variation used by the app's suppression.
+        outAttrs.inputType = inputTypeForSuggestions(outAttrs.inputType, suggestionsDisabled);
         return inputConnection;
+    }
+
+    static int inputTypeForSuggestions(int original, boolean disabled) {
+        return disabled ? suppressSuggestions(original) : original;
     }
 
     static int suppressSuggestions(int inputType) {

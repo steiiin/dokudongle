@@ -11,16 +11,34 @@ import DodoTemplatePopover from '@/components/text-assist/DodoTemplatePopover.vu
 import { templatesForContext, type TemplateCategory } from '@/services/text-assist/templates'
 import DodoHint from '@/components/ui/DodoHint.vue'
 import DodoInputTextArea from '@/components/inputs/DodoInputTextArea.vue'
+import DodoProofreading from '@/components/inputs/DodoProofreading.vue'
+import { proofreadingManager } from '@/services/proofreading/ProofreadingManager'
 import DodoTextAreaBlocks from '@/components/protocol/DodoTextAreaBlocks.vue'
 import { TextAreaBlock } from '@/types/blocks/text-area-block'
 import DodoTextSuggestionPanel from '@/components/text-assist/DodoTextSuggestionPanel.vue'
 import DodoQuickieTemplate from '@/components/quickies/DodoQuickieTemplate.vue'
 import { QU_SIT_Verlegung } from '@/data/quickies'
-import { setInputSuggestionsDisabled } from '@/plugins/input-suggestions'
+import { setInputSuggestionsDisabled, setInputSuggestionsOwner, clearInputSuggestionsOwner } from '@/plugins/input-suggestions'
 import { EnhanceableText } from '@/types/protocol/input'
+
+vi.mock('@/services/proofreading/ProofreadingManager', async () => {
+  const { reactive } = await import('vue')
+  return { proofreadingManager: {
+    state: reactive({ status: 'ready', error: '' }), initialize: vi.fn().mockResolvedValue(undefined), dispose: vi.fn(),
+    check: vi.fn(async request => ({ ...request, issues: request.segments.flatMap((segment: { text: string; start: number }) =>
+      Array.from(segment.text.matchAll(/Patietn|Krankehaus|DokuDongel/g), match => ({
+        start: segment.start + match.index!, end: segment.start + match.index! + match[0].length,
+        original: match[0], replacements: match[0] === 'Patietn' ? ['Patient'] : match[0] === 'Krankehaus' ? ['Krankenhaus', 'Kranke Haus'] : [],
+        ruleId: 'GERMAN_SPELLER_RULE', kind: 'spelling', message: 'Schreibweise prüfen', action: 'suggest',
+      }))) })),
+  } }
+})
 
 vi.mock('@/plugins/input-suggestions', () => ({
   setInputSuggestionsDisabled: vi.fn().mockResolvedValue(undefined),
+  setInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
+  updateInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
+  clearInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
 }))
 
 beforeEach(() => setActivePinia(createPinia()))
@@ -52,6 +70,34 @@ const lastModelUpdate = (wrapper: ReturnType<typeof mountTextarea>): Enhanceable
 const resizeObservers: Array<{ callback: () => void; observe: ReturnType<typeof vi.fn>; disconnect: ReturnType<typeof vi.fn> }> = []
 
 describe('DodoInputTextArea native textarea', () => {
+  test('only annotates loading-time input whose assistance finishes after engine readiness', async () => {
+    proofreadingManager.state.status = 'loading'
+    const wrapper = mountTextarea(new EnhanceableText(''), document.body)
+    let finish!: (value: { suggestions: [] }) => void
+    let process: ReturnType<typeof vi.spyOn> | undefined
+    try {
+      wrapper.vm.openModal()
+      await flushPromises()
+      const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
+      textarea.element.focus()
+      await flushPromises()
+      process = vi.spyOn(textAssistService, 'processInput').mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+      textarea.element.dispatchEvent(new InputEvent('beforeinput', {
+        bubbles: true, cancelable: true, inputType: 'insertText', data: ' ',
+      }))
+      textarea.element.value = 'Patietn '
+      textarea.element.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: ' ' }))
+      await flushPromises()
+      proofreadingManager.state.status = 'ready'
+      await flushPromises()
+      expect(wrapper.getComponent(DodoProofreading).props('issues')).toHaveLength(1)
+      finish({ suggestions: [] })
+      await flushPromises()
+      expect(textarea.element.value).toBe('Patietn ')
+      expect(wrapper.getComponent(DodoProofreading).props('issues')).toHaveLength(1)
+    } finally { wrapper.unmount(); process?.mockRestore(); proofreadingManager.state.status = 'ready' }
+  })
+
   beforeEach(() => {
     vi.mocked(setInputSuggestionsDisabled).mockClear()
     resizeObservers.length = 0
@@ -409,7 +455,7 @@ describe('DodoInputTextArea native textarea', () => {
     wrapper.unmount()
   })
 
-  test('synchronizes the underline with native scrolling and available width', async () => {
+  test('synchronizes the caret measurement mirror with native scrolling and available width', async () => {
     const wrapper = mountTextarea()
     const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
     const mirror = wrapper.get<HTMLDivElement>('.dd-modal-textarea-mirror')
@@ -429,12 +475,12 @@ describe('DodoInputTextArea native textarea', () => {
     wrapper.unmount()
   })
 
-  test('underlines the complete active word without exposing the mirror to assistive technology', async () => {
+  test('preserves multiline text in the caret measurement mirror without exposing it to assistive technology', async () => {
     const wrapper = mountTextarea()
     const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
     textarea.element.focus()
     await textarea.trigger('focus')
-    await textarea.setValue('Erste\nNot-Arzt Ende')
+    await textarea.setValue('Erste\nNot-Arzt Ende\n')
     await flushPromises()
 
     textarea.element.setSelectionRange(10, 10)
@@ -443,36 +489,8 @@ describe('DodoInputTextArea native textarea', () => {
 
     const mirror = wrapper.get('.dd-modal-textarea-mirror')
     expect(mirror.attributes('aria-hidden')).toBe('true')
-    expect(mirror.get('.dd-active-word').text()).toBe('Not-Arzt')
-  })
-
-  test('hides the active-word underline for selections, composition, and completed words', async () => {
-    const wrapper = mountTextarea()
-    const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
-    textarea.element.focus()
-    await textarea.trigger('focus')
-    await textarea.setValue('Alpha Beta')
-    await flushPromises()
-
-    textarea.element.setSelectionRange(6, 10)
-    await textarea.trigger('select')
-    expect(wrapper.get('.dd-active-word').text()).toBe('')
-
-    textarea.element.setSelectionRange(10, 10)
-    await textarea.trigger('select')
-    expect(wrapper.get('.dd-active-word').text()).toBe('Beta')
-
-    await textarea.trigger('compositionstart')
-    expect(wrapper.get('.dd-active-word').text()).toBe('')
-
-    await textarea.trigger('compositionend', { data: 'Beta' })
-    await flushPromises()
-    await textarea.setValue('Alpha ')
-    await flushPromises()
-    expect(wrapper.get('.dd-active-word').text()).toBe('')
-
-    await textarea.trigger('blur')
-    expect(wrapper.get('.dd-active-word').text()).toBe('')
+    expect(mirror.element.textContent).toBe('Erste\nNot-Arzt Ende\n\u200b')
+    wrapper.unmount()
   })
 
   test('suppresses suggestions only for the textarea focus lifecycle', async () => {
@@ -483,9 +501,8 @@ describe('DodoInputTextArea native textarea', () => {
     await textarea.trigger('blur')
     wrapper.unmount()
 
-    expect(setInputSuggestionsDisabled).toHaveBeenNthCalledWith(1, true)
-    expect(setInputSuggestionsDisabled).toHaveBeenNthCalledWith(2, false)
-    expect(setInputSuggestionsDisabled).toHaveBeenNthCalledWith(3, false)
+    expect(setInputSuggestionsOwner).toHaveBeenCalledWith(expect.any(String), true)
+    expect(clearInputSuggestionsOwner).toHaveBeenCalled()
   })
 
   test('inserts quickie text at the current selection without removing line breaks', async () => {
@@ -576,7 +593,7 @@ describe('DodoInputTextArea native textarea', () => {
     wrapper.unmount()
   })
 
-  test('corrects on punctuation in the middle without moving the caret to the end', async () => {
+  test('marks ambiguous spelling on punctuation without moving the caret', async () => {
     const wrapper = mountTextarea(new EnhanceableText('Krankehaus Rest'), document.body)
     const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
     textarea.element.focus()
@@ -598,8 +615,8 @@ describe('DodoInputTextArea native textarea', () => {
     }))
 
     await vi.waitFor(() => {
-      expect(textarea.element.value).toBe('Krankenhaus, Rest')
-      expect(textarea.element.selectionStart).toBe(12)
+      expect(textarea.element.value).toBe('Krankehaus, Rest')
+      expect(textarea.element.selectionStart).toBe(11)
     })
     wrapper.unmount()
   })
@@ -609,6 +626,7 @@ describe('DodoInputTextArea native textarea', () => {
     const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
     textarea.element.focus()
     await textarea.trigger('focus')
+    await flushPromises()
     textarea.element.dispatchEvent(new InputEvent('beforeinput', {
       bubbles: true,
       cancelable: true,

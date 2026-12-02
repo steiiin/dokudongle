@@ -13,7 +13,7 @@
         ref="treatInput"
         v-model="quickValue"
         :placeholder="'z.B. ' + placeholder"
-        :ime-dictionary="imeDictionary"
+        :ime-dictionary="imeDictionary" :proofreading="proofreading"
         @leaved-empty="clearQuick"
       />
       <IonButton v-if="hasQuickInput" size="default" fill="clear" color="dark" @click="clearQuick">
@@ -40,9 +40,11 @@ const props = withDefaults(
     lines?: 'full' | 'inset' | 'none'
     icon: string
     placeholder: string
+    proofreading?: boolean
     imeDictionary?: ImeDictionary
   }>(),
   {
+    proofreading: undefined,
     icon: pulseOutline,
     lines: 'full'
   },

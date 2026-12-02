@@ -64,11 +64,12 @@ export class UserDictionaryService {
     state.userDictionary.push(entry)
     try {
       if (registerWord) await this.registry.addUserWord(normalizedWord)
+      else await this.registry.rebuildUserWords()
       await this.repository.saveNow()
     }
     catch (error) {
       state.userDictionary = state.userDictionary.filter(candidate => candidate !== entry)
-      if (registerWord) await this.registry.rebuildUserWords()
+      await this.registry.rebuildUserWords()
       throw error
     }
     return 'added'

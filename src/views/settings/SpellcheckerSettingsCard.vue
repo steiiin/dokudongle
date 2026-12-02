@@ -3,6 +3,14 @@
     <IonCardHeader><IonCardTitle>Eingabeunterstützung</IonCardTitle></IonCardHeader>
     <IonCardContent class="with-list">
       <IonList lines="full">
+        <IonItem>
+          <IonToggle class="ion-text-wrap" justify="space-between"
+            :checked="proofreadingSettings.selectedMode === 'app'" :disabled="savingMode"
+            @ionChange="changeProofreadingMode">
+            Grammatik &amp; Rechtschreibprüfung
+          </IonToggle>
+        </IonItem>
+        <IonItem v-if="modeError"><IonNote color="danger">{{ modeError }}</IonNote></IonItem>
         <IonItem button detail @click="openDictionary">
           <IonIcon slot="start" :icon="bookOutline" /><IonLabel>Eigenes Wörterbuch</IonLabel>
         </IonItem>
@@ -26,7 +34,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { useProofreadingSettingsStore } from '@/store/proofreading-settings'
 import { bookOutline, documentsOutline, locationOutline, swapHorizontalOutline } from 'ionicons/icons'
 import DodoTemplateSettingsModal from '@/components/text-assist/DodoTemplateSettingsModal.vue'
 import DodoUserDictionaryModal from '@/components/text-assist/DodoUserDictionaryModal.vue'
@@ -34,6 +43,21 @@ import DodoTextAssistEntriesModal from '@/components/text-assist/DodoTextAssistE
 import { textAssistService, type UserDictionaryEntry } from '@/services/text-assist'
 
 const activeModal = ref<'dictionary' | 'shortcuts' | 'locations' | 'templates' | null>(null)
+const proofreadingSettings = useProofreadingSettingsStore()
+const savingMode = ref(false)
+const modeError = ref('')
+onMounted(() => { void proofreadingSettings.hydrate().catch(() => { modeError.value = 'Die Einstellung konnte nicht geladen werden.' }) })
+const changeProofreadingMode = async (event: CustomEvent<{ checked: boolean }>) => {
+  savingMode.value = true
+  modeError.value = ''
+  try { await proofreadingSettings.setMode(event.detail.checked ? 'app' : 'system') }
+  catch { modeError.value = 'Die Einstellung konnte nicht gespeichert werden.' }
+  finally {
+    // Ionic updates checked immediately; restore the persisted choice on failure.
+    if (event.target) (event.target as HTMLIonToggleElement).checked = proofreadingSettings.selectedMode === 'app'
+    savingMode.value = false
+  }
+}
 const entries = ref<UserDictionaryEntry[]>([])
 const busy = ref(false)
 const error = ref('')
