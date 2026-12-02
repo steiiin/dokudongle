@@ -24,7 +24,9 @@ test('bundles both dictionaries with an accurate count and preserves base entrie
   expect(lines).toContain('KoPlaWu/S')
   expect(lines).toContain('Demenz-WG/S')
   expect(lines).toContain('DemenzWG')
-  expect(medicalWords).toEqual(medicalVocabulary)
+  expect(medicalWords).toEqual(expect.arrayContaining(medicalVocabulary))
+  expect(medicalWords).toEqual(expect.arrayContaining(['Schienungen', 'Leberzirrhosen']))
+  expect(medicalWords.every(word => !word.includes('/'))).toBe(true)
 })
 
 describe('Hunspell German engine', () => {

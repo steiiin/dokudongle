@@ -29,7 +29,9 @@ const dictionaryDeBrowserPlugin = (): Plugin => ({
     this.addWatchFile(medicalPath)
     const medicalEntries = dictionaryEntries(await readFile(medicalPath, 'utf8'))
     if (id === RESOLVED_VIRTUAL_MEDICAL_DE) {
-      const words = [...new Set(medicalEntries.map(entry => entry.split('/')[0]))]
+      const formsPath = fileURLToPath(new URL('./src/assets/dictionaries/medical-forms.json', import.meta.url))
+      this.addWatchFile(formsPath)
+      const words: string[] = JSON.parse(await readFile(formsPath, 'utf8'))
       return `export default ${JSON.stringify(words)}`
     }
 
@@ -50,8 +52,21 @@ const dictionaryDeBrowserPlugin = (): Plugin => ({
   },
 })
 
+const explicitLingoTweakerWasmPlugin = (): Plugin => ({
+  name: 'lingotweaker-explicit-wasm',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!id.replace(/\\/g, '/').endsWith('/lingotweaker-wasm/web/lt_wasm.js')) return null
+    const fallback = "module_or_path = new URL('lt_wasm_bg.wasm', import.meta.url);"
+    if (!code.includes(fallback)) throw new Error('Review LingoTweaker WASM loader after upgrading the pinned package.')
+    return { code: code.replace(fallback, "throw new Error('Pass the verified local WASM bytes to initialize LingoTweaker.');"), map: null }
+  },
+})
+
 // https://vitejs.dev/config/
 export default defineConfig({
+  // The worker starts in the background. Avoid a dependency-optimizer page reload then.
+  optimizeDeps: { exclude: ['lingotweaker-wasm'] },
   build: {
     cssMinify: 'esbuild',
     rolldownOptions: {
@@ -73,6 +88,7 @@ export default defineConfig({
   },
   plugins: [
     dictionaryDeBrowserPlugin(),
+    explicitLingoTweakerWasmPlugin(),
     vue(),
     legacy(),
     Components({
@@ -94,7 +110,7 @@ export default defineConfig({
   },
   worker: {
     format: 'es',
-    plugins: () => [dictionaryDeBrowserPlugin()],
+    plugins: () => [dictionaryDeBrowserPlugin(), explicitLingoTweakerWasmPlugin()],
   },
   test: {
     exclude: [...configDefaults.exclude, 'tests/build/**'],

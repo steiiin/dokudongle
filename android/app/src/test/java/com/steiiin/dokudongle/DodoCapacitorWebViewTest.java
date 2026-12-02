@@ -9,6 +9,21 @@ import org.junit.Test;
 public class DodoCapacitorWebViewTest {
 
     @Test
+    public void systemModePreservesFreshKeyboardFlagsAndFieldTypes() {
+        int[] types = {
+            InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT
+                | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_AUTO_CORRECT,
+            InputType.TYPE_CLASS_PHONE,
+            InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL,
+            InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        };
+        for (int original : types) {
+            DodoCapacitorWebView.inputTypeForSuggestions(original, true);
+            assertEquals(original, DodoCapacitorWebView.inputTypeForSuggestions(original, false));
+        }
+    }
+
+    @Test
     public void suppressSuggestionsPreservesMultilineTextInput() {
         int original = InputType.TYPE_CLASS_TEXT
             | InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT

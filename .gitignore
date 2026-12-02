@@ -45,3 +45,8 @@ npm-debug.log*
 # Local Android Studio device selection
 /android/.idea/deviceManager.xml
 /android/.idea/deploymentTargetSelector.xml
+
+# Reproducible local proofreading assets (npm run proofreading:prepare)
+/public/proofreading/manifest.json
+/public/proofreading/0.2.8/
+__pycache__/

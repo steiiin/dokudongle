@@ -13,7 +13,7 @@
       :empty-label="props.emptyLabel"
       :options="props.options"
       :allow-custom="props.allowCustom" :custom-label="props.customLabel" :custom-placeholder="props.customPlaceholder"
-      :ime-dictionary="props.imeDictionary"
+      :ime-dictionary="props.imeDictionary" :proofreading="proofreading"
       :assist-context-id="props.assistContextId"
       @update:model-value="onTextChange"
       @leaved-empty="handleEmpty">
@@ -44,11 +44,13 @@ const props = withDefaults(defineProps<{
   customLabel?: string
   customPlaceholder?: string
 
-  imeDictionary?: ImeDictionary
+  proofreading?: boolean
+    imeDictionary?: ImeDictionary
   assistContextId?: string
   lines?: 'full' | 'inset' | 'none'
 
 }>(), {
+  proofreading: undefined,
   textLabel: '',
   lines: 'full',
 })

@@ -1,6 +1,7 @@
 import { normalizeTemplateWords, type TemplateFollowUp } from './templates'
 import { TextAssistSettingsService } from './TextAssistSettingsService'
-import { AutocorrectService } from './AutocorrectService'
+import type { AutocorrectService } from './AutocorrectService'
+import { ref } from 'vue'
 import { ImeAutocorrectService } from './ImeAutocorrectService'
 import { SnippetService } from './SnippetService'
 import { ShortcutReplacementService } from './ShortcutReplacementService'
@@ -54,7 +55,8 @@ interface ActiveTemplateFollowUp {
 export class TextAssistService {
   private readonly settings: TextAssistSettingsService
   readonly repository: TextAssistStateRepositoryLike
-  readonly autocorrect: AutocorrectService
+  readonly autocorrect?: AutocorrectService
+  readonly lexiconRevision = ref(0)
   readonly imeAutocorrect: ImeAutocorrectService
   readonly userDictionary: UserDictionaryService
   readonly snippets: SnippetService
@@ -158,11 +160,20 @@ export class TextAssistService {
     return { mutation, suggestions: await this.getSuggestions(change.sessionId, change.contextId, snapshot) }
   }
 
-  constructor(repository: TextAssistStateRepositoryLike = new TextAssistStateRepository()) {
+  constructor(repository: TextAssistStateRepositoryLike = new TextAssistStateRepository(), legacyAutocorrect?: AutocorrectService) {
     this.repository = repository
-    this.autocorrect = new AutocorrectService(repository)
+    this.autocorrect = legacyAutocorrect
     this.imeAutocorrect = new ImeAutocorrectService()
-    this.userDictionary = new UserDictionaryService(repository, this.autocorrect)
+    this.userDictionary = new UserDictionaryService(repository, {
+      addUserWord: async word => {
+        this.lexiconRevision.value++
+        await this.autocorrect?.addUserWord(word)
+      },
+      rebuildUserWords: async () => {
+        this.lexiconRevision.value++
+        await this.autocorrect?.rebuildUserWords()
+      },
+    })
     this.settings = new TextAssistSettingsService(repository)
     this.snippets = new SnippetService(() => repository.getState().locationSnippets)
     this.shortcutReplacements = new ShortcutReplacementService(() => repository.getState().shortcutReplacements)
@@ -174,7 +185,7 @@ export class TextAssistService {
     if (!this.initialization) {
       this.initialization = Promise.all([
         this.repository.initialize(),
-        this.autocorrect.initialize(),
+        this.autocorrect?.initialize(),
         this.learning.initialize(),
       ]).then(() => undefined)
     }
@@ -182,7 +193,7 @@ export class TextAssistService {
   }
 
   initializeAutomatic(): Promise<void> {
-    return this.autocorrect.initialize()
+    return this.autocorrect?.initialize() ?? this.repository.initialize().then(() => undefined)
   }
 
   async processInput(
@@ -218,7 +229,7 @@ export class TextAssistService {
       ? null
       : this.shortcutReplacements.replaceAfterDelimiter(change, resolvedDictionary.shortcuts)
     const corrected = !snippetCompletion.active && !shortcutMutation && this.insertsCompletionDelimiter(change)
-      ? await this.autocorrect.correctAfterDelimiter(change, resolvedDictionary.words, options.isCurrent)
+      ? await this.autocorrect?.correctAfterDelimiter(change, resolvedDictionary.words, options.isCurrent)
       : null
     if (options.isCurrent?.() === false) return { suggestions: [] }
     const baseMutation = snippetCompletion.mutation ?? shortcutMutation ?? corrected?.mutation
@@ -246,11 +257,11 @@ export class TextAssistService {
 
     this.imeAutocorrect.accept(change.sessionId)
     this.shortcutReplacements.invalidate(change.sessionId)
-    this.autocorrect.invalidate(change.sessionId)
+    this.autocorrect?.invalidate(change.sessionId)
     const resolvedDictionary = this.resolveImeDictionary(dictionary)
     const shortcutMutation = this.shortcutReplacements.replaceAfterDelimiter(change, resolvedDictionary.shortcuts)
     const corrected = !shortcutMutation && this.insertsCompletionDelimiter(change)
-      ? await this.autocorrect.correctAfterDelimiter(change, resolvedDictionary.words)
+      ? await this.autocorrect?.correctAfterDelimiter(change, resolvedDictionary.words)
       : null
     const baseMutation = shortcutMutation ?? corrected?.mutation
     return this.imeAutocorrect.correctInput(
@@ -264,13 +275,13 @@ export class TextAssistService {
     const revertedImeAutocorrect = this.imeAutocorrect.tryUndo(sessionId, snapshot)
     if (revertedImeAutocorrect) {
       this.shortcutReplacements.invalidate(sessionId)
-      const correction = this.autocorrect.invalidate(sessionId)
+      const correction = this.autocorrect?.invalidate(sessionId)
       if (correction) void this.recordRejection(correction)
       return revertedImeAutocorrect
     }
     const revertedShortcut = this.shortcutReplacements.tryUndo(sessionId, snapshot)
     if (revertedShortcut) return revertedShortcut
-    const undone = this.autocorrect.tryUndo(sessionId, snapshot)
+    const undone = this.autocorrect?.tryUndo(sessionId, snapshot)
     if (!undone) return null
     void this.recordRejection(undone.correction)
     return undone.mutation
@@ -280,18 +291,18 @@ export class TextAssistService {
     const revertedImeAutocorrect = this.imeAutocorrect.tryUndo(sessionId, snapshot)
     if (revertedImeAutocorrect) {
       this.shortcutReplacements.invalidate(sessionId)
-      this.autocorrect.invalidate(sessionId)
+      this.autocorrect?.invalidate(sessionId)
       return revertedImeAutocorrect
     }
     const revertedShortcut = this.shortcutReplacements.tryUndo(sessionId, snapshot)
     if (revertedShortcut) return revertedShortcut
-    return this.autocorrect.tryUndo(sessionId, snapshot)?.mutation ?? null
+    return this.autocorrect?.tryUndo(sessionId, snapshot)?.mutation ?? null
   }
 
   invalidateAutomaticSession(sessionId: string): void {
     this.imeAutocorrect.invalidate(sessionId)
     this.shortcutReplacements.invalidate(sessionId)
-    this.autocorrect.invalidate(sessionId)
+    this.autocorrect?.invalidate(sessionId)
   }
 
   async getSuggestions(sessionId: string, contextId: string, snapshot: TextInputSnapshot, mode: ImeMode = 'default'): Promise<TextSuggestion[]> {
@@ -394,7 +405,7 @@ export class TextAssistService {
     if (!preserveSuggestionSuppression) this.suggestionsAwaitingDelimiter.delete(sessionId)
     this.imeAutocorrect.invalidate(sessionId)
     this.shortcutReplacements.invalidate(sessionId)
-    const correction = this.autocorrect.invalidate(sessionId)
+    const correction = this.autocorrect?.invalidate(sessionId)
     if (correction && snapshot) this.learnAcceptedCorrection(correction, snapshot.text)
   }
 
@@ -434,7 +445,7 @@ export class TextAssistService {
   private acceptPendingAutomaticChange(sessionId: string, snapshot: TextInputSnapshot): void {
     this.imeAutocorrect.accept(sessionId)
     this.shortcutReplacements.invalidate(sessionId)
-    const correction = this.autocorrect.invalidate(sessionId)
+    const correction = this.autocorrect?.invalidate(sessionId)
     if (correction) this.learnAcceptedCorrection(correction, snapshot.text)
   }
 
@@ -555,7 +566,7 @@ export class TextAssistService {
     if (insertedWords.length > 0) this.learning.recordSequence(insertedWords, contextId, history)
   }
 
-  private async recordRejection(correction: AppliedCorrection): Promise<void> {
+  async recordRejection(correction: AppliedCorrection): Promise<void> {
     const state = this.repository.getState()
     const originalKey = normalizeKey(correction.original)
     const suggestedKey = normalizeKey(correction.replacement)

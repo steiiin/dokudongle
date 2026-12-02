@@ -66,19 +66,18 @@
               ref="textareaMirror"
               class="dd-modal-textarea-mirror"
               aria-hidden="true"
-            ><span>{{ draft.slice(0, activeWordRange?.start ?? 0) }}</span><span class="dd-active-word">{{ activeWordRange?.word ?? '' }}</span><span>{{ draft.slice(activeWordRange?.end ?? 0) }}</span>{{ '\u200b' }}</div>
+            >{{ draft }}{{ '\u200b' }}</div>
             <textarea
               ref="inputTextarea"
               v-model="draft"
               class="dd-modal-textarea"
               :placeholder="placeholder"
               :disabled="modelValue.isEnhancing"
-              :readonly="!isTextAssistReady"
               rows="1"
               autocomplete="off"
-              autocorrect="off"
-              autocapitalize="off"
-              :spellcheck="false"
+              :autocorrect="proof.suppressNative.value ? 'off' : 'on'"
+              :autocapitalize="proof.suppressNative.value ? 'off' : 'sentences'"
+              :spellcheck="!proof.suppressNative.value"
               @focus="handleFocus"
               @blur="handleBlur"
               @input="handleInput"
@@ -90,6 +89,8 @@
               @keyup="handleSelectionInteraction"
               @scroll="syncTextareaMirror"
             />
+            <DodoProofreading :input="inputTextarea" :issues="proof.issues.value" :active="proof.active.value" :status="proof.status.status"
+              @replace="(issue, replacement) => proof.session.replace(issue, replacement)" @ignore="issue => proof.session.ignore(issue)" @add-word="proof.addWord" @retry="proof.retry" />
           </div>
 
         </div>
@@ -184,11 +185,12 @@ import { useTemplateSettingsStore } from '@/store/template-settings'
 import DodoTemplatePopover from '@/components/text-assist/DodoTemplatePopover.vue'
 import { templateInsertion, visibleTemplates, type TemplateContextId, type TextTemplate } from '@/services/text-assist/templates'
 import { DATA_Quickies, type Quickie } from '@/data/quickies'
-import { setInputSuggestionsDisabled } from '@/plugins/input-suggestions'
+import { useProofreadingInput } from '@/services/proofreading/useProofreadingInput'
+import DodoProofreading from './DodoProofreading.vue'
 import { provideTextSuggestionScope } from '@/services/text-assist/text-suggestions'
 import { EnhanceableText } from '@/types/protocol/input'
 import { textAssistService, type TextInputSnapshot, type TextMutation, type TextSuggestion, type UserDictionaryEntry } from '@/services/text-assist'
-import { isCompletionDelimiter, isDictionaryEntry, wordAroundCursor } from '@/services/text-assist/text'
+import { isDictionaryEntry } from '@/services/text-assist/text'
 import { sameInputSnapshot, snapshotBeforeInput, undoAfterBackwardDeletion } from '@/services/text-assist/input-events'
 
 const rippleEnabled = isMaterialMode()
@@ -296,13 +298,6 @@ const triggerColor = computed(() => {
 })
 const triggerFill = computed(() => props.inheritStyle ? 'clear' : 'solid')
 
-const activeWordRange = computed(() => {
-  if (!isEditing.value || isComposing.value || lastCursorStart.value !== lastCursorEnd.value) return null
-  const previousCharacter = Array.from(draft.value.slice(0, lastCursorStart.value)).at(-1) ?? ''
-  if (isCompletionDelimiter(previousCharacter)) return null
-  return wordAroundCursor(draft.value, lastCursorStart.value)
-})
-
 const resolvedQuickies = computed(() => {
   if (!props.quickieKeys || props.quickieKeys.length === 0) { return [] }
   return props.quickieKeys
@@ -349,7 +344,6 @@ const handleModalDidPresent = async () => {
   })
   if (inputTextarea.value) textareaResizeObserver.observe(inputTextarea.value)
   await updateTextareaLayout()
-  await textAssistInitialization
   if (isModalPresented) focusTextarea()
 }
 
@@ -364,7 +358,6 @@ const closeModal = () => {
   textSuggestions.value = []
   suggestionScope.clear(suggestionOwner)
   void textAssistService.flush()
-  setSuggestionSuppression(false)
   isModalOpen.value = false
   lastCursorStart.value = 0
   lastCursorEnd.value = 0
@@ -373,10 +366,6 @@ const closeModal = () => {
 
 
 //#region Textarea
-
-const setSuggestionSuppression = (disabled: boolean) => {
-  void setInputSuggestionsDisabled(disabled)
-}
 
 const syncTextareaMirror = () => {
   const textarea = inputTextarea.value
@@ -393,7 +382,7 @@ const keepCaretVisible = () => {
   const mirror = textareaMirror.value
   if (!textarea || !mirror || document.activeElement !== textarea || !textarea.clientHeight) return
 
-  // Messen, ohne die sichtbare Überlagerung zu verändern oder ein übergeordnetes Element zu scrollen.
+  // Die Cursorposition unsichtbar messen, ohne ein übergeordnetes Element zu scrollen.
   const measurement = mirror.cloneNode(false) as HTMLDivElement
   measurement.style.visibility = 'hidden'
   const caret = document.createElement('span')
@@ -445,7 +434,6 @@ const stopObservingTextarea = () => {
 }
 
 const focusTextarea = () => {
-  setSuggestionSuppression(true)
   if (focusTimeout) clearTimeout(focusTimeout)
   focusTimeout = setTimeout(() => {
     focusTimeout = null
@@ -454,7 +442,6 @@ const focusTextarea = () => {
 }
 
 watch(draft, () => { void updateTextareaLayout() }, { flush: 'post' })
-watch(activeWordRange, () => { void nextTick(syncTextareaMirror) }, { flush: 'post' })
 
 const rememberCursorPosition = async () => {
   const textarea = inputTextarea.value
@@ -493,6 +480,27 @@ const snapshotTextarea = (): TextInputSnapshot => {
   }
 }
 
+const proof = useProofreadingInput({
+  id: assistSessionId, enabled: computed(() => !props.modelValue.isEnhancing), input: inputTextarea, text: draft,
+  snapshot: snapshotTextarea,
+  apply: snapshot => {
+    clearTypingSnapshotTimeout()
+    createTypingSnapshot()
+    assistRevision++
+    draft.value = snapshot.text
+    if (inputTextarea.value) {
+      inputTextarea.value.value = snapshot.text
+      inputTextarea.value.setSelectionRange(snapshot.selectionStart, snapshot.selectionEnd)
+    }
+    lastCursorStart.value = snapshot.selectionStart
+    lastCursorEnd.value = snapshot.selectionEnd
+    lastInputSnapshot = snapshot
+    pendingBeforeInput.value = null
+    createTypingSnapshot()
+    void nextTick(syncTextareaMirror)
+  },
+})
+
 const applyAssistMutation = async (mutation: TextMutation) => {
   isApplyingAssistMutation.value = true
   draft.value = draft.value.slice(0, mutation.start) + mutation.replacement + draft.value.slice(mutation.end)
@@ -526,6 +534,7 @@ const refreshTextSuggestions = async () => {
 
 const processAssistInput = async (before: TextInputSnapshot, event: InputEvent, after = snapshotTextarea()) => {
   const revision = ++assistRevision
+  const allowAutomaticCorrection = proof.active.value && proof.status.status === 'ready'
   assistInputsInFlight += 1
   try {
     await textAssistInitialization
@@ -540,7 +549,11 @@ const processAssistInput = async (before: TextInputSnapshot, event: InputEvent, 
     }, {}, 'default', { isCurrent: () => revision === assistRevision })
     if (revision !== assistRevision) return
     if (update.mutation) await applyAssistMutation(update.mutation)
-    if (revision === assistRevision) textSuggestions.value = update.suggestions
+    if (revision === assistRevision) {
+      textSuggestions.value = update.suggestions
+      proof.changed({ sessionId: assistSessionId, contextId: props.assistContextId, before, after: snapshotTextarea(),
+        inputType: event.inputType || 'insertText', data: event.data }, allowAutomaticCorrection)
+    }
   }
   finally {
     assistInputsInFlight -= 1
@@ -584,6 +597,7 @@ const scheduleTypingSnapshot = () => {
 }
 
 const handleBeforeInput = (event: InputEvent) => {
+  if (event.defaultPrevented) return
   if (isTemplateOpen.value) {
     isTemplateOpen.value = false
     templateSnapshot = null
@@ -595,6 +609,8 @@ const handleBeforeInput = (event: InputEvent) => {
   if (current.selectionStart !== current.selectionEnd) return
   if (event.isComposing || isComposing.value) return
   if (event.inputType !== 'deleteContentBackward' || !event.cancelable) return
+
+  if (proof.session.undo(true, before)) { event.preventDefault(); pendingBeforeInput.value = null; return }
 
   const mutation = textAssistService.handleBackspace(assistSessionId, before)
   if (!mutation) return
@@ -621,6 +637,8 @@ const handleInput = (event: Event) => {
     textSuggestions.value = []
     return
   }
+  if (proof.session.undoAfterDeletion(before, after, inputEvent.inputType)) return
+  proof.session.observe(after.text)
   const mutation = undoAfterBackwardDeletion(before, after, inputEvent.inputType, snapshot =>
     textAssistService.handleBackspace(assistSessionId, snapshot))
   if (mutation) {
@@ -633,7 +651,6 @@ const handleInput = (event: Event) => {
 
 const handleFocus = async () => {
   lastInputSnapshot = snapshotTextarea()
-  setSuggestionSuppression(true)
   isEditing.value = true
   suggestionScope.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) })
   const revision = assistRevision
@@ -656,7 +673,6 @@ const handleBlur = () => {
   textAssistService.invalidateSession(assistSessionId, snapshotTextarea())
   textSuggestions.value = []
   suggestionScope.clear(suggestionOwner)
-  setSuggestionSuppression(false)
   isEditing.value = false
 
   const updated = cloneModelValue()
@@ -696,6 +712,7 @@ const handleSelectionInteraction = (event: Event) => {
   void rememberCursorPosition()
   if (assistInputsInFlight > 0) return
   const snapshot = snapshotTextarea()
+  proof.session.selectionChanged(snapshot)
   if (sameInputSnapshot(lastInputSnapshot, snapshot)) return
   lastInputSnapshot = snapshot
   assistRevision += 1
@@ -850,6 +867,7 @@ const removeDictionaryWord = async (word: string) => {
 //#region Toolbar
 
 const undo = () => {
+  if (proof.session.undo()) return
   assistRevision += 1
   textAssistService.cancelLocationFollowUp(assistSessionId)
   textSuggestions.value = []
@@ -1052,7 +1070,6 @@ onBeforeUnmount(() => {
   textAssistService.invalidateSession(assistSessionId, snapshotTextarea())
   suggestionScope.clear(suggestionOwner)
   void textAssistService.flush()
-  setSuggestionSuppression(false)
 })
 
 defineExpose({
@@ -1217,7 +1234,7 @@ defineExpose({
   height: 100%;
   min-height: 0;
   margin: 0;
-  padding: 0 0 8px;
+  padding: 0 0 24px;
   border: 0;
   border-radius: 0;
   outline: none;
@@ -1257,14 +1274,6 @@ defineExpose({
   color: transparent;
   pointer-events: none;
   user-select: none;
-}
-
-.dd-modal-textarea-mirror .dd-active-word {
-  color: transparent;
-  text-decoration-line: underline;
-  text-decoration-color: var(--ion-color-primary-tint, var(--ion-color-primary));
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
 }
 
 .dd-modal-textarea:focus {

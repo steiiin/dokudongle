@@ -11,7 +11,7 @@
       :model-value="props.text"
       :label="props.textLabel ? '↳ ' + props.textLabel : '↳ '"
       :placeholder="props.textPlaceholder"
-      :ime-dictionary="imeDictionary"
+      :ime-dictionary="imeDictionary" :proofreading="proofreading"
       :assist-context-id="assistContextId"
       @update:model-value="onTextChange"
       @leaved-empty="handleEmpty"
@@ -34,9 +34,11 @@ const props = withDefaults(defineProps<{
   textPlaceholder?: string
   text: string
   lines?: 'full' | 'inset' | 'none',
-  imeDictionary?: ImeDictionary,
+  proofreading?: boolean
+    imeDictionary?: ImeDictionary,
   assistContextId?: string,
 }>(), {
+  proofreading: undefined,
   textLabel: '',
   textPlaceholder: '',
   lines: 'full',

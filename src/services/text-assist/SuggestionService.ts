@@ -1,3 +1,4 @@
+import medicalWords from 'virtual:medical-de'
 import type { AutocorrectService } from './AutocorrectService'
 import type { SnippetService } from './SnippetService'
 import type { UserDictionaryService } from './UserDictionaryService'
@@ -18,7 +19,7 @@ const compareSuggestions = (a: TextSuggestion, b: TextSuggestion): number =>
 
 export class SuggestionService {
   constructor(
-    private readonly autocorrect: AutocorrectService,
+    private readonly autocorrect: AutocorrectService | undefined,
     private readonly snippets: SnippetService,
     private readonly learning: TextLearningService,
     private readonly dictionary: UserDictionaryService,
@@ -46,7 +47,7 @@ export class SuggestionService {
       }))
 
     if (currentRange && currentWord.length >= 2) {
-      const spelling = await this.autocorrect.getSpellingCandidates(currentWord)
+      const spelling = (await this.autocorrect?.getSpellingCandidates(currentWord)) ?? []
       for (const [index, candidate] of spelling.entries()) {
         suggestions.push({
           id: `spelling:${normalizeKey(candidate.replacement)}`,
@@ -73,7 +74,7 @@ export class SuggestionService {
         })
       }
 
-      for (const word of this.autocorrect.getMedicalWords()) {
+      for (const word of medicalWords) {
         if (!normalizeKey(word).startsWith(normalizeKey(currentWord)) || normalizeKey(word) === normalizeKey(currentWord)) continue
         suggestions.push({
           id: `medical:${normalizeKey(word)}`,

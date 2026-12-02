@@ -1,21 +1,42 @@
+import { createPinia, setActivePinia } from 'pinia'
 import { flushPromises, mount, shallowMount } from '@vue/test-utils'
 import { defineComponent, nextTick, onMounted, ref } from 'vue'
-import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, beforeAll, describe, expect, test, vi } from 'vitest'
 
 import DodoInputSelect from '@/components/inputs/DodoInputSelect.vue'
 import DodoInputSelectOptional from '@/components/inputs/DodoInputSelectOptional.vue'
 import DodoInputQuick from '@/components/inputs/DodoInputQuick.vue'
 import DodoInputText from '@/components/inputs/DodoInputText.vue'
 import DodoInputTextOptional from '@/components/inputs/DodoInputTextOptional.vue'
+import DodoProofreading from '@/components/inputs/DodoProofreading.vue'
+import { proofreadingManager } from '@/services/proofreading/ProofreadingManager'
 import DodoTextSuggestionHost from '@/components/text-assist/DodoTextSuggestionHost.vue'
 import DodoTextSuggestionPanel from '@/components/text-assist/DodoTextSuggestionPanel.vue'
-import { setInputSuggestionsDisabled } from '@/plugins/input-suggestions'
+import { setInputSuggestionsDisabled, setInputSuggestionsOwner, clearInputSuggestionsOwner } from '@/plugins/input-suggestions'
 import { textAssistService, type ImeDictionary, type ImeMode, type TextSuggestion } from '@/services/text-assist'
 import { provideTextSuggestionScope } from '@/services/text-assist/text-suggestions'
 
+vi.mock('@/services/proofreading/ProofreadingManager', async () => {
+  const { reactive } = await import('vue')
+  return { proofreadingManager: {
+    state: reactive({ status: 'ready', error: '' }), initialize: vi.fn().mockResolvedValue(undefined), dispose: vi.fn(),
+    check: vi.fn(async request => ({ ...request, issues: request.segments.flatMap((segment: { text: string; start: number }) =>
+      Array.from(segment.text.matchAll(/Patietn|Krankehaus|DokuDongel/g), match => ({
+        start: segment.start + match.index!, end: segment.start + match.index! + match[0].length,
+        original: match[0], replacements: match[0] === 'Patietn' ? ['Patient'] : match[0] === 'Krankehaus' ? ['Krankenhaus', 'Kranke Haus'] : [],
+        ruleId: 'GERMAN_SPELLER_RULE', kind: 'spelling', message: 'Schreibweise prüfen', action: 'suggest',
+      }))) })),
+  } }
+})
+
 vi.mock('@/plugins/input-suggestions', () => ({
   setInputSuggestionsDisabled: vi.fn().mockResolvedValue(undefined),
+  setInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
+  updateInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
+  clearInputSuggestionsOwner: vi.fn().mockResolvedValue(undefined),
 }))
+
+beforeEach(() => setActivePinia(createPinia()))
 
 const IonInputStub = defineComponent({
   name: 'IonInput',
@@ -249,6 +270,50 @@ describe('DodoInputText location IME', () => {
 })
 
 describe('DodoInputText single-line IME', () => {
+  test('only annotates loading-time input whose assistance finishes after engine readiness', async () => {
+    proofreadingManager.state.status = 'loading'
+    const wrapper = mountInput({})
+    let finish!: (value: { suggestions: [] }) => void
+    try {
+      await flushPromises()
+      const input = wrapper.get<HTMLInputElement>('input').element
+      input.focus()
+      await flushPromises()
+      vi.spyOn(textAssistService, 'processInput').mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+      insertText(input, 'Patietn', 'Patietn ', ' ')
+      await flushPromises()
+      proofreadingManager.state.status = 'ready'
+      await flushPromises()
+      expect(wrapper.getComponent(DodoProofreading).props('issues')).toHaveLength(1)
+      finish({ suggestions: [] })
+      await flushPromises()
+      expect(input.value).toBe('Patietn ')
+      expect(wrapper.getComponent(DodoProofreading).props('issues')).toHaveLength(1)
+    } finally { wrapper.unmount(); proofreadingManager.state.status = 'ready' }
+  })
+
+  test.each(['cancelable', 'non-cancelable', 'input-only', 'ime-selection'] as const)('undoes a proof transaction after %s backward deletion', async mode => {
+    textAssistService.repository.getState().userDictionary = []
+    textAssistService.repository.getState().rejectedCorrections = []
+    const wrapper = mountInput({})
+    await flushPromises()
+    const input = wrapper.get('input').element as HTMLInputElement
+    input.focus()
+    insertText(input, 'Patietn', 'Patietn ', ' ')
+    await vi.waitFor(() => expect(input.value).toBe('Patient '))
+    if (mode === 'ime-selection') input.setSelectionRange(7, 8)
+    const before = new InputEvent('beforeinput', { bubbles: true, cancelable: mode === 'cancelable', inputType: 'deleteContentBackward' })
+    if (mode !== 'input-only') input.dispatchEvent(before)
+    if (!before.defaultPrevented) {
+      input.value = 'Patient'
+      input.setSelectionRange(7, 7)
+      input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward' }))
+    }
+    await flushPromises()
+    expect(input.value).toBe('Patietn')
+    expect(input.selectionStart).toBe(7)
+    wrapper.unmount()
+  })
   test('leaves native input behavior unchanged when no dictionary prop is present', async () => {
     const process = vi.spyOn(textAssistService, 'processAutomaticInput')
     const wrapper = mountInput()
@@ -263,7 +328,7 @@ describe('DodoInputText single-line IME', () => {
     expect(wrapper.getComponent(IonInputStub).props()).toMatchObject({
       readonly: false,
       autocomplete: undefined,
-      autocorrect: undefined,
+      autocorrect: 'on',
     })
     wrapper.unmount()
     expect(setInputSuggestionsDisabled).not.toHaveBeenCalled()
@@ -299,6 +364,7 @@ describe('DodoInputText single-line IME', () => {
     await flushPromises()
     const input = wrapper.get('input').element as HTMLInputElement
 
+    input.focus()
     insertText(input, 'DokuDongel', 'DokuDongel ', ' ')
     await vi.waitFor(() => expect(input.value).toBe('DokuDongle '))
 
@@ -490,8 +556,8 @@ describe('DodoInputText single-line IME', () => {
     input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: 'dd' }))
     input.blur()
     await flushPromises()
-    expect(setInputSuggestionsDisabled).toHaveBeenCalledWith(true)
-    expect(setInputSuggestionsDisabled).toHaveBeenCalledWith(false)
+    expect(setInputSuggestionsOwner).toHaveBeenCalledWith(expect.any(String), true)
+    expect(clearInputSuggestionsOwner).toHaveBeenCalled()
     wrapper.unmount()
   })
 
@@ -502,7 +568,7 @@ describe('DodoInputText single-line IME', () => {
     await flushPromises()
 
     expect(wrapper.getComponent(IonInputStub).props('readonly')).toBe(false)
-    expect(wrapper.getComponent(IonInputStub).props('autocorrect')).toBeUndefined()
+    expect(wrapper.getComponent(IonInputStub).props('autocorrect')).toBe('off')
     const input = wrapper.get('input').element as HTMLInputElement
     insertText(input, 'Text', 'Text ', ' ')
     await flushPromises()
