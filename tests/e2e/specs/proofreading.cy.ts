@@ -58,7 +58,7 @@ describe('Local medical proofreading', () => {
     input().type('krankehaus ').should('have.value', 'krankehaus ')
     cy.get('.dd-proofreading-mark').should('exist')
     input().trigger('keydown', { key: 'p', altKey: true })
-    cy.get('[role=dialog]').should('be.visible').contains('button', 'Krankenhaus').click()
+    cy.get('[role=dialog]').should('be.visible').contains('ion-chip', 'Krankenhaus').click()
     input().should('have.value', 'Krankenhaus ').and('have.focus')
   })
 
@@ -66,6 +66,7 @@ describe('Local medical proofreading', () => {
     let engineLoads = 0
     cy.intercept('**/proofreading/manifest.json', request => { engineLoads++; request.continue() })
     cy.visit(fixture + '?system')
+    cy.get('#assist-status').should('have.text', 'ready')
     input().should('have.attr', 'spellcheck', 'true')
     input().should('have.attr', 'autocorrect', 'on')
     input().type('lt ').should('have.value', 'laut ')
@@ -123,7 +124,7 @@ describe('Local medical proofreading', () => {
         editor().click(bounds.left - origin.left + 5, bounds.top - origin.top - 5, { scrollBehavior: false })
       })
     })
-    cy.get('[role=dialog]').should('be.visible').contains('button', 'Krankenhaus').click()
+    cy.get('[role=dialog]').should('be.visible').contains('ion-chip', 'Krankenhaus').click()
     editor().should('contain.value', '\nKrankenhaus ').and('have.focus')
   })
 })
