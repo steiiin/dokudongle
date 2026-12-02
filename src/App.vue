@@ -25,9 +25,11 @@ import { IonApp, IonIcon, IonRippleEffect, IonRouterOutlet } from '@ionic/vue'
 import { hourglassOutline } from 'ionicons/icons'
 
 import { appStartup } from '@/services/app-startup'
+import { useProofreadingSettingsStore } from '@/store/proofreading-settings'
 import { isMaterialMode } from '@/utils/ripple'
 
 const startup = appStartup
+const proofreadingSettings = useProofreadingSettingsStore()
 const rippleEnabled = isMaterialMode()
 
 const waitForFrame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
@@ -43,6 +45,8 @@ onMounted(async () => {
 
   // Der Webansicht Gelegenheit zum Zeichnen geben, bevor Speicherzugriffe oder Routenverarbeitung beginnen.
   await waitForFrame()
+  void proofreadingSettings.hydrate()
+    .catch(error => console.warn('[startup] Could not load proofreading settings.', error))
   void startup.start()
 })
 </script>

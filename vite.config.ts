@@ -65,7 +65,7 @@ const explicitLingoTweakerWasmPlugin = (): Plugin => ({
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // The worker is loaded on focus. Avoid a dependency-optimizer page reload then.
+  // The worker starts in the background. Avoid a dependency-optimizer page reload then.
   optimizeDeps: { exclude: ['lingotweaker-wasm'] },
   build: {
     cssMinify: 'esbuild',

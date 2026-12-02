@@ -1,6 +1,6 @@
 import { proofreadingManager } from '@/services/proofreading/ProofreadingManager'
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { loadStoredValue, saveStoredValue } from './persistence'
 import type { ProofreadingMode } from '@/services/proofreading/types'
 
@@ -14,11 +14,19 @@ export const useProofreadingSettingsStore = defineStore('proofreading-settings',
   let hydration: Promise<void> | null = null
   let writeQueue = Promise.resolve()
 
+  // Keep the shared worker warm independently of mounted or focused editors.
+  // Wait for the saved preference before starting any engine work.
+  watch([hydrated, mode, selectedMode], ([ready, effectiveMode, requestedMode]) => {
+    // A stored system preference can still be waiting for an early composition to end.
+    if (!ready || effectiveMode !== requestedMode) return
+    if (effectiveMode === 'app') void proofreadingManager.initialize().catch(() => undefined)
+    else proofreadingManager.dispose()
+  }, { flush: 'sync' })
+
   function applySelectedMode() {
     if (composingOwners.size || mode.value === selectedMode.value) return
     mode.value = selectedMode.value
     generation.value++
-    if (mode.value === 'system') proofreadingManager.dispose()
   }
   function hydrate(): Promise<void> {
     if (hydrated.value) return Promise.resolve()

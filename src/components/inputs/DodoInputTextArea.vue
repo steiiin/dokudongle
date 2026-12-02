@@ -542,6 +542,7 @@ const refreshTextSuggestions = async () => {
 
 const processAssistInput = async (before: TextInputSnapshot, event: InputEvent, after = snapshotTextarea()) => {
   const revision = ++assistRevision
+  const allowAutomaticCorrection = proof.active.value && proof.status.status === 'ready'
   assistInputsInFlight += 1
   try {
     await textAssistInitialization
@@ -559,7 +560,7 @@ const processAssistInput = async (before: TextInputSnapshot, event: InputEvent, 
     if (revision === assistRevision) {
       textSuggestions.value = update.suggestions
       proof.changed({ sessionId: assistSessionId, contextId: props.assistContextId, before, after: snapshotTextarea(),
-        inputType: event.inputType || 'insertText', data: event.data })
+        inputType: event.inputType || 'insertText', data: event.data }, allowAutomaticCorrection)
     }
   }
   finally {

@@ -8,21 +8,26 @@ import DodoInputSelectOptional from '@/components/inputs/DodoInputSelectOptional
 import DodoInputQuick from '@/components/inputs/DodoInputQuick.vue'
 import DodoInputText from '@/components/inputs/DodoInputText.vue'
 import DodoInputTextOptional from '@/components/inputs/DodoInputTextOptional.vue'
+import DodoProofreading from '@/components/inputs/DodoProofreading.vue'
+import { proofreadingManager } from '@/services/proofreading/ProofreadingManager'
 import DodoTextSuggestionHost from '@/components/text-assist/DodoTextSuggestionHost.vue'
 import DodoTextSuggestionPanel from '@/components/text-assist/DodoTextSuggestionPanel.vue'
 import { setInputSuggestionsDisabled, setInputSuggestionsOwner, clearInputSuggestionsOwner } from '@/plugins/input-suggestions'
 import { textAssistService, type ImeDictionary, type ImeMode, type TextSuggestion } from '@/services/text-assist'
 import { provideTextSuggestionScope } from '@/services/text-assist/text-suggestions'
 
-vi.mock('@/services/proofreading/ProofreadingManager', () => ({ proofreadingManager: {
-  state: { status: 'ready', error: '' }, initialize: vi.fn().mockResolvedValue(undefined), dispose: vi.fn(),
-  check: vi.fn(async request => ({ ...request, issues: request.segments.flatMap((segment: { text: string; start: number }) =>
-    Array.from(segment.text.matchAll(/Patietn|Krankehaus|DokuDongel/g), match => ({
-      start: segment.start + match.index!, end: segment.start + match.index! + match[0].length,
-      original: match[0], replacements: match[0] === 'Patietn' ? ['Patient'] : match[0] === 'Krankehaus' ? ['Krankenhaus', 'Kranke Haus'] : [],
-      ruleId: 'GERMAN_SPELLER_RULE', kind: 'spelling', message: 'Schreibweise prüfen', action: 'suggest',
-    }))) })),
-} }))
+vi.mock('@/services/proofreading/ProofreadingManager', async () => {
+  const { reactive } = await import('vue')
+  return { proofreadingManager: {
+    state: reactive({ status: 'ready', error: '' }), initialize: vi.fn().mockResolvedValue(undefined), dispose: vi.fn(),
+    check: vi.fn(async request => ({ ...request, issues: request.segments.flatMap((segment: { text: string; start: number }) =>
+      Array.from(segment.text.matchAll(/Patietn|Krankehaus|DokuDongel/g), match => ({
+        start: segment.start + match.index!, end: segment.start + match.index! + match[0].length,
+        original: match[0], replacements: match[0] === 'Patietn' ? ['Patient'] : match[0] === 'Krankehaus' ? ['Krankenhaus', 'Kranke Haus'] : [],
+        ruleId: 'GERMAN_SPELLER_RULE', kind: 'spelling', message: 'Schreibweise prüfen', action: 'suggest',
+      }))) })),
+  } }
+})
 
 vi.mock('@/plugins/input-suggestions', () => ({
   setInputSuggestionsDisabled: vi.fn().mockResolvedValue(undefined),
@@ -265,6 +270,28 @@ describe('DodoInputText location IME', () => {
 })
 
 describe('DodoInputText single-line IME', () => {
+  test('only annotates loading-time input whose assistance finishes after engine readiness', async () => {
+    proofreadingManager.state.status = 'loading'
+    const wrapper = mountInput({})
+    let finish!: (value: { suggestions: [] }) => void
+    try {
+      await flushPromises()
+      const input = wrapper.get<HTMLInputElement>('input').element
+      input.focus()
+      await flushPromises()
+      vi.spyOn(textAssistService, 'processInput').mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+      insertText(input, 'Patietn', 'Patietn ', ' ')
+      await flushPromises()
+      proofreadingManager.state.status = 'ready'
+      await flushPromises()
+      expect(wrapper.getComponent(DodoProofreading).props('issues')).toHaveLength(1)
+      finish({ suggestions: [] })
+      await flushPromises()
+      expect(input.value).toBe('Patietn ')
+      expect(wrapper.getComponent(DodoProofreading).props('issues')).toHaveLength(1)
+    } finally { wrapper.unmount(); proofreadingManager.state.status = 'ready' }
+  })
+
   test.each(['cancelable', 'non-cancelable', 'input-only', 'ime-selection'] as const)('undoes a proof transaction after %s backward deletion', async mode => {
     textAssistService.repository.getState().userDictionary = []
     textAssistService.repository.getState().rejectedCorrections = []

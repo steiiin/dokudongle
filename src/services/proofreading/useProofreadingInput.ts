@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, ref, shallowRef, watch, type Ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch, type Ref } from 'vue'
 import medicalWords from '@/assets/dictionaries/medical-forms.json'
 import { useProofreadingSettingsStore } from '@/store/proofreading-settings'
 import { setInputSuggestionsOwner, updateInputSuggestionsOwner, clearInputSuggestionsOwner } from '@/plugins/input-suggestions'
@@ -14,10 +14,13 @@ export function useProofreadingInput(options: {
 }) {
   const settings = useProofreadingSettingsStore()
   const focused = ref(false)
+  const composing = ref(false)
+  let compositionRevision = 0
   const issues = shallowRef<ProofreadingIssue[]>([])
   const userWords = shallowRef<string[]>([])
   const appMode = computed(() => settings.mode === 'app')
   const active = computed(() => settings.hydrated && appMode.value && options.enabled.value && focused.value)
+  const canCheck = computed(() => active.value && proofreadingManager.state.status === 'ready' && !composing.value)
   const suppressNative = computed(() => appMode.value && options.enabled.value)
   const session = new ProofreadingSession({
     id: options.id, snapshot: options.snapshot, apply: options.apply,
@@ -32,7 +35,7 @@ export function useProofreadingInput(options: {
   })
   const refreshWords = async () => {
     userWords.value = await textAssistService.userDictionary.getWords()
-    if (active.value) session.refresh()
+    if (canCheck.value) session.refresh()
   }
   const focus = () => {
     focused.value = true
@@ -41,17 +44,24 @@ export function useProofreadingInput(options: {
   }
   const blur = () => {
     focused.value = false
+    compositionRevision++
+    composing.value = false
     settings.endComposition(options.id)
     void clearInputSuggestionsOwner(options.id)
   }
   const compositionStart = () => {
+    compositionRevision++
+    composing.value = true
     settings.beginComposition(options.id)
-    session.configure(false, settings.generation)
   }
   const compositionEnd = () => {
+    const revision = ++compositionRevision
     settings.endComposition(options.id)
-    session.configure(active.value, settings.generation)
-    if (active.value) session.refresh()
+    // Component handlers must first commit the native value and clear isComposing.
+    void nextTick(() => {
+      if (revision !== compositionRevision || options.snapshot().isComposing) return
+      composing.value = false
+    })
   }
   const beforeInput = (event: Event) => {
     const input = event as InputEvent
@@ -62,22 +72,35 @@ export function useProofreadingInput(options: {
     const event = rawEvent as KeyboardEvent
     if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === 'z' && session.undo()) event.preventDefault()
   }
-  const changed = (change: TextInputChange) => session.change(change)
-  const retry = () => { proofreadingManager.dispose(); session.refresh() }
+  const changed = (change: TextInputChange, allowAutomaticCorrection = true) => {
+    if (allowAutomaticCorrection) session.change(change)
+    else {
+      // Lightweight assistance can finish an older input event after engine readiness.
+      session.observe(change.after.text)
+      if (canCheck.value) session.refresh()
+    }
+  }
+  const retry = () => {
+    if (!active.value) return
+    proofreadingManager.dispose()
+    void proofreadingManager.initialize().catch(() => undefined)
+  }
   const addWord = async (issue: ProofreadingIssue) => {
     if (!issues.value.includes(issue) || options.snapshot().text.slice(issue.start, issue.end) !== issue.original) return
     await textAssistService.userDictionary.addWord(issue.original)
     await refreshWords()
   }
-  watch([active, () => settings.generation], () => {
-    session.configure(active.value, settings.generation)
-    if (!appMode.value) proofreadingManager.dispose()
+  watch([canCheck, () => settings.generation], () => {
+    session.configure(canCheck.value, settings.generation)
+    // Readiness and focus both catch up using the current text, without automatic edits.
+    if (canCheck.value) session.refresh()
+  }, { immediate: true, flush: 'sync' })
+  watch([focused, suppressNative], () => {
     if (focused.value) void updateInputSuggestionsOwner(options.id, suppressNative.value)
-    if (active.value) { void proofreadingManager.initialize().catch(() => undefined); session.refresh() }
   }, { immediate: true, flush: 'sync' })
   watch(() => textAssistService.lexiconRevision.value, () => { void refreshWords().catch(console.warn) })
   watch(options.text, value => {
-    if (value !== session.currentText) { session.observe(value); if (active.value) session.refresh() }
+    if (value !== session.currentText) { session.observe(value); if (canCheck.value) session.refresh() }
   }, { flush: 'post' })
   watch(options.input, (input, previous, onCleanup) => {
     if (!input) return
@@ -92,6 +115,7 @@ export function useProofreadingInput(options: {
       input.removeEventListener('focus', focus); input.removeEventListener('blur', blur)
       input.removeEventListener('compositionstart', compositionStart); input.removeEventListener('compositionend', compositionEnd)
       input.removeEventListener('beforeinput', beforeInput); input.removeEventListener('keydown', keydown)
+      blur()
     })
   }, { flush: 'sync' })
   void settings.hydrate().catch(console.warn)

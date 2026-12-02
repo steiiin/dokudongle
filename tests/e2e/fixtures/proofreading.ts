@@ -4,7 +4,8 @@ import { IonicVue, IonApp, IonContent, IonItem } from '@ionic/vue'
 import DodoInputText from '../../../src/components/inputs/DodoInputText.vue'
 import DodoInputTextArea from '../../../src/components/inputs/DodoInputTextArea.vue'
 import { EnhanceableText } from '../../../src/types/protocol/input'
-import { useProofreadingSettingsStore } from '../../../src/store/proofreading-settings'
+import { PROOFREADING_SETTINGS_KEY, useProofreadingSettingsStore } from '../../../src/store/proofreading-settings'
+import { saveStoredValue } from '../../../src/store/persistence'
 import { proofreadingManager } from '../../../src/services/proofreading/ProofreadingManager'
 import '@ionic/vue/css/core.css'
 import '@ionic/vue/css/normalize.css'
@@ -12,8 +13,12 @@ import '@ionic/vue/css/structure.css'
 import '@ionic/vue/css/typography.css'
 
 const pinia = createPinia()
+// Set the persisted preference before hydration, just as on a fresh app launch.
+await saveStoredValue(PROOFREADING_SETTINGS_KEY, {
+  version: 1, mode: new URLSearchParams(location.search).has('system') ? 'system' : 'app',
+})
 const settings = useProofreadingSettingsStore(pinia)
-await settings.setMode(new URLSearchParams(location.search).has('system') ? 'system' : 'app')
+await settings.hydrate()
 createApp(defineComponent({
   setup() {
     const text = ref(''), notes = ref(new EnhanceableText(''))

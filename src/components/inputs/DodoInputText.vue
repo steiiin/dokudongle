@@ -170,10 +170,10 @@ const proof = useProofreadingInput({
     void nextTick(() => { isApplyingAssistMutation.value = false })
   },
 })
-const checkInput = (before: TextInputSnapshot, event: InputEvent) => proof.changed({
+const checkInput = (before: TextInputSnapshot, event: InputEvent, allowAutomaticCorrection = true) => proof.changed({
   sessionId: assistSessionId, contextId: props.assistContextId ?? 'single-line', before,
   after: snapshotInput(), inputType: event.inputType || 'insertText', data: event.data,
-})
+}, allowAutomaticCorrection)
 
 const updateTextSuggestions = (suggestions: TextSuggestion[]) => {
   suggestionScope?.update(suggestionOwner, suggestions)
@@ -200,6 +200,7 @@ const applyAssistMutation = async (mutation: TextMutation, sourceText: string) =
 
 const processAssistInput = async (before: TextInputSnapshot, event: InputEvent, after: TextInputSnapshot) => {
   const revision = ++assistRevision
+  const allowAutomaticCorrection = proof.active.value && proof.status.status === 'ready'
   assistInputsInFlight += 1
   try {
     await initializeTextAssist()
@@ -220,7 +221,7 @@ const processAssistInput = async (before: TextInputSnapshot, event: InputEvent, 
     })
     if (revision !== assistRevision) return
     updateTextSuggestions(update.suggestions)
-    checkInput(before, event)
+    checkInput(before, event, allowAutomaticCorrection)
   }
   finally {
     assistInputsInFlight -= 1

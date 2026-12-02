@@ -11,12 +11,16 @@ describe('Textprüfung setup', () => {
     }
     cy.visit('/tabs/settings')
     setAppProofreading(false)
+    // Startup may already have loaded the worker before the setting was changed.
+    // Count only launches made with the persisted system preference.
+    cy.then(() => { engineLoads = 0 })
     cy.reload()
     toggle().should('have.prop', 'checked', false)
     cy.visit('/tabs/doku')
     cy.contains('ion-button', 'Situation').then(button => button[0].scrollIntoView({ block: 'center' })).click({ scrollBehavior: false })
     cy.get('textarea.dd-modal-textarea').should('have.attr', 'spellcheck', 'true')
-      .and('have.attr', 'autocorrect', 'on').clear().type('lt Patietn ').should('have.value', 'laut Patietn ')
+      .and('have.attr', 'autocorrect', 'on').clear().type('lt ').should('have.value', 'laut ')
+      .type('Patietn ').should('have.value', 'laut Patietn ')
     cy.then(() => expect(engineLoads).to.equal(0))
     cy.visit('/tabs/settings')
     setAppProofreading(true)
