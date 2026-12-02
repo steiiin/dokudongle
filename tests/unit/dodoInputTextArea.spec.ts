@@ -455,7 +455,7 @@ describe('DodoInputTextArea native textarea', () => {
     wrapper.unmount()
   })
 
-  test('synchronizes the underline with native scrolling and available width', async () => {
+  test('synchronizes the caret measurement mirror with native scrolling and available width', async () => {
     const wrapper = mountTextarea()
     const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
     const mirror = wrapper.get<HTMLDivElement>('.dd-modal-textarea-mirror')
@@ -475,12 +475,12 @@ describe('DodoInputTextArea native textarea', () => {
     wrapper.unmount()
   })
 
-  test('underlines the complete active word without exposing the mirror to assistive technology', async () => {
+  test('preserves multiline text in the caret measurement mirror without exposing it to assistive technology', async () => {
     const wrapper = mountTextarea()
     const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
     textarea.element.focus()
     await textarea.trigger('focus')
-    await textarea.setValue('Erste\nNot-Arzt Ende')
+    await textarea.setValue('Erste\nNot-Arzt Ende\n')
     await flushPromises()
 
     textarea.element.setSelectionRange(10, 10)
@@ -489,36 +489,8 @@ describe('DodoInputTextArea native textarea', () => {
 
     const mirror = wrapper.get('.dd-modal-textarea-mirror')
     expect(mirror.attributes('aria-hidden')).toBe('true')
-    expect(mirror.get('.dd-active-word').text()).toBe('Not-Arzt')
-  })
-
-  test('hides the active-word underline for selections, composition, and completed words', async () => {
-    const wrapper = mountTextarea()
-    const textarea = wrapper.get<HTMLTextAreaElement>('textarea')
-    textarea.element.focus()
-    await textarea.trigger('focus')
-    await textarea.setValue('Alpha Beta')
-    await flushPromises()
-
-    textarea.element.setSelectionRange(6, 10)
-    await textarea.trigger('select')
-    expect(wrapper.get('.dd-active-word').text()).toBe('')
-
-    textarea.element.setSelectionRange(10, 10)
-    await textarea.trigger('select')
-    expect(wrapper.get('.dd-active-word').text()).toBe('Beta')
-
-    await textarea.trigger('compositionstart')
-    expect(wrapper.get('.dd-active-word').text()).toBe('')
-
-    await textarea.trigger('compositionend', { data: 'Beta' })
-    await flushPromises()
-    await textarea.setValue('Alpha ')
-    await flushPromises()
-    expect(wrapper.get('.dd-active-word').text()).toBe('')
-
-    await textarea.trigger('blur')
-    expect(wrapper.get('.dd-active-word').text()).toBe('')
+    expect(mirror.element.textContent).toBe('Erste\nNot-Arzt Ende\n\u200b')
+    wrapper.unmount()
   })
 
   test('suppresses suggestions only for the textarea focus lifecycle', async () => {

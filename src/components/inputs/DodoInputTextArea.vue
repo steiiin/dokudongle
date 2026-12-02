@@ -66,7 +66,7 @@
               ref="textareaMirror"
               class="dd-modal-textarea-mirror"
               aria-hidden="true"
-            ><span>{{ draft.slice(0, activeWordRange?.start ?? 0) }}</span><span class="dd-active-word">{{ activeWordRange?.word ?? '' }}</span><span>{{ draft.slice(activeWordRange?.end ?? 0) }}</span>{{ '\u200b' }}</div>
+            >{{ draft }}{{ '\u200b' }}</div>
             <textarea
               ref="inputTextarea"
               v-model="draft"
@@ -190,7 +190,7 @@ import DodoProofreading from './DodoProofreading.vue'
 import { provideTextSuggestionScope } from '@/services/text-assist/text-suggestions'
 import { EnhanceableText } from '@/types/protocol/input'
 import { textAssistService, type TextInputSnapshot, type TextMutation, type TextSuggestion, type UserDictionaryEntry } from '@/services/text-assist'
-import { isCompletionDelimiter, isDictionaryEntry, wordAroundCursor } from '@/services/text-assist/text'
+import { isDictionaryEntry } from '@/services/text-assist/text'
 import { sameInputSnapshot, snapshotBeforeInput, undoAfterBackwardDeletion } from '@/services/text-assist/input-events'
 
 const rippleEnabled = isMaterialMode()
@@ -298,13 +298,6 @@ const triggerColor = computed(() => {
 })
 const triggerFill = computed(() => props.inheritStyle ? 'clear' : 'solid')
 
-const activeWordRange = computed(() => {
-  if (!isEditing.value || isComposing.value || lastCursorStart.value !== lastCursorEnd.value) return null
-  const previousCharacter = Array.from(draft.value.slice(0, lastCursorStart.value)).at(-1) ?? ''
-  if (isCompletionDelimiter(previousCharacter)) return null
-  return wordAroundCursor(draft.value, lastCursorStart.value)
-})
-
 const resolvedQuickies = computed(() => {
   if (!props.quickieKeys || props.quickieKeys.length === 0) { return [] }
   return props.quickieKeys
@@ -389,7 +382,7 @@ const keepCaretVisible = () => {
   const mirror = textareaMirror.value
   if (!textarea || !mirror || document.activeElement !== textarea || !textarea.clientHeight) return
 
-  // Messen, ohne die sichtbare Überlagerung zu verändern oder ein übergeordnetes Element zu scrollen.
+  // Die Cursorposition unsichtbar messen, ohne ein übergeordnetes Element zu scrollen.
   const measurement = mirror.cloneNode(false) as HTMLDivElement
   measurement.style.visibility = 'hidden'
   const caret = document.createElement('span')
@@ -449,7 +442,6 @@ const focusTextarea = () => {
 }
 
 watch(draft, () => { void updateTextareaLayout() }, { flush: 'post' })
-watch(activeWordRange, () => { void nextTick(syncTextareaMirror) }, { flush: 'post' })
 
 const rememberCursorPosition = async () => {
   const textarea = inputTextarea.value
@@ -1282,14 +1274,6 @@ defineExpose({
   color: transparent;
   pointer-events: none;
   user-select: none;
-}
-
-.dd-modal-textarea-mirror .dd-active-word {
-  color: transparent;
-  text-decoration-line: underline;
-  text-decoration-color: var(--ion-color-primary-tint, var(--ion-color-primary));
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
 }
 
 .dd-modal-textarea:focus {

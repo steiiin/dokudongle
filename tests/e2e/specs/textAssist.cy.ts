@@ -54,7 +54,7 @@ describe('Bounded multiline editor', () => {
     })
   }
 
-  it('keeps long text and its underline visible through typing, resizing, and suggestions', () => {
+  it('keeps the caret visible in long text through typing, resizing, and suggestions', () => {
     cy.viewport(375, 812)
     cy.visit('/tabs/doku')
     openSituation()
@@ -80,12 +80,10 @@ describe('Bounded multiline editor', () => {
     assertBottomVisible()
     insertNativeText('@uni')
     cy.contains('.dd-suggestion', 'Uniklinik Dresden').should('be.visible')
-    cy.get('.dd-active-word').should(($word) => {
-      const textarea = $word[0].closest('.dd-modal-textarea-wrap')!.querySelector('textarea')!
-      const bounds = $word[0].getBoundingClientRect()
-      expect(bounds.top).to.be.at.least(textarea.getBoundingClientRect().top)
-      expect(bounds.bottom).to.be.at.most(textarea.getBoundingClientRect().bottom)
-      const mirror = $word[0].parentElement!
+    assertBottomVisible()
+    cy.get('.dd-modal-textarea-mirror').should(($mirror) => {
+      const mirror = $mirror[0]
+      const textarea = mirror.closest('.dd-modal-textarea-wrap')!.querySelector('textarea')!
       expect(mirror.scrollTop).to.eq(textarea.scrollTop)
       expect(mirror.clientWidth).to.eq(textarea.clientWidth)
     })
