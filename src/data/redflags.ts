@@ -1090,23 +1090,178 @@ export const DATA_Signals: readonly RedflagSignal[] = [
     id: 'wunde__lokale_verschlechterung',
     text: 'zunehmenden Wundschmerzen/Rötungen/Schwellungen',
   },
+  {
+    id: 'kopf__starke_zunehmende_schmerzen',
+    text: 'starken oder zunehmenden Kopfschmerzen',
+  },
+  {
+    id: 'kopf__erbrechen_nach_stoss',
+    text: 'wiederholtem Erbrechen nach dem Kopfstoß',
+  },
+  {
+    id: 'kopf__klare_fluessigkeit_nase_ohr',
+    text: 'klarer wässriger Flüssigkeit aus Nase oder Ohr',
+  },
+  {
+    id: 'paediatrie__auffaelliges_verhalten_nach_kopfstoss',
+    text: 'ungewöhnlichem Verhalten oder anhaltendem untröstlichem Weinen',
+  },
+  {
+    id: 'thorax__stark_zunehmende_schmerzen',
+    text: 'stark zunehmenden Brustkorbschmerzen',
+  },
+  {
+    id: 'thorax__tiefe_atmung_schmerzbedingt_kaum_moeglich',
+    text: 'kaum möglichem tiefem Einatmen wegen der Schmerzen',
+  },
+  {
+    id: 'thorax__fieber_auswurf',
+    text: 'neu auftretendem Fieber oder Husten mit eitrigem Auswurf',
+  },
+  {
+    id: 'pulmo__blut_beim_husten',
+    text: 'Blut beim Husten',
+  },
+  {
+    id: 'trauma__druckschmerz_an_prellstelle',
+    text: 'anhaltendem leichtem Druckschmerz an der Prellstelle',
+  },
+  {
+    id: 'blutung__starkes_nasenbluten',
+    text: 'starkem Nasenbluten trotz anhaltenden Drucks auf die Nasenflügel',
+  },
+  {
+    id: 'blutung__starker_blutfluss_rachen',
+    text: 'anhaltend starkem Blutfluss in den Rachen',
+  },
+  {
+    id: 'blutung__wiederholtes_leichtes_nasenbluten',
+    text: 'wiederholtem leichtem Nasenbluten',
+  },
+  {
+    id: 'hno__schwellung_nasenscheidewand',
+    text: 'rötlich-violetter Vorwölbung im Inneren der Nase',
+  },
+  {
+    id: 'hno__bleibende_schiefstellung_nase',
+    text: 'bleibender Schiefstellung der Nase nach Abschwellen',
+  },
+  {
+    id: 'haut__blasse_taube_brandwunde',
+    text: 'weißlichen oder dunklen gefühllosen Hautstellen',
+  },
+  {
+    id: 'haut__verzoegerte_wundheilung',
+    text: 'ausbleibender Wundheilung',
+  },
+  {
+    id: 'stoffwechsel__unterzucker_trotz_zucker',
+    text: 'anhaltenden Unterzuckerungsbeschwerden trotz Zuckeraufnahme',
+  },
+  {
+    id: 'stoffwechsel__wiederkehrende_unterzuckerungszeichen',
+    text: 'wiederkehrenden leichten Unterzuckerungen mit vollständiger Erholung nach Zuckeraufnahme',
+  },
+  {
+    id: 'uro__harndrang_ohne_entleerung',
+    text: 'schmerzhaftem Harndrang ohne Blasenentleerung',
+  },
+  {
+    id: 'ruecken__anhaltender_kreuzschmerz',
+    text: 'anhaltenden Schmerzen im unteren Rücken',
+  },
+  {
+    id: 'neuro__neue_beinlaehmung',
+    text: 'neuer Schwäche oder Lähmung eines oder beider Beine',
+  },
+  {
+    id: 'pulmo__sprechen_kaum_moeglich',
+    text: 'Luftnot schon beim Sprechen einzelner Wörter',
+  },
+  {
+    id: 'pulmo__atemnot_trotz_bedarfsspray',
+    text: 'anhaltender Atemnot trotz des verordneten Notfallsprays',
+  },
+  {
+    id: 'pulmo__naechtliche_asthmabeschwerden',
+    text: 'wiederholtem nächtlichem Husten oder pfeifender Atmung',
+  },
+  {
+    id: 'abdomen__starker_durchfall_mit_blut',
+    text: 'stark blutigem Durchfall',
+  },
+  {
+    id: 'extremitaet__starke_rasch_zunehmende_schmerzen',
+    text: 'starken und rasch zunehmenden Schmerzen an der verletzten Stelle',
+  },
+  {
+    id: 'extremitaet__neue_taubheit',
+    text: 'neu auftretendem deutlichem Gefühlsverlust unterhalb der Verletzung',
+  },
+  {
+    id: 'extremitaet__fehlstellung',
+    text: 'sichtbarer Fehlstellung im verletzten Bereich',
+  },
+  {
+    id: 'hand__kalte_blasse_finger',
+    text: 'auffallend blassen, blauen oder kalten Fingern',
+  },
+  {
+    id: 'fuss__kalte_blasse_zehen',
+    text: 'auffallend blassen, blauen oder kalten Zehen',
+  },
+  {
+    id: 'schulter__anhaltende_schwaeche_beim_heben',
+    text: 'anhaltender Schwäche beim Anheben des Arms',
+  },
+  {
+    id: 'ellenbogen__anhaltende_streckhemmung',
+    text: 'anhaltenden Schwierigkeiten beim Strecken des Ellenbogens',
+  },
+  {
+    id: 'hand__anhaltender_daumenseitiger_handgelenkschmerz',
+    text: 'anhaltenden Schmerzen an der Daumenseite des Handgelenks',
+  },
+  {
+    id: 'hand__anhaltende_greifbeschwerden',
+    text: 'anhaltenden Schwierigkeiten beim Greifen',
+  },
+  {
+    id: 'sprunggelenk__wiederkehrendes_wegknicken',
+    text: 'wiederholtem Wegknicken des verletzten Knöchels',
+  },
+  {
+    id: 'fuss__anhaltender_abrollschmerz',
+    text: 'anhaltenden Schmerzen beim Abrollen des Fußes',
+  },
+  {
+    id: 'trauma__anhaltende_schwellung',
+    text: 'anhaltender Schwellung an der verletzten Stelle',
+  },
+  {
+    id: 'huefte__starke_hueft_leistenschmerzen',
+    text: 'starken Hüft- oder Leistenschmerzen',
+  },
 ]
 
 // ---------------------------------------------------------------------------
-// Alphabetische Pflegeliste: Hauptszenario, danach seine Unterszenarien.
+// Pflegeliste: Hauptszenario, danach seine Unterszenarien.
+// name_alt enthält kommagetrennte Suchbegriffe. requirements beschreibt das Szenario.
+// Die Auswahl eines Bausteins setzt die fallbezogene rettungsdienstliche Beurteilung voraus.
 // Die exportierten DATA_Scenarios und DATA_Subscenarios stehen am Dateiende.
 // ---------------------------------------------------------------------------
 
 const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Abdominaltrauma mit Verdacht auf innere Verletzung [Verweigerung]
+  // Bauchverletzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'abdominaltrauma-verweigerung',
-    name: 'Abdominaltrauma (Vd. innere Verletzung)',
-    requirements: 'Relevanter Mechanismus, Bauchschmerz, Druckschmerz oder Gurtmarke; initiale Kreislaufstabilität ist keine Entwarnung.',
+    name: 'Bauchverletzung',
+    name_alt: 'Abdominaltrauma, Bauchtrauma, stumpfes Bauchtrauma, Schlag auf den Bauch, Gurtmarke am Bauch',
+    requirements: 'Stumpfer Anprall am Bauch, etwa durch einen Fahrradlenker oder einen Sicherheitsgurt. Innere Verletzungen können verzögert auffallen.',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -1119,14 +1274,65 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     consequences: ['unentdeckten Organ-/Darmverletzungen, inneren Blutungen, Bauchfellentzündung, Kreislaufversagen, bleibenden Organschäden oder dem Tod'],
   },
 
+  {
+    id: 'flankentrauma-verweigerung',
+    parentId: 'abdominaltrauma-verweigerung',
+    name: 'Flankenverletzung',
+    name_alt: 'Flankentrauma, Flankenprellung, Nierenprellung, Nierentrauma, Schlag in die Nierengegend',
+    requirements: 'Stumpfer Anprall in der Nierengegend mit möglicher Nierenverletzung.',
+    majorSignalIds: [
+      'uro__neue_haematurie',
+      'uro__starke_flankenschmerzen',
+      'abdomen__zunehmende_schmerzen',
+      'kreislauf__neue_probleme',
+      'neuro__neue_bewusstlosigkeit',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Nierenkontusion',
+      'Nierenlazeration',
+      'Retroperitoneale Blutung',
+    ],
+    consequences: ['einer übersehenen Nierenverletzung, inneren Blutung oder bleibenden Nierenschädigung'],
+  },
+
   // -------------------------------------------------------------------------
-  // Hauptszenario: Gelenksentzündung [Verweigerung]
+  // Bauchwandprellung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'bauchwandprellung-bvo',
+    name: 'Bauchwandprellung',
+    name_alt: 'Bauchprellung, Bauchverletzung, Bauchdeckenprellung, Bauchdeckenkontusion, Anstoß am Bauch, Bauchtrauma, Abdominaltrauma',
+    requirements: 'Örtlich begrenzte Prellung der Bauchwand nach leichtem Anstoß.',
+    application: 'BvO',
+    category: 'trauma',
+    majorSignalIds: [
+      'abdomen__zunehmende_schmerzen',
+      'abdomen__hart_geblaeht',
+      'abdomen__anhaltendes_erbrechen',
+      'uro__neue_haematurie',
+      'abdomen__blut_im_stuhl',
+      'kreislauf__neue_probleme',
+      'neuro__neue_bewusstlosigkeit',
+    ],
+    minorSignalIds: ['trauma__druckschmerz_an_prellstelle'],
+    diagnoses: [
+      'Bauchwandhämatom',
+      'Innere Organverletzung',
+    ],
+    consequences: ['einer verzögert bemerkten Organverletzung oder inneren Blutung'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Akute Gelenkentzündung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'gelenksentzuendung-verweigerung',
-    name: 'Akute Gelenksentzündung',
-    requirements: 'Akute schmerzhafte Bewegungseinschränkung und Überwärmung; septische Arthritis ausschließen, nicht vorschnell als Gicht behandeln.',
+    name: 'Akute Gelenkentzündung',
+    name_alt: 'Arthritis, Gelenksentzündung, heißes Gelenk, geschwollenes Gelenk',
+    requirements: 'Schmerzhaftes, überwärmtes Gelenk mit eingeschränkter Beweglichkeit.',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -1143,14 +1349,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Belastungsreaktion [BvO]
+  // Belastungsreaktion [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'belastungsreaktion-bvo',
     name: 'Belastungsreaktion',
-    name_alt: 'Panikattacke',
-    requirements: 'Nach belastendem Ereignis beruhigt und orientiert; keine Suizidalität, Psychose oder relevante Selbstvernachlässigung; Unterstützung gesichert.',
+    name_alt: 'Akute Stressreaktion, Panikattacke nach belastendem Ereignis, psychische Ausnahmesituation, Krisenreaktion',
+    requirements: 'Angst oder starke Anspannung nach einem belastenden Ereignis.',
     application: 'BvO',
     category: 'psych',
     majorSignalIds: [
@@ -1168,13 +1374,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akute Erregung/Fremdgefährdung [Verweigerung]
+  // Erregungszustand [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'erregung-fremdgefaehrdung-verweigerung',
-    name: 'Akute Erregung/Fremdgefährdung',
-    requirements: 'Nicht sicher beherrschbare Erregung oder konkrete Gewaltgefahr; organische/toxische Ursachen und rechtliche Voraussetzungen gesondert prüfen.',
+    name: 'Erregungszustand',
+    name_alt: 'Agitation, psychomotorische Erregung, aggressive Erregung, Fremdgefährdung',
+    requirements: 'Ausgeprägte Unruhe oder Erregung mit drohendem Kontrollverlust.',
     application: 'Verweigerung',
     category: 'psych',
     majorSignalIds: [
@@ -1187,14 +1394,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akute Extremitätenischämie [Verweigerung]
+  // Akute Extremitätenischämie [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'extremitaetenischaemie-verweigerung',
     name: 'Akute Extremitätenischämie',
-    name_alt: 'Arterieller Verschluss',
-    requirements: 'Plötzlich schmerzhafte, blasse/kalte Extremität mit Puls-, Sensibilitäts- oder Motorikstörung; keine traumatische Ursache notwendig.',
+    name_alt: 'Arterieller Verschluss, Extremitätenischämie, akuter Beinarterienverschluss, akuter Armarterienverschluss',
+    requirements: 'Plötzliche Schmerzen, Blässe oder Kälte an Arm oder Bein, teils mit Gefühls- oder Kraftverlust.',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -1209,14 +1416,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Oligurie/Anurie [Verweigerung]
+  // Verminderte Urinausscheidung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'oligurie-anurie-verweigerung',
-    name: 'Oligurie/Anurie',
-    name_alt: 'Harnverhalt',
-    requirements: 'Akut deutlich verminderte/fehlende Urinausscheidung gegenüber dem Ausgangszustand; mögliche Nierenschädigung, nicht bloß Blasenentleerungsstörung.',
+    name: 'Verminderte Urinausscheidung',
+    name_alt: 'Oligurie, Anurie, kaum Urin, fehlende Urinproduktion',
+    requirements: 'Die Urinmenge ist gegenüber dem üblichen Verlauf deutlich vermindert oder bleibt aus.',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -1231,13 +1438,41 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akute Psychose [Verweigerung]
+  // Harnverhalt [Verweigerung]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'harnverhalt-verweigerung',
+    name: 'Harnverhalt',
+    name_alt: 'Harnsperre, Harnverhaltung, Ischurie, Blasenentleerungsstörung, Harndrang ohne Urin',
+    requirements: 'Gefüllte Blase, die sich trotz Harndrang kaum oder gar nicht entleeren lässt.',
+    application: 'Verweigerung',
+    category: 'uro',
+    majorSignalIds: [
+      'uro__harndrang_ohne_entleerung',
+      'uro__starke_blasen_flankenschmerzen',
+      'infekt__fieber_schuettelfrost',
+      'neuro__taubheit_schritt',
+      'neuro__neue_beinlaehmung',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Akuter Harnverhalt',
+      'Abflussbehinderung',
+      'Neurogene Blasenentleerungsstörung',
+    ],
+    consequences: ['einer Blasenüberdehnung, einem Harnstau oder einer bleibenden Nierenschädigung'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Akute Psychose [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'psychose-verweigerung',
     name: 'Akute Psychose',
-    requirements: 'Wahn/Halluzinationen mit erheblicher Eigen-/Fremdgefährdung oder aufgehobener Selbstversorgung; somatische Ursachen mitprüfen.',
+    name_alt: 'Psychotische Episode, Wahnvorstellungen, Halluzinationen, Realitätsverlust',
+    requirements: 'Wahn oder Halluzinationen mit beeinträchtigter Selbstversorgung oder Gefährdung.',
     application: 'Verweigerung',
     category: 'psych',
     majorSignalIds: [
@@ -1251,13 +1486,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akute Sehstörung [Verweigerung]
+  // Akute Sehstörung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'akute-sehstoerung-verweigerung',
     name: 'Akute Sehstörung',
-    requirements: '',
+    name_alt: 'Plötzliche Sehverschlechterung, Visusverlust, Sehausfall, verschwommenes Sehen',
+    requirements: 'Das Sehvermögen verändert sich plötzlich auf einem oder beiden Augen.',
     application: 'Verweigerung',
     category: 'augen',
     majorSignalIds: [
@@ -1279,8 +1515,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'akute-doppelbilder-verweigerung',
     parentId: 'akute-sehstoerung-verweigerung',
-    name: 'Akute Doppelbilder',
-    requirements: 'Neue Doppelbilder, auch ohne weitere erkennbare Ausfälle; okuläre oder neurologische Ursache dringlich abzuklären.',
+    name: 'Doppelbilder',
+    name_alt: 'Diplopie, Doppeltsehen, doppeltes Sehen, Doppelbildwahrnehmung',
+    requirements: 'Ein Gegenstand wird plötzlich doppelt gesehen.',
     majorSignalIds: [
       'sehstoerung__neue_doppelbilder', 'augen__neue_pupillendifferenz', 'augen__neue_ptosis',
       'neuro__ploetzliche_starke_kopfschmerzen', 'augen__starke_augenschmerzen', 'neuro__neue_sprachstoerung',
@@ -1295,9 +1532,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'lichtblitze-russregen-gesichtsfeldschatten-verweigerung',
     parentId: 'akute-sehstoerung-verweigerung',
-    name: 'Lichtblitze/Rußregen/Gesichtsfeldschatten',
-    name_alt: 'Netzhautablösung',
-    requirements: 'Neu aufgetretene Symptome, insbesondere Vorhangphänomen; dringlicher Ausschluss von Netzhautriss oder -ablösung.',
+    name: 'Lichtblitze oder Gesichtsfeldschatten',
+    name_alt: 'Rußregen, Netzhautablösung, Vorhangsehen, Schatten im Blickfeld, Blitze im Auge',
+    requirements: 'Neu aufgetretene Blitze, dunkle Punkte oder ein Schatten wie ein Vorhang im Blickfeld.',
     majorSignalIds: [
       'sehstoerung__netzhautwarnzeichen',
       'sehstoerung__sehverschlechterung_verlust',
@@ -1308,13 +1545,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akute Stomakomplikation mit Ischämie-/Ileuszeichen [Verweigerung]
+  // Stomakomplikation [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'stomakomplikation-ischaemie-ileuszeichen-verweigerung',
-    name: 'Stomakomplikation mit Ischämie-/Ileuszeichen',
-    requirements: 'Dunkles/blasses Stoma, starke Schmerzen, nicht rückläufiger Prolaps oder Förderstopp mit Erbrechen/Distension.',
+    name: 'Stomakomplikation',
+    name_alt: 'Stomaischämie, Stomaprolaps, Stomaverschluss, Förderstopp am Darmstoma',
+    requirements: 'Das Darmstoma verfärbt sich, tritt dauerhaft hervor oder fördert bei Bauchbeschwerden nicht mehr.',
     application: 'Verweigerung',
     category: 'gastro',
     majorSignalIds: [
@@ -1328,13 +1566,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akute Suizidalität/Suizidversuch [Verweigerung]
+  // Suizidalität [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'suizidalitaet-suizidversuch-verweigerung',
-    name: 'Akute Suizidalität/Suizidversuch',
-    requirements: 'Aktuelle Absicht, Vorbereitung oder kürzlicher Versuch; psychiatrische Notfallbeurteilung und gesonderte Prüfung der Einwilligungsfähigkeit.',
+    name: 'Suizidalität',
+    name_alt: 'Suizidgedanken, Suizidabsicht, Suizidversuch, Selbsttötungsgedanken',
+    requirements: 'Aktuelle Suizidgedanken, Vorbereitungen oder kürzlich erfolgter Suizidversuch.',
     application: 'Verweigerung',
     category: 'psych',
     majorSignalIds: [
@@ -1352,13 +1591,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akute Verwirrtheit/Delir [Verweigerung]
+  // Akute Verwirrtheit [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'akute-verwirrtheit-delir-verweigerung',
-    name: 'Akute Verwirrtheit/Delir',
-    requirements: '',
+    name: 'Akute Verwirrtheit',
+    name_alt: 'Delir, Verwirrtheitszustand, Desorientierung, Verwirrung',
+    requirements: 'Aufmerksamkeit, Orientierung oder Verhalten haben sich plötzlich verändert.',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -1380,8 +1620,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'gedaechtnisstoerung-amnesie-verweigerung',
     parentId: 'akute-verwirrtheit-delir-verweigerung',
-    name: 'Akute Gedächtnisstörung/Amnesie',
-    requirements: 'Neue Unfähigkeit, Informationen zu behalten, oder ungeklärte Erinnerungslücke; nicht vorschnell als harmlose transiente Amnesie einstufen.',
+    name: 'Akute Gedächtnisstörung',
+    name_alt: 'Amnesie, Erinnerungslücke, Gedächtnisverlust, Merkfähigkeitsstörung',
+    requirements: 'Neue Erinnerungslücke oder Unfähigkeit, sich neue Informationen zu merken.',
     majorSignalIds: [
       'neuro__erneute_gedaechtnisluecken',
       'neuro__anhaltende_neugedaechtnisstoerung',
@@ -1399,13 +1640,40 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akuter Hodenschmerz/Torsionsverdacht [Verweigerung]
+  // Schlaganfall oder TIA [Verweigerung]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'schlaganfall-tia-verweigerung',
+    name: 'Schlaganfall oder TIA',
+    name_alt: 'Apoplex, Hirninfarkt, Hirnschlag, transitorische ischämische Attacke, vorübergehende Lähmung, Sprachstörung',
+    requirements: 'Plötzlich aufgetretene neurologische Ausfälle, auch wenn sie bereits abgeklungen sind.',
+    application: 'Verweigerung',
+    category: 'neuro',
+    majorSignalIds: [
+      'neuro__gesichtslaehmung',
+      'neuro__fokale_ausfaelle',
+      'neuro__neue_gangunsicherheit',
+      'neuro__bewusstseinsstoerung',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Ischämischer Schlaganfall',
+      'Transitorische ischämische Attacke',
+      'Hirnblutung',
+    ],
+    consequences: ['einem übersehenen oder erneuten Schlaganfall, bleibenden Lähmungen, Sprachverlust oder dem Tod'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Akuter Hodenschmerz [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'hodenschmerz-torsionsverdacht-verweigerung',
-    name: 'Akuter Hodenschmerz/Torsionsverdacht',
-    requirements: 'Plötzlicher einseitiger Hodenschmerz oder akute Schwellung; Hodentorsion zeitkritisch auszuschließen.',
+    name: 'Akuter Hodenschmerz',
+    name_alt: 'Akutes Skrotum, Hodentorsion, Schmerzen im Hodensack, Hodenschwellung',
+    requirements: 'Plötzliche Schmerzen oder Schwellung im Hodensack, häufig einseitig.',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -1418,13 +1686,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akuter Vernichtungskopfschmerz [Verweigerung]
+  // Donnerschlagkopfschmerz [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'vernichtungskopfschmerz-verweigerung',
-    name: 'Akuter Vernichtungskopfschmerz',
-    requirements: 'Schlagartiger maximaler oder innerhalb weniger Minuten maximaler Kopfschmerz; Blutung/Gefäßereignis abklärungsbedürftig.',
+    name: 'Donnerschlagkopfschmerz',
+    name_alt: 'Vernichtungskopfschmerz, Blitzkopfschmerz, schlagartiger Kopfschmerz, Thunderclap Headache',
+    requirements: 'Der Kopfschmerz erreicht schlagartig oder innerhalb weniger Minuten seine höchste Stärke.',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -1445,13 +1714,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Akutes Lungenödem (Verdacht) [Verweigerung]
+  // Lungenödem [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'lungenoedem-verdacht-verweigerung',
-    name: 'Akutes Lungenödem (Verdacht)',
-    requirements: 'Akute Dyspnoe, Orthopnoe, feuchte Atemgeräusche oder schaumiger Auswurf; mögliche kardiale Dekompensation.',
+    name: 'Lungenödem',
+    name_alt: 'Akutes Lungenödem, Wasser in der Lunge, Lungenstauung, kardiales Lungenödem',
+    requirements: 'Akute Atemnot mit Verdacht auf Flüssigkeit in der Lunge, oft im Liegen stärker.',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -1468,13 +1738,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Alkoholentzug mit Warnzeichen [Verweigerung]
+  // Alkoholentzug [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'alkoholentzug-warnzeichen-verweigerung',
-    name: 'Alkoholentzug mit Warnzeichen',
-    requirements: 'Tremor und vegetative Überaktivität mit Halluzinationen, Verwirrtheit, Krampfanfall oder bekannter schwerer Entzugsvorgeschichte.',
+    name: 'Alkoholentzug',
+    name_alt: 'Alkoholentzugssyndrom, Alkoholentzugsdelir, Entzugskrampf nach Alkohol, Entzugszittern',
+    requirements: 'Zittern, Schwitzen oder Unruhe nach Reduktion oder Absetzen von Alkohol.',
     application: 'Verweigerung',
     category: 'intox',
     majorSignalIds: [
@@ -1488,13 +1759,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Allergische Konjunktivitis (bekanntes Muster) [BvO]
+  // Allergische Bindehautentzündung [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'allergische-konjunktivitis-bekannt-bvo',
-    name: 'Allergische Konjunktivitis (bekanntes Muster)',
-    requirements: 'Beidseitiger Juckreiz und Tränenfluss; Visus unverändert, keine Schmerzen, Lichtscheu oder Kontaktlinsen-Risikokonstellation.',
+    name: 'Allergische Bindehautentzündung',
+    name_alt: 'Allergische Konjunktivitis, Augenallergie, Heuschnupfen am Auge, allergisches Augenjucken',
+    requirements: 'Beidseits juckende, tränende Augen bei Kontakt mit einem Allergen.',
     application: 'BvO',
     category: 'augen',
     majorSignalIds: [
@@ -1509,13 +1781,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Allergische Reaktion (leicht) [BvO]
+  // Allergische Hautreaktion [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'allergische-reaktion-leicht-bvo',
-    name: 'Allergische Reaktion (leicht)',
-    requirements: '',
+    name: 'Allergische Hautreaktion',
+    name_alt: 'Allergische Reaktion, Nesselsucht, Urtikaria, allergischer Ausschlag',
+    requirements: 'Juckende Quaddeln, Rötung oder Schwellung nach Kontakt mit einem möglichen Auslöser.',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -1532,8 +1805,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'insektenstich-lokal-bvo',
     parentId: 'allergische-reaktion-leicht-bvo',
-    name: 'Insektenstich mit ausschließlich lokaler Reaktion',
-    requirements: 'Begrenzte Reaktion an der Stichstelle; kein Stich im Mund/Rachen, keine Allgemeinreaktion oder rasche Ausbreitung.',
+    name: 'Insektenstich',
+    name_alt: 'Wespenstich, Bienenstich, Mückenstich, lokale Stichreaktion',
+    requirements: 'Schmerz, Juckreiz oder Schwellung an der Stichstelle.',
     majorSignalIds: [
       'hno__zunge_rachenschwellung', 'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
       'neuro__neue_bewusstlosigkeit',
@@ -1547,13 +1821,40 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Anfallsartige Schmerzen/Invaginationsverdacht [Verweigerung]
+  // Anaphylaxie [Verweigerung]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'anaphylaxie-verweigerung',
+    name: 'Anaphylaxie',
+    name_alt: 'Anaphylaktische Reaktion, anaphylaktischer Schock, allergischer Schock, systemische allergische Reaktion',
+    requirements: 'Allergische Allgemeinreaktion mit möglicher Beteiligung von Atemwegen oder Kreislauf, auch nach anfänglicher Besserung.',
+    application: 'Verweigerung',
+    category: 'atmung',
+    majorSignalIds: [
+      'hno__zunge_rachenschwellung',
+      'hno__heiserkeit',
+      'pulmo__neue_luftnot',
+      'kreislauf__neue_probleme',
+      'neuro__neue_bewusstlosigkeit',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Anaphylaxie',
+      'Biphasische Anaphylaxie',
+    ],
+    consequences: ['erneuter Atemwegsschwellung, Atemstillstand, Kreislaufversagen oder dem Tod'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Darmeinstülpung beim Kind [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'invaginationsverdacht-verweigerung',
-    name: 'Anfallsartige Schmerzen/Invaginationsverdacht',
-    requirements: 'Wiederkehrende Schmerz-/Schreiphasen, Blässe, Erbrechen oder auffällige Müdigkeit; blutiger Stuhl muss nicht vorliegen.',
+    name: 'Darmeinstülpung beim Kind',
+    name_alt: 'Invagination, Intussuszeption, anfallsartige Bauchschmerzen beim Kind, kolikartige Schreiattacken',
+    requirements: 'Wiederholte Schmerz- oder Schreiphasen, oft mit Blässe, Erbrechen oder auffälliger Müdigkeit.',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -1567,13 +1868,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Angioödem an Zunge/Rachen [Verweigerung]
+  // Angioödem im Mund oder Rachen [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'angiooedem-zunge-rachen-verweigerung',
-    name: 'Angioödem an Zunge/Rachen',
-    requirements: 'Zungen-, Mundboden- oder Rachenschwellung, gegebenenfalls ohne Hautausschlag; drohende Atemwegsverlegung.',
+    name: 'Angioödem im Mund oder Rachen',
+    name_alt: 'Quincke-Ödem, Zungenschwellung, Rachenschwellung, Mundbodenschwellung',
+    requirements: 'Plötzliche Schwellung von Zunge, Mundboden oder Rachen.',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -1586,13 +1888,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Arthroseschmerz (bekanntes, leichtes Muster) [BvO]
+  // Arthroseschmerz [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'arthroseschmerz-leicht-bvo',
-    name: 'Arthroseschmerz (bekanntes, leichtes Muster)',
-    requirements: 'Bekannte Arthrose, übliche Beschwerden, belastbar; kein Trauma, heißes Gelenk, Fieber oder neuer Funktionsverlust.',
+    name: 'Arthroseschmerz',
+    name_alt: 'Gelenkverschleiß, Arthrosebeschwerden, Gonarthrose, Coxarthrose',
+    requirements: 'Belastungsabhängige Gelenkschmerzen bei bekannter Arthrose.',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -1607,13 +1910,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Aspiration von Erbrochenem/Nahrung mit Atembeschwerden [Verweigerung]
+  // Aspiration von Nahrung oder Erbrochenem [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'aspiration-erbrochenes-nahrung-atembeschwerden-verweigerung',
-    name: 'Aspiration von Erbrochenem/Nahrung mit Atembeschwerden',
-    requirements: 'Nach Aspirationsereignis anhaltender Husten, Rasseln, Hypoxie oder Luftnot; nicht bloß kurzzeitiges Räuspern.',
+    name: 'Aspiration von Nahrung oder Erbrochenem',
+    name_alt: 'Nahrungsaspiration, Erbrochenes eingeatmet, Essen in die Luftröhre bekommen, Speiseaspiration',
+    requirements: 'Husten oder Atembeschwerden nach Einatmen von Nahrung oder Erbrochenem.',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -1626,13 +1930,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Atemnot unklarer Ursache [Verweigerung]
+  // Atemnot [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'atemnot-unklare-ursache-verweigerung',
-    name: 'Atemnot unklarer Ursache',
-    requirements: 'Neue oder anhaltende Atemnot ohne hinreichend geklärte harmlose Ursache; keine BvO allein wegen normaler Sauerstoffsättigung.',
+    name: 'Atemnot',
+    name_alt: 'Dyspnoe, Luftnot, Kurzatmigkeit, Atembeschwerden',
+    requirements: 'Neu aufgetretene oder anhaltende Atemnot mit unklarer Ursache.',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -1649,13 +1954,39 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Augenverätzung [Verweigerung]
+  // Asthmaanfall [Verweigerung]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'asthmaanfall-verweigerung',
+    name: 'Asthmaanfall',
+    name_alt: 'Asthma, Asthmaexazerbation, bronchiale Obstruktion bei Asthma, Asthmaattacke',
+    requirements: 'Akute Atembeschwerden durch verengte Bronchien bei vermutetem oder bekanntem Asthma.',
+    application: 'Verweigerung',
+    category: 'atmung',
+    majorSignalIds: [
+      'pulmo__atemnot_trotz_bedarfsspray',
+      'pulmo__sprechen_kaum_moeglich',
+      'pulmo__zyanose',
+      'neuro__bewusstseinsstoerung',
+    ],
+    minorSignalIds: ['pulmo__naechtliche_asthmabeschwerden'],
+    diagnoses: [
+      'Akuter Asthmaanfall',
+      'Status asthmaticus',
+    ],
+    consequences: ['fortschreitender Atemnot, Erschöpfung der Atemmuskulatur, Atemstillstand oder dem Tod'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Augenverätzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'augenveraetzung-verweigerung',
     name: 'Augenverätzung',
-    requirements: 'Säure-/Laugenkontakt oder unbekannte Chemikalie im Auge; sofortige Versorgung und dringliche augenärztliche Kontrolle.',
+    name_alt: 'Chemische Augenverletzung, Lauge im Auge, Säure im Auge, Reinigungsmittel im Auge',
+    requirements: 'Kontakt des Auges mit Säure, Lauge oder einer unbekannten Chemikalie.',
     application: 'Verweigerung',
     category: 'augen',
     majorSignalIds: [
@@ -1669,13 +2000,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Ausfall der Heimbeatmung [Verweigerung]
+  // Ausfall der Heimbeatmung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'heimbeatmung-ausfall-verweigerung',
     name: 'Ausfall der Heimbeatmung',
-    requirements: 'Beatmungsabhängiger Patient ohne zuverlässig funktionierenden Ersatz; erneuter Ausfall oder Ateminsuffizienz zu befürchten.',
+    name_alt: 'Beatmungsgerät ausgefallen, Heimrespirator defekt, Beatmungsausfall, Gerätestörung bei Heimbeatmung',
+    requirements: 'Die häusliche Beatmung eines beatmungsabhängigen Patienten ist unterbrochen.',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -1691,13 +2023,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Avulsion eines bleibenden Zahns [Verweigerung]
+  // Ausgeschlagener bleibender Zahn [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'avulsion-bleibender-zahn-verweigerung',
-    name: 'Avulsion eines bleibenden Zahns',
-    requirements: 'Bleibender Zahn ausgeschlagen; zeitkritische zahnärztliche Versorgung wird abgelehnt, unabhängig von der geeigneten Transportart.',
+    name: 'Ausgeschlagener bleibender Zahn',
+    name_alt: 'Zahnavulsion, Zahn ausgeschlagen, Zahnverlust nach Unfall, Zahn vollständig herausgeschlagen',
+    requirements: 'Ein bleibender Zahn wurde vollständig aus seinem Zahnfach ausgeschlagen.',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -1710,13 +2043,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Balanitis (lokal begrenzt) [BvO]
+  // Eichelentzündung [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'balanitis-lokal-bvo',
-    name: 'Balanitis (lokal begrenzt)',
-    requirements: 'Leichte lokale Rötung/Beschwerden; freie Miktion, kein Fieber, keine Paraphimose oder rasche Ausbreitung; Arztkontakt geplant.',
+    name: 'Eichelentzündung',
+    name_alt: 'Balanitis, entzündete Eichel, gerötete Eichel, Entzündung der Eichel',
+    requirements: 'Rötung und Beschwerden an der Eichel.',
     application: 'BvO',
     category: 'uro',
     majorSignalIds: [
@@ -1731,13 +2065,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Bauchschmerzen (leicht) [BvO]
+  // Bauchschmerzen [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'bauchschmerzen-leicht-bvo',
-    name: 'Bauchschmerzen (leicht)',
-    requirements: '',
+    name: 'Bauchschmerzen',
+    name_alt: 'Bauchweh, Abdominalschmerz, Bauchkrämpfe, Schmerzen im Bauch',
+    requirements: 'Leichte Bauchschmerzen ohne vorausgegangene Verletzung.',
     application: 'BvO',
     category: 'gastro',
     majorSignalIds: [
@@ -1756,8 +2091,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'obstipation-ohne-ileuszeichen-bvo',
     parentId: 'bauchschmerzen-leicht-bvo',
-    name: 'Obstipation ohne Ileuszeichen',
-    requirements: 'Bekanntes Problem, milde Beschwerden, Windabgang; kein Erbrechen, gebläht-schmerzhaftes Abdomen, Fieber oder Blut.',
+    name: 'Verstopfung',
+    name_alt: 'Obstipation, Stuhlverstopfung, harter Stuhl, seltener Stuhlgang',
+    requirements: 'Erschwerter oder seltener Stuhlgang mit leichten Bauchbeschwerden.',
     majorSignalIds: [
       'abdomen__zunehmende_schmerzen', 'abdomen__windverhalt_mit_blaehung', 'abdomen__anhaltendes_erbrechen',
       'abdomen__blut_im_stuhl', 'infekt__fieber_schuettelfrost',
@@ -1772,8 +2108,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'refluxbeschwerden-bekannt-bvo',
     parentId: 'bauchschmerzen-leicht-bvo',
-    name: 'Refluxbeschwerden (bekanntes Muster)',
-    requirements: 'Gesicherter Reflux, typische leichte Beschwerden; keine Blutung, Dysphagie oder plausible kardiale Ursache; nicht allein durch Antazidawirkung begründet.',
+    name: 'Refluxbeschwerden',
+    name_alt: 'Sodbrennen, saures Aufstoßen, gastroösophagealer Reflux, Refluxkrankheit',
+    requirements: 'Wiederkehrendes Sodbrennen oder saures Aufstoßen bei bekanntem Reflux.',
     majorSignalIds: [
       'thorax__schmerzen_druck', 'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
       'abdomen__blutiges_erbrechen', 'abdomen__teerstuhl', 'hno__speichel_nicht_schluckbar',
@@ -1789,8 +2126,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'reizdarmbeschwerden-leicht-bvo',
     parentId: 'bauchschmerzen-leicht-bvo',
-    name: 'Reizdarmbeschwerden (bekannter leichter Schub)',
-    requirements: 'Gesicherte Diagnose, unverändertes Muster; keine Blutung, nächtlich neue Beschwerden, Fieber oder Gewichtsverlust.',
+    name: 'Reizdarmbeschwerden',
+    name_alt: 'Reizdarmsyndrom, RDS, Reizdarmschub, Colon irritabile',
+    requirements: 'Wiederkehrende Bauch- und Stuhlbeschwerden bei bekanntem Reizdarmsyndrom.',
     majorSignalIds: [
       'abdomen__zunehmende_schmerzen', 'abdomen__blut_im_stuhl', 'abdomen__anhaltendes_erbrechen',
       'abdomen__windverhalt_mit_blaehung', 'infekt__fieber_schuettelfrost',
@@ -1806,13 +2144,45 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Bauchschmerzen (schwer) [Verweigerung]
+  // Brechdurchfall [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'gastroenteritis-bvo',
+    name: 'Brechdurchfall',
+    name_alt: 'Gastroenteritis, Magen-Darm-Infekt, Durchfall, Diarrhö, Erbrechen, Magen-Darm-Grippe',
+    requirements: 'Akuter Durchfall mit oder ohne Erbrechen und erhaltener Trinkfähigkeit.',
+    application: 'BvO',
+    category: 'gastro',
+    majorSignalIds: [
+      'abdomen__starker_durchfall_mit_blut',
+      'abdomen__blutiges_erbrechen',
+      'abdomen__zunehmende_schmerzen',
+      'stoffwechsel__fehlende_trinkfaehigkeit',
+      'kreislauf__neue_probleme',
+      'neuro__neue_verwirrtheit',
+    ],
+    minorSignalIds: [
+      'abdomen__anhaltender_durchfall',
+      'infekt__anhaltendes_fieber',
+    ],
+    diagnoses: [
+      'Akute Gastroenteritis',
+      'Flüssigkeitsmangel',
+      'Elektrolytstörung',
+    ],
+    consequences: ['zunehmender Austrocknung, Elektrolytstörungen oder Kreislaufproblemen'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Starke Bauchschmerzen [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'bauchschmerzen-schwer-verweigerung',
-    name: 'Bauchschmerzen (schwer)',
-    requirements: '',
+    name: 'Starke Bauchschmerzen',
+    name_alt: 'Akutes Abdomen, starke Abdominalschmerzen, heftige Bauchkrämpfe, akuter Bauchschmerz',
+    requirements: 'Starke oder zunehmende Bauchschmerzen ohne vorausgegangene Verletzung.',
     application: 'Verweigerung',
     category: 'gastro',
     majorSignalIds: [
@@ -1828,8 +2198,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'pankreatitis-verdacht-verweigerung',
     parentId: 'bauchschmerzen-schwer-verweigerung',
-    name: 'Akute Pankreatitis (Verdacht)',
-    requirements: 'Anhaltender starker Oberbauchschmerz, gegebenenfalls Rückenausstrahlung und Erbrechen; Diagnose präklinisch nicht gesichert.',
+    name: 'Akute Pankreatitis',
+    name_alt: 'Bauchspeicheldrüsenentzündung, Pankreasentzündung, Entzündung der Bauchspeicheldrüse',
+    requirements: 'Starker anhaltender Oberbauchschmerz, teils mit Ausstrahlung in den Rücken oder Erbrechen.',
     majorSignalIds: [
       'abdomen__zunehmende_schmerzen', 'abdomen__hart_geblaeht', 'abdomen__anhaltendes_erbrechen',
       'infekt__fieber_schuettelfrost', 'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
@@ -1843,8 +2214,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'appendizitis-verdacht-verweigerung',
     parentId: 'bauchschmerzen-schwer-verweigerung',
-    name: 'Appendizitis (Verdacht)',
-    requirements: 'Progredienter, häufig rechtsseitiger Unterbauchschmerz mit passender Anamnese; fehlendes Fieber schließt sie nicht aus.',
+    name: 'Appendizitis',
+    name_alt: 'Blinddarmentzündung, Wurmfortsatzentzündung, rechte Unterbauchschmerzen',
+    requirements: 'Zunehmender Bauchschmerz, häufig mit Verlagerung in den rechten Unterbauch.',
     majorSignalIds: [
       'abdomen__zunehmende_schmerzen', 'abdomen__hart_geblaeht', 'abdomen__anhaltendes_erbrechen',
       'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme', 'neuro__neue_verwirrtheit',
@@ -1857,8 +2229,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'cholezystitis-cholangitis-verdacht-verweigerung',
     parentId: 'bauchschmerzen-schwer-verweigerung',
-    name: 'Cholezystitis/Cholangitis (Verdacht)',
-    requirements: 'Anhaltender rechter Oberbauchschmerz, insbesondere mit Fieber oder Ikterus; keine bloß abgeklungene bekannte Kolik.',
+    name: 'Gallenblasen- oder Gallengangentzündung',
+    name_alt: 'Cholezystitis, Cholangitis, Gallenblasenentzündung, Gallengangsentzündung',
+    requirements: 'Anhaltende Schmerzen im rechten Oberbauch, teils mit Fieber oder Gelbsucht.',
     majorSignalIds: [
       'abdomen__zunehmende_schmerzen', 'infekt__fieber_schuettelfrost', 'stoffwechsel__gelbfaerbung',
       'abdomen__anhaltendes_erbrechen', 'abdomen__hart_geblaeht', 'kreislauf__neue_probleme',
@@ -1872,8 +2245,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'ileus-darmverschluss-verdacht-verweigerung',
     parentId: 'bauchschmerzen-schwer-verweigerung',
-    name: 'Ileus/Darmverschluss (Verdacht)',
-    requirements: 'Erbrechen, Distension, kolikartige oder anhaltende Schmerzen und ausbleibender Wind-/Stuhlabgang.',
+    name: 'Darmverschluss',
+    name_alt: 'Ileus, Darmobstruktion, Darmpassagestörung, Darmblockade',
+    requirements: 'Bauchschmerzen, Erbrechen oder geblähter Bauch bei gestörter Darmpassage.',
     majorSignalIds: [
       'abdomen__zunehmende_schmerzen', 'abdomen__windverhalt_mit_blaehung', 'abdomen__anhaltendes_erbrechen',
       'abdomen__blut_im_stuhl', 'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme',
@@ -1887,8 +2261,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'inkarzerierte-hernie-verdacht-verweigerung',
     parentId: 'bauchschmerzen-schwer-verweigerung',
-    name: 'Inkarzerierte Hernie (Verdacht)',
-    requirements: 'Neu schmerzhafte, nicht rückläufige Bruchvorwölbung, gegebenenfalls Erbrechen; mögliche Darmischämie.',
+    name: 'Eingeklemmter Bauchwandbruch',
+    name_alt: 'Inkarzerierte Hernie, eingeklemmter Leistenbruch, eingeklemmter Nabelbruch, Brucheinklemmung',
+    requirements: 'Neu schmerzhafte Bruchvorwölbung, die sich nicht mehr zurückbildet.',
     majorSignalIds: [
       'abdomen__schmerzhafte_bruchvorwoelbung', 'abdomen__zunehmende_schmerzen',
       'abdomen__anhaltendes_erbrechen', 'abdomen__windverhalt_mit_blaehung', 'haut__dunkle_verfaerbung',
@@ -1900,13 +2275,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Beckentrauma mit Frakturverdacht [Verweigerung]
+  // Beckenverletzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'beckentrauma-frakturverdacht-verweigerung',
-    name: 'Beckentrauma mit Frakturverdacht',
-    requirements: 'Beckenschmerz nach Trauma, eingeschränkte Belastbarkeit oder relevanter Unfallmechanismus; Risiko verdeckter Blutung.',
+    name: 'Beckenverletzung',
+    name_alt: 'Beckentrauma, Beckenfraktur, Beckenringverletzung, Beckenbruch',
+    requirements: 'Schmerzen im Becken nach einem Unfall mit möglicher Beckenringverletzung.',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -1920,13 +2296,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Bedrohliche Elektrolytstörung (Verdacht) [Verweigerung]
+  // Elektrolytstörung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'elektrolytstoerung-bedrohlich-verdacht-verweigerung',
-    name: 'Bedrohliche Elektrolytstörung (Verdacht)',
-    requirements: 'Passender aktueller Laborbefund, EKG-Veränderung oder klinischer Verdacht, etwa bei Dialyseversäumnis mit Schwäche/Arrhythmie.',
+    name: 'Elektrolytstörung',
+    name_alt: 'Elektrolytentgleisung, Kaliumstörung, Natriumstörung, Störung des Salzhaushalts',
+    requirements: 'Hinweise auf eine ausgeprägte Störung des Salzhaushalts, etwa nach ausgefallener Dialyse.',
     application: 'Verweigerung',
     category: 'stoffwechsel',
     majorSignalIds: [
@@ -1940,13 +2317,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Blitzunfall [Verweigerung]
+  // Blitzunfall [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'blitzunfall-verweigerung',
     name: 'Blitzunfall',
-    requirements: 'Direkter oder indirekter Blitzkontakt; mögliche kardiale, neurologische, akustische und traumatische Schäden.',
+    name_alt: 'Blitzschlag, Blitzverletzung, Blitzeinschlag, vom Blitz getroffen',
+    requirements: 'Direkte oder indirekte Einwirkung eines Blitzes.',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -1966,13 +2344,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Bolusobstruktion der Speiseröhre [Verweigerung]
+  // Speisebolus in der Speiseröhre [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'bolusobstruktion-speiseroehre-verweigerung',
-    name: 'Bolusobstruktion der Speiseröhre',
-    requirements: 'Speisebolus steckt fest, Schlucken beziehungsweise Speichelschlucken nicht möglich; keine gewöhnliche Refluxsymptomatik.',
+    name: 'Speisebolus in der Speiseröhre',
+    name_alt: 'Ösophagusbolus, Bolusobstruktion, Speisebolusimpaktion, Essen steckt fest',
+    requirements: 'Ein Bissen steckt fest und behindert das Schlucken von Nahrung oder Speichel.',
     application: 'Verweigerung',
     category: 'gastro',
     majorSignalIds: [
@@ -1985,13 +2364,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Bronchiolitis mit Warnzeichen [Verweigerung]
+  // Bronchiolitis [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'bronchiolitis-warnzeichen-verweigerung',
-    name: 'Bronchiolitis mit Warnzeichen',
-    requirements: 'Atempausen, erhöhte Atemarbeit, Hypoxie oder relevante Trinkschwäche; besonders bei sehr jungen/frühgeborenen Säuglingen.',
+    name: 'Bronchiolitis',
+    name_alt: 'Akute Bronchiolitis, Atemwegsinfekt beim Säugling, Entzündung der Bronchiolen, Bronchiolenentzündung',
+    requirements: 'Infekt der kleinen Atemwege beim jungen Kind mit erschwerter Atmung, Atempausen oder Trinkschwäche.',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -2004,13 +2384,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Chemische Hautverätzung [Verweigerung]
+  // Hautverätzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'chemische-hautveraetzung-verweigerung',
-    name: 'Chemische Hautverätzung',
-    requirements: 'Relevanter Säure-/Laugenkontakt oder besonders gefährlicher Stoff; nach Dekontamination weiterhin fachärztlicher Beurteilungsbedarf.',
+    name: 'Hautverätzung',
+    name_alt: 'Chemische Hautverletzung, Säureverätzung, Laugenverätzung, Verätzung der Haut',
+    requirements: 'Hautkontakt mit einer ätzenden Substanz.',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -2023,13 +2404,43 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Chronische Beinödeme (unverändert) [BvO]
+  // Oberflächliche Verbrennung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'verbrennung-oberflaechlich-bvo',
+    name: 'Oberflächliche Verbrennung',
+    name_alt: 'Verbrühung, Brandwunde, Kontaktverbrennung, thermische Verletzung, Herdplatte, heißes Wasser',
+    requirements: 'Umschriebene thermische Hautverletzung nach Kontakt mit Hitze, heißem Wasser oder Dampf.',
+    application: 'BvO',
+    category: 'umwelt',
+    majorSignalIds: [
+      'haut__blasse_taube_brandwunde',
+      'haut__rasch_ausbreitende_roetung',
+      'kreislauf__neue_probleme',
+    ],
+    minorSignalIds: [
+      'haut__blasenbildung',
+      'wunde__lokale_verschlechterung',
+      'wunde__infektsekret',
+    ],
+    diagnoses: [
+      'Oberflächliche Verbrennung',
+      'Tiefere thermische Verletzung',
+      'Wundinfektion',
+    ],
+    consequences: ['einer unterschätzten Verbrennungstiefe, Wundinfektion oder Narbenbildung'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Chronische Beinödeme [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'chronische-beinoedeme-unveraendert-bvo',
-    name: 'Chronische Beinödeme (unverändert)',
-    requirements: 'Bekannte beidseitige Ödeme auf Ausgangsniveau; keine Dyspnoe, neue Asymmetrie, Rötung, Schmerzen oder akute Gewichtszunahme.',
+    name: 'Chronische Beinödeme',
+    name_alt: 'Beinschwellung, Wasser in den Beinen, geschwollene Beine, Unterschenkelödeme',
+    requirements: 'Beidseitige Beinschwellung im bekannten Ausmaß.',
     application: 'BvO',
     category: 'kreislauf',
     majorSignalIds: [
@@ -2044,13 +2455,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Clusterkopfschmerz (bekannte, beendete Attacke) [BvO]
+  // Clusterkopfschmerz [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'clusterkopfschmerz-attacke-beendet-bvo',
-    name: 'Clusterkopfschmerz (bekannte, beendete Attacke)',
-    requirements: 'Gesicherte Diagnose und individueller Therapieplan; typische Attacke beendet, keine neuen Befunde.',
+    name: 'Clusterkopfschmerz',
+    name_alt: 'Clusterattacke, Bing-Horton-Syndrom, Horton-Kopfschmerz, Cluster-Kopfschmerz',
+    requirements: 'Typischer, abgeklungener Kopfschmerzanfall bei bekannter Clustererkrankung.',
     application: 'BvO',
     category: 'neuro',
     majorSignalIds: [
@@ -2068,13 +2480,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Depressive Beschwerden ohne akuten Gefährdungsbefund [BvO]
+  // Depressive Beschwerden [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'depressive-beschwerden-ohne-akute-gefaehrdung-bvo',
-    name: 'Depressive Beschwerden ohne akuten Gefährdungsbefund',
-    requirements: 'Nach sorgfältiger Exploration keine akute Suizidalität/Psychose; Selbstversorgung, Unterstützung und verbindliche Anschlussversorgung gesichert.',
+    name: 'Depressive Beschwerden',
+    name_alt: 'Depressive Stimmung, Niedergeschlagenheit, depressive Episode, Depression',
+    requirements: 'Niedergeschlagenheit oder Antriebsmangel ohne Hinweise auf akute Suizidalität oder Psychose.',
     application: 'BvO',
     category: 'psych',
     majorSignalIds: [
@@ -2090,13 +2503,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Dialyseshuntblutung [Verweigerung]
+  // Blutung am Dialyseshunt [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'dialyseshuntblutung-verweigerung',
-    name: 'Dialyseshuntblutung',
-    requirements: 'Anhaltende oder wiederkehrende Blutung aus Fistel/Graft; Risiko erheblichen Blutverlustes.',
+    name: 'Blutung am Dialyseshunt',
+    name_alt: 'Shuntblutung, Fistelblutung, Dialysefistel blutet, Blutung am Dialysezugang',
+    requirements: 'Anhaltende oder wiederkehrende Blutung aus dem Gefäßzugang für die Dialyse.',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -2109,13 +2523,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Dislozierte Gastrostomie-/PEG-Sonde [Verweigerung]
+  // Verrutschte PEG-Sonde [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'gastrostomie-peg-sonde-disloziert-verweigerung',
-    name: 'Dislozierte Gastrostomie-/PEG-Sonde',
-    requirements: 'Sonde herausgerutscht oder Lage unklar; zeitkritische Beurteilung des Zugangs, besonders bei frischer Anlage.',
+    name: 'Verrutschte PEG-Sonde',
+    name_alt: 'PEG herausgerutscht, dislozierte Gastrostomiesonde, Ernährungssonde herausgefallen, PEG-Dislokation',
+    requirements: 'Eine durch die Bauchwand geführte Ernährungssonde ist verrutscht oder herausgefallen.',
     application: 'Verweigerung',
     category: 'gastro',
     majorSignalIds: [
@@ -2128,13 +2543,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Dysmenorrhoe (bekanntes, übliches Muster) [BvO]
+  // Regelschmerzen [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'dysmenorrhoe-bekannt-bvo',
-    name: 'Dysmenorrhoe (bekanntes, übliches Muster)',
-    requirements: 'Vertraute zyklusbezogene Schmerzen, beherrschbar; Schwangerschaft ausreichend ausgeschlossen, keine ungewöhnliche Blutung, neuen einseitigen Schmerzen oder Infektzeichen.',
+    name: 'Regelschmerzen',
+    name_alt: 'Dysmenorrhoe, Menstruationsschmerzen, Periodenschmerzen, Menstruationskrämpfe',
+    requirements: 'Wiederkehrende krampfartige Unterbauchschmerzen während der Menstruation.',
     application: 'BvO',
     category: 'gyn',
     majorSignalIds: [
@@ -2149,13 +2565,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Epiglottitis (Verdacht) [Verweigerung]
+  // Epiglottitis [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'epiglottitis-verdacht-verweigerung',
-    name: 'Epiglottitis (Verdacht)',
-    requirements: 'Starke Schluckbeschwerden, Speichelfluss, auffällige Stimme, Stridor oder Atemnot; keine gewöhnliche Halsentzündung.',
+    name: 'Epiglottitis',
+    name_alt: 'Kehldeckelentzündung, akute Supraglottitis, entzündeter Kehldeckel',
+    requirements: 'Akute Schluckbeschwerden mit Speichelfluss, veränderter Stimme oder erschwerter Atmung.',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -2168,13 +2585,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Erfrierung mit Gewebeschädigungsverdacht [Verweigerung]
+  // Erfrierung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'erfrierung-gewebeschaedigungsverdacht-verweigerung',
-    name: 'Erfrierung mit Gewebeschädigungsverdacht',
-    requirements: 'Anhaltende Gefühllosigkeit, harte/blasse Haut oder Blasen nach Kälteeinwirkung; Tiefe der Schädigung unklar.',
+    name: 'Erfrierung',
+    name_alt: 'Lokaler Kälteschaden, Frostschaden, Kälteverletzung, erfrorene Finger oder Zehen',
+    requirements: 'Taube, blasse oder blasige Haut nach starker Kälteeinwirkung.',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -2190,13 +2608,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Ertrinkungsunfall mit Atembeeinträchtigung [Verweigerung]
+  // Ertrinkungsunfall [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'ertrinkungsunfall-atembeeintraechtigung-verweigerung',
-    name: 'Ertrinkungsunfall mit Atembeeinträchtigung',
-    requirements: 'Nach Untertauchen Husten, Atemnot, Hypoxie oder vorausgegangene Atemstörung; zwischenzeitliche Besserung genügt nicht zur Entwarnung.',
+    name: 'Ertrinkungsunfall',
+    name_alt: 'Ertrinken, Untertauchunfall, Badeunfall mit Atemstörung, Submersionsunfall',
+    requirements: 'Nach dem Untertauchen kam es zu Husten, Luftnot oder einer anderen Atemstörung.',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -2212,13 +2631,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Erysipel/Zellulitis mit systemischen Zeichen [Verweigerung]
+  // Erysipel oder Zellulitis [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'erysipel-zellulitis-systemisch-verweigerung',
-    name: 'Erysipel/Zellulitis mit systemischen Zeichen',
-    requirements: 'Ausbreitende Rötung mit Fieber, Schüttelfrost, deutlicher Schwäche oder Kreislaufauffälligkeit.',
+    name: 'Erysipel oder Zellulitis',
+    name_alt: 'Wundrose, bakterielle Hautentzündung, Cellulitis, Haut- und Weichteilinfektion',
+    requirements: 'Eine schmerzhafte Hautrötung breitet sich aus und geht mit Fieber oder Krankheitsgefühl einher.',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -2232,13 +2652,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Extrauteringravidität (Verdacht) [Verweigerung]
+  // Extrauteringravidität [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'extrauteringraviditaet-verdacht-verweigerung',
-    name: 'Extrauteringravidität (Verdacht)',
-    requirements: 'Mögliche Schwangerschaft mit Unterbauchschmerz, insbesondere einseitig, Schulterschmerz, Kollaps oder Blutung; Blutung kann fehlen.',
+    name: 'Extrauteringravidität',
+    name_alt: 'Eileiterschwangerschaft, ektope Schwangerschaft, EUG, Schwangerschaft außerhalb der Gebärmutter',
+    requirements: 'Unterbauchschmerz, Blutung oder Kollaps bei möglicher Schwangerschaft außerhalb der Gebärmutter.',
     application: 'Verweigerung',
     category: 'gyn',
     majorSignalIds: [
@@ -2252,13 +2673,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Extremitätenverletzung (schwer) [Verweigerung]
+  // Schwere Extremitätenverletzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'extremitaetenverletzung-schwer-verweigerung',
-    name: 'Extremitätenverletzung (schwer)',
-    requirements: '',
+    name: 'Schwere Extremitätenverletzung',
+    name_alt: 'Extremitätentrauma, schwere Armverletzung, schwere Beinverletzung, Frakturverdacht, Luxationsverdacht',
+    requirements: 'Arm- oder Beinverletzung mit möglichem Bruch, ausgerenktem Gelenk oder Gefäß- oder Nervenschaden.',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -2277,8 +2699,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'kompartmentsyndrom-verdacht-verweigerung',
     parentId: 'extremitaetenverletzung-schwer-verweigerung',
-    name: 'Akutes Kompartmentsyndrom (Verdacht)',
-    requirements: 'Unverhältnismäßiger zunehmender Schmerz, gespannte Schwellung, Dehnungsschmerz oder Sensibilitätsstörung; erhaltene Pulse schließen es nicht aus.',
+    name: 'Kompartmentsyndrom',
+    name_alt: 'Logensyndrom, Muskellogensyndrom, akutes Kompartmentsyndrom, Druckanstieg in der Muskelloge',
+    requirements: 'Ungewöhnlich starke oder zunehmende Schmerzen bei gespannter Schwellung an Arm oder Bein.',
     majorSignalIds: [
       'extremitaet__sensomotorikstoerung',
       'extremitaet__zunehmende_schmerzen',
@@ -2295,7 +2718,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     id: 'amputationsverletzung-verweigerung',
     parentId: 'extremitaetenverletzung-schwer-verweigerung',
     name: 'Amputationsverletzung',
-    requirements: 'Vollständige oder teilweise Abtrennung eines Körperteils; Blutungsversorgung und zeitkritische operative Beurteilung erforderlich.',
+    name_alt: 'Traumatische Amputation, Teilamputation, abgetrennter Finger, abgetrenntes Körperteil',
+    requirements: 'Ein Körperteil wurde bei einem Unfall ganz oder teilweise abgetrennt.',
     majorSignalIds: [
       'wunde__starke_anhaltende_blutung', 'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit',
       'extremitaet__zunehmende_schmerzen', 'extremitaet__blaesse_blaufarbung',
@@ -2306,14 +2730,338 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     consequences: ['lebensbedrohlichem Blutverlust, Verlust der Wiederannähbarkeit, dauerhafter Behinderung, schweren Infektionen oder dem Tod'],
   },
 
+  {
+    id: 'hueftverletzung-verweigerung',
+    parentId: 'extremitaetenverletzung-schwer-verweigerung',
+    name: 'Hüftverletzung',
+    name_alt: 'Hüfttrauma, Hüftsturz, Sturz auf die Hüfte, Schenkelhalsfraktur, Hüftfraktur, proximale Femurfraktur',
+    requirements: 'Hüft- oder Leistenschmerz nach Sturz. Auch bei erhaltener Gehfähigkeit ist ein Bruch möglich.',
+    majorSignalIds: [
+      'huefte__starke_hueft_leistenschmerzen',
+      'extremitaet__belastungsunfaehigkeit',
+      'kreislauf__neue_probleme',
+      'extremitaet__neue_taubheit',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Schenkelhalsfraktur',
+      'Pertrochantäre Femurfraktur',
+      'Hüftluxation',
+    ],
+    consequences: ['einem übersehenen Hüftbruch, einer Verschiebung der Bruchstücke, Blutverlust oder dauerhaft eingeschränkter Gehfähigkeit'],
+  },
+
+  {
+    id: 'gelenkluxation-verweigerung',
+    parentId: 'extremitaetenverletzung-schwer-verweigerung',
+    name: 'Gelenkluxation',
+    name_alt: 'Ausrenkung, Verrenkung, Gelenk ausgekugelt, Schulterluxation, Ellenbogenluxation, Patellaluxation, Schulter ausgekugelt',
+    requirements: 'Ausrenkung eines Gelenks, auch nach spontanem Zurückgleiten.',
+    majorSignalIds: [
+      'extremitaet__fehlstellung',
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+      'extremitaet__durchblutungszeichen',
+      'extremitaet__neue_taubheit',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Gelenkluxation',
+      'Luxationsfraktur',
+      'Gefäß- oder Nervenverletzung',
+    ],
+    consequences: ['einer Begleitfraktur, Gefäß- oder Nervenschäden, bleibender Instabilität oder Funktionsverlust'],
+  },
+
   // -------------------------------------------------------------------------
-  // Hauptszenario: Fieber beim Säugling unter drei Monaten [Verweigerung]
+  // Stumpfe Extremitätenverletzung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Stumpfe Extremitätenverletzung',
+    name_alt: 'Extremitätentrauma, Extremitätenverletzung, Armverletzung, Beinverletzung, Prellung, Verstauchung, Kontusion, Distorsion, Sportverletzung',
+    requirements: 'Stumpfe Verletzung an Arm oder Bein nach Stoß, Sturz oder Verdrehen.',
+    application: 'BvO',
+    category: 'trauma',
+    majorSignalIds: [
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+      'extremitaet__neue_taubheit',
+      'extremitaet__durchblutungszeichen',
+      'extremitaet__fehlstellung',
+    ],
+    minorSignalIds: [
+      'trauma__anhaltende_leichte_schmerzen',
+      'trauma__anhaltende_schwellung',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Prellung',
+      'Bandverletzung',
+      'Fraktur',
+    ],
+    consequences: ['einem übersehenen Bruch, einer Bandverletzung oder anhaltender Bewegungseinschränkung'],
+  },
+
+  {
+    id: 'schulterverletzung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Schulterverletzung',
+    name_alt: 'Schulterprellung, Schultertrauma, Schulterkontusion, Sturz auf die Schulter, Schultereckgelenk, AC-Gelenk',
+    requirements: 'Schmerzen an Schulter oder Schlüsselbein nach Sturz oder direktem Anprall.',
+    majorSignalIds: [
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+      'extremitaet__fehlstellung',
+      'hand__kalte_blasse_finger',
+      'extremitaet__neue_taubheit',
+    ],
+    minorSignalIds: [
+      'gelenk__anhaltende_leichte_schmerzen',
+      'schulter__anhaltende_schwaeche_beim_heben',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Schulterprellung',
+      'Verletzung des Schultereckgelenks',
+      'Fraktur',
+      'Rotatorenmanschettenverletzung',
+    ],
+    consequences: ['einem übersehenen Bruch, einer Sehnenverletzung oder bleibender Schwäche beim Heben des Arms'],
+  },
+
+  {
+    id: 'ellenbogen-unterarmverletzung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Ellenbogen- und Unterarmverletzung',
+    name_alt: 'Ellenbogenprellung, Ellbogenprellung, Unterarmprellung, Ellenbogentrauma, Unterarmverletzung, Sturz auf den Ellenbogen',
+    requirements: 'Prellung oder Sturz auf Ellenbogen oder Unterarm.',
+    majorSignalIds: [
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+      'hand__kalte_blasse_finger',
+      'extremitaet__neue_taubheit',
+      'extremitaet__fehlstellung',
+    ],
+    minorSignalIds: [
+      'ellenbogen__anhaltende_streckhemmung',
+      'trauma__anhaltende_leichte_schmerzen',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Ellenbogenprellung',
+      'Radiuskopffraktur',
+      'Unterarmfraktur',
+    ],
+    consequences: ['einem übersehenen Bruch oder anhaltenden Einschränkungen beim Strecken und Drehen des Arms'],
+  },
+
+  {
+    id: 'hand-handgelenkverletzung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Hand- und Handgelenkverletzung',
+    name_alt: 'Handprellung, Handgelenksprellung, Handgelenksdistorsion, Handgelenk verstaucht, Sturz auf die Hand, Mittelhandprellung, Handwurzelverletzung',
+    requirements: 'Stumpfe Handverletzung. Daumenseitiger Druckschmerz nach Sturz erfordert zeitnahe Abklärung auf einen Kahnbeinbruch.',
+    majorSignalIds: [
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+      'hand__kalte_blasse_finger',
+      'extremitaet__neue_taubheit',
+      'extremitaet__fehlstellung',
+    ],
+    minorSignalIds: [
+      'hand__anhaltender_daumenseitiger_handgelenkschmerz',
+      'hand__anhaltende_greifbeschwerden',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Handprellung',
+      'Distale Radiusfraktur',
+      'Kahnbeinfraktur',
+      'Mittelhandfraktur',
+    ],
+    consequences: ['einem übersehenen Handwurzel- oder Speichenbruch, gestörter Knochenheilung oder dauerhaft eingeschränkter Greifkraft'],
+  },
+
+  {
+    id: 'finger-daumenverletzung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Finger- und Daumenverletzung',
+    name_alt: 'Fingerprellung, Fingerquetschung, Finger eingeklemmt, Finger gestaucht, Fingerdistorsion, Daumen verstaucht, Daumenprellung',
+    requirements: 'Geschlossene Fingerverletzung. Fehlstellung oder plötzlicher Beuge- oder Streckverlust erfordern unfallchirurgische Abklärung am selben Tag.',
+    majorSignalIds: [
+      'hand__kalte_blasse_finger',
+      'extremitaet__neue_taubheit',
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+    ],
+    minorSignalIds: [
+      'hand__anhaltende_greifbeschwerden',
+      'trauma__anhaltende_schwellung',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Fingerfraktur',
+      'Seitenbandverletzung',
+      'Sehnenverletzung',
+    ],
+    consequences: ['einem übersehenen Bruch, einer Band- oder Sehnenverletzung oder dauerhaft eingeschränkter Greiffunktion'],
+  },
+
+  {
+    id: 'knieverletzung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Knieverletzung',
+    name_alt: 'Knieprellung, Knieverdrehung, Kniedistorsion, Knie verdreht, Knietrauma, Kniescheibenprellung',
+    requirements: 'Stumpfe Knieverletzung. Ein rasch stark geschwollenes, blockiertes oder neu nicht belastbares Knie erfordert Abklärung am selben Tag.',
+    majorSignalIds: [
+      'extremitaet__fehlstellung',
+      'fuss__kalte_blasse_zehen',
+      'extremitaet__neue_taubheit',
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+    ],
+    minorSignalIds: [
+      'gelenk__anhaltende_leichte_schmerzen',
+      'trauma__anhaltende_schwellung',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Knieprellung',
+      'Meniskusverletzung',
+      'Bandverletzung',
+      'Patellafraktur',
+    ],
+    consequences: ['einem übersehenen Bruch, einer Meniskus- oder Bandverletzung oder bleibender Instabilität'],
+  },
+
+  {
+    id: 'sprunggelenkverletzung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Sprunggelenkverletzung',
+    name_alt: 'Sprunggelenksdistorsion, Knöchelverstauchung, Sprunggelenk verstaucht, Fuß umgeknickt, Umknicktrauma, OSG-Distorsion, Supinationstrauma, Außenbandverletzung',
+    requirements: 'Verletzung am Knöchel nach Umknicken oder Anprall. Neu fehlende Belastbarkeit erfordert Abklärung am selben Tag.',
+    majorSignalIds: [
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+      'extremitaet__fehlstellung',
+      'fuss__kalte_blasse_zehen',
+      'extremitaet__neue_taubheit',
+    ],
+    minorSignalIds: [
+      'sprunggelenk__wiederkehrendes_wegknicken',
+      'gelenk__anhaltende_leichte_schmerzen',
+      'trauma__anhaltende_schwellung',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Sprunggelenkdistorsion',
+      'Außenbandverletzung',
+      'Knöchelfraktur',
+    ],
+    consequences: ['einem übersehenen Knöchelbruch, einer Bandverletzung oder anhaltender Instabilität des Sprunggelenks'],
+  },
+
+  {
+    id: 'fuss-mittelfussverletzung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Fußverletzung',
+    name_alt: 'Fußprellung, Mittelfußprellung, Mittelfußverletzung, Fußrückenprellung, Vorfußprellung, Fußwurzeltrauma, Fußquetschung',
+    requirements: 'Stoß oder Verdrehung am Fuß. Ein Bluterguss an der Fußsohle mit Mittelfußschmerz erfordert Abklärung am selben Tag.',
+    majorSignalIds: [
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+      'extremitaet__fehlstellung',
+      'fuss__kalte_blasse_zehen',
+      'extremitaet__neue_taubheit',
+    ],
+    minorSignalIds: [
+      'fuss__anhaltender_abrollschmerz',
+      'trauma__anhaltende_schwellung',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Fußprellung',
+      'Mittelfußfraktur',
+      'Lisfranc-Verletzung',
+    ],
+    consequences: ['einem übersehenen Bruch, einer instabilen Mittelfußverletzung oder bleibenden Beschwerden beim Gehen'],
+  },
+
+  {
+    id: 'zehenverletzung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Zehenverletzung',
+    name_alt: 'Zehenprellung, Zehe gestoßen, Zeh angestoßen, Zehenquetschung, Großzehenverletzung, Kleinzehenverletzung',
+    requirements: 'Geschlossene Zehenverletzung nach Anstoßen oder Quetschen. Eine neue Fehlstellung erfordert unfallchirurgische Abklärung am selben Tag.',
+    majorSignalIds: [
+      'fuss__kalte_blasse_zehen',
+      'extremitaet__neue_taubheit',
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+    ],
+    minorSignalIds: [
+      'fuss__anhaltender_abrollschmerz',
+      'trauma__anhaltende_schwellung',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Zehenprellung',
+      'Zehenfraktur',
+      'Zehenluxation',
+    ],
+    consequences: ['einem übersehenen Zehenbruch, einer Fehlstellung oder anhaltenden Beschwerden beim Abrollen'],
+  },
+
+  {
+    id: 'muskelprellung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Muskelprellung',
+    name_alt: 'Muskelkontusion, Oberschenkelprellung, Unterschenkelprellung, Wadenprellung, Oberarmprellung, Pferdekuss, Eisbein',
+    requirements: 'Schmerzhafter Bluterguss im Muskel nach direktem Stoß oder Anprall.',
+    majorSignalIds: [
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+      'extremitaet__gespannte_schwellung',
+      'extremitaet__neue_taubheit',
+      'extremitaet__durchblutungszeichen',
+    ],
+    minorSignalIds: [
+      'muskeln__anhaltende_leichte_schmerzen',
+      'trauma__anhaltende_schwellung',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Muskelkontusion',
+      'Intramuskuläres Hämatom',
+      'Kompartmentsyndrom',
+    ],
+    consequences: ['einem größeren Bluterguss, Druckschäden im Muskel oder anhaltendem Kraftverlust'],
+  },
+
+  {
+    id: 'muskelzerrung-bvo',
+    parentId: 'stumpfe-extremitaetenverletzung-bvo',
+    name: 'Muskelzerrung',
+    name_alt: 'Zerrung, Sportzerrung, Wadenzerrung, Oberschenkelzerrung, Adduktorenzerrung, Muskelüberdehnung',
+    requirements: 'Plötzlicher Muskelschmerz bei Sprint, abruptem Abbremsen oder Überdehnung.',
+    majorSignalIds: [
+      'extremitaet__starke_rasch_zunehmende_schmerzen',
+      'extremitaet__gespannte_schwellung',
+      'extremitaet__neue_taubheit',
+    ],
+    minorSignalIds: [
+      'muskeln__anhaltende_leichte_schmerzen',
+      'trauma__anhaltende_schwellung',
+    ],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: [
+      'Muskelzerrung',
+      'Muskelfaserriss',
+      'Muskelhämatom',
+    ],
+    consequences: ['einem übersehenen Muskelriss, einem größeren Bluterguss oder anhaltendem Kraftverlust'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Fieber beim Säugling unter 3 Monaten [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'fieber-saeugling-unter-drei-monaten-verweigerung',
-    name: 'Fieber beim Säugling unter drei Monaten',
-    requirements: 'Gemessene Temperatur ab 38 °C; auch bei zunächst gutem Eindruck dringend kinderärztlich abklärungsbedürftig.',
+    name: 'Fieber beim Säugling unter 3 Monaten',
+    name_alt: 'Fieber beim jungen Säugling, Neugeborenenfieber, Säuglingsfieber, fieberndes Baby',
+    requirements: 'Gemessene Temperatur ab 38 °C bei einem Säugling unter drei Monaten.',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -2332,13 +3080,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Fieber/Infekt/Sepsis [Verweigerung]
+  // Infekt mit Sepsisverdacht [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'fieber-infekt-sepsis-verweigerung',
-    name: 'Fieber/Infekt/Sepsis',
-    requirements: '',
+    name: 'Infekt mit Sepsisverdacht',
+    name_alt: 'Sepsis, Blutvergiftung, schwere Infektion, septisches Krankheitsbild',
+    requirements: 'Infektionsverdacht mit deutlicher Verschlechterung, etwa Verwirrtheit, Atemnot oder Kreislaufstörung.',
     application: 'Verweigerung',
     category: 'infekt',
     majorSignalIds: [
@@ -2357,8 +3106,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'fieber-neutropenie-immunsuppression-verweigerung',
     parentId: 'fieber-infekt-sepsis-verweigerung',
-    name: 'Fieber bei Neutropenie/ausgeprägter Immunsuppression',
-    requirements: 'Fieber oder klinische Verschlechterung unter entsprechender Therapie/Risikokonstellation; diskrete Befunde können schwere Infektion verbergen.',
+    name: 'Fieber bei Immunsuppression',
+    name_alt: 'Febrile Neutropenie, neutropenisches Fieber, Fieber unter Chemotherapie, Fieber bei Abwehrschwäche',
+    requirements: 'Fieber oder klinische Verschlechterung bei stark geschwächter Immunabwehr.',
     majorSignalIds: [
       'infekt__fieber_schuettelfrost',
       'neuro__zunehmende_muskelschwaeche',
@@ -2373,13 +3123,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Fieberhafter Infekt (leicht) [BvO]
+  // Fieberhafter Infekt [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'fieberhafter-infekt-leicht-bvo',
-    name: 'Fieberhafter Infekt (leicht)',
-    requirements: '',
+    name: 'Fieberhafter Infekt',
+    name_alt: 'Grippaler Infekt, fieberhafte Infektion, Infekt mit Fieber, Infektbeschwerden',
+    requirements: 'Akute Infektbeschwerden mit Fieber.',
     application: 'BvO',
     category: 'infekt',
     majorSignalIds: [
@@ -2400,8 +3151,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'bronchitis-ohne-atemnot-bvo',
     parentId: 'fieberhafter-infekt-leicht-bvo',
-    name: 'Akute Bronchitis ohne Atemnot',
-    requirements: 'Leichter Husten, normale Oxygenierung und Atemarbeit; kein Pneumonieverdacht, keine Hämoptyse oder relevante Risikokonstellation.',
+    name: 'Akute Bronchitis',
+    name_alt: 'Bronchialinfekt, Bronchialkatarrh, Bronchienentzündung, Husten bei Infekt',
+    requirements: 'Akuter Husten im Rahmen eines Atemwegsinfekts.',
     majorSignalIds: [
       'pulmo__neue_luftnot', 'thorax__schmerzen_druck', 'pulmo__relevante_haemoptyse',
       'neuro__zunehmende_schlaefrigkeit', 'kreislauf__neue_probleme',
@@ -2416,8 +3168,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'halsschmerzen-ohne-schluck-atemstoerung-bvo',
     parentId: 'fieberhafter-infekt-leicht-bvo',
-    name: 'Halsschmerzen ohne Schluck-/Atemstörung',
-    requirements: 'Trinken möglich; keine kloßige Stimme, Kieferklemme, Speichelfluss, Halsweichteilschwellung oder schwere Allgemeinsymptome.',
+    name: 'Halsschmerzen',
+    name_alt: 'Rachenschmerzen, Halsweh, Pharyngitis, Rachenentzündung',
+    requirements: 'Schmerzen im Rachen, häufig verstärkt beim Schlucken.',
     majorSignalIds: [
       'pulmo__neue_luftnot', 'pulmo__stridor', 'hno__speichel_nicht_schluckbar', 'hno__zunge_rachenschwellung',
       'hno__kieferklemme', 'hno__kloessige_stimme',
@@ -2430,13 +3183,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Fremdkörperaspiration (Verdacht) [Verweigerung]
+  // Fremdkörperaspiration [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'fremdkoerperaspiration-verdacht-verweigerung',
-    name: 'Fremdkörperaspiration (Verdacht)',
-    requirements: 'Verschluckereignis mit möglichem verbliebenem Atemwegsfremdkörper; auch bei vorübergehend unauffälliger Untersuchung.',
+    name: 'Fremdkörperaspiration',
+    name_alt: 'Fremdkörper eingeatmet, Atemwegsfremdkörper, Fremdkörper in der Luftröhre, Aspiration eines Fremdkörpers',
+    requirements: 'Nach Verschlucken könnte ein fester Fremdkörper in den Atemwegen verblieben sein.',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -2449,13 +3203,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Galliges Erbrechen beim Kind [Verweigerung]
+  // Galliges Erbrechen beim Kind [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'galliges-erbrechen-kind-verweigerung',
     name: 'Galliges Erbrechen beim Kind',
-    requirements: 'Grünes Erbrechen, insbesondere beim Neugeborenen/Säugling; Darmobstruktion bis zum Ausschluss annehmen.',
+    name_alt: 'Grünes Erbrechen, galliges Spucken, grünliches Erbrochenes, gallefarbenes Erbrechen',
+    requirements: 'Grünes Erbrechen im Kindesalter, besonders beim Neugeborenen oder Säugling.',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -2469,13 +3224,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Geringfügige Haushaltsstoffexposition (toxikologisch abgeklärt) [BvO]
+  // Kontakt mit Haushaltschemikalien [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'haushaltsstoffexposition-abgeklaert-bvo',
-    name: 'Geringfügige Haushaltsstoffexposition (toxikologisch abgeklärt)',
-    requirements: 'Unbeabsichtigte Exposition, Produkt/Menge/Weg geklärt, nach erforderlichen Maßnahmen symptomfrei; Giftinformationszentrum bestätigt häusliche Beobachtung.',
+    name: 'Kontakt mit Haushaltschemikalien',
+    name_alt: 'Haushaltsstoffexposition, Reinigungsmittelkontakt, Putzmittelkontakt, Haushaltsmittel verschluckt',
+    requirements: 'Versehentlicher Kontakt mit einem Haushaltsprodukt, für den der Giftnotruf häusliche Beobachtung empfiehlt.',
     application: 'BvO',
     category: 'intox',
     majorSignalIds: [
@@ -2490,13 +3246,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Halskompression/Strangulation [Verweigerung]
+  // Halskompression [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'halskompression-strangulation-verweigerung',
-    name: 'Halskompression/Strangulation',
-    requirements: 'Relevante Halskompression, insbesondere mit Heiserkeit, Schluckbeschwerden, Luftnot oder Bewusstseinsverlust; mögliche verzögerte Atemwegs- und Gefäßkomplikationen.',
+    name: 'Halskompression',
+    name_alt: 'Strangulation, Würgen am Hals, Drosselung, Druck auf den Hals',
+    requirements: 'Druck von außen auf den Hals, etwa bei einem Würgeereignis.',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -2510,13 +3267,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Hämoptysen (relevant oder wiederholt) [Verweigerung]
+  // Bluthusten [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'haemoptysen-relevant-wiederholt-verweigerung',
-    name: 'Hämoptysen (relevant oder wiederholt)',
-    requirements: 'Bluthusten über einzelne Blutspuren hinaus, wiederholte Episoden oder zusätzliche Atemnot/Kreislaufbeschwerden.',
+    name: 'Bluthusten',
+    name_alt: 'Hämoptyse, Hämoptysen, Hämoptoe, blutiger Auswurf',
+    requirements: 'Blut wird aus den Atemwegen abgehustet.',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -2529,13 +3287,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Hämorrhoidalbeschwerden ohne relevante Blutung [BvO]
+  // Hämorrhoidalbeschwerden [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'haemorrhoidalbeschwerden-ohne-relevante-blutung-bvo',
-    name: 'Hämorrhoidalbeschwerden ohne relevante Blutung',
-    requirements: 'Bekannte leichte lokale Beschwerden; keine ungeklärte rektale Blutung, starken Schmerzen, Fieber oder Kreislaufprobleme.',
+    name: 'Hämorrhoidalbeschwerden',
+    name_alt: 'Hämorrhoiden, Hämorrhoidalleiden, Hämorriden, juckende Hämorrhoiden',
+    requirements: 'Juckreiz, Brennen oder lokale Beschwerden bei bekannten Hämorrhoiden.',
     application: 'BvO',
     category: 'gastro',
     majorSignalIds: [
@@ -2549,15 +3308,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     consequences: ['einer übersehenen Blutungsquelle, Blutarmut oder einem unentdeckten Abszess'],
   },
 
-
   // -------------------------------------------------------------------------
-  // Hauptszenario: Harnkatheter (äußeres Versorgungsproblem) [BvO]
+  // Schlauch- oder Beutelproblem am Harnkatheter [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'harnkatheter-aeusseres-versorgungsproblem-behoben-bvo',
-    name: 'Harnkatheter: äußeres Versorgungsproblem behoben',
-    requirements: 'Ausschließlich äußeres Versorgungsproblem, etwa Schlauchknick, ungünstige Beutellage oder gelöste Fixierung, vollständig behoben; freier Urinabfluss nachvollziehbar wiederhergestellt und Beschwerdefreiheit geklärt. Keine fortbestehende Abflussstörung, Dislokation, Blutung, Verletzung oder Infektzeichen. Kein Katheterwechsel, keine Reposition, Spülung oder Ballonmanipulation als Grundlage dieser BvO. Sichere weitere Katheterversorgung und erneuter Kontakt bei Beschwerden gewährleistet.',
+    name: 'Schlauch- oder Beutelproblem am Harnkatheter',
+    name_alt: 'Blasenkatheter abgeknickt, Katheterbeutel, DK-Schlauch, Urinbeutel',
+    requirements: 'Nach Korrektur von Schlauch oder Beutellage fließt der Urin wieder frei ab.',
     application: 'BvO',
     category: 'uro',
     majorSignalIds: [
@@ -2586,10 +3345,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
   },
 
+  // -------------------------------------------------------------------------
+  // Harnkatheterkomplikation [Verweigerung]
+  // -------------------------------------------------------------------------
+
   {
     id: 'harnkatheterkomplikation-verweigerung',
-    name: 'Harnkatheterkomplikation (fortbestehend)',
-    requirements: 'Fortbestehende Abflussstörung, Katheterfehllage/Dislokation, schmerzhafte Leckage, relevante Blutung oder Verletzungsverdacht; durch äußere Korrektur nicht sicher behoben. Dringliche ärztliche/urologische Versorgung empfohlen. Nur bei geprüfter Einwilligungsfähigkeit und tatsächlicher Ablehnung dieser Versorgung; gesicherte zeitgerechte Versorgung auf anderem Weg ist keine Verweigerung. Fehlende weitere Warnzeichen erlauben keinen Aufschub.',
+    name: 'Harnkatheterkomplikation',
+    name_alt: 'Blasenkatheter verstopft, Katheterleckage, DK disloziert, Katheter fördert nicht, Dauerkatheterproblem',
+    requirements: 'Anhaltende Abflussstörung, Fehllage, Schmerzen oder Blutung am Blasenkatheter.',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -2616,9 +3380,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'suprapubischer-katheter-disloziert-verweigerung',
     parentId: 'harnkatheterkomplikation-verweigerung',
-    name: 'Dislozierter suprapubischer Katheter',
-    name_alt: 'SPK herausgerutscht',
-    requirements: 'Suprapubischer Katheter vollständig/teilweise herausgerutscht oder Lage nach Zugereignis unklar. Wegen möglichen raschen Kanalverschlusses sofortige fachkundige/urologische Versorgung empfohlen, auch ohne Beschwerden. Nur bei geprüfter Einwilligungsfähigkeit und tatsächlicher Ablehnung dieser Versorgung; gesicherte sofortige Versorgung auf anderem Weg ist keine Verweigerung. Fehlende weitere Warnzeichen erlauben keinen Aufschub.',
+    name: 'Verrutschter suprapubischer Katheter',
+    name_alt: 'SPK herausgerutscht, Bauchdeckenkatheter herausgefallen, SPK-Dislokation, suprapubischer Blasenkatheter verrutscht',
+    requirements: 'Der Katheter durch die Bauchdecke ist verrutscht oder herausgefallen. Der Stichkanal kann sich rasch schließen.',
     majorSignalIds: [
       'katheter__herausgerutscht',
       'katheter__verminderter_fehlender_urinabfluss',
@@ -2642,13 +3406,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Herpes zoster ohne Risikobeteiligung [BvO]
+  // Gürtelrose [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'herpes-zoster-ohne-risikobeteiligung-bvo',
-    name: 'Herpes zoster ohne Risikobeteiligung',
-    requirements: 'Umschriebener typischer Ausschlag, guter Allgemeinzustand; kein Augen-/Ohrenbefall, keine Immunsuppression; zeitnaher Arztkontakt gesichert.',
+    name: 'Gürtelrose',
+    name_alt: 'Herpes zoster, Zoster, Herpes-Zoster-Ausschlag, schmerzhafter Bläschenausschlag',
+    requirements: 'Umschriebener schmerzhafter Bläschenausschlag ohne Augen- oder Ohrenbeteiligung.',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -2664,13 +3429,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Hitzeerkrankung mit neurologischen Auffälligkeiten [Verweigerung]
+  // Hitzschlag [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'hitzeerkrankung-neurologische-auffaelligkeiten-verweigerung',
-    name: 'Hitzeerkrankung mit neurologischen Auffälligkeiten',
-    requirements: 'Hitzeexposition mit Verwirrtheit, Ataxie, Krampfanfall oder Bewusstseinsstörung; Hitzschlagverdacht.',
+    name: 'Hitzschlag',
+    name_alt: 'Hitzeerkrankung, Überhitzung mit Verwirrtheit, Hitzschlagverdacht, belastungsbedingter Hitzschlag',
+    requirements: 'Hitzeeinwirkung mit Verwirrtheit, Gangstörung, Krampfanfall oder Bewusstseinsstörung.',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -2687,13 +3453,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Hitzeerschöpfung (vollständig gebessert) [BvO]
+  // Hitzeerschöpfung [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'hitzeerschoepfung-gebessert-bvo',
-    name: 'Hitzeerschöpfung (vollständig gebessert)',
-    requirements: 'Nach Kühlung und Trinken anhaltend erholt, Temperatur und Vitalwerte unauffällig; zu keinem Zeitpunkt neurologische Auffälligkeiten.',
+    name: 'Hitzeerschöpfung',
+    name_alt: 'Hitzeexhaustion, Erschöpfung durch Hitze, Hitzeschwäche, Kreislaufbeschwerden bei Hitze',
+    requirements: 'Schwäche oder Schwindel nach Hitzeeinwirkung, nach Kühlung und Trinken abgeklungen.',
     application: 'BvO',
     category: 'umwelt',
     majorSignalIds: [
@@ -2712,13 +3479,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Hitzekrämpfe (vollständig rückläufig) [BvO]
+  // Hitzekrämpfe [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'hitzekraempfe-ruecklaeufig-bvo',
-    name: 'Hitzekrämpfe (vollständig rückläufig)',
-    requirements: 'Nach Belastungsende und angemessener Flüssigkeitsaufnahme beschwerdefrei; keine Überwärmung, Schwäche, Verwirrtheit oder dunkler Urin.',
+    name: 'Hitzekrämpfe',
+    name_alt: 'Muskelkrämpfe bei Hitze, hitzebedingte Muskelkrämpfe, Belastungskrämpfe bei Hitze',
+    requirements: 'Muskelkrämpfe bei Hitze, nach Belastungsende und Trinken abgeklungen.',
     application: 'BvO',
     category: 'umwelt',
     majorSignalIds: [
@@ -2737,13 +3505,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Hyperglykämie (schwer) [Verweigerung]
+  // Hyperglykämie [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'hyperglykaemie-schwer-verweigerung',
-    name: 'Hyperglykämie (schwer)',
-    requirements: '',
+    name: 'Hyperglykämie',
+    name_alt: 'Überzuckerung, hoher Blutzucker, hyperglykämische Entgleisung, entgleister Diabetes',
+    requirements: 'Deutlich erhöhter Blutzucker mit Verdacht auf eine Stoffwechselentgleisung.',
     application: 'Verweigerung',
     category: 'stoffwechsel',
     majorSignalIds: [
@@ -2763,8 +3532,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'diabetische-ketoazidose-verdacht-verweigerung',
     parentId: 'hyperglykaemie-schwer-verweigerung',
-    name: 'Diabetische Ketoazidose (Verdacht)',
-    requirements: 'Diabetes mit Übelkeit, Bauchschmerz, Dehydratation oder tiefer Atmung; auch bei wachem Patienten und nicht stark erhöhtem Blutzucker.',
+    name: 'Diabetische Ketoazidose',
+    name_alt: 'DKA, ketoazidotische Entgleisung, diabetische Übersäuerung, Ketoazidose bei Diabetes',
+    requirements: 'Verdacht auf Übersäuerung bei Diabetes, etwa bei Erbrechen, Bauchschmerzen oder tiefer Atmung.',
     majorSignalIds: [
       'abdomen__anhaltendes_erbrechen',
       'abdomen__zunehmende_schmerzen',
@@ -2779,13 +3549,62 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: ICD-Schockabgabe mit Risikomerkmalen [Verweigerung]
+  // Unterzuckerung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'hypoglykaemie-bvo',
+    name: 'Unterzuckerung',
+    name_alt: 'Hypoglykämie, Hypo, Blutzuckerabfall, niedriger Blutzucker',
+    requirements: 'Unterzuckerung mit geklärtem Auslöser und anhaltender Erholung von Beschwerden und Blutzucker nach Zuckerzufuhr.',
+    application: 'BvO',
+    category: 'stoffwechsel',
+    majorSignalIds: [
+      'stoffwechsel__unterzucker_trotz_zucker',
+      'neuro__bewusstseinsstoerung',
+      'neuro__neue_krampfanfaelle',
+    ],
+    minorSignalIds: ['stoffwechsel__wiederkehrende_unterzuckerungszeichen'],
+    diagnoses: [
+      'Hypoglykämie bei Diabetes',
+      'Medikamentenbedingte Hypoglykämie',
+    ],
+    consequences: ['einer erneuten Unterzuckerung mit Bewusstseinsverlust oder Krampfanfall'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Anhaltende oder erneute Unterzuckerung [Verweigerung]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'hypoglykaemie-verweigerung',
+    name: 'Anhaltende oder erneute Unterzuckerung',
+    name_alt: 'Hypoglykämie, Unterzuckerung, niedriger Blutzucker, rezidivierende Hypoglykämie',
+    requirements: 'Fortbestehende Unterzuckerung oder Rückfallrisiko, etwa nach lang wirksamem Insulin oder Sulfonylharnstoffen.',
+    application: 'Verweigerung',
+    category: 'stoffwechsel',
+    majorSignalIds: [
+      'stoffwechsel__unterzucker_trotz_zucker',
+      'neuro__bewusstseinsstoerung',
+      'neuro__neue_krampfanfaelle',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Rezidivierende Hypoglykämie',
+      'Medikamentenbedingte Hypoglykämie',
+    ],
+    consequences: ['einer erneuten schweren Unterzuckerung, Krampfanfällen, Bewusstlosigkeit oder bleibenden Hirnschäden'],
+  },
+
+  // -------------------------------------------------------------------------
+  // ICD-Schockabgabe [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'icd-schockabgabe-risikomerkmale-verweigerung',
-    name: 'ICD-Schockabgabe mit Risikomerkmalen',
-    requirements: 'Mehrere Schocks, anhaltende Beschwerden, Synkope oder Rhythmusstörung; dringliche kardiale und Gerätebeurteilung erforderlich.',
+    name: 'ICD-Schockabgabe',
+    name_alt: 'Defibrillatorschock, ICD hat ausgelöst, implantierter Defibrillator, ICD-Schock',
+    requirements: 'Schockabgabe des implantierten Defibrillators, vor allem bei wiederholten Schocks oder anhaltenden Beschwerden.',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -2798,12 +3617,13 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Intoxikation (unklar) [Verweigerung]
+  // Vergiftung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'intoxikation-unklar-verweigerung',
-    name: 'Intoxikation (unklar)',
+    name: 'Vergiftung',
+    name_alt: 'Intoxikation, Giftkontakt, Überdosierung, Vergiftungsverdacht',
     requirements: '',
     application: 'Verweigerung',
     category: 'intox',
@@ -2824,8 +3644,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'giftpilzaufnahme-moeglich-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
-    name: 'Giftpilzaufnahme (möglich)',
-    requirements: 'Nicht sicher bestimmte Pilze oder verdächtiger Verlauf; Giftinformationszentrum einschalten, mögliche lange Symptomlatenz berücksichtigen.',
+    name: 'Pilzvergiftung',
+    name_alt: 'Giftpilz, Pilzintoxikation, Pilzverzehr, Pilzmahlzeit',
+    requirements: 'Beschwerden nach einer Pilzmahlzeit oder Verzehr unbestimmter Pilze. Eine Vergiftung kann sich verzögert zeigen.',
     majorSignalIds: [
       'intox__uebelkeit_erbrechen', 'abdomen__durchfall', 'abdomen__zunehmende_schmerzen',
       'stoffwechsel__gelbfaerbung', 'uro__anhaltende_oligurie_anurie', 'neuro__neue_verwirrtheit',
@@ -2839,8 +3660,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'opioidintoxikation-nach-antagonisierung-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
-    name: 'Opioidintoxikation nach Antagonisierung',
-    requirements: 'Aktuell gebessert, aber erneute Atemdepression oder Mischintoxikation möglich; erforderliche Überwachung wird abgelehnt.',
+    name: 'Opioidvergiftung nach Naloxon',
+    name_alt: 'Opioidintoxikation, Opiatüberdosierung, Naloxongabe, Opioidantagonisierung',
+    requirements: 'Wenn die Wirkung von Naloxon nachlässt, kann die Atmung erneut aussetzen.',
     majorSignalIds: [
       'neuro__bewusstseinsstoerung',
       'pulmo__atemdepression',
@@ -2855,8 +3677,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'paracetamolueberdosierung-verdacht-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
-    name: 'Paracetamolüberdosierung (Verdacht)',
-    requirements: 'Potenziell toxische Menge, wiederholte Überdosierung oder unklare Menge; anfängliche Beschwerdefreiheit schließt Organschädigung nicht aus.',
+    name: 'Paracetamolüberdosierung',
+    name_alt: 'Paracetamolvergiftung, Paracetamolintoxikation, PCM-Überdosierung, Paracetamol zu viel eingenommen',
+    requirements: 'Einmalige oder wiederholte Überdosierung. Leberschäden können sich trotz anfänglicher Beschwerdefreiheit entwickeln.',
     majorSignalIds: [
       'intox__uebelkeit_erbrechen',
       'abdomen__zunehmende_schmerzen',
@@ -2873,8 +3696,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'sedativa-mischintoxikation-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
-    name: 'Sedativa-/Mischintoxikation',
-    requirements: 'Benzodiazepine, Schlafmittel oder Kombination mit Alkohol/anderen Substanzen; Atemdepression und verzögerte Verschlechterung möglich.',
+    name: 'Sedativa- oder Mischintoxikation',
+    name_alt: 'Schlafmittelvergiftung, Beruhigungsmittel, Benzodiazepinintoxikation, Mischvergiftung',
+    requirements: 'Einnahme dämpfender Substanzen, auch zusammen mit Alkohol oder anderen Mitteln.',
     majorSignalIds: [
       'neuro__bewusstseinsstoerung',
       'pulmo__atemdepression',
@@ -2890,8 +3714,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'stimulanzienintoxikation-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
-    name: 'Stimulanzienintoxikation',
-    requirements: 'Stimulanzienkonsum mit Thoraxschmerz, ausgeprägter Tachykardie, Überwärmung, Agitation oder neurologischen Symptomen.',
+    name: 'Stimulanzienvergiftung',
+    name_alt: 'Stimulanzienintoxikation, Amphetaminintoxikation, Kokainintoxikation, Sympathomimetika',
+    requirements: 'Beschwerden nach Einnahme anregender Substanzen, etwa Herzrasen, Überwärmung oder starke Unruhe.',
     majorSignalIds: [
       'thorax__schmerzen_druck', 'kreislauf__anhaltendes_herzrasen', 'umwelt__sehr_heisse_haut',
       'psych__schwere_erregung', 'neuro__neue_verwirrtheit', 'neuro__neue_krampfanfaelle',
@@ -2905,8 +3730,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'aetzende-substanz-verschluckt-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
-    name: 'Verschlucken einer ätzenden Substanz',
-    requirements: 'Säure/Lauge oder entsprechend verdächtiges Produkt; fehlende sichtbare Mundverletzung ist keine sichere Entwarnung.',
+    name: 'Ätzmittel verschluckt',
+    name_alt: 'Verätzung der Speiseröhre, Lauge verschluckt, Säure verschluckt, Ingestion von Ätzmitteln',
+    requirements: 'Verschluckte Säure oder Lauge kann die Speiseröhre auch bei unauffälligem Mund verletzen.',
     majorSignalIds: [
       'hno__speichel_nicht_schluckbar', 'hno__heiserkeit', 'pulmo__stridor', 'pulmo__neue_luftnot',
       'thorax__schmerzen_druck', 'abdomen__zunehmende_schmerzen', 'abdomen__blutiges_erbrechen',
@@ -2918,13 +3744,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Kind mit akuter Belastungsverweigerung eines Beins [Verweigerung]
+  // Kind tritt nicht auf [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'kind-belastungsverweigerung-bein-verweigerung',
-    name: 'Kind mit akuter Belastungsverweigerung eines Beins',
-    requirements: 'Plötzliches Nichtauftreten, insbesondere mit Schmerzen, Fieber oder Bewegungseinschränkung; okkulte Verletzung oder Gelenkinfektion abklären.',
+    name: 'Kind tritt nicht auf',
+    name_alt: 'Belastungsverweigerung, Kind läuft nicht, Kind belastet Bein nicht, Gehverweigerung',
+    requirements: 'Ein Kind vermeidet plötzlich das Auftreten mit einem Bein.',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -2937,13 +3764,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Kleiner oberflächlicher Hautabszess ohne Warnzeichen [BvO]
+  // Hautabszess [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'hautabszess-klein-oberflaechlich-bvo',
-    name: 'Kleiner oberflächlicher Hautabszess ohne Warnzeichen',
-    requirements: 'Klein und lokal begrenzt, kein Fieber/Progress; nicht an Gesicht, Hand oder Genital-/Perianalregion; ärztliche Behandlung am selben Tag organisiert.',
+    name: 'Hautabszess',
+    name_alt: 'Eiterbeule, Abszess der Haut, Eiteransammlung, kutaner Abszess',
+    requirements: 'Örtlich begrenzte, oberflächliche Eiteransammlung mit geplanter ärztlicher Beurteilung am selben Tag.',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -2958,13 +3786,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Kohlenmonoxidexposition ohne Brandereignis [Verweigerung]
+  // Kohlenmonoxidexposition [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'kohlenmonoxidexposition-ohne-brand-verweigerung',
-    name: 'Kohlenmonoxidexposition ohne Brandereignis',
-    requirements: 'Plausible CO-Exposition ohne ausreichende toxikologische Entwarnung; normale konventionelle Pulsoxymetrie schließt eine Vergiftung nicht aus.',
+    name: 'Kohlenmonoxidexposition',
+    name_alt: 'CO-Vergiftung, Kohlenmonoxidvergiftung, CO-Intoxikation, Kohlenmonoxid eingeatmet',
+    requirements: 'Kontakt mit Kohlenmonoxid ohne Brandereignis. Die übliche Pulsoxymetrie kann unauffällig sein.',
     application: 'Verweigerung',
     category: 'intox',
     majorSignalIds: [
@@ -2982,13 +3811,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Kontaktdermatitis (lokal begrenzt) [BvO]
+  // Kontaktekzem [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'kontaktdermatitis-lokal-bvo',
-    name: 'Kontaktdermatitis (lokal begrenzt)',
-    requirements: 'Plausibler Hautkontakt, lokale Rötung/Juckreiz; keine Schleimhautbeteiligung, Blasenablösung oder Allgemeinsymptome.',
+    name: 'Kontaktekzem',
+    name_alt: 'Kontaktdermatitis, Kontaktallergie, Reizekzem, irritatives Ekzem',
+    requirements: 'Juckende oder gerötete Haut an der Kontaktstelle.',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -3004,13 +3834,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Krampfanfall (neues Muster/erstmalig) [Verweigerung]
+  // Krampfanfall [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'krampfanfall-neues-muster-erstmalig-verweigerung',
-    name: 'Krampfanfall (neues Muster/erstmalig)',
-    requirements: '',
+    name: 'Krampfanfall',
+    name_alt: 'Krampfereignis, epileptischer Anfall, Erstanfall, Konvulsion',
+    requirements: 'Erster Anfall oder verändertes Anfallsmuster.',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -3026,8 +3857,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'fieberkrampf-erstmalig-atypisch-verweigerung',
     parentId: 'krampfanfall-neues-muster-erstmalig-verweigerung',
-    name: 'Fieberkrampf (erstmalig oder atypisch)',
-    requirements: 'Erster Fieberkrampf, fokaler/prolongierter Anfall, Wiederholung oder unvollständige Erholung; kinderärztliche Akutbeurteilung.',
+    name: 'Fieberkrampf',
+    name_alt: 'Fieberanfall, febriler Krampfanfall, Fieberkonvulsion, Krampfanfall bei Fieber',
+    requirements: 'Erster oder atypischer Krampfanfall bei Fieber im Kindesalter.',
     majorSignalIds: [
       'neuro__neue_krampfanfaelle', 'neuro__fehlende_erholung_nach_anfall', 'pulmo__zyanose',
       'pulmo__neue_luftnot', 'neuro__neue_nackensteifigkeit', 'haut__nicht_wegdrueckbare_flecken',
@@ -3039,13 +3871,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Leichter Flüssigkeitsmangel (vollständig ausgeglichen) [BvO]
+  // Flüssigkeitsmangel [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'fluessigkeitsmangel-ausgeglichen-bvo',
-    name: 'Leichter Flüssigkeitsmangel (vollständig ausgeglichen)',
-    requirements: 'Plausibel geringe Trinkmenge, nach oralem Trinken beschwerdefrei; normale Ausscheidung/Vitalwerte, keine fortdauernden Verluste oder besondere Risiken.',
+    name: 'Flüssigkeitsmangel',
+    name_alt: 'Dehydratation, Dehydrierung, Austrocknung, Exsikkose',
+    requirements: 'Leichter Flüssigkeitsmangel mit vollständiger Erholung nach dem Trinken.',
     application: 'BvO',
     category: 'stoffwechsel',
     majorSignalIds: [
@@ -3064,13 +3897,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Liquorshunt-Komplikation (Verdacht) [Verweigerung]
+  // Liquorshuntstörung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'liquorshunt-komplikation-verdacht-verweigerung',
-    name: 'Liquorshunt-Komplikation (Verdacht)',
-    requirements: 'Hydrozephalus-Shunt mit neuen Kopfschmerzen, Erbrechen, Fieber oder Verhaltens-/Vigilanzänderung.',
+    name: 'Liquorshuntstörung',
+    name_alt: 'Shuntkomplikation, Hydrozephalusshunt, VP-Shunt, Liquorableitung',
+    requirements: 'Neue Beschwerden bei liegendem Liquorshunt, etwa Kopfschmerzen, Erbrechen oder auffällige Müdigkeit.',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -3084,13 +3918,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Lungenembolie (Verdacht) [Verweigerung]
+  // Lungenembolie [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'lungenembolie-verdacht-verweigerung',
-    name: 'Lungenembolie (Verdacht)',
-    requirements: 'Neue Dyspnoe, pleuritischer Schmerz, Synkope oder Hämoptyse mit passender Risikokonstellation.',
+    name: 'Lungenembolie',
+    name_alt: 'Lungenarterienembolie, LAE, Lungenthromboembolie, Blutgerinnsel in der Lunge',
+    requirements: 'Verdacht bei neu aufgetretener Atemnot, atemabhängigem Brustschmerz oder Synkope.',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -3104,13 +3939,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Makrohämaturie mit Koageln/Abflussstörung [Verweigerung]
+  // Blut im Urin [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'makrohaematurie-koagel-abflussstoerung-verweigerung',
-    name: 'Makrohämaturie mit Koageln/Abflussstörung',
-    requirements: 'Sichtbares Blut mit Gerinnseln, erschwerter Miktion, Retention oder anhaltend erheblicher Blutung.',
+    name: 'Blut im Urin',
+    name_alt: 'Makrohämaturie, Hämaturie, blutiger Urin, Blutgerinnsel im Urin',
+    requirements: 'Sichtbares Blut im Urin mit Gerinnseln, erschwerter Blasenentleerung oder anhaltend starker Blutung.',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -3123,13 +3959,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Manische Episode mit Gefährdung [Verweigerung]
+  // Manische Episode [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'manische-episode-mit-gefaehrdung-verweigerung',
-    name: 'Manische Episode mit Gefährdung',
-    requirements: 'Enthemmung, erheblich vermindertes Schlafbedürfnis, Realitätsverlust oder riskantes Verhalten; dringliche psychiatrische Beurteilung.',
+    name: 'Manische Episode',
+    name_alt: 'Manie, manischer Schub, manische Enthemmung, manische Erregung',
+    requirements: 'Enthemmtes oder riskantes Verhalten bei stark gesteigertem Antrieb und vermindertem Schlafbedürfnis.',
     application: 'Verweigerung',
     category: 'psych',
     majorSignalIds: [
@@ -3146,13 +3983,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Medikamenteneinnahmefehler (toxikologisch niedriges Risiko) [BvO]
+  // Medikamenteneinnahmefehler [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'medikamenteneinnahmefehler-niedrigrisiko-bvo',
-    name: 'Medikamenteneinnahmefehler (toxikologisch niedriges Risiko)',
-    requirements: 'Wirkstoff, Dosis und Zeitpunkt sicher bekannt; Giftinformationszentrum bestätigt häusliche Beobachtung; keine absichtliche Selbstschädigung.',
+    name: 'Medikamenteneinnahmefehler',
+    name_alt: 'Fehleinnahme, Medikamentenverwechslung, doppelte Einnahme, Dosierungsfehler',
+    requirements: 'Versehentliche Fehleinnahme mit toxikologisch bestätigter Möglichkeit der häuslichen Beobachtung.',
     application: 'BvO',
     category: 'intox',
     majorSignalIds: [
@@ -3169,13 +4007,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Meningitis-/Enzephalitisverdacht [Verweigerung]
+  // Meningitis oder Enzephalitis [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'meningitis-enzephalitis-verdacht-verweigerung',
-    name: 'Meningitis-/Enzephalitisverdacht',
-    requirements: 'Kopfschmerz mit Fieber, Meningismus, Bewusstseinsänderung, Krampfanfall oder verdächtigen Hautblutungen.',
+    name: 'Meningitis oder Enzephalitis',
+    name_alt: 'Hirnhautentzündung, Gehirnentzündung, Meningoenzephalitis, ZNS-Infektion',
+    requirements: 'Verdacht auf eine Entzündung der Hirnhäute oder des Gehirns.',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -3192,13 +4031,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Migräne (bekanntes, unverändertes Muster) [BvO]
+  // Migräne [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'migraene-bekannt-unveraendert-bvo',
-    name: 'Migräne (bekanntes, unverändertes Muster)',
-    requirements: 'Ärztlich bekannte Migräne, vertrauter Verlauf, deutliche Besserung; keine neue/atypische Aura oder sonstigen Warnzeichen.',
+    name: 'Migräne',
+    name_alt: 'Migräneattacke, Migräneanfall, Migränekopfschmerz, Migräne mit Aura',
+    requirements: 'Kopfschmerzattacke im vertrauten Migränemuster.',
     application: 'BvO',
     category: 'neuro',
     majorSignalIds: [
@@ -3218,13 +4058,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Nabelschnurvorfall (Verdacht) [Verweigerung]
+  // Nabelschnurvorfall [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'nabelschnurvorfall-verdacht-verweigerung',
-    name: 'Nabelschnurvorfall (Verdacht)',
-    requirements: 'Nach Blasensprung sicht-/tastbare Nabelschnur oder entsprechender begründeter Verdacht; unmittelbarer geburtshilflicher Notfall.',
+    name: 'Nabelschnurvorfall',
+    name_alt: 'Nabelschnurprolaps, vorgefallene Nabelschnur, sichtbare Nabelschnur, tastbare Nabelschnur',
+    requirements: 'Nach dem Blasensprung ist die Nabelschnur vor dem Kind sichtbar oder tastbar.',
     application: 'Verweigerung',
     category: 'gyn',
     majorSignalIds: [
@@ -3237,13 +4078,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Nachblutung nach Tonsillenoperation [Verweigerung]
+  // Nachblutung nach Mandel-OP [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'nachblutung-tonsillenoperation-verweigerung',
-    name: 'Nachblutung nach Tonsillenoperation',
-    requirements: 'Frisches Blut aus Mund/Rachen nach Tonsillenoperation; auch eine aktuell sistierte Blutung ist abklärungsbedürftig.',
+    name: 'Nachblutung nach Mandel-OP',
+    name_alt: 'Tonsillennachblutung, Tonsillektomieblutung, Nachblutung nach Tonsillotomie, Blutung nach Mandelentfernung',
+    requirements: 'Frisches Blut aus Mund oder Rachen nach einer Mandeloperation, auch bei inzwischen gestillter Blutung.',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -3256,13 +4098,96 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Nachblutung nach Zahnextraktion (vollständig gestillt) [BvO]
+  // Nasenprellung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'nasenverletzung-bvo',
+    name: 'Nasenprellung',
+    name_alt: 'Nasenverletzung, Nasentrauma, Nasenbeinprellung, Stoß auf die Nase, geprellte Nase',
+    requirements: 'Örtlicher Schmerz oder Schwellung nach einem Stoß auf die Nase.',
+    application: 'BvO',
+    category: 'trauma',
+    majorSignalIds: [
+      'blutung__starkes_nasenbluten',
+      'hno__schwellung_nasenscheidewand',
+      'kopf__klare_fluessigkeit_nase_ohr',
+      'sehstoerung__neue_doppelbilder',
+    ],
+    minorSignalIds: [
+      'hno__bleibende_schiefstellung_nase',
+      'trauma__druckschmerz_an_prellstelle',
+    ],
+    minorSpecialist: 'HNO-Arzt',
+    diagnoses: [
+      'Nasenbeinprellung',
+      'Nasenbeinfraktur',
+      'Septumhämatom',
+    ],
+    consequences: ['einem übersehenen Bluterguss an der Nasenscheidewand, Knorpelschäden oder einer bleibend behinderten Nasenatmung'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Nasenbluten [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'epistaxis-bvo',
+    name: 'Nasenbluten',
+    name_alt: 'Epistaxis, Nasenblutung, Blut aus der Nase, blutende Nase',
+    requirements: 'Blutung aus der Nase, die spontan oder unter Druck zum Stillstand gekommen ist.',
+    application: 'BvO',
+    category: 'hno',
+    majorSignalIds: [
+      'blutung__starkes_nasenbluten',
+      'blutung__starker_blutfluss_rachen',
+      'kreislauf__neue_probleme',
+      'pulmo__neue_luftnot',
+    ],
+    minorSignalIds: ['blutung__wiederholtes_leichtes_nasenbluten'],
+    minorSpecialist: 'HNO-Arzt',
+    diagnoses: [
+      'Anteriore Epistaxis',
+      'Blutgerinnungsstörung',
+    ],
+    consequences: ['einer erneuten Blutung oder einem größeren Blutverlust'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Anhaltendes Nasenbluten [Verweigerung]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'epistaxis-verweigerung',
+    name: 'Anhaltendes Nasenbluten',
+    name_alt: 'Epistaxis, Nasenblutung, hinteres Nasenbluten, Blut läuft in den Rachen',
+    requirements: 'Anhaltende oder erneut starke Blutung aus der Nase oder in den Rachen.',
+    application: 'Verweigerung',
+    category: 'hno',
+    majorSignalIds: [
+      'blutung__starkes_nasenbluten',
+      'blutung__starker_blutfluss_rachen',
+      'kreislauf__neue_probleme',
+      'pulmo__neue_luftnot',
+      'neuro__neue_bewusstlosigkeit',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Posteriore Epistaxis',
+      'Blutgerinnungsstörung',
+    ],
+    consequences: ['erheblichem Blutverlust, Einatmen von Blut oder Kreislaufversagen'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Nachblutung nach Zahnextraktion [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'nachblutung-zahnextraktion-gestillt-bvo',
-    name: 'Nachblutung nach Zahnextraktion (vollständig gestillt)',
-    requirements: 'Anhaltende Blutstillung nach lokaler Maßnahme; keine relevante Blutmenge, Kreislaufstörung oder besondere Gerinnungsrisiken; Kontrollplan vorhanden.',
+    name: 'Nachblutung nach Zahnextraktion',
+    name_alt: 'Zahnfachblutung, Alveolenblutung, Nachblutung nach Zahnziehen, Blutung nach Zahnentfernung',
+    requirements: 'Gestillte Blutung aus dem Zahnfach nach einer Zahnentfernung.',
     application: 'BvO',
     category: 'hno',
     majorSignalIds: [
@@ -3277,13 +4202,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Nebennierenkrise (Verdacht) [Verweigerung]
+  // Nebennierenkrise [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'nebennierenkrise-verdacht-verweigerung',
-    name: 'Nebennierenkrise (Verdacht)',
-    requirements: 'Nebenniereninsuffizienz oder relevante Steroidvorgeschichte mit Hypotonie, Erbrechen, schwerer Schwäche oder Bewusstseinsänderung.',
+    name: 'Nebennierenkrise',
+    name_alt: 'Addison-Krise, Nebennierenrindenkrise, akute Nebenniereninsuffizienz, adrenale Krise',
+    requirements: 'Akute Schwäche, Erbrechen oder Kreislaufstörung bei Nebenniereninsuffizienz oder nach Glukokortikoidtherapie.',
     application: 'Verweigerung',
     category: 'stoffwechsel',
     majorSignalIds: [
@@ -3300,13 +4226,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Nekrotisierende Weichteilinfektion (Verdacht) [Verweigerung]
+  // Nekrotisierende Weichteilinfektion [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'nekrotisierende-weichteilinfektion-verdacht-verweigerung',
-    name: 'Nekrotisierende Weichteilinfektion (Verdacht)',
-    requirements: 'Unverhältnismäßiger Schmerz, rasche Progression, livide Haut/Blasen oder schweres Krankheitsgefühl.',
+    name: 'Nekrotisierende Weichteilinfektion',
+    name_alt: 'Nekrotisierende Fasziitis, nekrotisierende Fasciitis, nekrotisierende Hautinfektion, nekrotisierende Weichteilentzündung',
+    requirements: 'Rasch fortschreitende Infektion mit unverhältnismäßig starken Schmerzen, Hautverfärbung oder Blasen.',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -3320,13 +4247,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Neuer Kopfschmerz mit Risikomerkmalen [Verweigerung]
+  // Neuartiger Kopfschmerz [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'kopfschmerz-neu-risikomerkmale-verweigerung',
-    name: 'Neuer Kopfschmerz mit Risikomerkmalen',
-    requirements: 'Neuer oder deutlich veränderter Kopfschmerz mit neurologischen Zeichen, Fieber, Immunsuppression, Tumoranamnese oder anderen Warnzeichen.',
+    name: 'Neuartiger Kopfschmerz',
+    name_alt: 'Erstkopfschmerz, neue Kopfschmerzen, veränderte Kopfschmerzen, ungewohnter Kopfschmerz',
+    requirements: 'Erstmals aufgetretener oder deutlich veränderter Kopfschmerz.',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -3344,13 +4272,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Neurodermitisschub (bekannt und leicht) [BvO]
+  // Neurodermitisschub [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'neurodermitisschub-leicht-bvo',
-    name: 'Neurodermitisschub (bekannt und leicht)',
-    requirements: 'Vertrautes Hautbild, beherrschbarer Juckreiz; kein Fieber, schmerzhafte Bläschen, großflächige Verschlechterung oder Superinfektionsverdacht.',
+    name: 'Neurodermitisschub',
+    name_alt: 'Atopisches Ekzem, atopische Dermatitis, Neurodermitis, Ekzemschub',
+    requirements: 'Juckendes Ekzem im bekannten Verlauf.',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -3367,13 +4296,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Oberflächliche Augenreizung (vollständig abgeklungen) [BvO]
+  // Augenreizung [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'augenreizung-vollstaendig-abgeklungen-bvo',
-    name: 'Oberflächliche Augenreizung (vollständig abgeklungen)',
-    requirements: 'Nach Spülung beschwerdefrei und Visus normal; kein Chemikalienkontakt, Hochgeschwindigkeitsfremdkörper, Trauma oder Kontaktlinsenproblem.',
+    name: 'Augenreizung',
+    name_alt: 'Reizauge, gereiztes Auge, Staub im Auge, Augenirritation',
+    requirements: 'Oberflächliche Reizung, die nach Spülung abgeklungen ist.',
     application: 'BvO',
     category: 'augen',
     majorSignalIds: [
@@ -3387,13 +4317,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Odontogene Mundboden-/Gesichtsschwellung [Verweigerung]
+  // Zahnbedingte Gesichtsschwellung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'odontogene-mundboden-gesichtsschwellung-verweigerung',
-    name: 'Odontogene Mundboden-/Gesichtsschwellung',
-    requirements: 'Zahnbezogene zunehmende Schwellung, besonders mit Schluckstörung, Kieferklemme, Fieber oder Atemwegsbeteiligung.',
+    name: 'Zahnbedingte Gesichtsschwellung',
+    name_alt: 'Odontogene Schwellung, Mundbodenschwellung, dicke Backe, Schwellung am Kiefer',
+    requirements: 'Vom Zahn ausgehende Schwellung im Gesicht oder am Mundboden.',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -3407,12 +4338,13 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Offene Wunde (schwer) [Verweigerung]
+  // Tiefe oder stark blutende Wunde [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'offene-wunde-schwer-verweigerung',
-    name: 'Offene Wunde (schwer)',
+    name: 'Tiefe oder stark blutende Wunde',
+    name_alt: 'Offene Verletzung, tiefe Schnittwunde, tiefe Risswunde, stark blutende Wunde',
     requirements: '',
     application: 'Verweigerung',
     category: 'trauma',
@@ -3433,8 +4365,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'bissverletzung-tief-verweigerung',
     parentId: 'offene-wunde-schwer-verweigerung',
-    name: 'Bissverletzung mit tiefer Gewebebeteiligung',
-    requirements: 'Tiefe Verletzung, insbesondere an Hand oder Gelenk; mögliche Sehnen-, Nerven-, Gefäß- oder Gelenkbeteiligung.',
+    name: 'Tiefe Bissverletzung',
+    name_alt: 'Bisswunde, Hundebiss, Katzenbiss, Menschenbiss',
+    requirements: 'Tiefe Bisswunde mit möglicher Beteiligung von Sehnen, Nerven, Gefäßen oder Gelenken.',
     majorSignalIds: [
       'wunde__starke_anhaltende_blutung',
       'extremitaet__sensomotorikstoerung',
@@ -3453,7 +4386,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     id: 'hochdruckinjektionsverletzung-verweigerung',
     parentId: 'offene-wunde-schwer-verweigerung',
     name: 'Hochdruckinjektionsverletzung',
-    requirements: 'Farbe, Fett oder andere Stoffe unter Druck ins Gewebe eingebracht; auch bei kleiner Eintrittswunde dringlicher chirurgischer Verdacht.',
+    name_alt: 'Hochdruckverletzung, Einspritzverletzung, Fettpressenverletzung, Farbinjektionsverletzung',
+    requirements: 'Unter Druck eingedrungener Stoff kann trotz kleiner Eintrittswunde tiefes Gewebe schädigen.',
     majorSignalIds: [
       'extremitaet__zunehmende_schmerzen',
       'extremitaet__gespannte_schwellung',
@@ -3466,13 +4400,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Offene Wunde (klein/oberflächlich) [BvO]
+  // Oberflächliche Wunde [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'offene-wunde-oberflaechlich-bvo',
-    name: 'Offene Wunde (klein/oberflächlich)',
-    requirements: 'Kleine oberflächliche Wunde mit gestillter Blutung und unauffälliger Durchblutung, Motorik und Sensibilität. Keine aktuellen Infektionszeichen/systemischen Beschwerden. Keine Biss-, tiefe Stich- oder Hochdruckverletzung, kein Fremdkörperverdacht oder Hinweis auf tiefe Strukturverletzung. Keine grobe Verunreinigung und kein erforderlicher Wundverschluss. Tetanusschutz geklärt bzw. zeitgerechte Ergänzung gesichert. Keine neue/verschlechterte diabetische Fußläsion ohne gesicherte zeitgerechte spezialisierte Versorgung. Wundkontrolle gesichert; bei Fieber/Schüttelfrost dringlicher ärztlicher Kontakt am selben Tag.',
+    name: 'Oberflächliche Wunde',
+    name_alt: 'Schürfwunde, kleine Schnittwunde, Hautabschürfung, Bagatellwunde',
+    requirements: 'Oberflächliche Wunde mit gestillter Blutung. Fieber oder Schüttelfrost erfordern ärztliche Abklärung am selben Tag.',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -3500,9 +4435,63 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   {
+    id: 'schuerfwunde-bvo',
+    parentId: 'offene-wunde-oberflaechlich-bvo',
+    name: 'Schürfwunde',
+    name_alt: 'Abschürfung, Hautabschürfung, Schramme, Exkoriation, Straßenabschürfung',
+    requirements: 'Flächige oberflächliche Hautabschürfung, etwa nach einem Sturz auf Asphalt.',
+    majorSignalIds: [
+      'haut__rasch_ausbreitende_roetung',
+      'kreislauf__neue_probleme',
+      'neuro__neue_verwirrtheit',
+    ],
+    minorSignalIds: [
+      'wunde__lokale_verschlechterung',
+      'wunde__infektsekret',
+      'haut__verzoegerte_wundheilung',
+    ],
+    minorSpecialist: 'Chirurgen',
+    diagnoses: [
+      'Hautabschürfung',
+      'Wundinfektion',
+      'Verbliebener Fremdkörper',
+    ],
+    consequences: ['einer Wundinfektion oder verzögerten Heilung bei verbliebenen Schmutzpartikeln'],
+  },
+
+  {
+    id: 'schnittwunde-bvo',
+    parentId: 'offene-wunde-oberflaechlich-bvo',
+    name: 'Schnittwunde',
+    name_alt: 'Schnittverletzung, Hautschnitt, Messerschnitt, Glasschnitt, geschnitten',
+    requirements: 'Oberflächliche Wunde durch eine scharfe Kante oder Klinge.',
+    majorSignalIds: [
+      'wunde__starke_anhaltende_blutung',
+      'extremitaet__sensomotorikstoerung',
+      'haut__rasch_ausbreitende_roetung',
+    ],
+    minorSignalIds: [
+      'wunde__lokale_verschlechterung',
+      'wunde__infektsekret',
+    ],
+    minorSpecialist: 'Chirurgen',
+    diagnoses: [
+      'Schnittverletzung',
+      'Wundinfektion',
+      'Sehnen- oder Nervenverletzung',
+    ],
+    consequences: ['einer Nachblutung, Wundinfektion oder übersehenen Sehnen- oder Nervenverletzung'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Postoperative Wundversorgung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
     id: 'postoperative-wundversorgung-nach-plan-bvo',
-    name: 'Postoperative Wundversorgung (abgestimmter Verlauf)',
-    requirements: 'Ärztlich beurteilter, unveränderter Wundverlauf mit konkretem Versorgungs- und Kontrollplan. Keine ungeklärte Sekretion, Wundöffnung, relevante Blutung oder Infektionszeichen. Verbandwechsel fachgerecht möglich; Versorgung und Rücksprachemöglichkeit gesichert. Wiederholtes Durchnässen oder Sekretion nach Gelenkersatz nur bei ausdrücklich abgestimmtem Vorgehen für den aktuellen Verlauf; andernfalls erneute chirurgische Beurteilung.',
+    name: 'Postoperative Wundversorgung',
+    name_alt: 'OP-Wunde, Verbandwechsel nach OP, Operationswunde, postoperativer Verbandwechsel',
+    requirements: 'Versorgung einer ärztlich beurteilten Operationswunde nach vereinbartem Kontrollplan.',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -3532,10 +4521,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
   },
 
+  // -------------------------------------------------------------------------
+  // Wundheilungsstörung nach OP [Verweigerung]
+  // -------------------------------------------------------------------------
+
   {
     id: 'postoperative-wundheilungsstoerung-verweigerung',
-    name: 'Postoperative Wundsekretion/Wundheilungsstörung',
-    requirements: 'Ungeklärte anhaltende, zunehmende oder erneut auftretende Wundsekretion, Wundöffnung oder andere Hinweise auf eine postoperative Wundheilungsstörung. Die aktuell empfohlene chirurgische Beurteilung/Behandlung wird nach Aufklärung bei gegebener Einwilligungsfähigkeit abgelehnt; eine gleichwertige zeitgerechte Versorgung ist nicht gesichert. Fehlende Entzündungszeichen ersetzen die notwendige Abklärung nicht.',
+    name: 'Wundheilungsstörung nach OP',
+    name_alt: 'Wunddehiszenz, nässende OP-Wunde, postoperative Wundsekretion, aufgegangene Operationswunde',
+    requirements: 'Die Operationswunde öffnet sich oder sondert anhaltend, zunehmend oder erneut Flüssigkeit ab.',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -3563,10 +4557,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     consequences: ['tiefer Wundinfektion, Wundaufbruch, Sepsis oder erneuter Operation'],
   },
 
+  // -------------------------------------------------------------------------
+  // Nässende Wunde nach Gelenkersatz [Verweigerung]
+  // -------------------------------------------------------------------------
+
   {
     id: 'wundsekretion-nach-gelenkersatz-verweigerung',
-    name: 'Wundsekretion nach Gelenkersatz',
-    requirements: 'Anhaltende, zunehmende oder nach trockener Phase erneut auftretende Sekretion nach Gelenkersatz. Noch am selben Tag Rücksprache mit dem operierenden Team und Festlegung der erforderlichen Untersuchung; auch seröses Sekret ohne Rötung/Fieber ist abklärungsbedürftig. Die empfohlene zeitgerechte Abklärung/Behandlung wird nach Aufklärung bei gegebener Einwilligungsfähigkeit abgelehnt; keine gleichwertige Versorgung gesichert.',
+    name: 'Nässende Wunde nach Gelenkersatz',
+    name_alt: 'Wundsekretion nach TEP, nässende Wunde nach Prothesenoperation, nässende TEP-Wunde, nässende Prothesenwunde',
+    requirements: 'Anhaltende oder erneute Sekretion nach Gelenkersatz erfordert noch am selben Tag Rücksprache mit dem operierenden Team.',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -3594,10 +4593,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     consequences: ['Protheseninfektion, Sepsis, bleibenden Gelenkschäden oder Operation bis zum Prothesenwechsel'],
   },
 
+  // -------------------------------------------------------------------------
+  // Chronische Wunde [BvO]
+  // -------------------------------------------------------------------------
+
   {
     id: 'chronische-wunde-stabil-bvo',
-    name: 'Chronische Wunde (stabiler Verlauf)',
-    requirements: 'Bekannte chronische Wunde mit ärztlich festgelegtem Versorgungsplan und unverändertem Befund. Keine neue Rötung, Sekretzunahme, Nekrose, relevante Blutung oder Durchblutungsstörung. Keine neue/verschlechterte diabetische Fußläsion oder ungeklärte Überwärmung/Schwellung des Fußes. Fachgerechter Verbandwechsel sowie weitere Wundkontrollen und Versorgung gesichert.',
+    name: 'Chronische Wunde',
+    name_alt: 'Ulcus cruris, offenes Bein, Druckgeschwür, chronisches Hautgeschwür',
+    requirements: 'Bekannte chronische Wunde mit gleichbleibendem Befund und festgelegter Versorgung.',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -3627,10 +4631,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
   },
 
+  // -------------------------------------------------------------------------
+  // Verschlechterte chronische Wunde [Verweigerung]
+  // -------------------------------------------------------------------------
+
   {
     id: 'chronische-wundverschlechterung-verweigerung',
-    name: 'Chronische Wunde (Verschlechterung)',
-    requirements: 'Zunehmende Wundgröße, Sekretion, Schmerzen oder andere Veränderungen einer chronischen Wunde. Aktuell erforderliche ärztliche Beurteilung/Behandlung wird nach Aufklärung bei gegebener Einwilligungsfähigkeit abgelehnt; keine gleichwertige zeitgerechte Versorgung gesichert. Bei diabetischem Fuß besonders zeitnahe spezialisierte Beurteilung; bei Ischämie, tiefer Infektion, Gangrän oder systemischen Zeichen sofortige Akutversorgung.',
+    name: 'Verschlechterte chronische Wunde',
+    name_alt: 'Chronisches Ulkus, zunehmende Wundsekretion, größer werdendes Geschwür, verschlechtertes Ulcus cruris',
+    requirements: 'Die Wunde wird größer, schmerzt stärker oder sondert mehr Flüssigkeit ab.',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -3659,13 +4668,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Ohrenschmerzen ohne Warnzeichen [BvO]
+  // Ohrenschmerzen [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'ohrenschmerzen-ohne-warnzeichen-bvo',
-    name: 'Ohrenschmerzen ohne Warnzeichen',
-    requirements: 'Leichte Schmerzen; keine Mastoidrötung/-schwellung, Fazialisparese, plötzliche Hörminderung, starke Schwindelsymptomatik oder schwere Allgemeinsymptome.',
+    name: 'Ohrenschmerzen',
+    name_alt: 'Ohrweh, Otalgie, Schmerzen im Ohr, schmerzendes Ohr',
+    requirements: 'Leichte, örtlich begrenzte Schmerzen am oder im Ohr.',
     application: 'BvO',
     category: 'hno',
     majorSignalIds: [
@@ -3680,13 +4690,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Ovarialtorsion (Verdacht) [Verweigerung]
+  // Ovarialtorsion [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'ovarialtorsion-verdacht-verweigerung',
-    name: 'Ovarialtorsion (Verdacht)',
-    requirements: 'Akuter einseitiger Unterbauchschmerz, häufig mit Übelkeit/Erbrechen; zeitkritische gynäkologische Abklärung.',
+    name: 'Ovarialtorsion',
+    name_alt: 'Eierstockverdrehung, Adnextorsion, Eierstocktorsion, Stieldrehung des Eierstocks',
+    requirements: 'Verdacht bei plötzlich einseitigen Unterbauchschmerzen, oft mit Übelkeit oder Erbrechen.',
     application: 'Verweigerung',
     category: 'gyn',
     majorSignalIds: [
@@ -3699,12 +4710,13 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Palpitationen/Herzrasen (schwer) [Verweigerung]
+  // Herzrasen oder Herzklopfen [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'palpitationen-herzrasen-schwer-verweigerung',
-    name: 'Palpitationen/Herzrasen (schwer)',
+    name: 'Herzrasen oder Herzklopfen',
+    name_alt: 'Palpitationen, Tachykardie, Herzjagen, Herzstolpern',
     requirements: '',
     application: 'Verweigerung',
     category: 'kreislauf',
@@ -3720,8 +4732,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'vorhofflimmern-neu-mit-beschwerden-verweigerung',
     parentId: 'palpitationen-herzrasen-schwer-verweigerung',
-    name: 'Neu aufgetretenes Vorhofflimmern mit Beschwerden',
-    requirements: 'Neu dokumentierte absolute Arrhythmie mit anhaltenden Beschwerden; Frequenz, Beginn und Begleiterkrankungen müssen beurteilt werden.',
+    name: 'Neu aufgetretenes Vorhofflimmern',
+    name_alt: 'VHF, absolute Arrhythmie, Arrhythmia absoluta, Vorhofflimmerarrhythmie',
+    requirements: 'Neu festgestelltes Vorhofflimmern mit Beschwerden.',
     majorSignalIds: [
       'kreislauf__anhaltendes_herzrasen',
       'thorax__schmerzen_druck',
@@ -3736,13 +4749,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Paraphimose [Verweigerung]
+  // Paraphimose [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'paraphimose-verweigerung',
     name: 'Paraphimose',
-    requirements: 'Zurückgezogene Vorhaut lässt sich nicht zurückführen, Eichel/Vorhaut schwillt an; Ischämierisiko.',
+    name_alt: 'Spanischer Kragen, eingeklemmte Vorhaut, Vorhauteinklemmung, feststeckende Vorhaut',
+    requirements: 'Die Vorhaut bleibt hinter der geschwollenen Eichel eingeklemmt.',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -3758,13 +4772,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Penetrierende Augenverletzung (Verdacht) [Verweigerung]
+  // Penetrierende Augenverletzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'penetrierende-augenverletzung-verdacht-verweigerung',
-    name: 'Penetrierende Augenverletzung (Verdacht)',
-    requirements: 'Spitzer Gegenstand oder Hochgeschwindigkeitsfremdkörper; auch bei unscheinbarer äußerer Verletzung.',
+    name: 'Penetrierende Augenverletzung',
+    name_alt: 'Augapfelverletzung, offene Bulbusverletzung, Fremdkörper im Augapfel, perforierende Augenverletzung',
+    requirements: 'Ein spitzer Gegenstand oder ein schnell fliegender Fremdkörper könnte den Augapfel eröffnet haben.',
     application: 'Verweigerung',
     category: 'augen',
     majorSignalIds: [
@@ -3779,13 +4794,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Penetrierende Rumpfverletzung [Verweigerung]
+  // Penetrierende Rumpfverletzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'penetrierende-rumpfverletzung-verweigerung',
     name: 'Penetrierende Rumpfverletzung',
-    requirements: 'Stich-, Schuss- oder Pfählungsverletzung; äußere Wundgröße erlaubt keine verlässliche Beurteilung innerer Schäden.',
+    name_alt: 'Stichverletzung am Rumpf, Schussverletzung am Rumpf, Pfählungsverletzung, offenes Rumpftrauma',
+    requirements: 'Eindringende Verletzung an Brustkorb, Bauch oder Rücken mit möglicher innerer Verletzung.',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -3799,13 +4815,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Peritonealdialyse-assoziierte Peritonitis (Verdacht) [Verweigerung]
+  // Peritonitis bei Peritonealdialyse [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'peritonealdialyse-peritonitis-verdacht-verweigerung',
-    name: 'Peritonealdialyse-assoziierte Peritonitis (Verdacht)',
-    requirements: 'Trübes Dialysat und/oder neuer Bauchschmerz, gegebenenfalls Fieber; sofortiger Kontakt zum Dialysezentrum und Akutabklärung.',
+    name: 'Peritonitis bei Peritonealdialyse',
+    name_alt: 'PD-Peritonitis, Bauchfellentzündung bei Bauchfelldialyse, CAPD-Peritonitis, trübes Dialysat',
+    requirements: 'Neue Bauchschmerzen oder trübe Dialyseflüssigkeit bei Peritonealdialyse.',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -3819,13 +4836,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Peritonsillar-/tiefer Halsabszess (Verdacht) [Verweigerung]
+  // Peritonsillar- oder tiefer Halsabszess [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'peritonsillar-tiefer-halsabszess-verdacht-verweigerung',
-    name: 'Peritonsillar-/tiefer Halsabszess (Verdacht)',
-    requirements: 'Einseitige starke Schmerzen, Kieferklemme, kloßige Stimme oder Schluckbehinderung; mögliche Atemwegsgefährdung.',
+    name: 'Peritonsillar- oder tiefer Halsabszess',
+    name_alt: 'Peritonsillarabszess, Halsabszess, Mandelabszess, Parapharyngealabszess',
+    requirements: 'Einseitige Halsschmerzen mit möglicher Kieferklemme, kloßiger Stimme oder Schluckstörung.',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -3839,13 +4857,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Plötzliche Hörminderung [Verweigerung]
+  // Plötzlicher Hörverlust [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'ploetzliche-hoerminderung-verweigerung',
-    name: 'Plötzliche Hörminderung',
-    requirements: 'Akuter ungeklärter Hörverlust ohne offensichtliche äußere Ursache; dringliche HNO-Beurteilung, bei neurologischen Zeichen Schlaganfallpfad.',
+    name: 'Plötzlicher Hörverlust',
+    name_alt: 'Akute Hörminderung, Hörsturz, plötzliche Schwerhörigkeit, plötzlich schlechter hören',
+    requirements: 'Plötzlich vermindertes Hörvermögen unklarer Ursache.',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -3858,13 +4877,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Postoperative Nachblutung (anhaltend/relevant) [Verweigerung]
+  // Nachblutung nach OP [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'postoperative-nachblutung-verweigerung',
-    name: 'Postoperative Nachblutung (anhaltend/relevant)',
-    requirements: 'Frische Operation mit wiederkehrender oder anhaltender Blutung, zunehmendem Hämatom oder Kreislaufbeschwerden.',
+    name: 'Nachblutung nach OP',
+    name_alt: 'Postoperative Blutung, OP-Nachblutung, blutende Operationswunde, Wundnachblutung',
+    requirements: 'Anhaltende oder wiederkehrende Blutung oder wachsender Bluterguss nach einer Operation.',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -3877,13 +4897,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Priapismus (Ischämieverdacht) [Verweigerung]
+  // Priapismus [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'priapismus-ischaemieverdacht-verweigerung',
-    name: 'Priapismus (Ischämieverdacht)',
-    requirements: 'Schmerzhafte anhaltende Erektion, insbesondere seit etwa vier Stunden; bei Risikokonstellation bereits früher dringlich.',
+    name: 'Priapismus',
+    name_alt: 'Schmerzhafte Dauererektion, anhaltende Erektion, prolongierte Erektion, ischämischer Priapismus',
+    requirements: 'Schmerzhafte anhaltende Erektion mit möglicher Durchblutungsstörung.',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -3895,13 +4916,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Pseudokrupp (leicht, ohne Ruhestridor) [BvO]
+  // Pseudokrupp [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'pseudokrupp-leicht-ohne-ruhestridor-bvo',
-    name: 'Pseudokrupp (leicht, ohne Ruhestridor)',
-    requirements: 'Typischer bellender Husten; keine Einziehungen, Hypoxie oder Trinkstörung, kein Adrenalinbedarf; zuverlässige Beobachtung und ärztlicher Behandlungsplan.',
+    name: 'Pseudokrupp',
+    name_alt: 'Kruppanfall, stenosierende Laryngitis, Krupphusten, bellender Husten',
+    requirements: 'Typischer bellender Husten ohne pfeifendes Einatmen in Ruhe.',
     application: 'BvO',
     category: 'paediatrie',
     majorSignalIds: [
@@ -3916,13 +4938,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Pseudokrupp mit Ruhestridor [Verweigerung]
+  // Pseudokrupp mit Ruhestridor [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'pseudokrupp-mit-ruhestridor-verweigerung',
     name: 'Pseudokrupp mit Ruhestridor',
-    requirements: 'Stridor in Ruhe, relevante Einziehungen, Erschöpfung oder notwendige Adrenalininhalation mit anschließendem Überwachungsbedarf.',
+    name_alt: 'Kruppanfall mit Atemnot, Krupp mit Stridor, inspiratorischer Ruhestridor, schwerer Pseudokrupp',
+    requirements: 'Pfeifendes Einatmen in Ruhe oder deutlich erschwerte Atmung beim Kruppanfall.',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -3935,13 +4958,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Pyelonephritis mit kompliziertem Verlauf (Verdacht) [Verweigerung]
+  // Nierenbeckenentzündung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'pyelonephritis-kompliziert-verdacht-verweigerung',
-    name: 'Pyelonephritis mit kompliziertem Verlauf (Verdacht)',
-    requirements: 'Flankenschmerz und Fieber mit Erbrechen, fehlender Trinkfähigkeit, Obstruktionsverdacht oder deutlichen Allgemeinsymptomen.',
+    name: 'Nierenbeckenentzündung',
+    name_alt: 'Pyelonephritis, Nierenbeckeninfektion, oberer Harnwegsinfekt, fieberhafter Harnwegsinfekt',
+    requirements: 'Fieber und Flankenschmerzen mit ausgeprägten Beschwerden oder möglicher Harnabflussstörung.',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -3955,13 +4979,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Quetschtrauma mit Crush-Risiko [Verweigerung]
+  // Ausgedehnte Muskelquetschung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'quetschtrauma-crush-risiko-verweigerung',
-    name: 'Quetschtrauma mit Crush-Risiko',
-    requirements: 'Längere Einklemmung oder erhebliche Muskelquetschung; Gefahr von Rhabdomyolyse, Elektrolytstörung und Nierenschädigung.',
+    name: 'Ausgedehnte Muskelquetschung',
+    name_alt: 'Crush-Trauma, Verschüttungstrauma, Einklemmung, Crushverletzung',
+    requirements: 'Längere Einklemmung oder ausgedehnte Quetschung von Muskelgewebe.',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -3979,13 +5004,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Rasch progrediente Muskelschwäche [Verweigerung]
+  // Rasch zunehmende Muskelschwäche [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'muskelschwaeche-rasch-progredient-verweigerung',
-    name: 'Rasch progrediente Muskelschwäche',
-    requirements: 'Zunehmende, insbesondere symmetrische Schwäche, gegebenenfalls Schluck- oder Atemstörung; neuromuskuläre Krise möglich.',
+    name: 'Rasch zunehmende Muskelschwäche',
+    name_alt: 'Progrediente Schwäche, Kraftverlust, aufsteigende Lähmung, Muskelschwäche',
+    requirements: 'Rasch nachlassende Muskelkraft, teils mit Schluck- oder Atemproblemen.',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -3999,13 +5025,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Reisekrankheit (vollständig abgeklungen) [BvO]
+  // Reisekrankheit [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'reisekrankheit-abgeklungen-bvo',
-    name: 'Reisekrankheit (vollständig abgeklungen)',
-    requirements: 'Klarer Bewegungsreiz, nach dessen Ende beschwerdefrei; keine neurologischen Auffälligkeiten, Bauchschmerzen oder Dehydratation.',
+    name: 'Reisekrankheit',
+    name_alt: 'Kinetose, Seekrankheit, Reiseübelkeit, Fahrtübelkeit',
+    requirements: 'Übelkeit während einer Fahrt, die nach Ende der Bewegung abklingt.',
     application: 'BvO',
     category: 'gastro',
     majorSignalIds: [
@@ -4021,13 +5048,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Schlaflosigkeit ohne akute psychiatrische Warnzeichen [BvO]
+  // Schlaflosigkeit [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'schlaflosigkeit-ohne-akute-warnzeichen-bvo',
-    name: 'Schlaflosigkeit ohne akute psychiatrische Warnzeichen',
-    requirements: 'Keine Manie, Psychose, Suizidalität, Intoxikation oder Entzug; Versorgung und zeitnaher Arztkontakt gesichert.',
+    name: 'Schlaflosigkeit',
+    name_alt: 'Insomnie, Schlafstörung, Einschlafstörung, Durchschlafstörung',
+    requirements: 'Beschwerden beim Einschlafen oder Durchschlafen.',
     application: 'BvO',
     category: 'psych',
     majorSignalIds: [
@@ -4042,13 +5070,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Schmerzhaft gerötetes Auge [Verweigerung]
+  // Schmerzhaft gerötetes Auge [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'schmerzhaft-geroetetes-auge-verweigerung',
     name: 'Schmerzhaft gerötetes Auge',
-    requirements: 'Augenschmerz mit Rötung, Lichtscheu oder Visusminderung; Glaukom, Keratitis oder Uveitis möglich.',
+    name_alt: 'Rotes Auge, Augenschmerz, schmerzhaftes rotes Auge, Augenrötung mit Schmerzen',
+    requirements: 'Gerötetes, schmerzendes Auge, teils mit Lichtscheu oder schlechterem Sehen.',
     application: 'Verweigerung',
     category: 'augen',
     majorSignalIds: [
@@ -4064,13 +5093,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Schrittmacherstörung mit Beschwerden [Verweigerung]
+  // Herzschrittmacherstörung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'schrittmacherstoerung-mit-beschwerden-verweigerung',
-    name: 'Schrittmacherstörung mit Beschwerden',
-    requirements: 'Präsynkope, Synkope oder Bradykardie bei möglicher Gerätefehlfunktion; keine bloße unbestätigte Gerätewarnung.',
+    name: 'Herzschrittmacherstörung',
+    name_alt: 'Schrittmacherfehlfunktion, Schrittmacherdefekt, HSM-Störung, Schrittmacherausfall',
+    requirements: 'Schwindel, Synkope oder langsamer Puls bei möglicher Schrittmacherfehlfunktion.',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -4083,13 +5113,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Schwangerschaftsübelkeit ohne Dehydratation [BvO]
+  // Schwangerschaftsübelkeit [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'schwangerschaftsuebelkeit-ohne-dehydratation-bvo',
-    name: 'Schwangerschaftsübelkeit ohne Dehydratation',
-    requirements: 'Leichte Beschwerden, ausreichendes Trinken/Essen; kein Gewichtsverlust, Bauchschmerz, Blutung oder anhaltendes Erbrechen.',
+    name: 'Schwangerschaftsübelkeit',
+    name_alt: 'Emesis gravidarum, Morgenübelkeit, Erbrechen in der Schwangerschaft, Übelkeit in der Schwangerschaft',
+    requirements: 'Schwangerschaftsbedingte Übelkeit bei erhaltener Trinkfähigkeit.',
     application: 'BvO',
     category: 'gyn',
     majorSignalIds: [
@@ -4106,13 +5137,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Schwere Exsikkose/fehlende Trinkfähigkeit [Verweigerung]
+  // Schwere Austrocknung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'schwere-exsikkose-fehlende-trinkfaehigkeit-verweigerung',
-    name: 'Schwere Exsikkose/fehlende Trinkfähigkeit',
-    requirements: 'Ausgeprägte Austrocknung, Kreislaufauffälligkeit, Oligurie oder Unfähigkeit zur ausreichenden Flüssigkeitsaufnahme.',
+    name: 'Schwere Austrocknung',
+    name_alt: 'Schwere Exsikkose, schwere Dehydratation, ausgeprägter Flüssigkeitsmangel, fehlende Trinkfähigkeit',
+    requirements: 'Ausgeprägter Flüssigkeitsmangel mit Kreislaufbeschwerden, geringer Urinmenge oder fehlender Trinkfähigkeit.',
     application: 'Verweigerung',
     category: 'stoffwechsel',
     majorSignalIds: [
@@ -4129,13 +5161,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Spannungskopfschmerz (bekanntes Muster) [BvO]
+  // Spannungskopfschmerz [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'spannungskopfschmerz-bekannt-bvo',
-    name: 'Spannungskopfschmerz (bekanntes Muster)',
-    requirements: 'Üblicher leichter bis mäßiger Kopfschmerz; keine neue Qualität, neurologischen Symptome, Infektzeichen oder Risikokonstellation.',
+    name: 'Spannungskopfschmerz',
+    name_alt: 'Kopfschmerz vom Spannungstyp, Spannungskopfweh, drückender Kopfschmerz, beidseitiger Druckkopfschmerz',
+    requirements: 'Drückender Kopfschmerz im vertrauten Muster.',
     application: 'BvO',
     category: 'neuro',
     majorSignalIds: [
@@ -4153,13 +5186,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Spontanpneumothorax (Verdacht) [Verweigerung]
+  // Spontanpneumothorax [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'spontanpneumothorax-verdacht-verweigerung',
-    name: 'Spontanpneumothorax (Verdacht)',
-    requirements: 'Plötzlicher einseitiger Thoraxschmerz und/oder Atemnot ohne Trauma; klinisch nicht sicher auszuschließen.',
+    name: 'Spontanpneumothorax',
+    name_alt: 'Nichttraumatischer Pneumothorax, spontaner Lungenkollaps, Spontanpneu, Pneumothorax ohne Trauma',
+    requirements: 'Plötzlich einseitiger Brustschmerz oder Atemnot ohne vorausgehende Verletzung.',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -4175,13 +5209,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Stillassoziierte Brustbeschwerden/Mastitis (lokal leicht) [BvO]
+  // Brustbeschwerden beim Stillen [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'stillassoziierte-brustbeschwerden-mastitis-leicht-bvo',
-    name: 'Stillassoziierte Brustbeschwerden/Mastitis (lokal leicht)',
-    requirements: 'Begrenzte Beschwerden bei gutem Allgemeinzustand; kein Fieber, Abszessverdacht oder rasche Progression; zeitnahe fachliche Kontrolle.',
+    name: 'Brustbeschwerden beim Stillen',
+    name_alt: 'Milchstau, Mastitis puerperalis, Brustentzündung in der Stillzeit, Stillbeschwerden',
+    requirements: 'Örtlich begrenzte Schmerzen oder Verhärtung der Brust während der Stillzeit.',
     application: 'BvO',
     category: 'gyn',
     majorSignalIds: [
@@ -4196,13 +5231,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Stomaversorgungsproblem ohne Funktionsstörung [BvO]
+  // Problem mit der Stomaversorgung [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'stomaversorgungsproblem-ohne-funktionsstoerung-bvo',
-    name: 'Stomaversorgungsproblem ohne Funktionsstörung',
-    requirements: 'Undichte/gelöste Versorgung behoben; Stoma vital, gewohnte Förderung, kein Bauchschmerz oder relevantes Flüssigkeitsdefizit.',
+    name: 'Problem mit der Stomaversorgung',
+    name_alt: 'Undichter Stomabeutel, Stomaplatte gelöst, undichte Stomaversorgung, Beutelleckage',
+    requirements: 'Undichte oder gelöste Versorgung bei weiterhin förderndem Darmstoma.',
     application: 'BvO',
     category: 'gastro',
     majorSignalIds: [
@@ -4217,13 +5253,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Stromunfall mit Risikomerkmalen [Verweigerung]
+  // Stromunfall [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'stromunfall-risikomerkmale-verweigerung',
-    name: 'Stromunfall mit Risikomerkmalen',
-    requirements: 'Hochspannung, Bewusstseinsverlust, Rhythmusstörung, Thoraxbeschwerden, relevante Verbrennung oder Schwangerschaft.',
+    name: 'Stromunfall',
+    name_alt: 'Elektrounfall, Stromschlag, elektrischer Unfall, Körperdurchströmung',
+    requirements: 'Körperdurchströmung, etwa bei Hochspannung, Bewusstseinsverlust oder Herzbeschwerden.',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -4237,13 +5274,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Sturz ohne erkennbare Verletzung [BvO]
+  // Stolpersturz [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'sturz-ohne-verletzung-bvo',
-    name: 'Sturz ohne erkennbare Verletzung',
-    requirements: 'Eindeutig mechanisches Stolpern, kein Kopfaufprall, keine Synkope, keine Schmerzen; Mobilität wieder auf Ausgangsniveau.',
+    name: 'Stolpersturz',
+    name_alt: 'Gestolpert, mechanischer Sturz, Sturz aus dem Stand, Sturz ohne Verletzungszeichen',
+    requirements: 'Mechanischer Sturz ohne Kopfaufprall oder erkennbare Verletzungsfolgen.',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -4258,13 +5296,131 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Subkonjunktivale Blutung (atraumatisch) [BvO]
+  // Kopfprellung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'kopfprellung-bvo',
+    name: 'Kopfprellung',
+    name_alt: 'Schädelprellung, Schädeltrauma, Kopfverletzung, Kopfstoß, Stoß am Kopf, Beule am Kopf, Sturz auf den Kopf',
+    requirements: 'Örtliche Beschwerden nach Kopfstoß. Erbrechen, Erinnerungslücke oder Gerinnungshemmung können auch bei klarem Bewusstsein eine Klinikabklärung erfordern.',
+    application: 'BvO',
+    category: 'trauma',
+    majorSignalIds: [
+      'kopf__starke_zunehmende_schmerzen',
+      'kopf__erbrechen_nach_stoss',
+      'neuro__bewusstseinsstoerung',
+      'neuro__neue_krampfanfaelle',
+      'neuro__fokale_ausfaelle',
+      'kopf__klare_fluessigkeit_nase_ohr',
+    ],
+    minorSignalIds: [
+      'neuro__leichte_konzentrationsprobleme',
+      'trauma__druckschmerz_an_prellstelle',
+    ],
+    diagnoses: [
+      'Schädelprellung',
+      'Gehirnerschütterung',
+      'Intrakranielle Blutung',
+    ],
+    consequences: ['einer übersehenen Gehirnerschütterung oder einer verzögert bemerkten Hirnblutung'],
+  },
+
+  {
+    id: 'kopfprellung-kind-bvo',
+    parentId: 'kopfprellung-bvo',
+    name: 'Kopfprellung beim Kind',
+    name_alt: 'Kopfstoß beim Kind, Beule am Kinderkopf, Kind auf den Kopf gefallen, Schädelprellung beim Kleinkind',
+    requirements: 'Stumpfer Kopfstoß beim Kind. Erbrechen und auffälliges Verhalten erfordern eine altersgerechte Beurteilung.',
+    majorSignalIds: [
+      'kopf__starke_zunehmende_schmerzen',
+      'kopf__erbrechen_nach_stoss',
+      'neuro__bewusstseinsstoerung',
+      'neuro__neue_krampfanfaelle',
+      'neuro__fokale_ausfaelle',
+      'kopf__klare_fluessigkeit_nase_ohr',
+      'paediatrie__auffaelliges_verhalten_nach_kopfstoss',
+      'neuro__neue_gangunsicherheit',
+    ],
+    minorSignalIds: [
+      'trauma__druckschmerz_an_prellstelle',
+      'neuro__leichte_konzentrationsprobleme',
+    ],
+    minorSpecialist: 'Kinderarzt',
+    diagnoses: [
+      'Schädelprellung',
+      'Gehirnerschütterung',
+      'Intrakranielle Blutung',
+    ],
+    consequences: ['einer übersehenen Gehirnerschütterung oder Hirnblutung'],
+  },
+
+  {
+    id: 'kopfplatzwunde-bvo',
+    parentId: 'kopfprellung-bvo',
+    name: 'Kopfplatzwunde',
+    name_alt: 'Platzwunde am Kopf, Kopfhautwunde, Rissquetschwunde am Kopf, KoPlaWu, Stirnplatzwunde',
+    requirements: 'Oberflächliche Platzwunde der Kopfhaut oder Stirn nach Anprall. Eine Hirnbeteiligung ist unabhängig von der Wundgröße zu beurteilen.',
+    majorSignalIds: [
+      'wunde__starke_anhaltende_blutung',
+      'kopf__starke_zunehmende_schmerzen',
+      'kopf__erbrechen_nach_stoss',
+      'neuro__bewusstseinsstoerung',
+      'neuro__neue_krampfanfaelle',
+      'neuro__fokale_ausfaelle',
+      'kopf__klare_fluessigkeit_nase_ohr',
+    ],
+    minorSignalIds: [
+      'wunde__lokale_verschlechterung',
+      'wunde__infektsekret',
+    ],
+    minorSpecialist: 'Chirurgen',
+    diagnoses: [
+      'Kopfhautverletzung',
+      'Gehirnerschütterung',
+      'Intrakranielle Blutung',
+    ],
+    consequences: ['einer Nachblutung, Wundinfektion oder übersehenen Schädel-Hirn-Verletzung'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Schädel-Hirn-Trauma [Verweigerung]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'schaedel-hirn-trauma-verweigerung',
+    name: 'Schädel-Hirn-Trauma',
+    name_alt: 'Schädeltrauma, Kopfverletzung, Kopftrauma, SHT, Gehirnerschütterung, Commotio cerebri, Sturz auf den Kopf',
+    requirements: 'Kopfverletzung mit möglicher Hirnbeteiligung, etwa nach Bewusstlosigkeit oder bei Erinnerungslücke.',
+    application: 'Verweigerung',
+    category: 'trauma',
+    majorSignalIds: [
+      'kopf__starke_zunehmende_schmerzen',
+      'kopf__erbrechen_nach_stoss',
+      'neuro__bewusstseinsstoerung',
+      'neuro__neue_krampfanfaelle',
+      'neuro__fokale_ausfaelle',
+      'kopf__klare_fluessigkeit_nase_ohr',
+      'neuro__neue_gangunsicherheit',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Gehirnerschütterung',
+      'Schädelfraktur',
+      'Intrakranielle Blutung',
+    ],
+    consequences: ['einer übersehenen Hirnblutung, bleibenden Hirnschäden oder dem Tod'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Bindehautblutung [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'subkonjunktivale-blutung-atraumatisch-bvo',
-    name: 'Subkonjunktivale Blutung (atraumatisch)',
-    requirements: 'Scharf begrenzte schmerzlose Einblutung; normales Sehen, kein Trauma, keine weiteren Blutungszeichen oder hypertensiven Notfallzeichen.',
+    name: 'Bindehautblutung',
+    name_alt: 'Hyposphagma, subkonjunktivale Blutung, geplatztes Äderchen im Auge, Einblutung ins Augenweiß',
+    requirements: 'Scharf begrenzte, schmerzlose Einblutung am Auge ohne vorausgehende Verletzung.',
     application: 'BvO',
     category: 'augen',
     majorSignalIds: [
@@ -4278,13 +5434,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Symptomatische Bradykardie [Verweigerung]
+  // Symptomatische Bradykardie [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'symptomatische-bradykardie-verweigerung',
     name: 'Symptomatische Bradykardie',
-    requirements: 'Langsamer Puls mit Schwäche, Präsynkope, Synkope, Thoraxschmerz oder Hypotonie.',
+    name_alt: 'Bradykardie, langsamer Puls, Bradyarrhythmie, langsamer Herzschlag',
+    requirements: 'Langsamer Herzschlag mit Schwindel, Schwäche, Ohnmacht oder Kreislaufbeschwerden.',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -4298,13 +5455,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Synkope [Verweigerung]
+  // Ungeklärte Synkope [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'synkope-verweigerung',
-    name: 'Synkope',
-    requirements: 'unklare Genese/erstmalig',
+    name: 'Ungeklärte Synkope',
+    name_alt: 'Ohnmacht unklarer Ursache, Bewusstlosigkeit, plötzlicher Bewusstseinsverlust, erstmalige Synkope',
+    requirements: 'Erstmalige Ohnmacht oder ungeklärter Auslöser.',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -4318,13 +5476,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Synkope (leicht) [BvO]
+  // Synkope [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'synkope-bvo',
-    name: 'Synkope (leicht)',
-    requirements: 'kurzzeitiger Bewusstseinsverlust, vollständig erholt',
+    name: 'Synkope',
+    name_alt: 'Ohnmacht, Kreislaufkollaps, kurzzeitiger Bewusstseinsverlust, ohnmächtig geworden',
+    requirements: 'Kurze Ohnmacht mit plausibler orthostatischer oder vasovagaler Ursache und vollständiger Erholung.',
     application: 'BvO',
     category: 'neuro',
     majorSignalIds: [
@@ -4343,7 +5502,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     id: 'synkope-bvo-orthostatisch',
     parentId: 'synkope-bvo',
     name: 'Orthostatische Synkope',
-    requirements: 'orthostatische Ursache',
+    name_alt: 'Orthostatischer Kollaps, Ohnmacht beim Aufstehen, orthostatische Ohnmacht, Kreislaufkollaps beim Aufstehen',
+    requirements: 'Kurze Ohnmacht nach dem Aufrichten oder beim Stehen.',
     majorSignalIds: [
       'neuro__neue_bewusstlosigkeit', 'thorax__schmerzen_druck', 'pulmo__neue_luftnot',
       'kreislauf__anhaltendes_herzrasen', 'neuro__neue_einseitige_schwaeche', 'neuro__neue_sprachstoerung',
@@ -4359,8 +5519,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'synkope-bvo-vasovagal',
     parentId: 'synkope-bvo',
-    name: 'Vasovagale Synkope (bekanntes Niedrigrisikomuster)',
-    requirements: 'Typischer Auslöser und Prodromi, rasche vollständige Erholung; unauffällige Untersuchung einschließlich EKG, keine kardialen Risikomerkmale.',
+    name: 'Vasovagale Synkope',
+    name_alt: 'Reflexsynkope, vasovagaler Kollaps, reflektorische Ohnmacht, vasovagale Ohnmacht',
+    requirements: 'Ohnmacht mit typischem Auslöser und Vorboten, gefolgt von rascher Erholung.',
     majorSignalIds: [
       'neuro__neue_bewusstlosigkeit', 'thorax__schmerzen_druck', 'pulmo__neue_luftnot',
       'kreislauf__anhaltendes_herzrasen', 'neuro__neue_einseitige_schwaeche', 'neuro__neue_sprachstoerung',
@@ -4374,13 +5535,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Tauchunfall mit Dekompressionsverdacht [Verweigerung]
+  // Tauchunfall [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'tauchunfall-dekompressionsverdacht-verweigerung',
-    name: 'Tauchunfall mit Dekompressionsverdacht',
-    requirements: 'Neurologische Beschwerden, Atemnot oder ungewöhnliche Schmerzen nach Tauchgang; auch bei verzögertem Beginn.',
+    name: 'Tauchunfall',
+    name_alt: 'Dekompressionsunfall, Dekompressionskrankheit, Taucherkrankheit, Caissonkrankheit',
+    requirements: 'Atemnot, neurologische Auffälligkeiten oder ungewöhnliche Schmerzen nach einem Tauchgang.',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -4394,12 +5556,13 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Thoraxschmerz, nicht-traumatisch (schwer) [Verweigerung]
+  // Brustschmerz ohne Trauma [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'thoraxschmerz-nicht-traumatisch-schwer-verweigerung',
-    name: 'Thoraxschmerz, nicht-traumatisch (schwer)',
+    name: 'Brustschmerz ohne Trauma',
+    name_alt: 'Thoraxschmerz, Brustkorbschmerz, Brustenge, Brustdruck',
     requirements: '',
     application: 'Verweigerung',
     category: 'kreislauf',
@@ -4415,8 +5578,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'aortensyndrom-verdacht-verweigerung',
     parentId: 'thoraxschmerz-nicht-traumatisch-schwer-verweigerung',
-    name: 'Akutes Aortensyndrom (Verdacht)',
-    requirements: 'Abrupter starker Thorax-/Rückenschmerz, Perfusionsunterschiede oder neurologische Symptome; zeitkritische Gefäßdiagnostik erforderlich.',
+    name: 'Akutes Aortensyndrom',
+    name_alt: 'Aortendissektion, Aorteneinriss, intramurales Aortenhämatom, AAS',
+    requirements: 'Verdacht bei abrupten starken Brust- oder Rückenschmerzen, teils mit neurologischen Ausfällen.',
     majorSignalIds: [
       'thorax__schmerzen_druck', 'ruecken__starke_schmerzen', 'abdomen__zunehmende_schmerzen',
       'neuro__neue_einseitige_schwaeche', 'neuro__neue_sprachstoerung', 'extremitaet__kalte_extremitaet',
@@ -4430,8 +5594,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'koronares-syndrom-verdacht-verweigerung',
     parentId: 'thoraxschmerz-nicht-traumatisch-schwer-verweigerung',
-    name: 'Akutes Koronarsyndrom (Verdacht)',
-    requirements: 'Ischämietypische Beschwerden oder verdächtige EKG-Veränderungen; auch ohne klassischen Brustschmerz oder bei zwischenzeitlicher Besserung.',
+    name: 'Akutes Koronarsyndrom',
+    name_alt: 'ACS, Herzinfarkt, Myokardinfarkt, instabile Angina pectoris',
+    requirements: 'Verdacht auf akute Minderdurchblutung des Herzmuskels, auch bei atypischen oder abgeklungenen Beschwerden.',
     majorSignalIds: [
       'thorax__schmerzen_druck', 'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
       'kreislauf__anhaltendes_herzrasen', 'neuro__neue_bewusstlosigkeit', 'intox__uebelkeit_erbrechen',
@@ -4442,13 +5607,74 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Tiefe Venenthrombose (Verdacht) [Verweigerung]
+  // Brustkorbprellung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'brustkorbprellung-bvo',
+    name: 'Brustkorbprellung',
+    name_alt: 'Thoraxprellung, Rippenprellung, Brustwandprellung, Thoraxverletzung, stumpfes Thoraxtrauma, Stoß gegen die Rippen, Thoraxtrauma',
+    requirements: 'Örtlicher Schmerz an der Brustwand nach Stoß oder Sturz.',
+    application: 'BvO',
+    category: 'trauma',
+    majorSignalIds: [
+      'pulmo__neue_luftnot',
+      'thorax__stark_zunehmende_schmerzen',
+      'pulmo__blut_beim_husten',
+      'abdomen__zunehmende_schmerzen',
+      'kreislauf__neue_probleme',
+      'thorax__tiefe_atmung_schmerzbedingt_kaum_moeglich',
+    ],
+    minorSignalIds: [
+      'trauma__druckschmerz_an_prellstelle',
+      'thorax__fieber_auswurf',
+    ],
+    diagnoses: [
+      'Brustwandprellung',
+      'Rippenfraktur',
+      'Pneumothorax',
+    ],
+    consequences: ['einer unbemerkten Rippenfraktur, einem Lungenkollaps oder einer Lungenentzündung bei schmerzbedingter Schonatmung'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Thoraxverletzung [Verweigerung]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'thoraxtrauma-verweigerung',
+    name: 'Thoraxverletzung',
+    name_alt: 'Thoraxtrauma, Brustkorbverletzung, Rippenverletzung, Rippenbruch, Rippenfraktur, Brustbeinverletzung, Sternumfraktur',
+    requirements: 'Stumpfe Gewalteinwirkung auf den Brustkorb mit möglicher Rippen- oder Lungenverletzung.',
+    application: 'Verweigerung',
+    category: 'trauma',
+    majorSignalIds: [
+      'pulmo__neue_luftnot',
+      'thorax__stark_zunehmende_schmerzen',
+      'pulmo__blut_beim_husten',
+      'abdomen__zunehmende_schmerzen',
+      'kreislauf__neue_probleme',
+      'neuro__neue_bewusstlosigkeit',
+    ],
+    minorSignalIds: [],
+    diagnoses: [
+      'Rippenfraktur',
+      'Pneumothorax',
+      'Hämatothorax',
+      'Lungenkontusion',
+    ],
+    consequences: ['einer unbemerkten Lungenverletzung, einer Blutung im Brustkorb, Atem- oder Kreislaufversagen'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Tiefe Venenthrombose [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'tiefe-venenthrombose-verdacht-verweigerung',
-    name: 'Tiefe Venenthrombose (Verdacht)',
-    requirements: 'Neue einseitige schmerzhafte Beinschwellung; erforderliche dringliche Diagnostik wird abgelehnt, nicht lediglich eine bestimmte Transportart.',
+    name: 'Tiefe Venenthrombose',
+    name_alt: 'TVT, Phlebothrombose, tiefe Beinvenenthrombose, Beinvenengerinnsel',
+    requirements: 'Verdacht bei neuer einseitiger schmerzhafter Beinschwellung.',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -4465,13 +5691,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Trachealkanülenkomplikation [Verweigerung]
+  // Trachealkanülenproblem [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'trachealkanuelenkomplikation-verweigerung',
-    name: 'Trachealkanülenkomplikation',
-    requirements: 'Dislokation, Verlegung oder relevante Blutung; sichere Atmung beziehungsweise Kanülenfunktion nicht zuverlässig wiederhergestellt.',
+    name: 'Trachealkanülenproblem',
+    name_alt: 'Trachealkanülenkomplikation, verstopfte Trachealkanüle, Kanülendislokation, Tracheostomablutung',
+    requirements: 'Die Kanüle ist verrutscht, verlegt oder von einer relevanten Blutung betroffen.',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -4488,13 +5715,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Trigeminusneuralgie (bekanntes Muster) [BvO]
+  // Trigeminusneuralgie [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'trigeminusneuralgie-bekannt-bvo',
-    name: 'Trigeminusneuralgie (bekanntes Muster)',
-    requirements: 'Bekannte kurze Schmerzattacken, beherrschbar; keine neue Sensibilitätsstörung, Augenbeteiligung, Infektzeichen oder Nahrungsunfähigkeit.',
+    name: 'Trigeminusneuralgie',
+    name_alt: 'Trigeminusschmerz, Nervenschmerz im Gesicht, Tic douloureux, Gesichtsschmerzattacke',
+    requirements: 'Kurze einschießende Gesichtsschmerzen im vertrauten Muster.',
     application: 'BvO',
     category: 'neuro',
     majorSignalIds: [
@@ -4510,13 +5738,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Trinkschwäche beim jungen Säugling [Verweigerung]
+  // Trinkschwäche beim Säugling [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'trinkschwaeche-junger-saeugling-verweigerung',
-    name: 'Trinkschwäche beim jungen Säugling',
-    requirements: 'Neu deutlich verminderte Aufnahme, weniger nasse Windeln, auffällige Müdigkeit oder Temperaturabweichung; nicht pauschal als Infektbagatelle einstufen.',
+    name: 'Trinkschwäche beim Säugling',
+    name_alt: 'Trinkverweigerung, trinkschwaches Baby, Säugling trinkt schlecht, verminderte Trinkmenge',
+    requirements: 'Ein junger Säugling trinkt deutlich weniger als üblich.',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -4530,13 +5759,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Überlastungsbedingter Muskelschmerz (leicht) [BvO]
+  // Muskelschmerz nach Belastung [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'muskelschmerz-ueberlastung-leicht-bvo',
-    name: 'Überlastungsbedingter Muskelschmerz (leicht)',
-    requirements: 'Plausible ungewohnte Belastung, lokaler leichter Schmerz; keine ausgeprägte Schwellung, Schwäche, dunkler Urin oder Allgemeinsymptome.',
+    name: 'Muskelschmerz nach Belastung',
+    name_alt: 'Muskelkater, Überlastungsschmerz, belastungsbedingte Myalgie, Muskelschmerzen nach Sport',
+    requirements: 'Örtliche Muskelschmerzen nach ungewohnter Belastung.',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -4555,13 +5785,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Ungeklärtes Apnoe-/Zyanoseereignis beim Säugling [Verweigerung]
+  // Atempause oder Zyanose beim Säugling [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'apnoe-zyanoseereignis-saeugling-verweigerung',
-    name: 'Ungeklärtes Apnoe-/Zyanoseereignis beim Säugling',
-    requirements: 'Berichtete Atempause, Blauverfärbung, deutliche Tonus- oder Bewusstseinsänderung; auch nach vollständiger Erholung akut beurteilen.',
+    name: 'Atempause oder Zyanose beim Säugling',
+    name_alt: 'Apnoe beim Säugling, Baby läuft blau an, Säuglingsapnoe, Atempause beim Baby',
+    requirements: 'Berichtete Atempause oder Blaufärbung ohne geklärte Ursache, auch bei inzwischen erholtem Säugling.',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -4574,13 +5805,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Unterkühlung [Verweigerung]
+  // Unterkühlung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'unterkuehlung-verweigerung',
     name: 'Unterkühlung',
-    requirements: 'Körperkerntemperatur unter 35 °C oder begründeter Verdacht; besonders mit Erschöpfung, Verwirrtheit oder Kreislaufauffälligkeiten.',
+    name_alt: 'Hypothermie, Auskühlung, Kälteexposition, Kälteunfall',
+    requirements: 'Abgesunkene Körperkerntemperatur unter 35 °C oder entsprechender Verdacht.',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -4595,12 +5827,13 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Vaginale Blutung (schwer) [Verweigerung]
+  // Starke vaginale Blutung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'vaginale-blutung-schwer-verweigerung',
-    name: 'Vaginale Blutung (schwer)',
+    name: 'Starke vaginale Blutung',
+    name_alt: 'Starke Scheidenblutung, vaginale Hämorrhagie, gynäkologische Blutung, Blutabgang vaginal',
     requirements: '',
     application: 'Verweigerung',
     category: 'gyn',
@@ -4616,8 +5849,9 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'postpartale-blutung-verweigerung',
     parentId: 'vaginale-blutung-schwer-verweigerung',
-    name: 'Postpartale Blutung',
-    requirements: 'Starke oder erneut zunehmende Blutung nach Geburt, insbesondere mit Schwäche/Kreislaufzeichen; nicht als gewöhnliche Wochenbettblutung einstufen.',
+    name: 'Blutung nach der Geburt',
+    name_alt: 'Postpartale Blutung, postpartale Hämorrhagie, PPH, Nachgeburtsblutung',
+    requirements: 'Starke oder erneut zunehmende Blutung nach der Geburt.',
     majorSignalIds: [
       'gyn__starke_vaginale_blutung', 'gyn__grosse_blutklumpen_wochenfluss', 'kreislauf__neue_probleme',
       'neuro__neue_bewusstlosigkeit', 'pulmo__neue_luftnot', 'infekt__fieber_schuettelfrost',
@@ -4628,13 +5862,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Verbandbedingte Druckbeschwerden (vollständig behoben) [BvO]
+  // Druck durch einen Verband [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'verbanddruck-vollstaendig-behoben-bvo',
-    name: 'Verbandbedingte Druckbeschwerden (vollständig behoben)',
-    requirements: 'Nach fachgerechter Verbandkorrektur beschwerdefrei, DMS wiederholt normal; kein Gipsproblem, keine ungeklärte Verletzung oder Kompartmentzeichen.',
+    name: 'Druck durch einen Verband',
+    name_alt: 'Druckverband zu eng, einschnürender Verband, Verbanddruck, Verband drückt',
+    requirements: 'Druckbeschwerden an einem Weichteilverband, die sich nach Korrektur zurückgebildet haben.',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -4651,13 +5886,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Verdacht auf vorzeitigen Blasensprung [Verweigerung]
+  // Vorzeitiger Blasensprung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'vorzeitiger-blasensprung-verdacht-verweigerung',
-    name: 'Verdacht auf vorzeitigen Blasensprung',
-    requirements: 'Wässriger vaginaler Flüssigkeitsabgang vor Geburtsbeginn; besonders dringlich bei Frühgeburtlichkeit, Fieber oder auffälligem Fruchtwasser.',
+    name: 'Vorzeitiger Blasensprung',
+    name_alt: 'Fruchtwasserabgang, Blasensprung vor Wehenbeginn, Fruchtwasserverlust, vorzeitiger Fruchtblasensprung',
+    requirements: 'Wässriger Flüssigkeitsabgang aus der Scheide vor Wehenbeginn.',
     application: 'Verweigerung',
     category: 'gyn',
     majorSignalIds: [
@@ -4671,13 +5907,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Verschluckter Hochrisikofremdkörper [Verweigerung]
+  // Gefährlicher Fremdkörper verschluckt [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'hochrisikofremdkoerper-verschluckt-verweigerung',
-    name: 'Verschluckter Hochrisikofremdkörper',
-    requirements: 'Knopfzelle, mehrere Magnete, Magnet plus Metall oder spitzer Gegenstand; auch ohne Beschwerden zeitkritisch abzuklären.',
+    name: 'Gefährlicher Fremdkörper verschluckt',
+    name_alt: 'Fremdkörperingestion, Knopfzelle verschluckt, Magnete verschluckt, spitzen Gegenstand verschluckt',
+    requirements: 'Knopfzelle, mehrere Magnete, Magnet mit Metall oder spitzer Gegenstand. Zeitkritisch auch bei Beschwerdefreiheit.',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -4691,13 +5928,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Vorzeitige Wehen [Verweigerung]
+  // Vorzeitige Wehen [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'vorzeitige-wehen-verweigerung',
     name: 'Vorzeitige Wehen',
-    requirements: 'Regelmäßige schmerzhafte Kontraktionen vor 37 vollendeten Schwangerschaftswochen; geburtshilfliche Akutabklärung.',
+    name_alt: 'Frühwehen, vorzeitige Wehentätigkeit, Frühgeburtsbestrebungen, Wehen vor 37+0 SSW',
+    requirements: 'Regelmäßige schmerzhafte Wehen vor 37 vollendeten Schwangerschaftswochen.',
     application: 'Verweigerung',
     category: 'gyn',
     majorSignalIds: [
@@ -4711,13 +5949,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Wirbelsäulentrauma mit Risikomerkmalen [Verweigerung]
+  // Wirbelsäulenverletzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'wirbelsaeulentrauma-risikomerkmale-verweigerung',
-    name: 'Wirbelsäulentrauma mit Risikomerkmalen',
-    requirements: 'Mittellinienschmerz, neurologische Symptome oder gefährlicher Mechanismus; keine sichere klinische Entwarnung.',
+    name: 'Wirbelsäulenverletzung',
+    name_alt: 'Wirbelsäulentrauma, HWS-Trauma, BWS-Trauma, LWS-Trauma',
+    requirements: 'Verdacht nach Unfall, etwa bei mittigen Rückenschmerzen oder neurologischen Ausfällen.',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -4733,13 +5972,39 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Wochenbettinfektion (Verdacht) [Verweigerung]
+  // Kreuzschmerzen [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'kreuzschmerz-bvo',
+    name: 'Kreuzschmerzen',
+    name_alt: 'Rückenschmerzen, Lumbago, Lumbalgie, Hexenschuss, LWS-Syndrom',
+    requirements: 'Schmerzen im unteren Rücken ohne vorangegangene Verletzung.',
+    application: 'BvO',
+    category: 'neuro',
+    majorSignalIds: [
+      'neuro__taubheit_schritt',
+      'neuro__blasen_darmstoerung',
+      'neuro__neue_beinlaehmung',
+    ],
+    minorSignalIds: ['ruecken__anhaltender_kreuzschmerz'],
+    diagnoses: [
+      'Akuter Kreuzschmerz',
+      'Bandscheibenvorfall',
+      'Cauda-equina-Syndrom',
+    ],
+    consequences: ['einer übersehenen Nervenkompression mit Lähmungen oder bleibender Blasen- und Darmstörung'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Wochenbettinfektion [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'wochenbettinfektion-verdacht-verweigerung',
-    name: 'Wochenbettinfektion (Verdacht)',
-    requirements: 'Fieber mit Unterbauchschmerz, übel riechendem Wochenfluss oder deutlicher Allgemeinzustandsverschlechterung.',
+    name: 'Wochenbettinfektion',
+    name_alt: 'Puerperalinfektion, Kindbettfieber, Wochenbettfieber, postpartale Endometritis',
+    requirements: 'Fieber nach der Geburt mit Unterbauchschmerzen, übel riechendem Wochenfluss oder schwerem Krankheitsgefühl.',
     application: 'Verweigerung',
     category: 'gyn',
     majorSignalIds: [
@@ -4753,13 +6018,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Wund-/Redon-Drainage [BvO]
+  // Äußere Störung der Wunddrainage [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'wunddrainage-aeusseres-problem-vollstaendig-behoben-bvo',
-    name: 'Postoperative Wund-/Redon-Drainage: äußeres Problem vollständig behoben',
-    requirements: 'Nur postoperative Wund-/Redon-Drainage; keine Thorax-, Liquor-, Gallen- oder Nephrostomiedrainage. Äußeres Problem nach Operations-/Systemvorgaben fachgerecht vollständig behoben; Lage/Fixierung unverändert und erforderliche Funktion wiederhergestellt. Keine Dislokation oder Kontamination, keine relevante Blutung und keine zunehmenden Schmerzen/Schwellungen oder Infektzeichen. Weiteres Vorgehen mit chirurgischem Team abgestimmt; Kontrolle und unmittelbare Rücksprache bei erneuter Funktionsstörung oder unerwarteter Sekretveränderung gesichert.',
+    name: 'Äußere Störung der Wunddrainage',
+    name_alt: 'Redon-Drainage, Redondrainage, Drainageschlauch, Sogverlust der Wunddrainage',
+    requirements: 'Äußere Störung einer postoperativen Wunddrainage mit wiederhergestellter Funktion.',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -4787,10 +6053,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
   },
 
+  // -------------------------------------------------------------------------
+  // Wunddrainagekomplikation [Verweigerung]
+  // -------------------------------------------------------------------------
+
   {
     id: 'wunddrainage-komplikation-verweigerung',
-    name: 'Postoperative Wund-/Redon-Drainagekomplikation',
-    requirements: 'Nur postoperative Wund-/Redon-Drainage; keine Thorax-, Liquor-, Gallen- oder Nephrostomiedrainage. Persistierende Funktionsstörung, Dislokation, Leckage, Kontaminationsverdacht oder Blutungs-/Infektverdacht mit nach individueller Beurteilung erforderlicher zeitkritischer chirurgischer Versorgung. Diese Beurteilung/Behandlung wird nach Aufklärung bei geprüfter Einwilligungsfähigkeit abgelehnt; keine gleichwertige zeitgerechte Versorgung gesichert. Die erforderliche unmittelbare chirurgische Rücksprache/Versorgung bleibt auch ohne weitere Warnzeichen angezeigt.',
+    name: 'Wunddrainagekomplikation',
+    name_alt: 'Redon-Komplikation, Drainagedislokation, undichte Wunddrainage, verstopfte Redondrainage',
+    requirements: 'Postoperative Wunddrainage mit anhaltender Störung, Lageveränderung, Blutung oder Infektverdacht.',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -4818,10 +6089,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
   },
 
+  // -------------------------------------------------------------------------
+  // Technische Störung am VAC-Verband [BvO]
+  // -------------------------------------------------------------------------
+
   {
     id: 'unterdruck-wundtherapie-technisches-problem-vollstaendig-behoben-bvo',
-    name: 'Unterdruck-Wundtherapie (VAC/NPWT): technisches Problem vollständig behoben',
-    requirements: 'Ambulante Unterdrucktherapie einer äußeren Wunde, keine Spezialversorgung offener Körperhöhlen. Technisches Problem nach geräte-/therapiespezifischen Vorgaben fachgerecht vollständig behoben; Verbanddichtigkeit und verordnete Funktion wiederhergestellt. Dauer der Unterbrechung und etwaiger Verbandwechselbedarf nach konkreter Hersteller-/Behandlungsanordnung mit dem behandelnden Team geklärt. Keine relevante Blutung, keine Schmerzzunahme oder Infektzeichen. Kontrolle und unmittelbare Rücksprache bei erneuter Störung/Sekretveränderung gesichert.',
+    name: 'Technische Störung am VAC-Verband',
+    name_alt: 'Unterdruck-Wundtherapie, Vakuumverband, NPWT, VAC-Alarm',
+    requirements: 'Technisches Problem am äußeren Unterdruckverband behoben, verordneter Unterdruck wiederhergestellt.',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -4849,10 +6125,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
   },
 
+  // -------------------------------------------------------------------------
+  // Komplikation am VAC-Verband [Verweigerung]
+  // -------------------------------------------------------------------------
+
   {
     id: 'unterdruck-wundtherapie-komplikation-verweigerung',
-    name: 'Unterdruck-Wundtherapie (VAC/NPWT): persistierende Funktionsstörung/Komplikation',
-    requirements: 'Ambulante Unterdrucktherapie einer äußeren Wunde, keine Spezialversorgung offener Körperhöhlen. Persistierende Therapieunterbrechung/Funktionsstörung oder Blutungs-/Infektverdacht; erforderliche unverzügliche Fachbeurteilung oder sichere Verband-/Therapieversorgung wird nach Aufklärung bei geprüfter Einwilligungsfähigkeit abgelehnt. Fachlich abgestimmte Alternativversorgung nach Verzicht auf NPWT zählt nicht als dieser Verweigerungsfall. Hersteller-/Behandlungsanordnung bestimmt das Vorgehen; notwendige Rücksprache/Versorgung bleibt auch ohne weitere Warnzeichen angezeigt.',
+    name: 'Komplikation am VAC-Verband',
+    name_alt: 'Unterdruck-Wundtherapie, Vakuumverband, NPWT-Störung, VAC-Pumpenausfall',
+    requirements: 'Anhaltender Ausfall der Unterdruck-Wundtherapie oder Verdacht auf Blutung oder Infektion an der Wunde.',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -4881,13 +6162,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Zahnschmerzen ohne Ausbreitungszeichen [BvO]
+  // Zahnschmerzen [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'zahnschmerzen-ohne-ausbreitungszeichen-bvo',
-    name: 'Zahnschmerzen ohne Ausbreitungszeichen',
-    requirements: 'Lokaler beherrschbarer Schmerz; keine Schwellung, Schluckstörung, Kieferklemme oder Allgemeinsymptome; Zahnarztkontakt gesichert.',
+    name: 'Zahnschmerzen',
+    name_alt: 'Zahnweh, Zahnschmerz, Odontalgie, schmerzender Zahn',
+    requirements: 'Örtlich begrenzter Schmerz an einem Zahn.',
     application: 'BvO',
     category: 'hno',
     majorSignalIds: [
@@ -4902,13 +6184,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Hauptszenario: Zeckenstich nach Entfernung, ohne Allgemeinsymptome [BvO]
+  // Zeckenstich [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'zeckenstich-entfernt-ohne-allgemeinsymptome-bvo',
-    name: 'Zeckenstich nach Entfernung, ohne Allgemeinsymptome',
-    requirements: 'Zecke entfernt, allenfalls kleine lokale Reaktion; kein Fieber oder neurologisches Symptom; Verlaufskontrolle besprochen.',
+    name: 'Zeckenstich',
+    name_alt: 'Zeckenbiss, Zecke entfernt, Holzbock, Zeckenstichstelle',
+    requirements: 'Stichstelle nach Entfernung einer Zecke.',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
