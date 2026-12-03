@@ -79,6 +79,8 @@
     <IonContent>
       <p v-if="selectionError" role="alert" class="selection-error">{{ selectionError }}</p>
       <IonList>
+        <DodoFilterSelect v-if="currentFilter === 'scenario'" v-model="selectedCategories"
+          label="Kategorien" :options="categoryOptions" lines="none" />
         <IonSearchbar v-model="currentSearchQuery"
           ref="redSearchbar" placeholder="z.B. Synkope, ACS, Kopfschmerzen">
         </IonSearchbar>
@@ -145,6 +147,7 @@ import type { RedflagApplication } from '@/types/redflags'
 import { selectRedflagTarget } from '@/utils/redflags'
 import { normalizeRedflagSearch, searchRedflagEntries, type RedflagSearchEntry } from '@/utils/redflagSearch'
 import { TreatmentRedflags, type VisibleRedflag } from '@/types/protocol/treatment/treatmentRedflags'
+import type { SelectValue } from './DodoInputSelect.vue'
 
 type TreatmentRedflagsModel = TreatmentRedflags | UnwrapRef<TreatmentRedflags>
 const props = defineProps<{ modelValue: TreatmentRedflagsModel }>()
@@ -201,6 +204,11 @@ let searchFocusTimer: ReturnType<typeof setTimeout> | undefined
 const currentSearchQuery = ref('')
 const isSearching = computed(() => normalizeRedflagSearch(currentSearchQuery.value).length > 0)
 const currentFilter = ref<RedEntryType>('scenario')
+const application = computed<RedflagApplication>(() => props.modelValue.noTransportType === 'BvO' ? 'BvO' : 'Verweigerung')
+const categoryOptions = computed(() => [...new Set(DATA_Scenarios
+  .filter(entry => entry.application === application.value)
+  .map(entry => entry.category))].sort((a, b) => a.localeCompare(b, 'de')))
+const selectedCategories = ref<SelectValue[]>([...categoryOptions.value])
 const selectionError = ref('')
 const redSearchbar = ref<{ $el?: { setFocus: () => void } } | null>(null)
 const focusRedSearchbar = () => {
@@ -255,12 +263,12 @@ const entries: RedEntry[] = [
 ]
 
 const currentModalSections = computed(() => {
-  const application: RedflagApplication = props.modelValue.noTransportType === 'BvO' ? 'BvO' : 'Verweigerung'
   const visible = entries.filter(entry => {
     if (entry.type === 'signal') {
       if (currentFilter.value !== 'signal' || props.modelValue.choosenSignals.some(signal => signal.id === entry.id)) return false
     } else {
-      if (currentFilter.value !== 'scenario' || entry.application !== application) return false
+      if (currentFilter.value !== 'scenario' || entry.application !== application.value
+        || !selectedCategories.value.includes(entry.category ?? '')) return false
       const selected = content.value.resolutions.find(({ selection }) => selection?.scenarioId === (entry.parentId ?? entry.id))?.resolved
       if (entry.type === 'scenario' && selected?.aggregationMode === 'all-subscenarios') return false
       if (entry.type === 'subscenario' && selected?.aggregationMode === 'selected-subscenarios'
@@ -289,6 +297,7 @@ const currentModalSections = computed(() => {
 
 const showModal = () => {
   if (selectionOpen) return
+  selectedCategories.value = [...categoryOptions.value]
   currentSearchQuery.value = ''
   selectionError.value = ''
   modalActive = true

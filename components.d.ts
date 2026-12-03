@@ -17,6 +17,7 @@ declare module 'vue' {
     DodoExaminationCard: typeof import('./src/components/examination/DodoExaminationCard.vue')['default']
     DodoExaminationItem: typeof import('./src/components/examination/DodoExaminationItem.vue')['default']
     DodoExaminationList: typeof import('./src/components/examination/DodoExaminationList.vue')['default']
+    DodoFilterSelect: typeof import('./src/components/inputs/DodoFilterSelect.vue')['default']
     DodoHint: typeof import('./src/components/ui/DodoHint.vue')['default']
     DodoInputAge: typeof import('./src/components/inputs/DodoInputAge.vue')['default']
     DodoInputAuscultation: typeof import('./src/components/inputs/DodoInputAuscultation.vue')['default']
