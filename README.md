@@ -53,6 +53,16 @@ npm run test:proofreading-apk -- android/app/build/outputs/apk/debug/app-debug.a
 
 Grafikvorlagen in `resources/` werden mit `npx capacitor-assets generate --android` verarbeitet. Sie gehören nicht in `public/`, da dort Dateien unverändert mit der App ausgeliefert werden.
 
+## Debug-Protokolle
+
+Unter **Einstellungen → Debug → Protokolle als JSONL herunterladen** lässt sich das lokale Debug-Log exportieren. Bei jedem manuellen oder automatischen Zurücksetzen wird das ausgehende Protokoll erfasst, auch bei leerer Eingabe. Das aktuell bearbeitete Protokoll wird erst beim Zurücksetzen aufgenommen. Die Erfassung ist in allen Builds aktiv.
+
+Jeder neue Eintrag enthält eine eindeutige `id`, `schemaVersion`, den UTC-Zeitstempel `resetAt`, den vollständigen `protocolText` einschließlich Vorschauänderungen, die benannten Freitextfelder sowie einen unabhängigen `doku`-Snapshot aller gespeicherten Protokolleingaben. Bestehende Einträge bleiben erhalten und erhalten vor dem Export fehlende IDs; historische Eingabe-Snapshots werden nicht nachträglich ergänzt.
+
+Die Einträge bleiben bis zum Download im lokalen App-Speicher. Erst beim Export entsteht `dokudongle-audit-<Zeitstempel>.jsonl`: UTF-8, ein JSON-Objekt pro Zeile, maskierte Zeilenumbrüche innerhalb der Texte und ein abschließender Zeilenumbruch. Die Datei lässt sich zeilenweise mit `JSON.parse` einlesen.
+
+Nach dem Export werden nur die darin enthaltenen Debug-Einträge entfernt. Währenddessen neu erfasste Einträge bleiben für den nächsten Download erhalten; das Protokollarchiv und das aktive Protokoll werden durch die Bereinigung nicht verändert. Android bereinigt erst nach bestätigtem Speichern; Abbruch oder Exportfehler behalten die Daten. Im Browser erfolgt die Bereinigung nach dem Start des Downloads, da ein späterer Abbruch im Browser nicht erkennbar ist. Scheitert die Bereinigung, meldet die App dies gesondert; die Einträge bleiben gespeichert und können beim nächsten Download erneut enthalten sein. Ein leeres Log erzeugt keine Datei.
+
 ## Lokale Textprüfung
 
 Unter **Eingabeunterstützung → Grammatik & Rechtschreibprüfung** schaltet ein Toggle zwischen App-Prüfung (ein: Deutsch mit medizinischem Wörterbuch) und Betriebssystem-/Tastaturprüfung (aus) um. Neue und bestehende Installationen verwenden standardmäßig die App. Die separate Einstellung `proofreading_settings_v1` verändert keine bestehenden Wörterbücher, Shortcuts oder Lernstände. Im Systemmodus werden Worker und Markierungen beendet und die nativen Tastaturfunktionen freigegeben. Ihre Verfügbarkeit hängt von der Tastaturkonfiguration ab. Ein Moduswechsel während einer IME-Komposition wird nach deren Ende wirksam.

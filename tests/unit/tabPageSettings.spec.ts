@@ -5,6 +5,7 @@ import { reactive } from 'vue'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import ProtocolHistorySettingsCard from '@/views/settings/ProtocolHistorySettingsCard.vue'
+import DebugSettingsCard from '@/views/settings/DebugSettingsCard.vue'
 import SpellcheckerSettingsCard from '@/views/settings/SpellcheckerSettingsCard.vue'
 import DongleSettingsCard from '@/views/settings/DongleSettingsCard.vue'
 import SeparatedOutputSettingsCard from '@/views/settings/SeparatedOutputSettingsCard.vue'
@@ -34,6 +35,8 @@ describe('Settings tab', () => {
     expect(wrapper.getComponent(IonContent).findAllComponents(SeparatedOutputSettingsCard)).toHaveLength(1)
     expect(wrapper.getComponent(IonContent).findAllComponents(SpellcheckerSettingsCard)).toHaveLength(1)
     expect(wrapper.getComponent(IonContent).findAllComponents(ProtocolHistorySettingsCard)).toHaveLength(1)
+    expect(wrapper.getComponent(IonContent).findAllComponents(DebugSettingsCard)).toHaveLength(1)
+    expect(wrapper.getComponent(IonContent).element.lastElementChild?.tagName).toBe('DEBUG-SETTINGS-CARD-STUB')
     expect(wrapper.find('dongle-firmware-card-stub').exists()).toBe(false)
     expect(wrapper.text()).not.toContain('Dongle suchen')
     expect(wrapper.getComponent(IonContent).classes()).not.toContain('dongle-connecting')

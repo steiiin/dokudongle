@@ -31,6 +31,7 @@ import {
   appendProtocolAuditEntry,
   loadDokuState,
   loadProtocolAuditEntries,
+  saveProtocolAuditEntries,
   loadTemporaryProtocolState,
   removeTemporaryProtocolState,
   saveDokuState,
@@ -582,10 +583,12 @@ function composedFreeformText(protocol: UnwrapRef<Protocol>): Record<string, str
 
 function createProtocolAuditEntry(protocol: UnwrapRef<Protocol>, protocolText: string): ProtocolAuditEntry {
   return {
+    id: crypto.randomUUID(),
     schemaVersion: DOKU_SCHEMA_VERSION,
     resetAt: new Date().toISOString(),
     protocolText,
     ...composedFreeformText(protocol),
+    doku: toPersistable(protocol),
   }
 }
 
@@ -597,6 +600,7 @@ function resetProtocolState(): Protocol {
 const AUTO_RESET_THRESHOLD_MS = 60 * 60 * 1000
 
 export type AutoProtocolResetAction = 'none' | 'reset'
+export type ProtocolAuditExportOutcome = 'downloaded' | 'cancelled' | 'empty' | 'busy' | 'cleanup-failed'
 
 const LEGACY_ANDROID_MAX_SDK = 30
 
@@ -666,6 +670,7 @@ export const useDokuStore = defineStore('doku', {
     protocolHistory: [] as ProtocolHistoryEntry[],
     activeHistoryEntryId: null as string | null,
     isProtocolChanging: false,
+    isProtocolAuditExporting: false,
     lastProtocolResetAt: new Date().toISOString(),
     lastProtocolOpenedAt: new Date().toISOString(),
     lastProtocolSentAt: null as string | null,
@@ -1200,26 +1205,65 @@ export const useDokuStore = defineStore('doku', {
       this.doku.saatreats = emptyProtocol.saatreats
       this.doku.redflags = emptyProtocol.redflags
     },
-    async downloadProtocolAuditJsonl() {
-      const entries = await loadProtocolAuditEntries()
-      const jsonl = entries.map(entry => JSON.stringify(entry)).join('\n')
-      const content = jsonl ? `${jsonl}\n` : ''
-      const fileName = `dokudongle-audit-${new Date().toISOString().replace(/[:.]/g, '-')}.jsonl`
+    async downloadProtocolAuditJsonl(): Promise<ProtocolAuditExportOutcome> {
+      if (this.isProtocolAuditExporting) return 'busy'
+      this.isProtocolAuditExporting = true
+      try {
+        const entries = await serializeStorage(this, async () => {
+          const stored = await loadProtocolAuditEntries()
+          const ids = new Set<string>()
+          let changed = false
+          const batch = stored.map(entry => {
+            let id = entry.id
+            if (typeof id !== 'string' || !id.trim() || ids.has(id)) {
+              id = crypto.randomUUID()
+              changed = true
+            }
+            ids.add(id)
+            return { ...entry, id }
+          })
+          // Persist legacy IDs before exporting so cleanup can identify this exact batch.
+          if (changed) await saveProtocolAuditEntries(batch)
+          return toPersistable(batch)
+        })
+        if (!entries.length) return 'empty'
 
-      if (Capacitor.getPlatform() === 'android') {
-        await AuditExport.save({ content, fileName })
-        return
+        const content = `${entries.map(entry => JSON.stringify(entry)).join('\n')}\n`
+        const fileName = `dokudongle-audit-${new Date().toISOString().replace(/[:.]/g, '-')}.jsonl`
+
+        // Do not hold the storage queue while the native save dialog is open.
+        if (Capacitor.getPlatform() === 'android') {
+          const result = await AuditExport.save({ content, fileName })
+          if (result.saved !== true) return 'cancelled'
+        } else {
+          const blob = new Blob([content], { type: 'application/x-ndjson;charset=utf-8' })
+          const url = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          try {
+            link.href = url
+            link.download = fileName
+            document.body.appendChild(link)
+            link.click()
+          } finally {
+            link.remove()
+            // Give the browser time to consume the URL after starting the download.
+            setTimeout(() => URL.revokeObjectURL(url), 1000)
+          }
+        }
+
+        try {
+          const exportedIds = new Set(entries.map(entry => entry.id))
+          await serializeStorage(this, async () => {
+            const current = await loadProtocolAuditEntries()
+            await saveProtocolAuditEntries(current.filter(entry => !entry.id || !exportedIds.has(entry.id)))
+          })
+        } catch {
+          return 'cleanup-failed'
+        }
+        return 'downloaded'
+      } finally {
+        this.isProtocolAuditExporting = false
       }
-
-      const blob = new Blob([content], { type: 'application/x-ndjson;charset=utf-8' })
-      const url = URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = fileName
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-      URL.revokeObjectURL(url)
     },
     async markProtocolOpened(referenceTime: number = Date.now()) {
       const protocol = this.doku

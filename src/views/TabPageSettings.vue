@@ -16,12 +16,14 @@
       <SeparatedOutputSettingsCard />
       <SpellcheckerSettingsCard />
       <ProtocolHistorySettingsCard />
+      <DebugSettingsCard />
     </IonContent>
   </IonPage>
 </template>
 
 <script setup lang="ts">
 import ProtocolHistorySettingsCard from '@/views/settings/ProtocolHistorySettingsCard.vue'
+import DebugSettingsCard from '@/views/settings/DebugSettingsCard.vue'
 import SpellcheckerSettingsCard from '@/views/settings/SpellcheckerSettingsCard.vue'
 import DongleSettingsCard from '@/views/settings/DongleSettingsCard.vue'
 import SeparatedOutputSettingsCard from '@/views/settings/SeparatedOutputSettingsCard.vue'

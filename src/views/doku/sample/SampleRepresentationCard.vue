@@ -5,6 +5,21 @@
     </IonCardHeader>
     <IonCardContent>
       <IonList lines="full">
+        <div class="advance-directive">
+          <DodoInputSelect :model-value="representation.advanceDirective.status" label="Patientenverfügung"
+            :options="['Keine', 'Vorhanden', 'Keine Angabe']" lines="none"
+            @update:model-value="representation.setDirectiveStatus($event as DirectiveStatus)" />
+          <template v-if="representation.advanceDirective.status === 'Vorhanden'">
+            <DodoInputSelectChips :model-value="representation.advanceDirective.restrictions"
+              label="Beschränkungen" :options="restrictionOptions" empty-label="k.A." lines="none"
+              @update:model-value="representation.setRestrictions($event as TherapyRestriction[])" />
+            <IonItem v-if="representation.advanceDirective.restrictions.includes('Andere')" lines="none">
+              <DodoInputText v-model="representation.advanceDirective.otherRestriction"
+                label="↳ Andere" placeholder="Therapiebeschränkung beschreiben" />
+            </IonItem>
+          </template>
+        </div>
+
         <DodoItemModal label="Vertreter" :state="representation.representativeSummary">
           <DodoInputSelect :model-value="representation.representative.role" label="Vertreter vorhanden?"
             :options="representativeRoles" empty-label="Nein" :lines="representation.representative.role ? 'full' : 'none'"
@@ -30,21 +45,6 @@
               :options="representation.availableInvolvements" lines="none" />
           </template>
         </DodoItemModal>
-
-        <div class="advance-directive">
-          <DodoInputSelect :model-value="representation.advanceDirective.status" label="Patientenverfügung"
-            :options="['Keine', 'Vorhanden', 'Keine Angabe']" lines="none"
-            @update:model-value="representation.setDirectiveStatus($event as DirectiveStatus)" />
-          <template v-if="representation.advanceDirective.status === 'Vorhanden'">
-            <DodoInputSelectChips :model-value="representation.advanceDirective.restrictions"
-              label="Beschränkungen" :options="restrictionOptions" empty-label="k.A." lines="none"
-              @update:model-value="representation.setRestrictions($event as TherapyRestriction[])" />
-            <IonItem v-if="representation.advanceDirective.restrictions.includes('Andere')" lines="none">
-              <DodoInputText v-model="representation.advanceDirective.otherRestriction"
-                label="↳ Andere" placeholder="Therapiebeschränkung beschreiben" />
-            </IonItem>
-          </template>
-        </div>
       </IonList>
     </IonCardContent>
   </IonCard>

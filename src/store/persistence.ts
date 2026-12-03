@@ -34,9 +34,12 @@ export interface ProtocolHistoryEntry {
 }
 
 export interface ProtocolAuditEntry {
+  // Older entries predate IDs and full input snapshots.
+  id?: string
   schemaVersion: number
   resetAt: string
   protocolText: string
+  doku?: UnwrapRef<Protocol>
   [freeformBlock: string]: unknown
 }
 
@@ -118,8 +121,12 @@ export async function loadProtocolAuditEntries(): Promise<ProtocolAuditEntry[]> 
 }
 
 export async function appendProtocolAuditEntry(entry: ProtocolAuditEntry): Promise<void> {
-  const storage = await getStorage();
   const entries = await loadProtocolAuditEntries();
   entries.push(entry);
+  await saveProtocolAuditEntries(entries);
+}
+
+export async function saveProtocolAuditEntries(entries: ProtocolAuditEntry[]): Promise<void> {
+  const storage = await getStorage();
   await storage.set(DOKU_AUDIT_STORAGE_KEY, entries);
 }
