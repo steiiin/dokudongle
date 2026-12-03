@@ -20,12 +20,15 @@ beforeEach(() => {
 })
 
 describe('RedFlags persistence compatibility', () => {
-  test.each(['legacy', 'new', 'mixed', 'all', 'subset', 'parent-only', 'legacy-all'] as const)('round-trips %s selections through active, history and temporary protocols', async mode => {
+  test.each([
+    'legacy', 'new', 'mixed', 'all', 'subset', 'parent-only', 'legacy-all',
+    'bvo-parent-only', 'bvo-all', 'bvo-subset', 'brechdurchfall',
+  ] as const)('round-trips %s selections through active, history and temporary protocols', async mode => {
     const protocol = resetProtocol()
     const flags = protocol.redflags
     flags.noTransportType = 'BvO'
     if (mode === 'legacy' || mode === 'mixed') {
-      flags.choosenScenarios = [{ id: 'old-id', name: 'Old name', requirements: 'Old requirement', application: 'BvO', category: 'neuro',
+      flags.choosenScenarios = [{ id: 'old-id', name: 'Old name', application: 'BvO', category: 'neuro',
         majorSignals: ['Old major', 'Removed'], minorSignals: ['Old minor'], diagnoses: ['Old diagnosis'], consequences: 'Old risk' }]
       flags.choosenSignals = [{ id: 'removed-from-catalog', text: 'Old custom' }]
       flags.removedMajorSignals = ['Removed']
@@ -44,9 +47,26 @@ describe('RedFlags persistence compatibility', () => {
       }]
     } else if (mode === 'legacy-all') {
       flags.scenarioSelections = [{ scenarioId: 'synkope-bvo', subscenarioIds: [] }]
+    } else if (mode === 'bvo-parent-only' || mode === 'bvo-all') {
+      flags.scenarioSelections = [{
+        scenarioId: 'schwindel-bvo', subscenarioMode: mode === 'bvo-all' ? 'all' : 'selected', subscenarioIds: [],
+      }]
+      flags.removedMajorSignalIds = ['hno__ploetzlich_nachlassendes_hoervermoegen']
+    } else if (mode === 'bvo-subset') {
+      flags.scenarioSelections = [
+        { scenarioId: 'blutdruckentgleisung-bvo', subscenarioMode: 'selected', subscenarioIds: ['blutdruckentgleisung-bvo-hyperton'] },
+        { scenarioId: 'gastrobeschwerden-bvo', subscenarioMode: 'selected', subscenarioIds: ['gastrobeschwerden-bvo-durchfall'] },
+        { scenarioId: 'verkehrsunfall-ohne-beschwerden-bvo', subscenarioMode: 'selected', subscenarioIds: [] },
+      ]
+    } else if (mode === 'brechdurchfall') {
+      flags.scenarioSelections = [{ scenarioId: 'gastroenteritis-bvo', subscenarioIds: [] }]
     }
     const expected = flags.getRedflagBlock()
     const raw = copy(protocol)
+    // Historical snapshots may still contain descriptions outside the current model.
+    for (const scenario of raw.redflags.choosenScenarios) {
+      Object.assign(scenario, { requirements: 'Old requirement' })
+    }
     delete (raw.redflags as Partial<TreatmentRedflags>).lastNoTransportType
     if (mode === 'legacy') {
       for (const key of ['scenarioSelections', 'removedMajorSignalIds', 'removedMinorSignalIds'] as const) {
@@ -61,6 +81,7 @@ describe('RedFlags persistence compatibility', () => {
     expect(store.doku.redflags).toBeInstanceOf(TreatmentRedflags)
     expect(store.doku.redflags.lastNoTransportType).toBe('BvO')
     expect(store.doku.redflags.getRedflagBlock()).toBe(expected)
+    expect(store.doku.redflags.choosenScenarios).toEqual(raw.redflags.choosenScenarios)
     expect(store.protocolHistory).toHaveLength(2)
     for (const entry of store.protocolHistory) {
       expect(entry.doku.redflags.lastNoTransportType).toBe('BvO')
@@ -70,6 +91,7 @@ describe('RedFlags persistence compatibility', () => {
     expect(store.doku.redflags.scenarioSelections).toEqual(flags.scenarioSelections)
     await store.persistToStorage()
     const saved = copy(vi.mocked(saveDokuState).mock.lastCall![0])
+    expect(saved.doku.redflags.choosenScenarios).toEqual(raw.redflags.choosenScenarios)
     setActivePinia(createPinia())
     vi.mocked(loadDokuState).mockResolvedValueOnce(saved)
     const restarted = useDokuStore()

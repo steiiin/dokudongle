@@ -110,7 +110,7 @@ describe('DodoInputSelectChips', () => {
         cy.get('#selection').should('have.text', '[]')
         tapOutside(5, 5)
         cy.get('ion-modal:visible').should('not.exist')
-        cy.get('@trigger').find('[aria-live="polite"]').should('have.text', 'Keine')
+        cy.get('@trigger').find('[aria-live="polite"]').should('have.text', 'Keiner')
       })
     }
   }

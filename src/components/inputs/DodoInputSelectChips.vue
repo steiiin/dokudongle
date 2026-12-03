@@ -7,7 +7,9 @@
         <span :style="{ color: resolvedLabelColor }">{{ label }}</span>
         <span v-if="description" class="dd-input-select-chips__description">{{ description }}</span>
       </span>
-      <span class="dd-input-select-chips__summary" aria-live="polite">{{ summary }}</span>
+      <span class="dd-input-select-chips__summary" aria-live="polite">
+        <slot name="summary" :option-count="optionCount" :selected-option-count="selectedOptionCount">{{ summary }}</slot>
+      </span>
       <IonIcon :icon="caretDown" aria-hidden="true" />
       <IonRippleEffect v-if="rippleEnabled" aria-hidden="true" />
     </button>
@@ -85,6 +87,7 @@ const props = withDefaults(defineProps<{
   description?: string
   options: readonly (OptionInput | readonly OptionInput[])[]
   emptyLabel?: string
+  requireSelection?: boolean
   allowCustom?: boolean
   customMode?: 'replace' | 'append'
   customOptionLabel?: string
@@ -95,6 +98,7 @@ const props = withDefaults(defineProps<{
   lines?: 'full' | 'inset' | 'none'
 }>(), {
   emptyLabel: 'Keiner',
+  requireSelection: false,
   customMode: 'replace',
   customOptionLabel: 'Andere',
 })
@@ -123,6 +127,9 @@ const normalizedRows = computed<SelectOption[][]>(() => {
 })
 const normalizedOptions = computed(() => normalizedRows.value.flat())
 const selectedValues = computed(() => [...new Set(props.modelValue.filter(value => value !== ''))])
+const optionValues = computed(() => [...new Set(normalizedOptions.value.map(option => option.value).filter(value => value !== ''))])
+const optionCount = computed(() => optionValues.value.length)
+const selectedOptionCount = computed(() => optionValues.value.filter(value => selectedValues.value.includes(value)).length)
 const isKnown = (value: SelectValue) => normalizedOptions.value.some(option => option.value === value)
 const visibleRows = computed(() => {
   const seen = new Set<SelectValue>()
@@ -231,6 +238,8 @@ const toggleValue = (value: SelectValue) => {
     return
   }
   const selected = selectedValues.value.includes(value)
+  if (selected && props.requireSelection
+    && (selectedValues.value.length === 1 || (isKnown(value) && selectedOptionCount.value === 1))) return
   if (selected && value === customEntry.value) resetCustom()
   updateModel(selected ? selectedValues.value.filter(entry => entry !== value) : [...selectedValues.value, value])
 }

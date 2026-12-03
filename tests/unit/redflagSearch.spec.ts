@@ -5,15 +5,14 @@ const resultIds = (entries: readonly RedflagSearchEntry[], query: string) =>
   searchRedflagEntries(entries, query).map(entry => entry.id)
 
 describe('RedFlag search ranking', () => {
-  test('prioritizes own names, parent names, categories, then descriptions', () => {
+  test('prioritizes own names, then parent names, then categories', () => {
     const entries = [
-      { id: 'description', name: 'A', requirements: 'Synkope' },
       { id: 'category', name: 'B', category: 'Synkope' },
       { id: 'parent', name: 'C', parentName: 'Synkope' },
       { id: 'alias', name: 'D', name_alt: 'Synkope' },
       { id: 'title', name: 'Synkpoe' },
     ]
-    expect(resultIds(entries, 'synkope')).toEqual(['alias', 'title', 'parent', 'category', 'description'])
+    expect(resultIds(entries, 'synkope')).toEqual(['alias', 'title', 'parent', 'category'])
   })
 
   test('ranks exact, prefix, phrase, all-word, then fuzzy matches', () => {
@@ -56,11 +55,11 @@ describe('RedFlag search ranking', () => {
   })
 
   test('requires all words in a single field without joining names or metadata', () => {
-    const entries = [{ id: 's', name: 'Synkope', name_alt: 'Ohnmacht', category: 'neuro', requirements: 'kurzzeitig erholt' }]
+    const entries = [{ id: 's', name: 'Synkope nach Aufstehen', name_alt: 'Ohnmacht', category: 'neuro' }]
     expect(resultIds(entries, 'synkope neuro')).toEqual([])
     expect(resultIds(entries, 'synkope ohnmacht')).toEqual([])
-    expect(resultIds(entries, 'erholt kurz')).toEqual(['s'])
-    expect(resultIds(entries, 'kurz unbekannt')).toEqual([])
+    expect(resultIds(entries, 'aufstehen synkope')).toEqual(['s'])
+    expect(resultIds(entries, 'synkope unbekannt')).toEqual([])
   })
 
   test('normalizes accents, German spellings, punctuation and whitespace', () => {

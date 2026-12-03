@@ -16,7 +16,7 @@ const fillDetails = (store: ReturnType<typeof useDokuStore>) => {
   const flags = store.doku.redflags
   const application = flags.noTransportType || 'BvO'
   flags.choosenScenarios = [{
-    id: 'legacy', name: 'Legacy scenario', requirements: '', application, category: 'neuro',
+    id: 'legacy', name: 'Legacy scenario', application, category: 'neuro',
     majorSignals: ['LEGACY_WARNING'], minorSignals: ['MINOR_WARNING'],
     diagnoses: ['LEGACY_DIAGNOSIS'], consequences: 'LEGACY_CONSEQUENCE',
   }]

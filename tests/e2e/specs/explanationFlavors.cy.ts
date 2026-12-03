@@ -26,13 +26,14 @@ for (const mode of ['md', 'ios']) {
       cy.get('ion-modal:visible ion-searchbar input').type('orthostatische synkope')
       cy.get('ion-modal:visible').contains('ion-item', 'Orthostatische Synkope').click()
       cy.get('ion-modal:visible').should('not.exist')
+      cy.get('ion-popover.redflag-subscenario-popover:visible').should('not.exist')
       cy.get('#report').should('contain.text', 'Dehydratation')
 
       flavor('Behandlung am Ort').click()
       cy.contains('ion-card-title', 'Aufklärung (').should('not.exist')
       cy.get('#report').should('not.contain.text', 'Dehydratation')
       flavor('Behandlung am Ort').click()
-      explanation().find('.scenario-chip').should('contain.text', 'Synkope (leicht)')
+      explanation().find('.scenario-chip').should('contain.text', 'Synkope')
       cy.get('#report').should('contain.text', 'Dehydratation')
 
       flavor('Behandlung am Ort').click()

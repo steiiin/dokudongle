@@ -4,7 +4,7 @@ import { TreatmentRedflags } from '@/types/protocol/treatment/treatmentRedflags'
 
 vi.mock('@/data/redflags', () => {
   const scenario = (id: string, extra: Partial<RedflagScenario> = {}): RedflagScenario => ({
-    id, name: id, requirements: '', application: 'BvO', category: 'neuro',
+    id, name: id, application: 'BvO', category: 'neuro',
     majorSignalIds: [], minorSignalIds: ['minor'], diagnoses: [], consequences: [],
     ...extra,
   })
@@ -21,7 +21,7 @@ vi.mock('@/data/redflags', () => {
       scenario('parent', { minorSpecialist: 'Neurologe', minorSignalIds: [] }),
     ],
     subscenarios: [{
-      id: 'child', parentId: 'parent', name: 'Child', requirements: '',
+      id: 'child', parentId: 'parent', name: 'Child',
       majorSignalIds: [], minorSignalIds: ['minor'], diagnoses: [], consequences: [],
     }],
   }
@@ -94,7 +94,7 @@ describe('RedFlags minor specialist text', () => {
     const value = new TreatmentRedflags()
     value.noTransportType = 'BvO'
     value.choosenScenarios = [{
-      id: 'legacy', name: 'Legacy', requirements: '', application: 'BvO', category: 'neuro',
+      id: 'legacy', name: 'Legacy', application: 'BvO', category: 'neuro',
       majorSignals: [], minorSignals: ['alten Beschwerden'], diagnoses: [], consequences: '',
     }]
     expect(value.getRedflagBlock()).toContain('Bei alten Beschwerden Rücksprache Haus-/Facharzt. \n')

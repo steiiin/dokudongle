@@ -21,6 +21,7 @@ const mountSelect = (props: {
   customMode?: 'replace' | 'append'
   customOptionLabel?: string
   emptyLabel?: string
+  requireSelection?: boolean
 } = {}) => {
   const wrapper = shallowMount(DodoInputSelectChips, {
     props: {
@@ -179,8 +180,8 @@ describe('DodoInputSelectChips', () => {
     expect(model(wrapper)).toEqual([0, '0', '__custom'])
   })
 
-  test('shows the empty label after deselecting the last value without adding an empty option', async () => {
-    const wrapper = mountSelect({ modelValue: ['a'], options: ['', 'a'] })
+  test.each([undefined, false])('allows clearing the last value by default (requireSelection=%s)', async requireSelection => {
+    const wrapper = mountSelect({ modelValue: ['a'], options: ['', 'a'], requireSelection })
     expect(chips(wrapper).map(button => button.text())).toEqual(['a'])
     await chip(wrapper, 'a').trigger('click')
     expect(model(wrapper)).toEqual([])
@@ -196,6 +197,18 @@ describe('DodoInputSelectChips', () => {
     expect(wrapper.get('[aria-live="polite"]').text()).toBe('Nicht ausgewählt')
     await wrapper.setProps({ emptyLabel: '' })
     expect(wrapper.get('[aria-live="polite"]').text()).toBe('')
+  })
+
+  test.each([{ options: ['a'] }, { options: ['a', 'b'] }])('keeps the final chip selected when required (options=$options)', async ({ options }) => {
+    const wrapper = mountSelect({ modelValue: ['a', 'a', ''], options, requireSelection: true })
+    const finalChip = chip(wrapper, 'a')
+    await finalChip.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(finalChip.attributes('aria-pressed')).toBe('true')
+    expect(finalChip.attributes('disabled')).toBeUndefined()
+    expect(finalChip.attributes('aria-disabled')).toBeUndefined()
+    expect((finalChip.element as HTMLButtonElement).tabIndex).toBe(0)
+    expect(wrapper.get('[aria-live="polite"]').text()).toBe('a')
   })
 
   test('uses semantic buttons and synchronizes dismissal without updating the model', async () => {
