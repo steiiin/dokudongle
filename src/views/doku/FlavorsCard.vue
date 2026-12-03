@@ -113,6 +113,6 @@ ion-list { padding: 0 }
 
 .flavor-row::part(container) {
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0 8px;
 }
 </style>
