@@ -1,6 +1,7 @@
 
 import type {
   RedflagCatalog,
+  RedflagContent,
   RedflagScenario,
   RedflagSignal,
   RedflagSubscenario,
@@ -1242,7 +1243,49 @@ export const DATA_Signals: readonly RedflagSignal[] = [
     id: 'huefte__starke_hueft_leistenschmerzen',
     text: 'starken Hüft- oder Leistenschmerzen',
   },
+  {
+    id: 'abdomen__ploetzliche_starke_schmerzen',
+    text: 'plötzlich einsetzenden starken Bauchschmerzen',
+  },
+  {
+    id: 'abdomen__wiederkehrende_blaehungen',
+    text: 'anhaltenden oder wiederkehrenden Blähungen',
+  },
+  {
+    id: 'thorax__neuer_anhaltender_druck',
+    text: 'neu auftretendem anhaltendem Druck oder Engegefühl in der Brust',
+  },
+  {
+    id: 'thorax__wiederkehrende_leichte_bewegungsschmerzen',
+    text: 'wiederkehrenden leichten bewegungsabhängigen Schmerzen zwischen den Rippen',
+  },
+  {
+    id: 'hno__ploetzlich_nachlassendes_hoervermoegen',
+    text: 'plötzlich nachlassendem Hörvermögen',
+  },
+  {
+    id: 'neuro__neue_stand_gangunsicherheit',
+    text: 'neu auftretender deutlicher Unsicherheit beim Stehen oder Gehen',
+  },
 ]
+
+// Die gemeinsamen Warnzeichen bleiben in der bisherigen Brechdurchfall-Reihenfolge.
+// Dadurch liefert auch Gastrobeschwerden + Durchfall exakt dieselben aufgelösten Inhalte.
+const GASTRO_COMMON_MAJOR_SIGNAL_IDS: RedflagContent['majorSignalIds'] = [
+  'abdomen__starker_durchfall_mit_blut',
+  'abdomen__blutiges_erbrechen',
+  'abdomen__zunehmende_schmerzen',
+  'stoffwechsel__fehlende_trinkfaehigkeit',
+  'kreislauf__neue_probleme',
+  'neuro__neue_verwirrtheit',
+]
+
+const DURCHFALL_CONTENT: RedflagContent = {
+  majorSignalIds: [],
+  minorSignalIds: ['abdomen__anhaltender_durchfall', 'infekt__anhaltendes_fieber'],
+  diagnoses: ['Akute Gastroenteritis', 'Flüssigkeitsmangel', 'Elektrolytstörung'],
+  consequences: ['zunehmender Austrocknung, Elektrolytstörungen oder Kreislaufproblemen'],
+}
 
 // ---------------------------------------------------------------------------
 // Pflegeliste: Hauptszenario, danach seine Unterszenarien.
@@ -2104,6 +2147,48 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
+  // Gastrobeschwerden [BvO]
+  // Fachliche Orientierung, abgerufen am 03.12.2026:
+  // https://www.nhs.uk/symptoms/bloating/
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'gastrobeschwerden-bvo',
+    name: 'Gastrobeschwerden',
+    name_alt: 'Magen-Darm-Beschwerden, gastrointestinale Beschwerden, Verdauungsbeschwerden',
+    application: 'BvO',
+    category: 'gastro',
+    majorSignalIds: GASTRO_COMMON_MAJOR_SIGNAL_IDS,
+    minorSignalIds: [],
+    diagnoses: [],
+    consequences: [],
+  },
+
+  {
+    id: 'gastrobeschwerden-bvo-durchfall',
+    parentId: 'gastrobeschwerden-bvo',
+    name: 'Durchfall',
+    name_alt: 'Diarrhö, Diarrhoe, Brechdurchfall, Gastroenteritis, Magen-Darm-Infekt',
+    ...DURCHFALL_CONTENT,
+  },
+
+  {
+    id: 'gastrobeschwerden-bvo-meteorismus',
+    parentId: 'gastrobeschwerden-bvo',
+    name: 'Meteorismus',
+    name_alt: 'Blähungen, Blähbauch, aufgeblähter Bauch, Flatulenz',
+    majorSignalIds: [
+      'abdomen__ploetzliche_starke_schmerzen', 'abdomen__windverhalt_mit_blaehung',
+      'abdomen__anhaltendes_erbrechen',
+    ],
+    minorSignalIds: [
+      'abdomen__wiederkehrende_blaehungen', 'stoffwechsel__ungewollter_gewichtsverlust',
+    ],
+    diagnoses: ['Meteorismus', 'Nahrungsmittelunverträglichkeit', 'Darmverschluss'],
+    consequences: ['anhaltenden Verdauungsbeschwerden oder einem übersehenen Darmverschluss'],
+  },
+
+  // -------------------------------------------------------------------------
   // Brechdurchfall [BvO]
   // -------------------------------------------------------------------------
 
@@ -2113,24 +2198,35 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     name_alt: 'Gastroenteritis, Magen-Darm-Infekt, Durchfall, Diarrhö, Erbrechen, Magen-Darm-Grippe',
     application: 'BvO',
     category: 'gastro',
+    ...DURCHFALL_CONTENT,
+    majorSignalIds: GASTRO_COMMON_MAJOR_SIGNAL_IDS,
+  },
+
+  // -------------------------------------------------------------------------
+  // Gastritis [BvO]
+  // Fachliche Orientierung, abgerufen am 03.12.2026:
+  // https://www.nhs.uk/conditions/gastritis/
+  // https://www.nhs.uk/symptoms/chest-pain/
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'gastritis-bvo',
+    name: 'Gastritis',
+    name_alt: 'Magenschleimhautentzündung, Magenentzündung, Magenschmerzen, Oberbauchbeschwerden',
+    application: 'BvO',
+    category: 'gastro',
     majorSignalIds: [
-      'abdomen__starker_durchfall_mit_blut',
-      'abdomen__blutiges_erbrechen',
+      'abdomen__blutiges_erbrechen', 'abdomen__teerstuhl', 'abdomen__ploetzliche_starke_schmerzen',
       'abdomen__zunehmende_schmerzen',
+      'thorax__schmerzen_druck', 'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
       'stoffwechsel__fehlende_trinkfaehigkeit',
-      'kreislauf__neue_probleme',
-      'neuro__neue_verwirrtheit',
     ],
     minorSignalIds: [
-      'abdomen__anhaltender_durchfall',
-      'infekt__anhaltendes_fieber',
+      'abdomen__leichte_wiederkehrende_schmerzen', 'stoffwechsel__wiederkehrende_uebelkeit',
+      'stoffwechsel__ungewollter_gewichtsverlust', 'hno__anhaltende_schluckbeschwerden',
     ],
-    diagnoses: [
-      'Akute Gastroenteritis',
-      'Flüssigkeitsmangel',
-      'Elektrolytstörung',
-    ],
-    consequences: ['zunehmender Austrocknung, Elektrolytstörungen oder Kreislaufproblemen'],
+    diagnoses: ['Gastritis', 'Magen- oder Zwölffingerdarmgeschwür', 'Obere gastrointestinale Blutung', 'Akutes Koronarsyndrom'],
+    consequences: ['einer übersehenen Blutung, einem Magendurchbruch oder einer verzögert erkannten Herzerkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -2265,6 +2361,56 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [],
     diagnoses: ['Hyperkaliämie', 'Hypokaliämie', 'Hyponatriämie'],
     consequences: ['lebensbedrohlichen Herzrhythmusstörungen, Krampfanfällen, Atem-/Kreislaufstillstand, bleibenden Hirnschäden oder dem Tod'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Blutdruckentgleisung [BvO]
+  // Fachliche Orientierung, abgerufen am 03.12.2026:
+  // https://www.leitlinien.de/patient-innen/patientenblaetter/bluthochdruck-notfall
+  // https://www.nhs.uk/conditions/low-blood-pressure-hypotension/
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'blutdruckentgleisung-bvo',
+    name: 'Blutdruckentgleisung',
+    name_alt: 'Blutdruckschwankungen, Blutdruckprobleme, RR-Entgleisung',
+    application: 'BvO',
+    category: 'kreislauf',
+    majorSignalIds: [
+      'thorax__schmerzen_druck', 'pulmo__neue_luftnot',
+      'neuro__neue_bewusstlosigkeit', 'neuro__neue_verwirrtheit',
+    ],
+    minorSignalIds: [],
+    diagnoses: [],
+    consequences: ['einer übersehenen behandlungsbedürftigen Kreislaufstörung'],
+  },
+
+  {
+    id: 'blutdruckentgleisung-bvo-hyperton',
+    parentId: 'blutdruckentgleisung-bvo',
+    name: 'Hypertone Blutdruckentgleisung',
+    name_alt: 'Hypertonie, Bluthochdruck, erhöhter Blutdruck, hoher Blutdruck, hypertensive Entgleisung',
+    majorSignalIds: [
+      'neuro__neue_einseitige_schwaeche', 'neuro__neue_sprachstoerung',
+      'sehstoerung__rasche_sehverschlechterung', 'neuro__neue_krampfanfaelle',
+      'neuro__ploetzliche_starke_kopfschmerzen',
+    ],
+    minorSignalIds: ['neuro__anhaltende_leichte_kopfschmerzen'],
+    diagnoses: ['Arterielle Hypertonie', 'Hypertensiver Notfall'],
+    consequences: ['einer übersehenen akuten Schädigung von Herz, Gehirn oder Nieren'],
+  },
+
+  {
+    id: 'blutdruckentgleisung-bvo-hypoton',
+    parentId: 'blutdruckentgleisung-bvo',
+    name: 'Hypotone Blutdruckentgleisung',
+    name_alt: 'Hypotonie, niedriger Blutdruck, Blutdruckabfall, orthostatische Hypotonie',
+    majorSignalIds: [
+      'kreislauf__neue_probleme', 'kreislauf__anhaltendes_herzrasen', 'abdomen__teerstuhl',
+    ],
+    minorSignalIds: ['neuro__leichter_lageschwindel'],
+    diagnoses: ['Orthostatische Hypotonie', 'Flüssigkeitsmangel', 'Medikamentös bedingte Hypotonie', 'Blutverlust'],
+    consequences: ['erneuten Blutdruckabfällen, Sturzverletzungen oder übersehenem Flüssigkeitsmangel/Blutverlust'],
   },
 
   // -------------------------------------------------------------------------
@@ -3045,7 +3191,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'fieberhafter-infekt-leicht-bvo',
     name: 'Fieberhafter Infekt',
-    name_alt: 'Grippaler Infekt, fieberhafte Infektion, Infekt mit Fieber, Infektbeschwerden',
+    name_alt: 'Grippaler Infekt, fieberhafte Infektion, Infekt mit Fieber, Infektbeschwerden, Viraler Infekt',
     application: 'BvO',
     category: 'infekt',
     majorSignalIds: [
@@ -3405,6 +3551,30 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
+  // Hyperventilation / Panikattacke [BvO]
+  // Fachliche Orientierung, abgerufen am 03.12.2026:
+  // https://www.nhs.uk/mental-health/conditions/panic-disorder/
+  // https://medlineplus.gov/ency/article/003071.htm
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'hyperventilation-panikattacke-bvo',
+    name: 'Hyperventilation / Panikattacke',
+    name_alt: 'Hyperventilationssyndrom, Panik, Angstanfall, Angstattacke, psychogene Hyperventilation',
+    application: 'BvO',
+    category: 'psych',
+    majorSignalIds: [
+      'pulmo__neue_luftnot', 'thorax__schmerzen_druck', 'pulmo__zyanose',
+      'neuro__neue_bewusstlosigkeit', 'neuro__neue_verwirrtheit', 'kreislauf__anhaltendes_herzrasen',
+    ],
+    minorSignalIds: [
+      'psych__wiederkehrende_angstzustaende', 'psych__anhaltende_alltagsbeeintraechtigung',
+    ],
+    diagnoses: ['Panikattacke', 'Hyperventilationssyndrom', 'Herzrhythmusstörung', 'Lungenembolie'],
+    consequences: ['wiederkehrenden Beschwerden oder einer übersehenen Herz- oder Lungenerkrankung'],
+  },
+
+  // -------------------------------------------------------------------------
   // Hyperglykämie [Verweigerung]
   // -------------------------------------------------------------------------
 
@@ -3509,6 +3679,29 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [],
     diagnoses: ['Ventrikuläre Tachykardie', 'ICD-Fehlfunktion', 'Akutes Koronarsyndrom'],
     consequences: ['erneuten lebensbedrohlichen Herzrhythmusstörungen, wiederholten Schockabgaben, Kreislaufstillstand, bleibenden Hirnschäden oder dem Tod'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Interkostalneuralgie [BvO]
+  // Fachliche Orientierung zur Abgrenzung dringlicher Brustbeschwerden, abgerufen am 03.12.2026:
+  // https://www.nhs.uk/symptoms/chest-pain/
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'interkostalneuralgie-bvo',
+    name: 'Interkostalneuralgie',
+    name_alt: 'Intercostalneuralgie, Zwischenrippenschmerz, Zwischenrippenneuralgie, interkostaler Schmerz',
+    application: 'BvO',
+    category: 'neuro',
+    majorSignalIds: [
+      'thorax__neuer_anhaltender_druck', 'thorax__stark_zunehmende_schmerzen',
+      'pulmo__neue_luftnot', 'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit',
+    ],
+    minorSignalIds: [
+      'thorax__wiederkehrende_leichte_bewegungsschmerzen', 'haut__schmerzhafte_blaeschen',
+    ],
+    diagnoses: ['Interkostalneuralgie', 'Herpes zoster', 'Akutes Koronarsyndrom', 'Lungenembolie'],
+    consequences: ['anhaltenden Nervenschmerzen oder einer übersehenen Herz- oder Lungenerkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -4755,6 +4948,30 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
+  // Präsynkope / diffuse Kreislaufbeschwerden [BvO]
+  // Fachliche Orientierung, abgerufen am 03.12.2026:
+  // https://www.nhs.uk/symptoms/fainting/
+  // https://www.nhs.uk/conditions/low-blood-pressure-hypotension/
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'praesynkope-kreislaufbeschwerden-bvo',
+    name: 'Präsynkope / diffuse Kreislaufbeschwerden',
+    name_alt: 'Beinahe-Synkope, Beinahe-Ohnmacht, Kreislaufprobleme, Kreislaufschwäche, präsynkopale Beschwerden',
+    application: 'BvO',
+    category: 'kreislauf',
+    majorSignalIds: [
+      'neuro__neue_bewusstlosigkeit', 'thorax__schmerzen_druck', 'pulmo__neue_luftnot',
+      'kreislauf__anhaltendes_herzrasen', 'neuro__neue_einseitige_schwaeche',
+      'neuro__neue_sprachstoerung', 'neuro__neue_verwirrtheit', 'neuro__neue_krampfanfaelle',
+      'kreislauf__neue_probleme',
+    ],
+    minorSignalIds: ['neuro__leichter_wiederkehrender_schwindel'],
+    diagnoses: ['Orthostatische Kreislaufstörung', 'Vasovagale Reaktion', 'Herzrhythmusstörung', 'Flüssigkeitsmangel'],
+    consequences: ['einer Ohnmacht mit Sturzverletzung oder einer übersehenen behandlungsbedürftigen Kreislaufursache'],
+  },
+
+  // -------------------------------------------------------------------------
   // Pseudokrupp [BvO]
   // -------------------------------------------------------------------------
 
@@ -4963,6 +5180,63 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
     diagnoses: ['Hyperemesis gravidarum', 'Extrauteringravidität', 'Gastroenteritis'],
     consequences: ['zunehmendem Flüssigkeitsmangel, Elektrolytstörungen oder einer übersehenen Schwangerschaftskomplikation'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Schwindel [BvO]
+  // Fachliche Orientierung, abgerufen am 03.12.2026:
+  // https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16#dizziness-and-vertigo-in-adults
+  // https://www.nhs.uk/conditions/vertigo/
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'schwindel-bvo',
+    name: 'Schwindel',
+    name_alt: 'Schwindelbeschwerden, Vertigo, Gleichgewichtsbeschwerden',
+    application: 'BvO',
+    category: 'neuro',
+    majorSignalIds: [
+      'neuro__neue_einseitige_schwaeche', 'neuro__neue_sprachstoerung', 'sehstoerung__neue_doppelbilder',
+      'sehstoerung__rasche_sehverschlechterung', 'neuro__neue_bewusstlosigkeit',
+      'neuro__ploetzliche_starke_kopfschmerzen', 'neuro__neue_stand_gangunsicherheit',
+      'hno__ploetzlich_nachlassendes_hoervermoegen',
+    ],
+    minorSignalIds: ['neuro__leichter_wiederkehrender_schwindel'],
+    diagnoses: ['Schlaganfall'],
+    consequences: ['Sturzverletzungen oder einer übersehenen neurologischen Erkrankung'],
+  },
+
+  {
+    id: 'schwindel-bvo-diffus',
+    parentId: 'schwindel-bvo',
+    name: 'Diffuser Schwindel',
+    name_alt: 'Unspezifischer Schwindel, ungerichteter Schwindel, Benommenheitsschwindel',
+    majorSignalIds: ['thorax__schmerzen_druck', 'pulmo__neue_luftnot', 'kreislauf__anhaltendes_herzrasen'],
+    minorSignalIds: [],
+    diagnoses: ['Orthostatische Kreislaufstörung', 'Flüssigkeitsmangel', 'Herzrhythmusstörung'],
+    consequences: ['einer übersehenen Kreislaufstörung oder Herzrhythmusstörung'],
+  },
+
+  {
+    id: 'schwindel-bvo-drehschwindel',
+    parentId: 'schwindel-bvo',
+    name: 'Drehschwindel',
+    name_alt: 'Drehgefühl, Karussellschwindel, rotatorischer Schwindel',
+    majorSignalIds: ['abdomen__anhaltendes_erbrechen', 'stoffwechsel__fehlende_trinkfaehigkeit'],
+    minorSignalIds: ['hno__anhaltendes_ohrgeraeusch'],
+    diagnoses: ['Benigner paroxysmaler Lagerungsschwindel', 'Vestibularisneuritis', 'Morbus Menière'],
+    consequences: ['anhaltenden Gleichgewichtsbeschwerden oder Flüssigkeitsmangel durch Erbrechen'],
+  },
+
+  {
+    id: 'schwindel-bvo-schwankschwindel',
+    parentId: 'schwindel-bvo',
+    name: 'Schwankschwindel',
+    name_alt: 'Schwankgefühl, schwankender Boden, Schwindel wie auf einem Schiff',
+    majorSignalIds: [],
+    minorSignalIds: [],
+    diagnoses: ['Vestibuläre Funktionsstörung', 'Medikamentenbedingter Schwindel'],
+    consequences: ['anhaltenden Gleichgewichtsstörungen mit erhöhtem Sturzrisiko'],
   },
 
   // -------------------------------------------------------------------------
@@ -5656,6 +5930,35 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [],
     diagnoses: ['Uterusatonie', 'Plazentaretention', 'Geburtsverletzung'],
     consequences: ['massivem Blutverlust, Gerinnungsstörungen, Organversagen, notwendiger Gebärmutterentfernung oder dem Tod'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Verkehrsunfall ohne aktuelle Beschwerden [BvO]
+  // Fachliche Orientierung zu verzögerten Beschwerden, abgerufen am 03.12.2026:
+  // https://www.nhs.uk/conditions/head-injury-and-concussion/
+  // https://www.nhs.uk/conditions/whiplash/
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'verkehrsunfall-ohne-beschwerden-bvo',
+    name: 'Verkehrsunfall ohne aktuelle Beschwerden',
+    name_alt: 'Verkehrsunfall, VU, beschwerdefreier Verkehrsunfall, Unfall ohne Beschwerden, '
+      + 'PKW-Unfall, PKW, Autounfall, Verkehrsunfall mit PKW, Auffahrunfall, '
+      + 'Fahrradunfall, Fahrrad, Fahrradsturz, Radunfall, Radfahrer, E-Bike-Unfall, Pedelec-Unfall, '
+      + 'Motorradunfall, Motorrad, Motorradsturz, Motorradfahrer, Kraftradunfall, '
+      + 'Busunfall, Bus, Omnibusunfall, Linienbusunfall, Reisebusunfall, Sturz im Bus',
+    application: 'BvO',
+    category: 'trauma',
+    majorSignalIds: [
+      'neuro__bewusstseinsstoerung', 'kopf__starke_zunehmende_schmerzen', 'abdomen__anhaltendes_erbrechen',
+      'neuro__neue_krampfanfaelle', 'extremitaet__sensomotorikstoerung', 'ruecken__starke_schmerzen',
+      'neuro__neue_sprachstoerung', 'sehstoerung__rasche_sehverschlechterung', 'neuro__neue_stand_gangunsicherheit',
+      'pulmo__neue_luftnot', 'thorax__stark_zunehmende_schmerzen', 'abdomen__zunehmende_schmerzen',
+      'kreislauf__neue_probleme', 'extremitaet__belastungsunfaehigkeit',
+    ],
+    minorSignalIds: ['trauma__anhaltende_leichte_schmerzen', 'trauma__anhaltende_schwellung'],
+    diagnoses: ['Verdeckte Verletzung', 'Innere Blutung'],
+    consequences: ['einer verzögert erkannten Verletzung oder inneren Blutung'],
   },
 
   // -------------------------------------------------------------------------

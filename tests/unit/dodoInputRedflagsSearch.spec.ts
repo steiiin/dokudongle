@@ -155,6 +155,37 @@ describe('RedFlag scenario category filter', () => {
 })
 
 describe('RedFlag search results', () => {
+  test.each([
+    ['Gastritis', 'Gastritis'], ['Intercostalneuralgie', 'Interkostalneuralgie'],
+    ['Viraler Infekt', 'Fieberhafter Infekt'], ['Bus', 'Verkehrsunfall ohne aktuelle Beschwerden'],
+  ])('finds the BvO scenario for %s before unrelated matches', async (query, expected) => {
+    const wrapper = mountInput()
+    await open(wrapper)
+    await search(wrapper, query)
+    expect(names(wrapper)[0]).toBe(expected)
+    const refusal = new TreatmentRedflags()
+    refusal.noTransportType = 'Verweigerung'
+    await wrapper.setProps({ modelValue: refusal })
+    await search(wrapper, query)
+    expect(names(wrapper)).not.toContain(expected)
+  })
+
+  test('selects a dizziness child directly with its inherited category and without siblings', async () => {
+    const wrapper = mountInput()
+    await open(wrapper)
+    await selectCategories(wrapper, ['neuro'])
+    await search(wrapper, 'Drehschwindel')
+    expect(names(wrapper)[0]).toBe('Drehschwindel')
+    expect(entries(wrapper)[0].get('.search-result-category').text()).toBe('neuro')
+    await entries(wrapper)[0].trigger('click')
+    const model = wrapper.emitted('update:modelValue')!.at(-1)![0] as TreatmentRedflags
+    expect(model.scenarioSelections).toEqual([{
+      scenarioId: 'schwindel-bvo', subscenarioMode: 'selected', subscenarioIds: ['schwindel-bvo-drehschwindel'],
+    }])
+    expect(model.getRedflagBlock()).toContain('Benigner paroxysmaler Lagerungsschwindel')
+    expect(model.getRedflagBlock()).not.toContain('Medikamentenbedingter Schwindel')
+  })
+
   test.each(['synkope', 'synkpoe'])('ranks Synkope first for %s and excludes reflux', async query => {
     const wrapper = mountInput()
     await search(wrapper, query)

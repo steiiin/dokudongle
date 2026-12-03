@@ -20,7 +20,10 @@ beforeEach(() => {
 })
 
 describe('RedFlags persistence compatibility', () => {
-  test.each(['legacy', 'new', 'mixed', 'all', 'subset', 'parent-only', 'legacy-all'] as const)('round-trips %s selections through active, history and temporary protocols', async mode => {
+  test.each([
+    'legacy', 'new', 'mixed', 'all', 'subset', 'parent-only', 'legacy-all',
+    'bvo-parent-only', 'bvo-all', 'bvo-subset', 'brechdurchfall',
+  ] as const)('round-trips %s selections through active, history and temporary protocols', async mode => {
     const protocol = resetProtocol()
     const flags = protocol.redflags
     flags.noTransportType = 'BvO'
@@ -44,6 +47,19 @@ describe('RedFlags persistence compatibility', () => {
       }]
     } else if (mode === 'legacy-all') {
       flags.scenarioSelections = [{ scenarioId: 'synkope-bvo', subscenarioIds: [] }]
+    } else if (mode === 'bvo-parent-only' || mode === 'bvo-all') {
+      flags.scenarioSelections = [{
+        scenarioId: 'schwindel-bvo', subscenarioMode: mode === 'bvo-all' ? 'all' : 'selected', subscenarioIds: [],
+      }]
+      flags.removedMajorSignalIds = ['hno__ploetzlich_nachlassendes_hoervermoegen']
+    } else if (mode === 'bvo-subset') {
+      flags.scenarioSelections = [
+        { scenarioId: 'blutdruckentgleisung-bvo', subscenarioMode: 'selected', subscenarioIds: ['blutdruckentgleisung-bvo-hyperton'] },
+        { scenarioId: 'gastrobeschwerden-bvo', subscenarioMode: 'selected', subscenarioIds: ['gastrobeschwerden-bvo-durchfall'] },
+        { scenarioId: 'verkehrsunfall-ohne-beschwerden-bvo', subscenarioMode: 'selected', subscenarioIds: [] },
+      ]
+    } else if (mode === 'brechdurchfall') {
+      flags.scenarioSelections = [{ scenarioId: 'gastroenteritis-bvo', subscenarioIds: [] }]
     }
     const expected = flags.getRedflagBlock()
     const raw = copy(protocol)
