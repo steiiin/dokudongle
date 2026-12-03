@@ -69,7 +69,6 @@ export function resolveRedflagScenario(
     },
     aggregationMode: includeAll ? 'all-subscenarios' : 'selected-subscenarios',
     includedSubscenarioIds: included.map(entry => entry.id),
-    requirements: unique(content.map(entry => entry.requirements).filter(text => text !== '')),
     majorSignals: majorIds.map(id => signals.get(id)!),
     minorSignals: minorIds.map(id => signals.get(id)!),
     diagnoses: unique(content.flatMap(entry => entry.diagnoses)),

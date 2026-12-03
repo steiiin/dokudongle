@@ -51,8 +51,7 @@ const finish = async (wrapper: Wrapper) => {
 }
 const open = (wrapper: Wrapper) => wrapper.findAllComponents(IonButton).find(button => button.text() === 'RedFlags hinzufügen')!.trigger('click')
 const parent = DATA_Scenarios.find(entry => entry.id === 'synkope-bvo')!
-const orthostaticChild = DATA_Subscenarios.find(entry => entry.id === 'synkope-bvo-orthostatisch')!
-const orthostatic = orthostaticChild.name
+const orthostatic = DATA_Subscenarios.find(entry => entry.id === 'synkope-bvo-orthostatisch')!.name
 const vasovagal = DATA_Subscenarios.find(entry => entry.id === 'synkope-bvo-vasovagal')!.name
 const childChip = (wrapper: Wrapper, name: string) => wrapper.get(`.subscenario-chip[aria-label="${name}"]`)
 const activeChildren = (wrapper: Wrapper) => wrapper.findAll('.subscenario-chip[aria-pressed="true"]').map(chip => chip.text())
@@ -179,8 +178,9 @@ describe('RedFlags scenario selection', () => {
   test('directly selects and extends children, then deactivates all while retaining the parent', async () => {
     const wrapper = mountInput()
     await open(wrapper)
-    expect(entries(wrapper).find(item => entryName(item) === 'Orthostatische Synkope')!.text())
-      .toContain(`Unterfall von ${parent.name}`)
+    expect(entries(wrapper).find(item => entryName(item) === parent.name)!.find('p').exists()).toBe(false)
+    expect(entries(wrapper).find(item => entryName(item) === 'Orthostatische Synkope')!.get('p').text())
+      .toBe(`Unterfall von ${parent.name}`)
     let value = await choose(wrapper, 'Orthostatische Synkope')
     expect(value.scenarioSelections).toEqual([{ scenarioId: 'synkope-bvo', subscenarioMode: 'selected', subscenarioIds: ['synkope-bvo-orthostatisch'] }])
     expect(modal(wrapper).props('isOpen')).toBe(false)
@@ -206,13 +206,13 @@ describe('RedFlags scenario selection', () => {
     expect(value.getRedflagBlock()).not.toContain('Dehydratation')
     expect(value.getRedflagBlock()).not.toContain('Vasovagale Synkope')
     expect(value.getResolvedContent().majorSignals.length).toBeGreaterThan(0)
-    expect(wrapper.get('.scenario-requirements').text()).not.toContain(orthostaticChild.requirements)
+    expect(wrapper.find('.scenario-requirements').exists()).toBe(false)
     expect(names(wrapper)).toContain(parent.name)
     await childChip(wrapper, orthostatic).trigger('click')
     value = await update(wrapper)
     expect(activeChildren(wrapper)).toEqual([orthostatic])
     expect(value.getRedflagBlock()).toContain('Dehydratation')
-    expect(wrapper.get('.scenario-requirements').text()).toContain(orthostaticChild.requirements)
+    expect(wrapper.find('.scenario-requirements').exists()).toBe(false)
     await wrapper.get('.scenario-chip').trigger('click')
     value = await update(wrapper)
     expect(value.scenarioSelections).toEqual([])

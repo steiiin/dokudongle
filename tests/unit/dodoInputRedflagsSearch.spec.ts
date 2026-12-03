@@ -41,7 +41,7 @@ describe('RedFlag search results', () => {
     expect(names(wrapper)).not.toContain('Refluxbeschwerden')
     expect(modal(wrapper).find('.category-divider').exists()).toBe(false)
     expect(entries(wrapper)[0].get('.search-result-category').text()).toBe('neuro')
-    expect(entries(wrapper)[0].text()).toContain('Kurze Ohnmacht')
+    expect(entries(wrapper)[0].findAll('p').map(paragraph => paragraph.text())).toEqual(['neuro'])
   })
 
   test('searches own and inherited alternative names while displaying canonical names', async () => {
@@ -57,13 +57,13 @@ describe('RedFlag search results', () => {
     expect(names(wrapper)).toEqual([])
   })
 
-  test('keeps categories and descriptions searchable below title matches across categories', async () => {
+  test('keeps categories searchable below title matches and excludes former description-only matches', async () => {
     const wrapper = mountInput()
     await search(wrapper, 'neuro')
     expect(names(wrapper)).toContain('Synkope')
     expect(names(wrapper)[0]).toBe('Neurodermitisschub')
     await search(wrapper, 'plausibler')
-    expect(names(wrapper)).toContain('Synkope')
+    expect(names(wrapper)).toEqual([])
   })
 
   test('restores alphabetical browsing for empty and whitespace-only queries', async () => {

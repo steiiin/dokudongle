@@ -7,23 +7,23 @@ const empty: RedflagContent = { majorSignalIds: [], minorSignalIds: [], diagnose
 const catalog: RedflagCatalog = {
   signals: [{ id: 'a', text: 'Alpha' }, { id: 'b', text: 'Beta' }, { id: 'c', text: 'Gamma' }],
   scenarios: [
-    { ...empty, id: 'parent', name: 'Parent', requirements: 'Parent requirement', category: 'neuro', application: 'BvO',
+    { ...empty, id: 'parent', name: 'Parent', category: 'neuro', application: 'BvO',
       majorSignalIds: ['a'], minorSignalIds: ['b'], diagnoses: ['Parent diagnosis'], consequences: ['Shared risk'] },
-    { ...empty, id: 'other', name: 'Other', requirements: '', category: 'neuro', application: 'BvO' },
+    { ...empty, id: 'other', name: 'Other', category: 'neuro', application: 'BvO' },
   ],
   subscenarios: [
-    { ...empty, id: 'first', parentId: 'parent', name: 'First', requirements: 'First requirement',
+    { ...empty, id: 'first', parentId: 'parent', name: 'First',
       majorSignalIds: ['b', 'a'], minorSignalIds: ['c'], diagnoses: ['Child diagnosis', 'Parent diagnosis'], consequences: ['Shared risk', 'First risk'] },
-    { ...empty, id: 'second', parentId: 'parent', name: 'Second', requirements: 'Parent requirement',
+    { ...empty, id: 'second', parentId: 'parent', name: 'Second',
       majorSignalIds: ['c'], diagnoses: ['Second diagnosis'], consequences: ['Second risk'] },
   ],
 }
 
 describe('RedFlags catalog and resolver', () => {
   test('loads the complete replacement catalog with valid stable references', () => {
-    expect(DATA_Signals).toHaveLength(9)
-    expect(DATA_Scenarios).toHaveLength(135)
-    expect(DATA_Subscenarios).toHaveLength(33)
+    expect(DATA_Signals).toHaveLength(303)
+    expect(DATA_Scenarios).toHaveLength(165)
+    expect(DATA_Subscenarios).toHaveLength(51)
     expect(DATA_Redflags.scenarios).toBe(DATA_Scenarios)
     expect(DATA_Redflags.subscenarios).toBe(DATA_Subscenarios)
     expect(() => validateRedflagCatalog(DATA_Redflags)).not.toThrow()
@@ -39,7 +39,6 @@ describe('RedFlags catalog and resolver', () => {
     expect(result.includedSubscenarioIds).toEqual(['first', 'second'])
     expect(result.majorSignals.map(signal => signal.id)).toEqual(['a', 'b', 'c'])
     expect(result.minorSignals).toEqual([])
-    expect(result.requirements).toEqual(['Parent requirement', 'First requirement'])
     expect(result.diagnoses).toEqual(['Parent diagnosis', 'Child diagnosis', 'Second diagnosis'])
     expect(result.consequences).toEqual(['Shared risk', 'First risk', 'Second risk'])
     expect(JSON.stringify(catalog)).toBe(before)
@@ -56,10 +55,9 @@ describe('RedFlags catalog and resolver', () => {
     expect(two.consequences).toEqual(['Shared risk', 'First risk', 'Second risk'])
   })
 
-  test('handles empty parents without children or invented requirements', () => {
+  test('handles empty parents without children', () => {
     const result = resolveRedflagScenario(catalog, { scenarioId: 'other', subscenarioIds: [] })
     expect(result.includedSubscenarioIds).toEqual([])
-    expect(result.requirements).toEqual([])
     expect(result.majorSignals).toEqual([])
     expect(result.consequences).toEqual([])
   })
@@ -70,7 +68,6 @@ describe('RedFlags catalog and resolver', () => {
     expect(result.selection).toEqual(selection)
     expect(result.aggregationMode).toBe('selected-subscenarios')
     expect(result.includedSubscenarioIds).toEqual([])
-    expect(result.requirements).toEqual(['Parent requirement'])
     expect(result.majorSignals.map(signal => signal.id)).toEqual(['a'])
     expect(result.minorSignals.map(signal => signal.id)).toEqual(['b'])
     expect(result.diagnoses).toEqual(['Parent diagnosis'])

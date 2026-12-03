@@ -102,9 +102,6 @@ export interface RedflagScenario extends RedflagContent {
   /** Facharzt für Minor-Warnzeichen, auch bei einbezogenen Unterszenarien. */
   readonly minorSpecialist?: string | null
 
-  /** Beschreibender Voraussetzungstext; kein automatischer Eignungsnachweis. */
-  readonly requirements: string
-
   readonly application: RedflagApplication
   readonly category: RedflagCategory
 }
@@ -122,9 +119,6 @@ export interface RedflagSubscenario extends RedflagContent {
   readonly name: string
   /** Optionaler Alternativname für die Suche; angezeigt wird weiterhin name. */
   readonly name_alt?: string
-
-  /** Zusätzliche Voraussetzungen; ersetzt nicht die des Hauptszenarios. */
-  readonly requirements: string
 }
 
 /** Vollständiger Datenkatalog, ohne patientenbezogenen Auswahlzustand. */
@@ -184,9 +178,8 @@ export type RedflagAggregationMode =
  * - Hauptszenario zuerst, dann einbezogene Subtypen in Katalogreihenfolge.
  * - Warnzeichen anhand ihrer ID deduplizieren.
  * - Bei derselben ID in major und minor hat major Vorrang.
- * - Diagnosen, Folgen und Voraussetzungen bei exakt gleichem Text
+ * - Diagnosen und Folgen bei exakt gleichem Text
  *   deduplizieren; keine medizinisch-semantische Gleichsetzung vornehmen.
- * - Leere Voraussetzungstexte nicht in das Ergebnis übernehmen.
  *
  * Die Vorrang- und Deduplizierungsregeln sind technische Festlegungen dieses
  * Entwurfs, keine aus der nicht vorliegenden AGENTS.md verifizierten Regeln.
@@ -198,13 +191,6 @@ export interface ResolvedRedflagScenario {
 
   /** Tatsächlich einbezogene Subtypen nach Anwendung des Auswahlmodus. */
   readonly includedSubscenarioIds: readonly SubscenarioId[]
-
-  /**
-   * Voraussetzungstexte zur Anzeige, nicht als gleichzeitig erfüllte Befunde.
-   * Insbesondere bei all-subscenarios können Subtypen Alternativen sein.
-   * Die Liste darf nicht als konjunktive Eignungsprüfung interpretiert werden.
-   */
-  readonly requirements: readonly string[]
 
   /** Aufgelöste Warnzeichen; deren text kann der Textgenerator verwenden. */
   readonly majorSignals: readonly RedflagSignal[]

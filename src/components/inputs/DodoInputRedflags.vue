@@ -29,10 +29,6 @@
             <IonIcon :icon="closeCircle" />
           </IonChip>
           <p v-if="group.error" role="alert" class="selection-error">{{ group.error }}</p>
-          <div v-if="group.requirements.length" class="scenario-requirements">
-            <div>Voraussetzungen / Abgrenzung der einbezogenen Szenarien:</div>
-            <p v-for="requirement in group.requirements" :key="requirement">{{ requirement }}</p>
-          </div>
         </div>
       </div>
       <div class="chip-container" v-if="hasMajorSignals">
@@ -171,7 +167,6 @@ const selectedGroups = computed(() => content.value.resolutions.map(({ selection
     children,
     invalidChildren: [...new Set(subIds)].filter(id => !children.some(child => child.id === id))
       .map(id => ({ id, name: DATA_Subscenarios.find(entry => entry.id === id)?.name ?? id })),
-    requirements: resolved?.requirements ?? [],
     error,
   }
 }))
@@ -238,17 +233,17 @@ onBeforeUnmount(() => { clearTimeout(searchFocusTimer) })
 const entries: RedEntry[] = [
   ...DATA_Scenarios.map(entry => ({
     key: `scenario-${entry.id}`, id: entry.id, name: entry.name,
-    name_alt: entry.name_alt, requirements: entry.requirements,
-    subtitle: entry.requirements, category: entry.category,
+    name_alt: entry.name_alt,
+    subtitle: '', category: entry.category,
     type: 'scenario' as const, application: entry.application,
   })),
   ...DATA_Subscenarios.map(entry => {
     const parent = DATA_Scenarios.find(scenario => scenario.id === entry.parentId)!
     return {
       key: `subscenario-${entry.id}`, id: entry.id, name: entry.name,
-      name_alt: entry.name_alt, requirements: entry.requirements,
+      name_alt: entry.name_alt,
       parentName: parent.name, parentNameAlt: parent.name_alt,
-      subtitle: `Unterfall von ${parent.name}${entry.requirements ? ' · ' + entry.requirements : ''}`,
+      subtitle: `Unterfall von ${parent.name}`,
       category: parent.category, type: 'subscenario' as const,
       parentId: parent.id, application: parent.application,
     }
@@ -466,12 +461,6 @@ const setDisableMinorBlock = (checked: boolean) => {
   .minor-block-toggle {
     --padding-start: .75rem;
     --inner-padding-end: .75rem;
-  }
-
-  .scenario-requirements {
-    margin: 4px 8px 12px;
-    color: var(--ion-color-medium);
-    font-size: .8rem;
   }
 
   .subscenario-chips {

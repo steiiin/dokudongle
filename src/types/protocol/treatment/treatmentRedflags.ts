@@ -7,7 +7,6 @@ import type { RepresentationContext } from '../sample/sampleRepresentation'
 export interface LegacyRedflagScenario {
   id: string
   name: string
-  requirements: string
   application: RedflagApplication
   category: RedflagCategory
   majorSignals: string[]

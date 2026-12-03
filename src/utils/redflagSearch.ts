@@ -5,7 +5,6 @@ export interface RedflagSearchEntry {
   readonly parentName?: string
   readonly parentNameAlt?: string
   readonly category?: string
-  readonly requirements?: string
 }
 
 function normalizeSearchText(value: string): string {
@@ -92,7 +91,6 @@ export function searchRedflagEntries<T extends RedflagSearchEntry>(entries: read
       [entry.name, entry.name_alt],
       [entry.parentName, entry.parentNameAlt],
       [entry.category],
-      [entry.requirements],
     ]
     let best: Rank | undefined
     for (let tier = 0; tier < fields.length; tier++) {
