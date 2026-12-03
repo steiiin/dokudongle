@@ -19,7 +19,8 @@
     "prebuild": "npm run proofreading:prepare && npm run firmware:check",
     "proofreading:prepare": "python3 scripts/proofreading.py prepare",
     "proofreading:check": "python3 scripts/proofreading.py check",
-    "test:proofreading-build": "python3 -m unittest discover -s tests/build -p 'proofreading_test.py'",
+    "test:proofreading-build": "python3 -B -m unittest discover -s tests/build -p 'proofreading_test.py'",
+    "test:proofreading-apk": "python3 -B scripts/proofreading.py check-apk",
     "predev": "npm run proofreading:prepare",
     "proofreading:benchmark": "npm run proofreading:prepare && node scripts/proofreading-benchmark.mjs"
   },

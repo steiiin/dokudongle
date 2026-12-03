@@ -16,8 +16,8 @@ async function loadAsset(asset: Asset): Promise<Uint8Array<ArrayBuffer>> {
   const response = await fetch(`${import.meta.env.BASE_URL}${asset.url}`)
   if (!response.ok) throw new Error(`Sprachdaten konnten nicht geladen werden (${response.status}).`)
   let bytes = new Uint8Array(await response.arrayBuffer())
-  // Some servers already decoded Content-Encoding: gzip. Capacitor serves
-  // the bundled opaque gzip files, so only decompress when the magic matches.
+  // The .bin assets contain gzip bytes (avoiding Android's .gz renaming).
+  // Some servers decode Content-Encoding already; only decompress gzip magic.
   if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
     bytes = new Uint8Array(await new Response(stream).arrayBuffer())

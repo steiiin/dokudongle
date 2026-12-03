@@ -45,6 +45,8 @@ npm run build
 npx cap sync android
 cd android
 ./gradlew assembleDebug testDebugUnitTest
+cd ..
+npm run test:proofreading-apk -- android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 `firmware:prepare` aktualisiert Paket und Manifeste zusammen. Auch Änderungen an den Quellpfaden oder am Build-Skript ändern den Fingerprint und können eine neue Firmware-Version auslösen. Pakete und Prüfsummen nicht manuell anpassen.
@@ -81,6 +83,8 @@ npm run proofreading:benchmark
 `predev` und `prebuild` erstellen das Paket automatisch. `scripts/proofreading.py` prüft Versionen und SHA-256 des deutschen Ursprungspakets, entfernt AT-/CH-Ressourcen sowie Stil-/Picky-Regeln und erhält die vollständigen de-DE-, POS- und Synthesewörterbücher. Die medizinischen Hunspell-Flags aus `medical.de.dic` werden anhand der gepinnten Affixdatei explizit aufgelöst: derzeit 78 Einträge und 86 Formen. Unbekannte Affixregeln brechen den Build ab. `medical-forms.json` speist auch Vorschläge und Fachwortschutz. Benutzerwörter und Wortgruppen bleiben im bisherigen lokalen Speicher und benötigen keinen Engine-Neustart.
 
 Die erzeugten, nach Inhalt benannten Assets liegen unter `public/proofreading/0.2.8/`; `manifest.json` enthält Prüfsummen, Größen und Eingabefingerprint. Beide werden vor der Auslieferung erzeugt, nicht eingecheckt. Der Worker lädt ausschließlich diese App-Assets und prüft die unkomprimierten SHA-256-Werte. Der Vite-Loader entfernt die ungenutzte Standard-WASM-URL, damit kein zweites WASM-Binary ausgeliefert wird.
+
+Die gzip-komprimierten Sprach- und WASM-Daten tragen die neutralen Endungen `.pack.bin` und `.wasm.bin`. Android würde Dateien mit `.gz` beim Zusammenführen der Assets entpacken und umbenennen; die Manifestpfade wären dann ungültig. `test:proofreading-apk -- <APK-Pfad>` prüft deshalb die fertige APK auf exakte Manifestpfade, gzip-Inhalt, Größen und komprimierte sowie unkomprimierte SHA-256-Werte. Dieser Test benötigt eine gebaute APK und ergänzt die unabhängigen Buildtests.
 
 Quellen: [LingoTweaker v0.2.8](https://github.com/fiduswriter/LingoTweaker/tree/v0.2.8), npm `lingotweaker-wasm@0.2.8`, `lingotweaker-data-de@0.2.8`, medizinische App-Wortliste und `dictionary-de@3.0.0` für deren Affixauflösung. Ursprungspaket-SHA-256: `25f6618e45a0bce2686e7bd96a1e0097f0a61c6a33e838d604780cc84f8e131c`.
 

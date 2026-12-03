@@ -10,6 +10,7 @@ import re
 import struct
 import sys
 from xml.parsers import expat
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.2.8"
@@ -182,6 +183,30 @@ def excluded(name):
         name.startswith("de/") and Path(name).name in {"spelling-de-AT.txt", "spelling-de-CH.txt"})
 
 
+def check_apk(apk):
+    """Verify the assets after Android's asset merger and APK packaging ran."""
+    with zipfile.ZipFile(apk) as archive:
+        def read_asset(url):
+            path = "assets/public/" + url
+            try:
+                return archive.read(path)
+            except KeyError as error:
+                raise ValueError(f"Missing APK asset: {path}") from error
+
+        manifest = json.loads(read_asset("proofreading/manifest.json"))
+        for key in ("pack", "wasm", "notices"):
+            asset = manifest[key]
+            body = read_asset(asset["url"])
+            if len(body) != asset["bytes"] or sha(body) != asset["sha256"]:
+                raise ValueError(f"APK asset size or SHA-256 mismatch: {asset['url']}")
+            if key in ("pack", "wasm"):
+                if asset["compression"] != "gzip" or body[:2] != b"\x1f\x8b":
+                    raise ValueError(f"Expected gzip content in APK asset: {asset['url']}")
+                raw = gzip.decompress(body)
+                if len(raw) != asset["uncompressedBytes"] or sha(raw) != asset["uncompressedSha256"]:
+                    raise ValueError(f"Uncompressed APK asset size or SHA-256 mismatch: {asset['url']}")
+
+
 def main(command):
     pack_path = DATA / "packs/de.pack.gz"
     wasm_path = WASM / "web/lt_wasm_bg.wasm"
@@ -250,8 +275,10 @@ def main(command):
     manifest = {"schemaVersion": 1, "version": VERSION, "language": "de-DE", "buildInputSha256": input_sha,
                 "sourcePackSha256": SOURCE_SHA, "medicalWordCount": len(forms), "excludedResources": removed,
                 "prunedElements": counts, "resourceCount": len(resources)}
-    manifest["pack"] = artifact("de-DE-medical", "pack.gz", compress(raw_pack), raw_pack)
-    manifest["wasm"] = artifact("lt_wasm_bg", "wasm.gz", compress(contents[wasm_path]), contents[wasm_path])
+    # Android's asset merger decompresses *.gz and strips the extension, which
+    # breaks manifest URLs. Keep gzip bytes under neutral names on all platforms.
+    manifest["pack"] = artifact("de-DE-medical", "pack.bin", compress(raw_pack), raw_pack)
+    manifest["wasm"] = artifact("lt_wasm_bg", "wasm.bin", compress(contents[wasm_path]), contents[wasm_path])
     manifest["notices"] = artifact("notices", "txt", "\n".join(notice_parts).encode())
     generated[FORMS] = json_bytes(forms)
     artifacts.append({"path": FORMS.relative_to(ROOT).as_posix(), "sha256": sha(generated[FORMS]), "bytes": len(generated[FORMS])})
@@ -274,9 +301,17 @@ def main(command):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("command", choices=("prepare", "check"))
+    cli.add_argument("command", choices=("prepare", "check", "check-apk"))
+    cli.add_argument("apk", nargs="?", type=Path, help="Built APK to verify with check-apk")
+    args = cli.parse_args()
+    if (args.command == "check-apk") != (args.apk is not None):
+        cli.error("check-apk requires an APK path; prepare/check do not accept one")
     try:
-        main(cli.parse_args().command)
-    except (OSError, ValueError, KeyError, expat.ExpatError, struct.error) as error:
+        if args.command == "check-apk":
+            check_apk(args.apk)
+            print(f"Proofreading APK check passed: {args.apk}")
+        else:
+            main(args.command)
+    except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile, expat.ExpatError, struct.error) as error:
         print(f"Proofreading build failed: {error}", file=sys.stderr)
         sys.exit(1)
