@@ -1061,6 +1061,7 @@ export const useDokuStore = defineStore('doku', {
     setHeadache(value: boolean, assess = true) {
       if (assess) this.doku.xabcDe.assessment.headache = 'active'
       this.doku.xabcDe.headache = value
+      this.doku.sampler.symptoms.trauma.head.documentNegatives.headache = false
       if (!value) this.doku.textAreaBlocks.kopfschmerz = createKopfschmerzBlockState()
     },
     setHeadacheAssessed(value: boolean) {

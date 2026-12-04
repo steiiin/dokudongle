@@ -50,7 +50,7 @@ describe('STU on mobile', () => {
   it('keeps structural findings in STU and SHT history in the separate symptoms card', () => {
     cy.get('[data-examination="symptom-head-injury"] ion-toggle').scrollIntoView().click()
     openRegion('head')
-    cy.get('ion-modal:visible [data-stu-field="ear"] ion-button').contains('Li').scrollIntoView().click()
+    cy.get('ion-modal:visible [data-stu-field="ear"]').contains('ion-button', /^Li:/).scrollIntoView().click()
     cy.contains('ion-popover:visible ion-item', 'Blut').click()
     cy.get('[data-examination="symptom-head-injury"]').should('not.exist')
     cy.contains('ion-modal:visible ion-select', 'Amnesie').should('not.exist')
@@ -71,7 +71,7 @@ describe('STU on mobile', () => {
     cy.get('[data-testid="stu-card"]').should('contain.text', 'Brillenhämatom').and('not.contain.text', 'SHT')
     cy.get('[data-testid="sample-head-card"]').should('contain.text', 'SHT möglich')
     openRegion('head')
-    cy.get('ion-modal:visible [data-stu-field="ear"] ion-button').contains('Li').click()
+    cy.get('ion-modal:visible [data-stu-field="ear"]').contains('ion-button', /^Li:/).click()
     cy.contains('ion-popover:visible ion-item', 'Frei').click()
     cy.get('ion-modal:visible [data-stu-field="periorbital"] ion-chip').contains('Links').click()
     cy.get('[data-examination="symptom-head-injury"]').should('not.exist')
@@ -83,8 +83,8 @@ describe('STU on mobile', () => {
   })
 
   it('keeps the skull toggle enabled without placing SHT controls in the STU modal', () => {
-    cy.get('[data-examination="symptom-headache"] .activate-examination')
-      .should('have.attr', 'aria-label', 'Kopfschmerzen?: Untersuchung aktivieren')
+    cy.get('[data-examination="headache"]').should('contain.text', 'Kopfschmerzen?')
+    cy.get('[data-examination="symptom-headache"]').should('not.exist')
     cy.get('[data-testid="sample-head-card"]').then($card => $card[0].scrollIntoView({ block: 'start' }))
     cy.get('[data-testid="sample-head-card"]').should('be.visible').should($card => {
       expect($card[0].scrollWidth).to.be.at.most($card[0].clientWidth)
@@ -117,7 +117,7 @@ describe('STU on mobile', () => {
     cy.get('ion-popover:visible').should('not.exist')
   })
 
-  it('uses the shared injury examples and edits SHT and wound-localized headache in symptoms', () => {
+  it('uses the shared injury examples and keeps headache in D alongside the SHT symptom controls', () => {
     cy.get('[data-examination="symptom-head-injury"] ion-toggle').scrollIntoView().click()
     cy.get('[data-examination="symptom-head-injury"]')
       .should('have.class', 'examination-inactive').find('.activate-examination').should('be.visible')
@@ -160,8 +160,8 @@ describe('STU on mobile', () => {
     cy.get('ion-modal:visible [data-injury-delete]').click()
     cy.get('ion-modal:visible').should('not.exist')
     cy.get('[data-symptom-injuries] [data-injury-entry]').should('have.length', 1)
-    cy.get('[data-examination="symptom-headache"] .activate-examination').scrollIntoView().click()
-    cy.get('[data-testid="sample-head-card"] [data-block-source="kopfschmerz"]').click()
+    cy.get('[data-examination="headache"] ion-toggle').scrollIntoView().click()
+    cy.get('[data-examination="headache"] [data-block-source="kopfschmerz"]').scrollIntoView().click()
     cy.contains('ion-modal:visible ion-chip', 'Im Wundbereich').scrollIntoView().click()
     cy.get('#report').should('contain.text', 'im Wundbereich')
     closeModal()
@@ -172,7 +172,8 @@ describe('STU on mobile', () => {
     cy.get('#report').should('contain.text', 'retrograde Amnesie')
     cy.get('[data-testid="stu-card"]').should('not.contain.text', 'SHT möglich')
     cy.get('[data-testid="sample-head-card"]').should('contain.text', 'SHT möglich')
-    cy.get('[data-examination="headache"]').should('not.exist')
+    cy.get('[data-examination="headache"]').should('exist')
+    cy.get('[data-examination="symptom-headache"]').should('not.exist')
   })
 
   it('shows head examples only for empty head or unassigned injuries while the trauma hint is active', () => {

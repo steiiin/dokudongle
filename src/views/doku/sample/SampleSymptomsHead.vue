@@ -5,11 +5,7 @@
       <IonList lines="inset">
         <DodoInputToggleOptional v-if="!implicitHeadInjury" id="symptom-head-injury" label="Hinweis auf Kopftrauma?" lines="full" v-model="injuryPlausible" />
         <template v-if="history.isInjuryPlausible">
-          <IonItemDivider><IonLabel>SHT</IonLabel></IonItemDivider>
-          <DodoInputToggleOptional id="symptom-headache" label="Kopfschmerzen?" lines="full" v-model="headache">
-            <template #label-end><DodoBlockSourceShortcut source="kopfschmerz" /></template>
-          </DodoInputToggleOptional>
-          <DodoInputToggle v-if="headache && !wholeHead" id="symptom-wound-pain" lines="full" v-model="woundAreaPain">Schmerzen nur im Wundbereich</DodoInputToggle>
+          <DodoInputToggle v-if="store.context.hasHeadache && !wholeHead" id="symptom-wound-pain" lines="full" v-model="woundAreaPain">Schmerzen nur im Wundbereich</DodoInputToggle>
           <DodoInputToggle id="symptom-initially-unconscious" lines="full" v-model="initiallyUnconscious">Initial bewusstlos?</DodoInputToggle>
           <DodoInputSelect v-if="!history.isAmnesiaUnassessable" v-model="history.Amnesia" label="Amnesie" :lines="store.context.isNonVerbal ? 'full' : 'none'"
             :options="[{ value: '', label: 'Keine/Unklar' }, { value: 'retrograd', label: 'Retrograd' },
@@ -17,7 +13,7 @@
           <DodoInputSelect v-if="store.context.isNonVerbal" v-model="history.Anisocoria" label="Anisokorie" lines="full"
             :options="[{ value: '', label: 'Seitengleich' }, { value: 'li_gt_re', label: 'Li > Re' }, { value: 're_gt_li', label: 'Re > Li' }]" />
 
-          <DodoStateItem :title="history.headState.title" :description="history.headState.description" />
+          <!-- <DodoStateItem :title="history.headState.title" :description="history.headState.description" /> -->
         </template>
       </IonList>
     </IonCardContent>
@@ -45,13 +41,6 @@ const initiallyUnconscious = computed({
   set: (value: boolean) => {
     history.value.wasInitiallyUnconscious = value
     history.value.documentNegatives.initiallyUnconscious = !value
-  },
-})
-const headache = computed({
-  get: () => store.context.hasHeadache,
-  set: (value: boolean) => {
-    store.setHeadache(value)
-    history.value.documentNegatives.headache = false
   },
 })
 const headacheDetails = computed(() => store.doku.textAreaBlocks.kopfschmerz.details)

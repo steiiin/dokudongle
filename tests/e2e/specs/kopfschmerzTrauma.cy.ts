@@ -58,7 +58,7 @@ for (const width of [375, 1024]) {
       cy.get('#report').should('contain.text', 'Kopf: Kopfschmerzen - mgl. SHT.')
         .and('not.contain.text', 'Wundbereich')
       cy.get('ion-modal:visible ion-button[title="Zurück"]').click()
-      cy.get('[data-testid="sample-head-card"] [data-block-source="kopfschmerz"]').scrollIntoView().click()
+      cy.get('[data-examination="headache"] [data-block-source="kopfschmerz"]').scrollIntoView().click()
       cy.contains('ion-modal:visible ion-chip', 'Gesamter Kopf').should('have.class', 'DdToggleChip--bold').click()
       cy.contains('ion-modal:visible ion-chip', 'Links').should('have.class', 'DdToggleChip--inactive')
       cy.contains('ion-modal:visible ion-chip', 'Im Wundbereich').click().click()
