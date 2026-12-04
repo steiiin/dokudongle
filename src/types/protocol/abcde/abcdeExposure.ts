@@ -288,7 +288,7 @@ export class AbcdeExposure {
       ],
       textIf(this.excretions.value.text, this.excretions.isAssessed),
       textIf('eingenässt', this.urinaryIncontinence),
-      this.abdominalText,
+      useDokuStore().context.isTrauma ? '' : this.abdominalText,
       assessedText(this.pregnancy, 'Schwangerschaft', 'Schwangerschaft ausgeschlossen'),
     ]))))
 

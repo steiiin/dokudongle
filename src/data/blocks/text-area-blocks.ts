@@ -129,6 +129,9 @@ export function resolveTextAreaBlocks(protocol: BlockSourceProtocol) {
   return TEXT_AREA_BLOCK_SOURCES.filter(source => source.isAvailable(protocol)).flatMap(source =>
     source.outputs.flatMap(output => {
       const block = output.render(protocol.textAreaBlocks[source.id])
+      if (block && source.id === 'bauchschmerz' && protocol.flavors.trauma) {
+        return [{ ...block, target: 'stu.abdomen' }]
+      }
       return block ? [block] : []
     }))
 }

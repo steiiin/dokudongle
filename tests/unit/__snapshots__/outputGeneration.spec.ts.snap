@@ -7,7 +7,7 @@ A: Mundraum frei.
 B: Keine Luftnot; Atmung normal.
 C: Haut rosig/warm/trocken; Puls iO; keine Brustenge/-schmerzen.
 D: Wach, orientiert.
-E: Temp. iO.
+E: Temp. iO; Abdomen weich/schmerzfrei.
 
 Letzte Mahlzeit vor zwei Stunden.
 
@@ -39,7 +39,7 @@ A: Mundraum frei.
 B: Keine Luftnot; Atmung normal.
 C: Haut rosig/warm/trocken; Puls iO; keine Brustenge/-schmerzen.
 D: Wach, orientiert.
-E: Temp. iO.
+E: Temp. iO; Abdomen weich/schmerzfrei.
 
 Letzte Mahlzeit vor zwei Stunden.
 
@@ -52,14 +52,24 @@ exports[`legacy protocol text compatibility > trauma output 1`] = `
 "Wohnung; gehfähig.
 Patient sitzend angetroffen. Beschwerden seit gestern.
 
-A: Mundraum frei.
-B: Keine Luftnot; Atmung normal.
-C: Haut rosig/warm/trocken; Puls iO; keine Brustenge/-schmerzen.
-D: Wach, orientiert.
-E: Temp. iO.
+A: Mundraum frei; SH rosig/feucht; kein Zungenbiss.
+B: Keine Luftnot; Atmung iO (Freq./Tiefe/Form).
+C: Haut rosig/warm/trocken; Puls iO; Rekap 2s; keine Brustenge/-schmerzen.
 
-- Prellung Arm
-- Schürfwunde Bein
+STU:
+Kopf/Gesicht: Ohren frei; Nase frei; kein periorbitales Hämatom.
+Hals/HWS: kein lokaler Druckschmerz; keine Deformität/Stufenbildung; keine Halsvenenstauung; keine Trachealverschiebung; kein Hautemphysem.
+Thorax: keine penetrierende Verletzung; keine offene Thoraxwunde; keine luftsaugende Thoraxwunde; symmetrische Thoraxexkursion; Thoraxwand in zwei Ebenen stabil; keine Druckdolenz; keine Krepitation.
+Abdomen: keine penetrierende Verletzung; nicht aufgetrieben; keine Druckdolenz; weich; Peristaltik unauffällig; kein spontaner Bauchschmerz.
+Becken (S-KIPS): keine sichtbare Verletzung; kein Spontanschmerz; kein Druckschmerz; kein Schock; keine passende Kinematik; S-KIPS negativ.
+Arme/Beine: alle Extremitäten: pDMS intakt; Oberschenkel li.: keine Schwellung; Oberschenkel li.: keine Fehlstellung; Oberschenkel li.: kein Druckschmerz; Oberschenkel li.: keine Instabilität; Oberschenkel li.: keine Krepitation; Oberschenkel re.: keine Schwellung; Oberschenkel re.: keine Fehlstellung; Oberschenkel re.: kein Druckschmerz; Oberschenkel re.: keine Instabilität; Oberschenkel re.: keine Krepitation.
+Rücken/Wirbelsäule: keine sichtbare Verletzung; keine Stufenbildung; kein Druckschmerz; kein Muskelhartspann.
+Weitere Verletzungen: Prellung Arm; Schürfwunde Bein.
+
+D: Wach, ZOPS orientiert; kein Schwindel.
+E: Temp. iO; keine Übelkeit.
+
+WS: ImmoAmpel Grün - keine Immobilisation erforderlich.
 
 Letzte Mahlzeit vor zwei Stunden.
 

@@ -56,6 +56,7 @@ createApp(defineComponent({
     return () => h(IonApp, {}, () => h(IonContent, {}, () => [
       ...(params.has('all') ? [h(AbcdeContainerCard)] : disability ? [h(AbcdeDisabilityCard)] : exposure ? [h(AbcdeExposureCard)] : circulation ? [h(AbcdeCirculationCard)] : [h(AbcdeAirwayCard), h(AbcdeBreathingCard)]),
       ...(params.has('shortcuts') ? [h('div', { id: 'original-block-forms' }, [h(SampleSymptomsCard), h(SamplePlerCard)])] : []),
+      ...(params.has('symptoms') && !params.has('shortcuts') ? [h(SampleSymptomsCard)] : []),
       h('button', { id: 'toggle-nonverbal', onClick: () => store.setFlavor('non_verbal', !store.doku.flavors.non_verbal) }, 'Nonverbal wechseln'),
       h('pre', { id: 'report', style: { whiteSpace: 'pre-wrap' } }, store.generatedProtocol),
       h(DodoExaminationCard, { title: 'Controls' }, () => [

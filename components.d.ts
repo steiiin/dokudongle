@@ -114,5 +114,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SgarbossaKriterienCheck: typeof import('./src/components/inputs/ecg/SgarbossaKriterienCheck.vue')['default']
+    StuBoolean: typeof import('./src/components/stu/StuBoolean.vue')['default']
+    StuYesNo: typeof import('./src/components/stu/StuYesNo.vue')['default']
   }
 }

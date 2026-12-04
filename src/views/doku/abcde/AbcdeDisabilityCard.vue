@@ -145,7 +145,8 @@
 
     </DodoItemModal>
 
-    <DodoExaminationItem id="headache" label="Kopfschmerzen" show-line="full"
+    <DodoExaminationItem v-if="!store.context.isTrauma || !store.doku.sampler.symptoms.trauma.head.isInjuryPlausible"
+      id="headache" label="Kopfschmerzen" show-line="full"
       :removable="store.context.isNonVerbal"
       :assessed="store.doku.xabcDe.isExamined('headache')"
       @update:assessed="store.setHeadacheAssessed($event)"

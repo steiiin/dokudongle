@@ -7,7 +7,7 @@
       <IonList lines="full">
         <div class="advance-directive">
           <DodoInputSelect :model-value="representation.advanceDirective.status" label="Patientenverfügung"
-            :options="['Keine', 'Vorhanden', 'Keine Angabe']" lines="none"
+            :options="['Keine', 'Vorhanden', 'Keine Angabe']" lines="full"
             @update:model-value="representation.setDirectiveStatus($event as DirectiveStatus)" />
           <template v-if="representation.advanceDirective.status === 'Vorhanden'">
             <DodoInputSelectChips :model-value="representation.advanceDirective.restrictions"
@@ -20,7 +20,7 @@
           </template>
         </div>
 
-        <DodoItemModal label="Vertreter" :state="representation.representativeSummary">
+        <DodoItemModal label="Vertreter" :state="representation.representativeSummary" lines="none">
           <DodoInputSelect :model-value="representation.representative.role" label="Vertreter vorhanden?"
             :options="representativeRoles" empty-label="Nein" :lines="representation.representative.role ? 'full' : 'none'"
             @update:model-value="setRepresentativeRole($event as RepresentativeRole)"

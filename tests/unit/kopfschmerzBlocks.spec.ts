@@ -19,8 +19,7 @@ import BlockKopfschmerzCard from '@/views/doku/blocks/BlockKopfschmerzCard.vue'
 import BlockSehenCard from '@/views/doku/blocks/BlockSehenCard.vue'
 import SampleSymptomsCard from '@/views/doku/sample/SampleSymptomsCard.vue'
 import AbcdeDisabilityCard from '@/views/doku/abcde/AbcdeDisabilityCard.vue'
-import SampleSymptomsTrauma from '@/views/doku/sample/SampleSymptomsTrauma.vue'
-import DodoStateItem from '@/components/protocol/DodoStateItem.vue'
+import StuHead from '@/views/doku/stu/StuHead.vue'
 
 vi.mock('@/store/persistence', () => ({
   DOKU_SCHEMA_VERSION: 1,
@@ -473,8 +472,8 @@ describe('wound-localized headache and SHT', () => {
     expect(chip(WOUND_LOCATION)).toBeUndefined()
     store.setFlavor('trauma', true)
     store.doku.sampler.symptoms.trauma.head.isInjured = true
-    const trauma = shallowMount(SampleSymptomsTrauma, { global })
-    const headState = () => trauma.findAllComponents(DodoStateItem)[0].props('title')
+    const trauma = shallowMount(StuHead, { global })
+    const headState = () => store.doku.sampler.symptoms.trauma.head.headState.title
     await nextTick()
     expect(chip(WOUND_LOCATION)!.props('color')).toBe('warning')
     expect(trauma.findAllComponents(DodoInputSelect).some(select => select.props('label') === 'Kopfschmerzen')).toBe(false)

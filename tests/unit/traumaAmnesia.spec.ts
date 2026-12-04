@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import DodoInputSelect from '@/components/inputs/DodoInputSelect.vue'
 import DodoStateItem from '@/components/protocol/DodoStateItem.vue'
 import { useDokuStore } from '@/store/doku'
-import SampleSymptomsTrauma from '@/views/doku/sample/SampleSymptomsTrauma.vue'
+import StuHead from '@/views/doku/stu/StuHead.vue'
 
 vi.mock('@/store/persistence', () => ({
   DOKU_SCHEMA_VERSION: 1,
@@ -105,7 +105,7 @@ describe('SHT with unassessable amnesia', () => {
     const store = useDokuStore()
     const head = store.doku.sampler.symptoms.trauma.head
     head.Amnesia = 'retrograd'
-    const wrapper = mount(SampleSymptomsTrauma, {
+    const wrapper = mount(StuHead, {
       global: {
         renderStubDefaultSlot: true,
         stubs: {

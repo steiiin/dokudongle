@@ -1,8 +1,10 @@
 <template>
 
+    <SampleInjuries v-if="ctx.isTrauma" />
+
     <hr v-if="ctx.isTrauma">
 
-    <BlockKopfschmerzCard v-if="ctx.requireSampleSymptoms && ctx.hasHeadache" />
+    <BlockKopfschmerzCard v-if="ctx.requireSampleSymptoms && !ctx.isTrauma && ctx.hasHeadache" />
 
     <BlockSehenCard v-if="ctx.requireSampleSymptoms && store.doku.xabcDe.vision.matches(true)" />
 
@@ -14,7 +16,7 @@
     <BlockExcretionsUrinaryCard
       v-if="ctx.requireSampleSymptoms && store.doku.xabcdE.excretions.isAssessed && store.doku.xabcdE.excretions.value.urinaryAbnormalities" />
 
-    <BlockBauchschmerzCard v-if="ctx.requireSampleSymptoms && ctx.hasAbdominalIssue" />
+    <BlockBauchschmerzCard v-if="ctx.requireSampleSymptoms && !ctx.isTrauma && ctx.hasAbdominalIssue" />
 
     <DodoInputTextArea v-model="store.doku.sampler.symptoms.additionalSymptoms"
       assist-context-id="sampler.symptoms"
@@ -40,6 +42,7 @@ import BlockSehenCard from '../blocks/BlockSehenCard.vue'
 import BlockExcretionsBowelsCard from '../blocks/BlockExcretionsBowelsCard.vue'
 import BlockExcretionsUrinaryCard from '../blocks/BlockExcretionsUrinaryCard.vue'
 import BlockBauchschmerzCard from '../blocks/BlockBauchschmerzCard.vue'
+import SampleInjuries from './SampleInjuries.vue'
 
 const store = useDokuStore()
 const ctx = computed(() => store.context)

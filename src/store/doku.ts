@@ -45,6 +45,7 @@ import { Device, DeviceConnection, DongleConfig, DONGLE_NAME_PREFIX, ServiceUUID
 import { Protocol, ProtocolContext, ProtocolCourse, ProtocolFlavors, ProtocolVerbosity, resetProtocol } from '@/types/protocol'
 import { DisabilityNeuro, DisabilityPsych, DisabilityVision, ExposureAbdominal, ExposureExcretions } from '@/types/protocol/abcde'
 import { isNonVerbalProtocol } from '@/types/protocol/assessment'
+import { evaluateStu, initializeStu, migrateStu } from '@/types/protocol/stu'
 import { EnhanceableText } from '@/types/protocol/input'
 import { TreatmentRedflags } from '@/types/protocol/treatment/treatmentRedflags'
 import { SampleContactsItem, SampleMedicationItem } from '@/types/protocol/sample'
@@ -339,6 +340,7 @@ function hydrateProtocolUnchecked(input: unknown): Protocol | null {
       },
     }
   }
+  normalizedInput = migrateStu(normalizedInput)
   const hydratedProtocol = hydrateLikeTemplate(resetProtocol(), normalizedInput)
   // Das alte Feld unterschied Vormund und Betreuer nicht. Die Originalangabe erhalten,
   // ohne daraus eine konkrete Vertretungsbefugnis abzuleiten oder neue Daten zu ersetzen.
@@ -1121,6 +1123,10 @@ export const useDokuStore = defineStore('doku', {
       this.setAbdominalAssessed(true)
       this.setAbdominalPain(enabled ? '' : 'keine')
     },
+    setStuAbdominalPainEnabled(enabled: boolean) {
+      this.doku.xabcdE.abdominal.assessed = true
+      this.setAbdominalPain(enabled ? '' : 'keine')
+    },
     setAbdominalPain(value: ExposureAbdominal['pain'], assess = true) {
       if (assess) this.doku.xabcdE.abdominal.value.assessment.pain = 'active'
       this.doku.xabcdE.abdominal.value.pain = value
@@ -1160,6 +1166,8 @@ export const useDokuStore = defineStore('doku', {
         this.doku.flavors[key] = enabled
       }
 
+      if (key === 'trauma' && enabled) initializeStu(this.doku)
+
       if (key === 'trauma' && !enabled) {
         const details = this.doku.textAreaBlocks.kopfschmerz.details
         details.location = details.location.filter(location => location !== WOUND_LOCATION)
@@ -1197,6 +1205,7 @@ export const useDokuStore = defineStore('doku', {
       this.doku.textAreaBlocks.kopfschmerz = emptyProtocol.textAreaBlocks.kopfschmerz
       this.doku.textAreaBlocks.intoxikation = emptyProtocol.textAreaBlocks.intoxikation
       this.doku.xabcdE = emptyProtocol.xabcdE
+      this.doku.stu = emptyProtocol.stu
       this.doku.textAreaBlocks.schwangerschaft = emptyProtocol.textAreaBlocks.schwangerschaft
       this.doku.textAreaBlocks.excretions_bowel = emptyProtocol.textAreaBlocks.excretions_bowel
       this.doku.textAreaBlocks.excretions_urinary = emptyProtocol.textAreaBlocks.excretions_urinary
@@ -1490,7 +1499,7 @@ export const useDokuStore = defineStore('doku', {
         && !state.doku.xabcDe.needTreatment
         && !this.intoxicationSummary
         && !state.doku.xabcdE.needTreatment
-        // TODO: STU
+        && !(requireABCDE && state.doku.flavors.trauma && evaluateStu(state.doku).hasPositiveFindings)
       )
 
       const gcs: number = state.doku.xabcDe.gcsScore
@@ -1502,14 +1511,14 @@ export const useDokuStore = defineStore('doku', {
         !state.doku.xAbcde.isBreathing
         || (state.doku.xaBcde.isExamined('breathlessness') && state.doku.xaBcde.breathlessness == 'schwere')
         || state.doku.xaBcde.mechanics.pattern == 'Biotsche Atmung'
-        || state.doku.xAbcde.trachealDeviation.matches(true)
+        || ((!isTrauma || state.doku.stu.regions.neck === 'examined') && state.doku.xAbcde.trachealDeviation.matches(true))
         || state.doku.xabCde.pulse.peripheralStrength == 'nicht'
         || state.doku.xabCde.pulse.centralStrength != 'gut'
         || (isTrauma && gcs <= 12 && !isBaseline)
         || (state.doku.xabcDe.avpu == 'bewusstlos' && !isBaseline)
         || state.doku.sampler.symptoms.trauma.head.Anisocoria != ''
         || state.doku.sampler.symptoms.trauma.spine.hasObviousSevereInjury
-        || state.doku.sampler.symptoms.trauma.thorax.hasUnstableChestWall
+        || (isTrauma && state.doku.stu.regions.thorax === 'examined' && state.doku.sampler.symptoms.trauma.thorax.hasUnstableChestWall)
         || state.doku.sampler.symptoms.trauma.pelvis.hasHemodynamicInstability
 
       const verbosity: ProtocolVerbosity = isCritical
@@ -1585,6 +1594,9 @@ export const useDokuStore = defineStore('doku', {
     generatedProtocol(): string {
       return this.generatedOutput.text
     },
+    stuResult(state) {
+      return evaluateStu(state.doku)
+    },
     generatedOutput(state): GeneratedOutput {
       const fragments: { block: OutputBlockId; text: string }[] = []
       const add = (block: OutputBlockId, text: string) => { fragments.push({ block, text }) }
@@ -1607,27 +1619,22 @@ export const useDokuStore = defineStore('doku', {
       if (this.context.requireABCDE)
       {
 
-        // ABCDE
-        add('abcde', breakDoku([
+        const stu = this.context.isTrauma ? this.stuResult : null
+        const beforeStu = [
           state.doku.Xabcde.generateText(this.freeformText['Xabcde.description']),
           state.doku.xAbcde.generateText(),
           state.doku.xaBcde.generateText(),
           state.doku.xabCde.generateText(),
+        ]
+        const afterStu = [
           state.doku.xabcDe.generateText(this.intoxicationSummary),
           state.doku.xabcdE.generateText(),
-        ], true))
-
-        // STU
-        add('abcde', textIf(breakDoku([
-          state.doku.sampler.symptoms.trauma.head.generateText(),
-          state.doku.sampler.symptoms.trauma.spine.generateText(),
-          state.doku.sampler.symptoms.trauma.thorax.generateText(),
-          state.doku.sampler.symptoms.trauma.pelvis.generateText(),
-          state.doku.sampler.symptoms.trauma.limbs.generateText(),
-          state.doku.sampler.symptoms.trauma.injuries.length === 1
-            ? state.doku.sampler.symptoms.trauma.injuries[0] + '.'
-            : state.doku.sampler.symptoms.trauma.injuries.map(injury => `- ${injury}`).join('\n'),
-        ], true), this.context.isTrauma))
+        ]
+        if (stu?.hasPositiveFindings) {
+          add('abcde', breakDoku(beforeStu, true))
+          add('abcde', breakDoku(`STU:\n${stu.text}`, true))
+          add('abcde', breakDoku(afterStu, true))
+        } else add('abcde', breakDoku([...beforeStu, ...afterStu], true))
 
       }
 
@@ -1635,6 +1642,13 @@ export const useDokuStore = defineStore('doku', {
       {
 
         // SAMPLE
+        if (this.context.isTrauma) {
+          add('sampler', breakDoku([
+            this.stuResult.hasPositiveFindings ? '' : `STU:\n${this.stuResult.text}`,
+            state.doku.sampler.symptoms.trauma.head.generateText(),
+            state.doku.sampler.symptoms.trauma.spine.generateText(),
+          ], true))
+        }
         add('sampler', textIf(breakDoku([
           textIf(prefix('Neuro:', state.doku.xabcDe.neuro.value.symptomsText), state.doku.xabcDe.neuro.isAssessed),
           this.freeformText['sampler.symptoms.additionalSymptoms'],
