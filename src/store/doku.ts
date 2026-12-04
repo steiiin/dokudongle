@@ -48,7 +48,7 @@ import { isNonVerbalProtocol } from '@/types/protocol/assessment'
 import { evaluateStu, initializeStu, migrateStu } from '@/types/protocol/stu'
 import { EnhanceableText } from '@/types/protocol/input'
 import { TreatmentRedflags } from '@/types/protocol/treatment/treatmentRedflags'
-import { SampleContactsItem, SampleMedicationItem } from '@/types/protocol/sample'
+import { SampleContactsItem, SampleMedicationItem, spineCriterionPriority, type SpineCriterion } from '@/types/protocol/sample'
 
 import { breakDoku, multiline, placeholder, prefix } from '@/utils/text'
 import { textIf } from '@/utils/filter'
@@ -1123,6 +1123,22 @@ export const useDokuStore = defineStore('doku', {
       if (!enabled) this.resetAbdominal()
       this.setAbdominalAssessed(true)
       this.setAbdominalPain(enabled ? '' : 'keine')
+    },
+    setSpineCriterion(criterion: SpineCriterion, enabled: boolean) {
+      const spine = this.doku.sampler.symptoms.trauma.spine
+      spine[criterion] = enabled
+      if (enabled) {
+        for (const lower of spineCriterionPriority.slice(spineCriterionPriority.indexOf(criterion) + 1)) {
+          spine[lower] = false
+        }
+      }
+    },
+    setStuSpineTenderness(region: 'neck' | 'back', enabled: boolean) {
+      const finding = this.doku.stu[region].tenderness
+      finding.assessed = true
+      finding.value = enabled
+      this.doku.stu.regions[region] = 'examined'
+      if (enabled) this.setSpineCriterion('needPainTreatment', true)
     },
     setStuAbdominalPainEnabled(enabled: boolean) {
       this.doku.xabcdE.abdominal.assessed = true

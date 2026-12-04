@@ -9,35 +9,36 @@
         <IonCardTitle>Wirbelsäule</IonCardTitle>
       </IonCardHeader>
       <IonCardContent>
-        <IonList lines="inset">
+        <IonList>
 
-          <DodoInputToggle :lines="stepline(store.doku.sampler.symptoms.trauma.spine.hasObviousSevereInjury)" v-model="store.doku.sampler.symptoms.trauma.spine.hasObviousSevereInjury">
-            Offensichtlich Schwerverletzt?
-          </DodoInputToggle>
+          <DodoInputToggleOptional id="symptom-spine-severe-injury" label="Offensichtlich schwerverletzt?"
+            lines="full" :model-value="store.doku.sampler.symptoms.trauma.spine.hasObviousSevereInjury"
+            @update:model-value="store.setSpineCriterion('hasObviousSevereInjury', $event)" />
 
           <template v-if="!store.doku.sampler.symptoms.trauma.spine.hasObviousSevereInjury">
 
-            <DodoInputToggle :lines="stepline(store.doku.sampler.symptoms.trauma.spine.needPainTreatment)" v-model="store.doku.sampler.symptoms.trauma.spine.needPainTreatment">
-              Wirbelsäulenschmerz <b>(NRS &ge; 5)</b>?
-            </DodoInputToggle>
+            <DodoInputToggleOptional id="symptom-spine-pain" label="Wirbelsäulenschmerz (NRS ≥ 5)?"
+              lines="full" :model-value="store.doku.sampler.symptoms.trauma.spine.needPainTreatment"
+              @update:model-value="store.setSpineCriterion('needPainTreatment', $event)" />
 
             <template v-if="!store.doku.sampler.symptoms.trauma.spine.needPainTreatment">
 
-              <DodoInputToggle :lines="stepline(store.doku.sampler.symptoms.trauma.spine.hasFallFromOver3m)" v-model="store.doku.sampler.symptoms.trauma.spine.hasFallFromOver3m">
-                Sturz <b>&gt; 3m</b>?
-              </DodoInputToggle>
+              <DodoInputToggleOptional id="symptom-spine-fall" label="Sturz > 3m?"
+                lines="full" :model-value="store.doku.sampler.symptoms.trauma.spine.hasFallFromOver3m"
+                @update:model-value="store.setSpineCriterion('hasFallFromOver3m', $event)" />
 
               <template v-if="!store.doku.sampler.symptoms.trauma.spine.hasFallFromOver3m">
 
-                <DodoInputToggle :lines="stepline(store.doku.sampler.symptoms.trauma.spine.hasSupraclavicularInjury)" v-model="store.doku.sampler.symptoms.trauma.spine.hasSupraclavicularInjury">
-                  Supraklavikuläre Verletzung?
-                </DodoInputToggle>
+                <DodoInputToggleOptional id="symptom-spine-supraclavicular" label="Supraklavikuläre Verletzung?"
+                  lines="full" :model-value="store.doku.sampler.symptoms.trauma.spine.hasSupraclavicularInjury"
+                  @update:model-value="store.setSpineCriterion('hasSupraclavicularInjury', $event)" />
 
                 <template v-if="!store.doku.sampler.symptoms.trauma.spine.hasSupraclavicularInjury">
 
-                  <DodoInputToggle lines="full" v-model="store.doku.sampler.symptoms.trauma.spine.hasSevereThoracoabdominalInjury">
-                    Schwere thorakoabdominelle Verletzung?
-                  </DodoInputToggle>
+                  <DodoInputToggleOptional id="symptom-spine-thoracoabdominal" label="Schwere thorakoabdominelle Verletzung?"
+                    :lines="store.doku.sampler.symptoms.trauma.spine.usedImmo ? 'full' : 'none'"
+                    :model-value="store.doku.sampler.symptoms.trauma.spine.hasSevereThoracoabdominalInjury"
+                    @update:model-value="store.setSpineCriterion('hasSevereThoracoabdominalInjury', $event)" />
 
                 </template>
 
@@ -47,15 +48,15 @@
 
           </template>
 
-          <DodoStateItem :lines="store.doku.sampler.symptoms.trauma.spine.isImmoYellow ? 'full' : 'none'"
+          <!-- <DodoStateItem :lines="store.doku.sampler.symptoms.trauma.spine.isImmoYellow ? 'full' : 'none'"
             :title="store.doku.sampler.symptoms.trauma.spine.immoState.title"
             :description="store.doku.sampler.symptoms.trauma.spine.immoState.description">
-          </DodoStateItem>
+          </DodoStateItem> -->
 
-          <template v-if="store.doku.sampler.symptoms.trauma.spine.isImmoYellow">
+          <template v-if="store.doku.sampler.symptoms.trauma.spine.isImmoRed || store.doku.sampler.symptoms.trauma.spine.isImmoYellow">
 
             <DodoInputSelect v-model="store.doku.sampler.symptoms.trauma.spine.usedImmo"
-              label="Immobilisierung" lines="inset"
+              label="Immobilisierung" lines="full"
               :options="[
                 { value: '', label: 'Keine' },
                 { value: 'Vakuummatratze/Headblock', label: 'VM+Headblock' },
@@ -94,11 +95,5 @@
 import SampleSymptomsHead from './SampleSymptomsHead.vue'
 import { useDokuStore } from '@/store/doku'
 const store = useDokuStore()
-
-// ############################################################################
-
-const stepline = (expr: boolean): 'full' | 'inset' => expr ? 'full' : 'inset'
-
-// ############################################################################
 
 </script>

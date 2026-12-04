@@ -196,6 +196,12 @@ export class SstHead {
 
 }
 
+export const spineCriterionPriority = [
+  'hasObviousSevereInjury', 'needPainTreatment', 'hasFallFromOver3m',
+  'hasSupraclavicularInjury', 'hasSevereThoracoabdominalInjury',
+] as const
+export type SpineCriterion = typeof spineCriterionPriority[number]
+
 export class SstSpine {
 
   public hasObviousSevereInjury: boolean

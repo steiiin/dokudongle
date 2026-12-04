@@ -131,7 +131,7 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
       if (stu.head.skullDeformity.assessed) bool(stu.head.skullDeformity, 'Schädeldeformität/Stufenbildung', 'keine Schädeldeformität/Stufenbildung')
     }
     if (region === 'neck') {
-      bool(stu.neck.tenderness, 'lokaler Druckschmerz', 'kein lokaler Druckschmerz')
+      bool(stu.neck.tenderness, 'lokaler Druckschmerz (NRS ≥ 5)', 'kein lokaler Druckschmerz mit NRS ≥ 5')
       bool(stu.neck.deformity, 'Deformität/Stufenbildung', 'keine Deformität/Stufenbildung')
       bool(protocol.xaBcde.jugularVenousDistension, 'Halsvenenstauung', 'keine Halsvenenstauung')
       bool(protocol.xAbcde.trachealDeviation, 'Trachealverschiebung', 'keine Trachealverschiebung')
@@ -206,7 +206,7 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
     if (region === 'back') {
       for (const [key, label, negative] of [
         ['injury', 'sichtbare Verletzung', 'keine sichtbare Verletzung'], ['stepOff', 'Stufenbildung', 'keine Stufenbildung'],
-        ['tenderness', 'Druckschmerz', 'kein Druckschmerz'], ['guarding', 'Muskelhartspann', 'kein Muskelhartspann'],
+        ['tenderness', 'lokaler Druckschmerz (NRS ≥ 5)', 'kein lokaler Druckschmerz mit NRS ≥ 5'], ['guarding', 'Muskelhartspann', 'kein Muskelhartspann'],
       ] as const) {
         const levels = stuBackLevels.filter(level => stu.backLevels[key].includes(level)).join(', ')
         if (key === 'injury' && stu.injuries.some(injury => injury.region === 'back')) {

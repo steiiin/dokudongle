@@ -3,22 +3,10 @@
     <div v-for="(label, region) in stuRegions" :key="region" :data-stu-region="region">
       <DodoItemModal :label="label" :state="store.stuResult.regions[region].summary">
         <StuHead v-if="region === 'head'" />
+        <StuNeck v-else-if="region === 'neck'" />
         <template v-else>
           <DodoInputSelect v-model="stu.regions[region]" label="Untersuchung" :options="statusOptions" lines="full" />
           <template v-if="stu.regions[region] === 'examined'">
-            <template v-if="region === 'neck'">
-              <StuBoolean id="stu-neck-tenderness" label="Lokaler Druckschmerz" :finding="stu.neck.tenderness" />
-              <StuBoolean id="stu-neck-deformity" label="Deformität/Stufenbildung" :finding="stu.neck.deformity" />
-              <StuBoolean id="stu-jugular" label="Halsvenenstauung" :finding="store.doku.xaBcde.jugularVenousDistension" />
-              <StuBoolean id="stu-emphysema" label="Hautemphysem" :finding="store.doku.xaBcde.emphysema" />
-              <IonItem v-if="store.doku.xaBcde.emphysema.matches(true)">
-                <IonLabel>Lokalisation Hautemphysem</IonLabel>
-                <DodoToggleChip v-for="(siteLabel, site) in emphysemaSites" :key="site" color="warning"
-                  :model-value="stu.emphysemaLocations.includes(site)" @update:model-value="toggleEmphysemaSite(site, $event)">{{ siteLabel }}</DodoToggleChip>
-              </IonItem>
-              <StuBoolean id="stu-trachea" label="Trachealverschiebung" :finding="store.doku.xAbcde.trachealDeviation" />
-            </template>
-
             <template v-if="region === 'thorax'">
               <StuBoolean v-for="(title, key) in thoraxLabels" :id="`stu-thorax-${key}`" :key="key" :label="title" :finding="stu.thorax[key]" />
               <DodoInputToggle v-model="trauma.thorax.hasUnstableChestWall" lines="full">Thoraxwandinstabilität (zwei Ebenen)</DodoInputToggle>
@@ -59,7 +47,8 @@
             <template v-if="region === 'back'">
               <IonItem><IonLabel class="ion-text-wrap">Rückenuntersuchung spätestens bei Umlagerung.</IonLabel></IonItem>
               <template v-for="(title, key) in backLabels" :key="key">
-                <StuBoolean :id="`stu-back-${key}`" :label="title" :finding="stu.back[key]" />
+                <StuBoolean :id="`stu-back-${key}`" :label="title" :finding="stu.back[key]"
+                  @user-change="onBackFindingChange(key, $event)" />
                 <IonItem v-if="stu.back[key].matches(true)">
                   <div class="stu-levels">
                     <span>Ungefähre Höhe: {{ title }}</span>
@@ -84,20 +73,19 @@ import { useDokuStore } from '@/store/doku'
 import { stuRegions, stuBackLevels, type StuBackLevel, type StuExamination } from '@/types/protocol/stu'
 import BlockBauchschmerzCard from '../blocks/BlockBauchschmerzCard.vue'
 import StuHead from './StuHead.vue'
+import StuNeck from './StuNeck.vue'
 const store = useDokuStore()
 const stu = computed(() => store.doku.stu)
 const trauma = computed(() => store.doku.sampler.symptoms.trauma)
 const statusOptions = [{ value: 'examined', label: 'Untersucht' }, { value: 'unexamined', label: 'Nicht untersucht' }, { value: 'unassessable', label: 'Nicht beurteilbar' }]
-const emphysemaSites = { neck: 'Hals', thorax: 'Thorax' }
 const thoraxLabels = { penetrating: 'Penetrierende Verletzung', openWound: 'Offene Thoraxwunde', suckingWound: 'Luftsaugende Wunde', asymmetric: 'Asymmetrische Thoraxexkursion', tenderness: 'Druckdolenz', crepitation: 'Krepitation' }
 const limbLabels = { armLeft: 'Arm links', armRight: 'Arm rechts', legLeft: 'Bein links', legRight: 'Bein rechts' }
 const dmsOptions = [{ value: 'iO', label: 'Intakt' }, { value: 'gestoert', label: 'Gestört' }, { value: '', label: 'Nicht beurteilbar' }]
 const thighSides = { left: 'links', right: 'rechts' }
 const thighLabels = { swelling: 'Schwellung', deformity: 'Fehlstellung', tenderness: 'Druckschmerz', instability: 'Instabilität', crepitation: 'Krepitation' }
-const backLabels = { injury: 'Sichtbare Verletzung', stepOff: 'Stufenbildung', tenderness: 'Druckschmerz', guarding: 'Muskelhartspann' }
-function toggleEmphysemaSite(site: 'neck' | 'thorax', selected: boolean) {
-  stu.value.emphysemaLocations = stu.value.emphysemaLocations.filter(value => value !== site)
-  if (selected) stu.value.emphysemaLocations.push(site)
+const backLabels = { injury: 'Sichtbare Verletzung', stepOff: 'Stufenbildung', tenderness: 'Lokaler Druckschmerz (NRS ≥ 5)', guarding: 'Muskelhartspann' }
+function onBackFindingChange(key: keyof StuExamination['back'], finding: { assessed: boolean; value: boolean }) {
+  if (key === 'tenderness' && finding.assessed) store.setStuSpineTenderness('back', finding.value)
 }
 function toggleLevel(key: keyof StuExamination['back'], level: StuBackLevel, selected: boolean) {
   stu.value.backLevels[key] = stu.value.backLevels[key].filter(value => value !== level)

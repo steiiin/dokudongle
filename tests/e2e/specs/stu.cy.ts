@@ -33,7 +33,7 @@ describe('STU on mobile', () => {
     cy.get('[data-testid="stu-card"] [data-injury-add]').should('not.exist')
     for (const region of regions) {
       openRegion(region)
-      cy.get('ion-modal:visible').last().should('contain.text', region === 'head' ? 'Kopf/Gesicht' : 'Untersuchung')
+      cy.get('ion-modal:visible').last().should('contain.text', region === 'head' ? 'Kopf/Gesicht' : region === 'neck' ? 'Hals/HWS' : 'Untersuchung')
       cy.get('ion-modal:visible [data-injury-add]').should('not.exist')
       cy.contains('ion-modal:visible ion-item', 'Verletzungen').should('not.exist')
       cy.get('ion-modal:visible').last().then($modal => {
@@ -46,6 +46,85 @@ describe('STU on mobile', () => {
     cy.get('[data-testid="stu-card"]').then($card => $card[0].scrollIntoView({ block: 'start' }))
     cy.screenshot('stu-mobile-card', { capture: 'viewport' })
   })
+
+  it('keeps neck findings directly usable and combines emphysema with its locations', () => {
+    openRegion('neck')
+    cy.get('ion-modal:visible ion-select').should('not.exist')
+    cy.get('ion-modal:visible .activate-examination, ion-modal:visible .remove-examination').should('not.exist')
+    cy.get('ion-modal:visible ion-toggle').should('have.length', 4).each($toggle => {
+      cy.wrap($toggle).should('be.visible').and('have.prop', 'disabled', false)
+    })
+    const emphysema = () => cy.contains('ion-modal:visible .dd-input-select-chips', 'Hautemphysem')
+    const chip = (label: string) => cy.contains('ion-modal.dd-input-select-chips-modal:visible button', label)
+    const apply = () => {
+      cy.contains('ion-modal.dd-input-select-chips-modal:visible ion-button', 'Übernehmen').click()
+      cy.get('ion-modal.dd-input-select-chips-modal:visible').should('not.exist')
+    }
+    emphysema().should('contain.text', 'Nein').click()
+    cy.get('ion-modal.dd-input-select-chips-modal:visible .dd-input-select-chips__chip').should('have.length', 2)
+    chip('Hals').click()
+    chip('Thorax').click()
+    cy.get('#report').should('contain.text', 'Hautemphysem (Hals/Thorax)').invoke('text').then(text => {
+      expect((text.match(/Hautemphysem/g) || []).length).to.equal(1)
+    })
+    apply()
+    emphysema().should('contain.text', 'Hals, Thorax').click()
+    chip('Hals').should('have.attr', 'aria-pressed', 'true').click()
+    chip('Thorax').should('have.attr', 'aria-pressed', 'true').click()
+    cy.get('#report').should('contain.text', 'kein Hautemphysem')
+    apply()
+    emphysema().should('contain.text', 'Nein').click()
+    chip('Hals').click()
+    chip('Thorax').click()
+    cy.screenshot('stu-mobile-emphysema', { capture: 'viewport' })
+    apply()
+    cy.get('#report').should('contain.text', 'Hautemphysem (Hals/Thorax)')
+    cy.get('ion-modal:visible #stu-jugular ion-toggle').click()
+    cy.get('ion-modal:visible #stu-trachea ion-toggle').click()
+    cy.get('#report').should('contain.text', 'Halsvenenstauung; Trachealverschiebung')
+    cy.get('ion-modal:visible').last().then($modal => {
+      const content = $modal[0].querySelector('ion-content')!
+      expect(content.scrollWidth).to.be.at.most(375)
+    })
+    cy.screenshot('stu-mobile-neck', { capture: 'viewport' })
+    closeModal()
+  })
+
+  for (const region of ['neck', 'back'] as const) {
+    it(`enables the spine symptom from ${region} pain without clearing it or syncing backwards`, () => {
+      const pain = () => cy.get(region === 'neck'
+        ? 'ion-modal:visible #stu-neck-tenderness ion-toggle'
+        : 'ion-modal:visible [data-examination="stu-back-tenderness"] ion-toggle')
+      const symptom = () => cy.contains('.stu-spine ion-toggle', 'Wirbelsäulenschmerz')
+      openRegion(region)
+      cy.get('ion-modal:visible').should('contain.text', 'Lokaler Druckschmerz (NRS ≥ 5)')
+      pain().scrollIntoView().click()
+      pain().should('have.prop', 'checked', true)
+      cy.get('#report').should('contain.text', 'lokaler Druckschmerz (NRS ≥ 5)')
+        .and('contain.text', 'ImmoAmpel Rot - starker Wirbelsäulenschmerz')
+      cy.get(`[data-stu-region="${region}"]`).should('contain.text', 'lokaler Druckschmerz (NRS ≥ 5)')
+      pain().click()
+      cy.get('#report').should('contain.text', 'kein lokaler Druckschmerz mit NRS ≥ 5')
+        .and('contain.text', 'ImmoAmpel Rot - starker Wirbelsäulenschmerz')
+      pain().click()
+      closeModal()
+      symptom().should('have.prop', 'checked', true).scrollIntoView().click()
+      cy.get('#report').should('not.contain.text', 'ImmoAmpel Rot - starker Wirbelsäulenschmerz')
+      openRegion(region)
+      pain().should('have.prop', 'checked', true)
+      if (region === 'back') {
+        cy.get('ion-modal:visible [data-examination="stu-back-tenderness"] .remove-examination').scrollIntoView().click()
+        cy.get('#report').should('not.contain.text', 'ImmoAmpel Rot - starker Wirbelsäulenschmerz')
+        cy.get('ion-modal:visible [data-examination="stu-back-tenderness"] .activate-examination').click()
+      } else {
+        pain().scrollIntoView().click()
+        pain().click()
+      }
+      cy.get('#report').should('contain.text', 'ImmoAmpel Rot - starker Wirbelsäulenschmerz')
+      closeModal()
+      symptom().should('have.prop', 'checked', true)
+    })
+  }
 
   it('keeps structural findings in STU and SHT history in the separate symptoms card', () => {
     cy.get('[data-examination="symptom-head-injury"] ion-toggle').scrollIntoView().click()
@@ -211,11 +290,12 @@ describe('STU on mobile', () => {
     cy.get('ion-modal:visible [data-examination="stu-back-tenderness"] ion-toggle').click()
     cy.contains('ion-modal:visible ion-chip', 'obere BWS').click()
     cy.contains('ion-modal:visible ion-chip', 'LWS').click()
-    cy.get('#report').should('contain.text', 'Druckschmerz (obere BWS, LWS)')
+    cy.get('ion-modal:visible [data-examination="stu-back-tenderness"] ion-toggle').should('have.prop', 'checked', true)
+    cy.get('#report').should('contain.text', 'lokaler Druckschmerz (NRS ≥ 5) (obere BWS, LWS)')
     cy.screenshot('stu-mobile-back', { capture: 'viewport' })
     cy.contains('ion-modal:visible ion-select', 'Untersuchung').scrollIntoView().click()
     cy.contains('ion-popover:visible ion-item', 'Nicht beurteilbar').click()
-    cy.get('#report').should('contain.text', 'Rücken/Wirbelsäule: nicht beurteilbar').and('not.contain.text', 'Druckschmerz (obere BWS, LWS)')
+    cy.get('#report').should('contain.text', 'Rücken/Wirbelsäule: nicht beurteilbar').and('not.contain.text', 'lokaler Druckschmerz (NRS ≥ 5) (obere BWS, LWS)')
     closeModal()
   })
 

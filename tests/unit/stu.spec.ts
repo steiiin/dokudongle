@@ -41,7 +41,7 @@ describe('STU reporting', () => {
     expect(text.indexOf('STU:')).toBeLessThan(text.indexOf('D:'))
     expect(text.indexOf('D:')).toBeLessThan(text.indexOf('E:'))
     expect(outputBlock(store, 'sampler')).not.toContain('STU:')
-    expect(outputBlock(store, 'abcde')).toContain('kein lokaler Druckschmerz')
+    expect(outputBlock(store, 'abcde')).toContain('kein lokaler Druckschmerz mit NRS ≥ 5')
     expect(store.generatedOutput.spans.map(span => text.slice(span.start, span.end)).join('')).toBe(text)
   })
 
@@ -186,7 +186,7 @@ describe('STU reporting', () => {
     store.doku.stu.back.tenderness.value = true
     store.doku.stu.back.stepOff.value = true
     store.doku.stu.backLevels.tenderness = ['obere BWS', 'LWS']
-    expect(store.stuResult.regions.back.text).toContain('Druckschmerz (obere BWS, LWS)')
+    expect(store.stuResult.regions.back.text).toContain('lokaler Druckschmerz (NRS ≥ 5) (obere BWS, LWS)')
     expect(store.stuResult.regions.back.text).toContain('Stufenbildung (Höhe nicht näher bezeichnet)')
     store.doku.stu.regions.back = 'unexamined'
     expect(store.stuResult.hasPositiveFindings).toBe(false)
@@ -197,6 +197,46 @@ describe('STU reporting', () => {
 })
 
 describe('STU persistence and migration', () => {
+  test.each(['neck', 'back'] as const)('roundtrips user-entered %s pain and its enabled symptom', async region => {
+    const store = setup()
+    store.doku.stu.regions[region] = 'unassessable'
+    store.doku.stu[region].tenderness.assessed = false
+    store.setStuSpineTenderness(region, true)
+    const expected = store.generatedProtocol
+    await store.persistToStorage()
+    vi.mocked(loadDokuState).mockResolvedValue(vi.mocked(saveDokuState).mock.lastCall![0])
+    setActivePinia(createPinia())
+    const restored = useDokuStore()
+    await restored.hydrateFromStorage()
+    expect(restored.doku.stu.regions[region]).toBe('examined')
+    expect(restored.doku.stu[region].tenderness.matches(true)).toBe(true)
+    expect(restored.doku.sampler.symptoms.trauma.spine.needPainTreatment).toBe(true)
+    expect(restored.generatedProtocol).toBe(expected)
+    await restored.newProtocol()
+    expect(restored.doku.stu[region].tenderness.value).toBe(false)
+    expect(restored.doku.sampler.symptoms.trauma.spine.needPainTreatment).toBe(false)
+  })
+
+  test.each(['examined', 'unexamined', 'unassessable'] as const)('loads saved %s positive pain without activating a symptom', async status => {
+    vi.mocked(loadDokuState).mockResolvedValue({ schemaVersion: 1, doku: {
+      flavors: { trauma: true },
+      stu: {
+        initialized: true, regions: { neck: status, back: status },
+        neck: { tenderness: { assessed: true, value: true } },
+        back: { tenderness: { assessed: false, value: true } },
+      },
+      sampler: { symptoms: { trauma: { spine: { needPainTreatment: false } } } },
+    } })
+    const store = useDokuStore()
+    await store.hydrateFromStorage()
+    expect(store.doku.stu.regions.neck).toBe(status)
+    expect(store.doku.stu.regions.back).toBe(status)
+    expect(store.doku.stu.neck.tenderness.matches(true)).toBe(true)
+    expect(store.doku.stu.back.tenderness.assessed).toBe(false)
+    expect(store.doku.stu.back.tenderness.value).toBe(true)
+    expect(store.doku.sampler.symptoms.trauma.spine.needPainTreatment).toBe(false)
+  })
+
   test('roundtrips findings, statuses, injuries and history and resets new examinations', async () => {
     const store = setup()
     store.doku.stu.head.periorbital.value.right = true
