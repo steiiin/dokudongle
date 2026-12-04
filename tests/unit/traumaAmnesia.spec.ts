@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import DodoInputSelect from '@/components/inputs/DodoInputSelect.vue'
 import DodoStateItem from '@/components/protocol/DodoStateItem.vue'
 import { useDokuStore } from '@/store/doku'
-import StuHead from '@/views/doku/stu/StuHead.vue'
+import SampleSymptomsHead from '@/views/doku/sample/SampleSymptomsHead.vue'
 
 vi.mock('@/store/persistence', () => ({
   DOKU_SCHEMA_VERSION: 1,
@@ -22,6 +22,7 @@ enableAutoUnmount(afterEach)
 beforeEach(() => {
   setActivePinia(createPinia())
   const store = useDokuStore()
+  store.setFlavor('trauma', true)
   store.doku.ident.age.timespan = 35
   store.doku.ident.age.unit = 'years'
   store.doku.sampler.symptoms.trauma.head.isInjured = true
@@ -105,7 +106,7 @@ describe('SHT with unassessable amnesia', () => {
     const store = useDokuStore()
     const head = store.doku.sampler.symptoms.trauma.head
     head.Amnesia = 'retrograd'
-    const wrapper = mount(StuHead, {
+    const wrapper = mount(SampleSymptomsHead, {
       global: {
         renderStubDefaultSlot: true,
         stubs: {

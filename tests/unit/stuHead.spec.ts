@@ -70,21 +70,24 @@ describe('STU head findings', () => {
   test('history negatives require explicit selection and never contradict canonical positive values', () => {
     const store = setup()
     const head = store.doku.sampler.symptoms.trauma.head
-    const negatives = store.doku.stu.head.documentNegatives
+    const negatives = store.doku.sampler.symptoms.trauma.head.documentNegatives
     negatives.injuryPlausible = true
     negatives.initiallyUnconscious = true
     negatives.headache = true
-    expect(store.stuResult.regions.head.text).toContain('keine plausible Kopfverletzung')
-    expect(store.stuResult.regions.head.text).toContain('keine Kopfschmerzen')
-    expect(store.stuResult.regions.head.text).not.toContain('initial nicht bewusstlos')
+    expect(store.doku.sampler.symptoms.trauma.head.generateText()).toContain('keine plausible Kopfverletzung')
+    expect(store.doku.sampler.symptoms.trauma.head.generateText()).toContain('keine Kopfschmerzen')
+    expect(store.doku.sampler.symptoms.trauma.head.generateText()).not.toContain('initial nicht bewusstlos')
+    for (const negative of ['keine plausible Kopfverletzung', 'keine Kopfschmerzen', 'initial nicht bewusstlos']) {
+      expect(store.stuResult.text).not.toContain(negative)
+    }
 
     head.isInjured = true
-    expect(store.stuResult.regions.head.text).toContain('initial nicht bewusstlos')
-    expect(store.stuResult.regions.head.text).not.toContain('keine plausible Kopfverletzung')
+    expect(store.doku.sampler.symptoms.trauma.head.generateText()).toContain('initial nicht bewusstlos')
+    expect(store.doku.sampler.symptoms.trauma.head.generateText()).not.toContain('keine plausible Kopfverletzung')
     head.wasInitiallyUnconscious = true
     store.setHeadache(true)
-    expect(store.stuResult.regions.head.text).not.toContain('initial nicht bewusstlos')
-    expect(store.stuResult.regions.head.text).not.toContain('keine Kopfschmerzen')
+    expect(store.doku.sampler.symptoms.trauma.head.generateText()).not.toContain('initial nicht bewusstlos')
+    expect(store.doku.sampler.symptoms.trauma.head.generateText()).not.toContain('keine Kopfschmerzen')
     // History and headache still use their shared D/SAMPLE output paths.
     expect(store.stuResult.hasPositiveFindings).toBe(false)
     expect(store.generatedProtocol).toContain('Kopfschmerzen')
@@ -94,14 +97,14 @@ describe('STU head findings', () => {
   test.each(['orbital', 'skull', 'ear', 'nose', 'injury'])('does not deny a plausible injury alongside a positive %s finding', finding => {
     const store = setup()
     const head = store.doku.stu.head
-    head.documentNegatives.injuryPlausible = true
+    store.doku.sampler.symptoms.trauma.head.documentNegatives.injuryPlausible = true
     if (finding === 'orbital') head.periorbital.value.left = true
     if (finding === 'skull') head.skullDeformity = AssessedValue.assessed(true)
     if (finding === 'ear') head.ear.value.left = 'bloody'
     if (finding === 'nose') head.nose.value = { left: 'clear', right: 'clear' }
     if (finding === 'injury') store.doku.stu.injuries.push({ region: 'head', kinds: ['Wunde'], description: 'Stirn' })
     expect(store.stuResult.hasPositiveFindings).toBe(true)
-    expect(store.stuResult.regions.head.text).not.toContain('keine plausible Kopfverletzung')
+    expect(store.doku.sampler.symptoms.trauma.head.generateText()).not.toContain('keine plausible Kopfverletzung')
   })
 
   test('every assessed structural head sign makes saved SHT history effective without changing the manual decision', () => {
@@ -120,7 +123,7 @@ describe('STU head findings', () => {
       const store = setup()
       const history = store.doku.sampler.symptoms.trauma.head
       history.Amnesia = 'retrograd'
-      store.doku.stu.head.documentNegatives.initiallyUnconscious = true
+      store.doku.sampler.symptoms.trauma.head.documentNegatives.initiallyUnconscious = true
       expect(hasImplicitHeadInjury(store.doku)).toBe(false)
       makePositive(store)
       expect(hasImplicitHeadInjury(store.doku)).toBe(true)
@@ -129,10 +132,10 @@ describe('STU head findings', () => {
       expect(history.hasSHTIndicators).toBe(true)
       expect(store.generatedProtocol).toContain('retrograde Amnesie')
       expect(store.generatedProtocol).toContain('mgl. SHT')
-      expect(store.stuResult.regions.head.text).toContain('initial nicht bewusstlos')
+      expect(store.doku.sampler.symptoms.trauma.head.generateText()).toContain('initial nicht bewusstlos')
       history.wasInitiallyUnconscious = true
       expect(store.generatedProtocol).toContain('bewusstlos')
-      expect(store.stuResult.regions.head.text).not.toContain('initial nicht bewusstlos')
+      expect(store.doku.sampler.symptoms.trauma.head.generateText()).not.toContain('initial nicht bewusstlos')
     }
   })
 
@@ -187,6 +190,72 @@ describe('STU head findings', () => {
 })
 
 describe('STU head compatibility', () => {
+  test.each([
+    { old: { initiallyUnconscious: true }, current: undefined, expected: { injuryPlausible: false, initiallyUnconscious: true, headache: false } },
+    { old: { injuryPlausible: true, initiallyUnconscious: true, headache: true }, current: { injuryPlausible: false, headache: false }, expected: { injuryPlausible: false, initiallyUnconscious: true, headache: false } },
+    { old: { injuryPlausible: false, initiallyUnconscious: false, headache: false }, current: { injuryPlausible: true, initiallyUnconscious: true, headache: true }, expected: { injuryPlausible: true, initiallyUnconscious: true, headache: true } },
+    { old: undefined, current: undefined, expected: { injuryPlausible: false, initiallyUnconscious: false, headache: false } },
+  ])('migrates historical negatives field by field without overwriting current values: $old / $current', async ({ old, current, expected }) => {
+    const saved = { schemaVersion: 1, doku: {
+      flavors: { trauma: true },
+      stu: { initialized: true, head: { documentNegatives: old } },
+      sampler: { symptoms: { trauma: { head: { isInjured: true, documentNegatives: current } } } },
+    } }
+    const original = JSON.stringify(saved)
+    vi.mocked(loadDokuState).mockResolvedValue(saved)
+    const store = useDokuStore()
+    await store.hydrateFromStorage()
+    expect(JSON.stringify(saved)).toBe(original)
+    expect(store.doku.sampler.symptoms.trauma.head.documentNegatives).toEqual(expected)
+    expect(store.doku.stu.head).not.toHaveProperty('documentNegatives')
+    await store.persistToStorage()
+    const persisted = vi.mocked(saveDokuState).mock.lastCall![0]
+    expect(persisted.doku.stu.head).not.toHaveProperty('documentNegatives')
+    vi.mocked(loadDokuState).mockResolvedValue(persisted)
+    setActivePinia(createPinia())
+    const restored = useDokuStore()
+    await restored.hydrateFromStorage()
+    expect(restored.doku.sampler.symptoms.trauma.head.documentNegatives).toEqual(expected)
+  })
+
+  test.each(['examined', 'unexamined', 'unassessable'] as const)('reports SHT negatives once in SAMPLE with STU head %s', status => {
+    const store = setup()
+    store.doku.stu.regions.head = status
+    const head = store.doku.sampler.symptoms.trauma.head
+    head.isInjured = true
+    head.documentNegatives.initiallyUnconscious = true
+    head.documentNegatives.headache = true
+    // Keep a positive examination in ABCDE to test the output boundary as well.
+    store.doku.stu.neck.tenderness.value = true
+    const blockText = (block: string) => store.generatedOutput.spans.filter(span => span.block === block)
+      .map(span => store.generatedProtocol.slice(span.start, span.end)).join('')
+    for (const negative of ['initial nicht bewusstlos', 'keine Kopfschmerzen']) {
+      expect(store.stuResult.text).not.toContain(negative)
+      expect(blockText('abcde')).not.toContain(negative)
+      expect(blockText('sampler')).toContain(negative)
+      expect(store.generatedProtocol.split(negative)).toHaveLength(2)
+    }
+    head.isInjured = false
+    head.documentNegatives.injuryPlausible = true
+    expect(store.stuResult.text).not.toContain('keine plausible Kopfverletzung')
+    expect(blockText('abcde')).not.toContain('keine plausible Kopfverletzung')
+    expect(blockText('sampler')).toContain('keine plausible Kopfverletzung')
+    expect(store.generatedProtocol.split('keine plausible Kopfverletzung')).toHaveLength(2)
+  })
+
+  test('preserves new SHT flags when loading a record without STU data', async () => {
+    const documentNegatives = { injuryPlausible: false, initiallyUnconscious: true, headache: true }
+    vi.mocked(loadDokuState).mockResolvedValue({ schemaVersion: 1, doku: {
+      flavors: { trauma: true },
+      sampler: { symptoms: { trauma: { head: { isInjured: true, documentNegatives } } } },
+    } })
+    const store = useDokuStore()
+    await store.hydrateFromStorage()
+    expect(store.doku.sampler.symptoms.trauma.head.documentNegatives).toEqual(documentNegatives)
+    expect(store.generatedProtocol).toContain('initial nicht bewusstlos; keine Kopfschmerzen')
+    expect(store.stuResult.text).not.toContain('initial nicht bewusstlos')
+  })
+
   test('preserves different historical nasal sides through hydration and another save', async () => {
     const nose = { assessed: true, value: { left: 'bloody', right: 'clear' } }
     vi.mocked(loadDokuState).mockResolvedValue({ schemaVersion: 1, doku: {
@@ -195,7 +264,7 @@ describe('STU head compatibility', () => {
     const store = useDokuStore()
     await store.hydrateFromStorage()
     expect(store.doku.stu.head.nose.value).toEqual(nose.value)
-    expect(store.doku.stu.head.documentNegatives).toEqual({ injuryPlausible: false, initiallyUnconscious: false, headache: false })
+    expect(store.doku.sampler.symptoms.trauma.head.documentNegatives).toEqual({ injuryPlausible: false, initiallyUnconscious: false, headache: false })
     const text = store.stuResult.regions.head.text
     expect(text).toContain('Nase li.: blutiger Ausfluss; Nase re.: Liquoraustritt')
     await store.persistToStorage()
@@ -209,20 +278,20 @@ describe('STU head compatibility', () => {
 
   test('retains explicit negatives in saved history and clears their intent for a new protocol', async () => {
     const store = setup()
-    store.doku.stu.head.documentNegatives.injuryPlausible = true
-    store.doku.stu.head.documentNegatives.headache = true
+    store.doku.sampler.symptoms.trauma.head.documentNegatives.injuryPlausible = true
+    store.doku.sampler.symptoms.trauma.head.documentNegatives.headache = true
     store.doku.stu.head.skullDeformity.assessed = true
-    const expected = store.stuResult.regions.head.text
+    const expected = store.doku.sampler.symptoms.trauma.head.generateText()
     await store.persistToStorage()
     vi.mocked(loadDokuState).mockResolvedValue(vi.mocked(saveDokuState).mock.lastCall![0])
     setActivePinia(createPinia())
     const restored = useDokuStore()
     await restored.hydrateFromStorage()
-    expect(restored.stuResult.regions.head.text).toBe(expected)
+    expect(restored.doku.sampler.symptoms.trauma.head.generateText()).toBe(expected)
     await restored.newProtocol()
-    expect(restored.doku.stu.head.documentNegatives).toEqual({ injuryPlausible: false, initiallyUnconscious: false, headache: false })
+    expect(restored.doku.sampler.symptoms.trauma.head.documentNegatives).toEqual({ injuryPlausible: false, initiallyUnconscious: false, headache: false })
     expect(restored.doku.stu.head.skullDeformity.assessed).toBe(false)
     expect(await restored.restoreProtocolFromHistory(restored.protocolHistory[0].id)).toBe(true)
-    expect(restored.stuResult.regions.head.text).toBe(expected)
+    expect(restored.doku.sampler.symptoms.trauma.head.generateText()).toBe(expected)
   })
 })

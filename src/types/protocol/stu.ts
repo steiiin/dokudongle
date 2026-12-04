@@ -33,7 +33,6 @@ export class StuExamination {
   head = {
     ear: sides<Discharge>('none'), nose: sides<Discharge>('none'), periorbital: sides(false),
     skullDeformity: AssessedValue.unassessed(false),
-    documentNegatives: { injuryPlausible: false, initiallyUnconscious: false, headache: false },
   }
   neck = { tenderness: normal(), deformity: normal() }
   emphysemaLocations: ('neck' | 'thorax')[] = []
@@ -130,10 +129,6 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
       } else incomplete = true
       // These controls stay visible; an untouched negative does not imply a missing examination.
       if (stu.head.skullDeformity.assessed) bool(stu.head.skullDeformity, 'Schädeldeformität/Stufenbildung', 'keine Schädeldeformität/Stufenbildung')
-      const documentNegatives = stu.head.documentNegatives
-      if (documentNegatives.injuryPlausible && !trauma.head.isInjured && !hasStuHeadFindings(protocol)) add('keine plausible Kopfverletzung')
-      if (documentNegatives.initiallyUnconscious && (trauma.head.isInjured || hasImplicitHeadInjury(protocol)) && !trauma.head.wasInitiallyUnconscious) add('initial nicht bewusstlos')
-      if (documentNegatives.headache && !protocol.xabcDe.headache) add('keine Kopfschmerzen')
     }
     if (region === 'neck') {
       bool(stu.neck.tenderness, 'lokaler Druckschmerz', 'kein lokaler Druckschmerz')
@@ -257,11 +252,24 @@ export function legacyStu(): StuExamination {
 }
 
 export function migrateStu(input: Record<string, unknown>): Record<string, unknown> {
-  if (input.stu) return input
   const record = (value: unknown): Record<string, unknown> => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}
   const sampler = record(input.sampler)
   const symptoms = record(sampler.symptoms)
-  const trauma = record(symptoms.trauma)
+  const trauma = { ...record(symptoms.trauma) }
+  // Preserve explicit SHT negatives from the former STU location, including saved false values.
+  const head = record(trauma.head)
+  const legacyNegatives = record(record(record(input.stu).head).documentNegatives)
+  const documentNegatives = { ...record(head.documentNegatives) }
+  for (const key of ['injuryPlausible', 'initiallyUnconscious', 'headache']) {
+    if (documentNegatives[key] === undefined && typeof legacyNegatives[key] === 'boolean') {
+      documentNegatives[key] = legacyNegatives[key]
+    }
+  }
+  if (Object.keys(documentNegatives).length) {
+    trauma.head = { ...head, documentNegatives }
+    input = { ...input, sampler: { ...sampler, symptoms: { ...symptoms, trauma } } }
+  }
+  if (input.stu) return input
   const pelvis = record(trauma.pelvis)
   const limbs = record(trauma.limbs)
   const stu = legacyStu()

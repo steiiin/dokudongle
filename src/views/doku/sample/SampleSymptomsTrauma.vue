@@ -1,6 +1,8 @@
 <template>
   <div>
 
+    <SampleSymptomsHead />
+
     <IonCard class="stu-spine">
 
       <IonCardHeader>
@@ -89,6 +91,7 @@
 
 <script setup lang="ts">
 
+import SampleSymptomsHead from './SampleSymptomsHead.vue'
 import { useDokuStore } from '@/store/doku'
 const store = useDokuStore()
 

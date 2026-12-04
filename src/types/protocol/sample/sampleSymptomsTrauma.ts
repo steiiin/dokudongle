@@ -38,6 +38,7 @@ export class SstHead {
   public wasInitiallyUnconscious: boolean
   public Amnesia: '' | 'retrograd' | 'anterograd' | 'beides'
   public Anisocoria: '' | 'li_gt_re' | 're_gt_li'
+  public documentNegatives = { injuryPlausible: false, initiallyUnconscious: false, headache: false }
 
   // ##########################################################################
 
@@ -173,7 +174,15 @@ export class SstHead {
 
   get headText(): string
   {
-    const state = this.headPSV.protocolText
+    const store = useDokuStore()
+    const state = [
+      this.documentNegatives.injuryPlausible && !this.isInjured && !hasStuHeadFindings(store.doku)
+        ? 'keine plausible Kopfverletzung' : '',
+      this.documentNegatives.initiallyUnconscious && this.isInjuryPlausible && !this.wasInitiallyUnconscious
+        ? 'initial nicht bewusstlos' : '',
+      this.documentNegatives.headache && !store.doku.xabcDe.headache ? 'keine Kopfschmerzen' : '',
+      this.headPSV.protocolText,
+    ].filter(Boolean).join('; ')
     const line = (text: string) => `Kopf: ${text}${text.endsWith('.') ? '' : '.'}\n`
     return !state ? '' : line(state)
   }

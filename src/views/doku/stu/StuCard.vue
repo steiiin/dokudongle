@@ -1,7 +1,7 @@
 <template>
   <DodoExaminationCard title="STU – Schnelle Traumauntersuchung" data-testid="stu-card">
     <div v-for="(label, region) in stuRegions" :key="region" :data-stu-region="region">
-      <DodoItemModal :label="label" :state="summary(region)">
+      <DodoItemModal :label="label" :state="store.stuResult.regions[region].summary">
         <StuHead v-if="region === 'head'" />
         <template v-else>
           <DodoInputSelect v-model="stu.regions[region]" label="Untersuchung" :options="statusOptions" lines="full" />
@@ -81,7 +81,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDokuStore } from '@/store/doku'
-import { stuRegions, stuBackLevels, type StuRegion, type StuBackLevel, type StuExamination } from '@/types/protocol/stu'
+import { stuRegions, stuBackLevels, type StuBackLevel, type StuExamination } from '@/types/protocol/stu'
 import BlockBauchschmerzCard from '../blocks/BlockBauchschmerzCard.vue'
 import StuHead from './StuHead.vue'
 const store = useDokuStore()
@@ -95,15 +95,6 @@ const dmsOptions = [{ value: 'iO', label: 'Intakt' }, { value: 'gestoert', label
 const thighSides = { left: 'links', right: 'rechts' }
 const thighLabels = { swelling: 'Schwellung', deformity: 'Fehlstellung', tenderness: 'Druckschmerz', instability: 'Instabilität', crepitation: 'Krepitation' }
 const backLabels = { injury: 'Sichtbare Verletzung', stepOff: 'Stufenbildung', tenderness: 'Druckschmerz', guarding: 'Muskelhartspann' }
-function summary(region: StuRegion): string {
-  const summary = store.stuResult.regions[region].summary
-  if (region !== 'head') return summary
-  const head = trauma.value.head
-  const history = head.isInjuryPlausible ? head.headState.title : ''
-  const headache = head.isInjuryPlausible && store.context.hasHeadache ? 'Kopfschmerzen' : ''
-  const examination = summary === 'Unauffällig' && (head.hasSHTIndicators || headache) ? '' : summary
-  return [examination, history, headache].filter(Boolean).join('; ')
-}
 function toggleEmphysemaSite(site: 'neck' | 'thorax', selected: boolean) {
   stu.value.emphysemaLocations = stu.value.emphysemaLocations.filter(value => value !== site)
   if (selected) stu.value.emphysemaLocations.push(site)
