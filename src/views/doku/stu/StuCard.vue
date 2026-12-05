@@ -4,15 +4,10 @@
       <DodoItemModal :label="label" :state="store.stuResult.regions[region].summary">
         <StuHead v-if="region === 'head'" />
         <StuNeck v-else-if="region === 'neck'" />
+        <StuThorax v-else-if="region === 'thorax'" />
         <template v-else>
           <DodoInputSelect v-model="stu.regions[region]" label="Untersuchung" :options="statusOptions" lines="full" />
           <template v-if="stu.regions[region] === 'examined'">
-            <template v-if="region === 'thorax'">
-              <StuBoolean v-for="(title, key) in thoraxLabels" :id="`stu-thorax-${key}`" :key="key" :label="title" :finding="stu.thorax[key]" />
-              <DodoInputToggle v-model="trauma.thorax.hasUnstableChestWall" lines="full">Thoraxwandinstabilität (zwei Ebenen)</DodoInputToggle>
-              <IonItem lines="none"><IonLabel class="ion-text-wrap">Hautemphysem wird unter Hals/HWS mit Lokalisation erfasst. Auskultation und paradoxe Atmung stehen unter B.</IonLabel></IonItem>
-            </template>
-
             <template v-if="region === 'abdomen'">
               <StuBoolean id="stu-abdomen-penetrating" label="Penetrierende Verletzung" :finding="stu.abdomen.penetrating" />
               <StuBoolean id="stu-abdomen-distended" label="Aufgetrieben" :finding="stu.abdomen.distended" />
@@ -74,11 +69,11 @@ import { stuRegions, stuBackLevels, type StuBackLevel, type StuExamination } fro
 import BlockBauchschmerzCard from '../blocks/BlockBauchschmerzCard.vue'
 import StuHead from './StuHead.vue'
 import StuNeck from './StuNeck.vue'
+import StuThorax from './StuThorax.vue'
 const store = useDokuStore()
 const stu = computed(() => store.doku.stu)
 const trauma = computed(() => store.doku.sampler.symptoms.trauma)
 const statusOptions = [{ value: 'examined', label: 'Untersucht' }, { value: 'unexamined', label: 'Nicht untersucht' }, { value: 'unassessable', label: 'Nicht beurteilbar' }]
-const thoraxLabels = { penetrating: 'Penetrierende Verletzung', openWound: 'Offene Thoraxwunde', suckingWound: 'Luftsaugende Wunde', asymmetric: 'Asymmetrische Thoraxexkursion', tenderness: 'Druckdolenz', crepitation: 'Krepitation' }
 const limbLabels = { armLeft: 'Arm links', armRight: 'Arm rechts', legLeft: 'Bein links', legRight: 'Bein rechts' }
 const dmsOptions = [{ value: 'iO', label: 'Intakt' }, { value: 'gestoert', label: 'Gestört' }, { value: '', label: 'Nicht beurteilbar' }]
 const thighSides = { left: 'links', right: 'rechts' }

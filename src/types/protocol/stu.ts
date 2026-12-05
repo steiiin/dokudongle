@@ -36,7 +36,7 @@ export class StuExamination {
   }
   neck = { tenderness: normal(), deformity: normal() }
   emphysemaLocations: ('neck' | 'thorax')[] = []
-  thorax = { penetrating: normal(), openWound: normal(), suckingWound: normal(), asymmetric: normal(), tenderness: normal(), crepitation: normal() }
+  thorax = { penetrating: normal(), suckingWound: normal(), asymmetric: normal(), tenderness: normal(), crepitation: normal() }
   abdomen = { penetrating: normal(), distended: normal(), tenderness: normal() }
   thighs = { left: thigh(), right: thigh() }
   back = { injury: normal(), stepOff: normal(), tenderness: normal(), guarding: normal() }
@@ -145,13 +145,11 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
     }
     if (region === 'thorax') {
       bool(stu.thorax.penetrating, 'penetrierende Verletzung', 'keine penetrierende Verletzung')
-      if (stu.thorax.penetrating.matches(true) || stu.thorax.suckingWound.matches(true)) add('offene Thoraxwunde', true)
-      else bool(stu.thorax.openWound, 'offene Thoraxwunde', 'keine offene Thoraxwunde')
-      bool(stu.thorax.suckingWound, 'luftsaugende Thoraxwunde', 'keine luftsaugende Thoraxwunde')
+      if (stu.thorax.penetrating.matches(true)) bool(stu.thorax.suckingWound, 'luftsaugende Thoraxwunde', 'keine luftsaugende Thoraxwunde')
       bool(stu.thorax.asymmetric, 'asymmetrische Thoraxexkursion', 'symmetrische Thoraxexkursion')
-      add(trauma.thorax.hasUnstableChestWall ? 'Thoraxwandinstabilität' : 'Thoraxwand in zwei Ebenen stabil', trauma.thorax.hasUnstableChestWall)
       bool(stu.thorax.tenderness, 'Druckdolenz', 'keine Druckdolenz')
       bool(stu.thorax.crepitation, 'Krepitation', 'keine Krepitation')
+      add(trauma.thorax.hasUnstableChestWall ? 'Thoraxwandinstabilität' : 'Thoraxwand in zwei Ebenen stabil', trauma.thorax.hasUnstableChestWall)
     }
     if (region === 'abdomen') {
       bool(stu.abdomen.penetrating, 'penetrierende Verletzung', 'keine penetrierende Verletzung')

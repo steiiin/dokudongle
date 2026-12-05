@@ -33,7 +33,7 @@ describe('STU on mobile', () => {
     cy.get('[data-testid="stu-card"] [data-injury-add]').should('not.exist')
     for (const region of regions) {
       openRegion(region)
-      cy.get('ion-modal:visible').last().should('contain.text', region === 'head' ? 'Kopf/Gesicht' : region === 'neck' ? 'Hals/HWS' : 'Untersuchung')
+      cy.get('ion-modal:visible').last().should('contain.text', region === 'head' ? 'Kopf/Gesicht' : region === 'neck' ? 'Hals/HWS' : region === 'thorax' ? 'Thorax' : 'Untersuchung')
       cy.get('ion-modal:visible [data-injury-add]').should('not.exist')
       cy.contains('ion-modal:visible ion-item', 'Verletzungen').should('not.exist')
       cy.get('ion-modal:visible').last().then($modal => {
@@ -45,6 +45,48 @@ describe('STU on mobile', () => {
     }
     cy.get('[data-testid="stu-card"]').then($card => $card[0].scrollIntoView({ block: 'start' }))
     cy.screenshot('stu-mobile-card', { capture: 'viewport' })
+  })
+
+  it('keeps Thorax findings directly usable and clears the dependent wound when penetration is disabled', () => {
+    openRegion('thorax')
+    cy.get('ion-modal:visible ion-select').should('not.exist')
+    cy.get('ion-modal:visible .activate-examination, ion-modal:visible .remove-examination').should('not.exist')
+    cy.get('ion-modal:visible').should('not.contain.text', 'Offene Thoraxwunde')
+      .and('not.contain.text', 'Untersuchung').and('not.contain.text', 'Hautemphysem wird')
+    const labels = ['Penetrierende Verletzung', 'Asymmetrische Thoraxexkursion', 'Druckdolenz', 'Krepitation', 'Thoraxwandinstabilität']
+    const checkRows = (expected: string[]) => {
+      cy.get('ion-modal:visible ion-toggle').should('have.length', expected.length).each(($toggle, index) => {
+        cy.wrap($toggle).should('be.visible').and('have.prop', 'disabled', false).and('have.text', expected[index])
+          .closest('ion-item').should('have.prop', 'lines', index === expected.length - 1 ? 'none' : 'full')
+      })
+    }
+    const penetrating = () => cy.get('ion-modal:visible #stu-thorax-penetrating ion-toggle')
+    const sucking = () => cy.get('ion-modal:visible #stu-thorax-suckingWound ion-toggle')
+    checkRows(labels)
+    sucking().should('not.exist')
+    penetrating().click()
+    checkRows([labels[0], 'Luftsaugende Wunde', ...labels.slice(1)])
+    sucking().should('have.prop', 'checked', false).click()
+    cy.get('#report').should('contain.text', 'penetrierende Verletzung; luftsaugende Thoraxwunde')
+      .and('not.contain.text', 'offene Thoraxwunde')
+    cy.get('[data-stu-region="thorax"]').should('contain.text', 'luftsaugende Thoraxwunde')
+    cy.get('ion-modal:visible').last().then($modal => {
+      const content = $modal[0].querySelector('ion-content')!
+      expect(content.scrollWidth).to.be.at.most(375)
+    })
+    cy.screenshot('stu-mobile-thorax', { capture: 'viewport' })
+    penetrating().click()
+    sucking().should('not.exist')
+    cy.get('#report').should('not.contain.text', 'luftsaugende Thoraxwunde')
+    cy.get('[data-stu-region="thorax"]').should('contain.text', 'Unauffällig')
+    checkRows(labels)
+    penetrating().click()
+    sucking().should('have.prop', 'checked', false)
+    cy.get('#report').should('contain.text', 'keine luftsaugende Thoraxwunde')
+    closeModal()
+    openRegion('thorax')
+    sucking().should('have.prop', 'checked', false)
+    closeModal()
   })
 
   it('keeps neck findings directly usable and combines emphysema with its locations', () => {

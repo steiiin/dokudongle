@@ -62,11 +62,11 @@ describe('STU reporting', () => {
     expect(store.generatedProtocol).not.toContain('Gehörgänge/Nase frei')
   })
 
-  test('every new assessed boolean contributes a positive finding and can be excluded', () => {
+  test('every independent assessed boolean contributes a positive finding and can be excluded', () => {
     const store = setup()
     const stu = store.doku.stu
     const findings = [stu.head.skullDeformity, ...Object.values(stu.neck), ...Object.values(stu.thorax), ...Object.values(stu.abdomen), ...Object.values(stu.thighs.left), ...Object.values(stu.thighs.right), ...Object.values(stu.back)]
-    for (const finding of findings) {
+    for (const finding of findings.filter(value => value !== stu.thorax.suckingWound)) {
       finding.assessed = true
       finding.value = true
       expect(evaluateStu(store.doku).hasPositiveFindings).toBe(true)
@@ -123,11 +123,46 @@ describe('STU reporting', () => {
 
   test('specific wounds do not produce contradictory general negative findings', () => {
     const store = setup()
+    store.doku.stu.thorax.penetrating.value = true
     store.doku.stu.thorax.suckingWound.value = true
-    expect(store.stuResult.regions.thorax.text).not.toContain('keine offene Thoraxwunde')
+    expect(store.stuResult.regions.thorax.text).toContain('luftsaugende Thoraxwunde')
+    expect(store.stuResult.regions.thorax.text).not.toContain('offene Thoraxwunde')
     store.doku.stu.injuries.push({ region: 'back', kinds: ['Wunde'], description: 'rechts paravertebral' })
     expect(store.stuResult.regions.back.text).toContain('rechts paravertebral')
     expect(store.stuResult.regions.back.text).not.toContain('keine sichtbare Verletzung')
+  })
+
+  test.each([
+    { assessed: true, value: false },
+    { assessed: false, value: true },
+  ])('ignores hidden sucking-wound findings when penetration is $assessed/$value', penetrating => {
+    const store = setup()
+    const thorax = store.doku.stu.thorax
+    Object.assign(thorax.penetrating, penetrating)
+    const expected = store.stuResult.regions.thorax
+    const output = store.generatedProtocol
+    thorax.suckingWound.value = true
+    expect(store.stuResult.regions.thorax).toEqual(expected)
+    expect(store.stuResult.hasPositiveFindings).toBe(false)
+    expect(store.generatedProtocol).toBe(output)
+    thorax.suckingWound.assessed = false
+    expect(store.stuResult.regions.thorax).toEqual(expected)
+    expect(store.generatedProtocol).toBe(output)
+    expect(output).not.toContain('luftsaugende Thoraxwunde')
+  })
+
+  test('reports applicable Thorax findings in UI order and respects sucking-wound assessment', () => {
+    const store = setup()
+    const thorax = store.doku.stu.thorax
+    for (const finding of Object.values(thorax)) finding.value = true
+    store.doku.sampler.symptoms.trauma.thorax.hasUnstableChestWall = true
+    expect(store.stuResult.regions.thorax.text).toBe('penetrierende Verletzung; luftsaugende Thoraxwunde; asymmetrische Thoraxexkursion; Druckdolenz; Krepitation; Thoraxwandinstabilität')
+    thorax.suckingWound.assessed = false
+    expect(store.stuResult.regions.thorax.text).not.toContain('luftsaugende Thoraxwunde')
+    thorax.suckingWound.assessed = true
+    thorax.suckingWound.value = false
+    expect(store.stuResult.regions.thorax.text).toContain('penetrierende Verletzung; keine luftsaugende Thoraxwunde; asymmetrische Thoraxexkursion')
+    expect(store.stuResult.regions.thorax.summary).not.toContain('luftsaugende Thoraxwunde')
   })
 
   test('renders abdominal details once, honors activation and retains palpation findings when pain is disabled', () => {
@@ -197,6 +232,30 @@ describe('STU reporting', () => {
 })
 
 describe('STU persistence and migration', () => {
+  test.each(['examined', 'unexamined', 'unassessable'] as const)('ignores the removed wound field while preserving saved %s Thorax findings', async status => {
+    const thorax = {
+      penetrating: { assessed: false, value: true },
+      suckingWound: { assessed: true, value: true },
+      asymmetric: { assessed: false, value: false },
+      tenderness: { assessed: true, value: false },
+      crepitation: { assessed: true, value: false },
+    }
+    vi.mocked(loadDokuState).mockResolvedValue({ schemaVersion: 1, doku: {
+      flavors: { trauma: true },
+      stu: { initialized: true, regions: { thorax: status }, thorax: { ...thorax, openWound: { assessed: true, value: true } } },
+    } })
+    const store = useDokuStore()
+    await store.hydrateFromStorage()
+    expect(store.doku.stu.regions.thorax).toBe(status)
+    expect(store.doku.stu.thorax).toEqual(thorax)
+    expect(store.doku.stu.thorax.penetrating).toBeInstanceOf(AssessedValue)
+    expect(store.stuResult.regions.thorax.positive).toBe(false)
+    expect(store.stuResult.regions.thorax.summary).not.toContain('Thoraxwunde')
+    expect(store.generatedProtocol).not.toContain('Thoraxwunde')
+    await store.persistToStorage()
+    expect(vi.mocked(saveDokuState).mock.lastCall![0].doku.stu.thorax).not.toHaveProperty('openWound')
+  })
+
   test.each(['neck', 'back'] as const)('roundtrips user-entered %s pain and its enabled symptom', async region => {
     const store = setup()
     store.doku.stu.regions[region] = 'unassessable'
