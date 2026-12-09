@@ -6,7 +6,7 @@ import { renderBauchschmerzText } from '@/data/blocks/bauchschmerz'
 
 export const stuRegions = {
   head: 'Kopf/Gesicht', neck: 'Hals/HWS', thorax: 'Thorax', abdomen: 'Abdomen',
-  pelvis: 'Becken (S-KIPS)', limbs: 'Arme/Beine', back: 'Rücken/Wirbelsäule',
+  pelvis: 'Becken', limbs: 'Arme/Beine', back: 'Rücken/Wirbelsäule',
 } as const
 export type StuRegion = keyof typeof stuRegions
 export type StuStatus = 'examined' | 'unexamined' | 'unassessable'
@@ -37,6 +37,7 @@ export class StuExamination {
   neck = { tenderness: normal(), deformity: normal() }
   emphysemaLocations: ('neck' | 'thorax')[] = []
   thorax = { penetrating: normal(), suckingWound: normal(), asymmetric: normal(), tenderness: normal(), crepitation: normal() }
+  // Retain tenderness for saved-record compatibility; it is no longer evaluated or edited.
   abdomen = { penetrating: normal(), distended: normal(), tenderness: normal() }
   thighs = { left: thigh(), right: thigh() }
   back = { injury: normal(), stepOff: normal(), tenderness: normal(), guarding: normal() }
@@ -154,7 +155,6 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
     if (region === 'abdomen') {
       bool(stu.abdomen.penetrating, 'penetrierende Verletzung', 'keine penetrierende Verletzung')
       bool(stu.abdomen.distended, 'aufgetrieben', 'nicht aufgetrieben')
-      bool(stu.abdomen.tenderness, 'Druckdolenz', 'keine Druckdolenz')
       if (protocol.xabcdE.abdominal.assessed) {
         const abdomen = protocol.xabcdE.abdominal.value
         add(abdomen.guarding ? `${abdomen.guarding === 'leichte' ? 'leichte ' : ''}Abwehrspannung` : 'weich', !!abdomen.guarding)
@@ -178,7 +178,9 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
       add(pelvis.hasHemodynamicInstability ? 'Schock' : 'kein Schock', pelvis.hasHemodynamicInstability)
       add(pelvis.hasHighEnergyMechanism ? 'passende Kinematik' : 'keine passende Kinematik')
       const positiveSkips = pelvis.hasHemodynamicInstability && (pelvis.hasHighEnergyMechanism || injury || pelvis.spontaneousPain || pelvis.pressurePain)
-      add(`S-KIPS ${positiveSkips ? 'positiv' : 'negativ'}`, positiveSkips)
+      // Keep the derived score in the protocol; the card summarizes its underlying findings.
+      parts.push(`S-KIPS ${positiveSkips ? 'positiv' : 'negativ'}`)
+      positive ||= positiveSkips
     }
     if (region === 'limbs') {
       const limbs = [

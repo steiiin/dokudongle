@@ -66,7 +66,7 @@ describe('STU reporting', () => {
     const store = setup()
     const stu = store.doku.stu
     const findings = [stu.head.skullDeformity, ...Object.values(stu.neck), ...Object.values(stu.thorax), ...Object.values(stu.abdomen), ...Object.values(stu.thighs.left), ...Object.values(stu.thighs.right), ...Object.values(stu.back)]
-    for (const finding of findings.filter(value => value !== stu.thorax.suckingWound)) {
+    for (const finding of findings.filter(value => value !== stu.thorax.suckingWound && value !== stu.abdomen.tenderness)) {
       finding.assessed = true
       finding.value = true
       expect(evaluateStu(store.doku).hasPositiveFindings).toBe(true)
@@ -165,6 +165,20 @@ describe('STU reporting', () => {
     expect(store.stuResult.regions.thorax.summary).not.toContain('luftsaugende Thoraxwunde')
   })
 
+  test.each([true, false])('ignores legacy abdominal tenderness with assessed=%s in output and evaluation', assessed => {
+    const store = setup()
+    const before = store.generatedProtocol
+    store.doku.stu.abdomen.tenderness.assessed = assessed
+    store.doku.stu.abdomen.tenderness.value = true
+    expect(store.stuResult.regions.abdomen.text).not.toContain('Druckdolenz')
+    expect(store.stuResult.regions.abdomen.summary).toBe('Unauffällig')
+    expect(store.stuResult.hasPositiveFindings).toBe(false)
+    expect(store.generatedProtocol).toBe(before)
+    store.doku.stu.thorax.tenderness.value = true
+    expect(store.stuResult.regions.thorax.positive).toBe(true)
+    expect(store.stuResult.regions.thorax.summary).toContain('Druckdolenz')
+  })
+
   test('renders abdominal details once, honors activation and retains palpation findings when pain is disabled', () => {
     const store = setup()
     store.setStuAbdominalPainEnabled(true)
@@ -194,11 +208,14 @@ describe('STU reporting', () => {
     for (const key of ['hasHighEnergyMechanism', 'hasObviousInjuries', 'spontaneousPain', 'pressurePain'] as const) {
       pelvis[key] = true
       expect(store.stuResult.regions.pelvis.text).toContain(`S-KIPS ${shock ? 'positiv' : 'negativ'}`)
+      expect(store.stuResult.regions.pelvis.summary).not.toContain('S-KIPS')
       pelvis[key] = false
     }
     pelvis.spontaneousPain = true
     pelvis.pressurePain = true
     expect(store.stuResult.regions.pelvis.text).toContain('Spontanschmerz; Druckschmerz')
+    expect(store.generatedProtocol).toContain('Becken:')
+    expect(store.generatedProtocol).not.toContain('Becken (S-KIPS)')
     expect(store.stuResult.hasPositiveFindings).toBe(true)
   })
 
@@ -232,6 +249,21 @@ describe('STU reporting', () => {
 })
 
 describe('STU persistence and migration', () => {
+  test('preserves legacy abdominal tenderness through loading and saving without reporting it', async () => {
+    const tenderness = { assessed: true, value: true }
+    vi.mocked(loadDokuState).mockResolvedValue({ schemaVersion: 1, doku: {
+      flavors: { trauma: true },
+      stu: { initialized: true, abdomen: { tenderness } },
+    } })
+    const store = useDokuStore()
+    await store.hydrateFromStorage()
+    expect(store.doku.stu.abdomen.tenderness).toEqual(tenderness)
+    expect(store.stuResult.regions.abdomen.text).not.toContain('Druckdolenz')
+    expect(store.stuResult.regions.abdomen.positive).toBe(false)
+    await store.persistToStorage()
+    expect(vi.mocked(saveDokuState).mock.lastCall![0].doku.stu.abdomen.tenderness).toEqual(tenderness)
+  })
+
   test.each(['examined', 'unexamined', 'unassessable'] as const)('ignores the removed wound field while preserving saved %s Thorax findings', async status => {
     const thorax = {
       penetrating: { assessed: false, value: true },

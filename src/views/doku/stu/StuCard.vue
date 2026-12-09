@@ -5,27 +5,11 @@
         <StuHead v-if="region === 'head'" />
         <StuNeck v-else-if="region === 'neck'" />
         <StuThorax v-else-if="region === 'thorax'" />
+        <StuAbdomen v-else-if="region === 'abdomen'" />
+        <StuPelvis v-else-if="region === 'pelvis'" />
         <template v-else>
           <DodoInputSelect v-model="stu.regions[region]" label="Untersuchung" :options="statusOptions" lines="full" />
           <template v-if="stu.regions[region] === 'examined'">
-            <template v-if="region === 'abdomen'">
-              <StuBoolean id="stu-abdomen-penetrating" label="Penetrierende Verletzung" :finding="stu.abdomen.penetrating" />
-              <StuBoolean id="stu-abdomen-distended" label="Aufgetrieben" :finding="stu.abdomen.distended" />
-              <StuBoolean id="stu-abdomen-tenderness" label="Druckdolenz" :finding="stu.abdomen.tenderness" />
-              <DodoExaminationItem id="stu-abdominal-exam" label="Bauchschmerz / Abwehrspannung / Peristaltik" v-model:assessed="store.doku.xabcdE.abdominal.assessed">
-                <BlockBauchschmerzCard trauma />
-              </DodoExaminationItem>
-            </template>
-
-            <template v-if="region === 'pelvis'">
-              <DodoInputToggle v-model="trauma.pelvis.hasObviousInjuries">Sichtbare Verletzung</DodoInputToggle>
-              <DodoInputToggle v-model="trauma.pelvis.spontaneousPain">Spontanschmerz</DodoInputToggle>
-              <DodoInputToggle v-model="trauma.pelvis.pressurePain">Druckschmerz</DodoInputToggle>
-              <DodoInputToggle v-model="trauma.pelvis.hasHemodynamicInstability">Patient schockig?</DodoInputToggle>
-              <DodoInputToggle v-model="trauma.pelvis.hasHighEnergyMechanism">Kinematik plausibel?</DodoInputToggle>
-              <IonItem><IonLabel class="ion-text-wrap">S-KIPS: Schock und passende Kinematik, auffällige Inspektion/Palpation oder Schmerz.</IonLabel></IonItem>
-            </template>
-
             <template v-if="region === 'limbs'">
               <template v-for="(limbLabel, key) in limbLabels" :key="key">
                 <IonItemDivider><IonLabel>{{ limbLabel }}</IonLabel></IonItemDivider>
@@ -66,9 +50,10 @@
 import { computed } from 'vue'
 import { useDokuStore } from '@/store/doku'
 import { stuRegions, stuBackLevels, type StuBackLevel, type StuExamination } from '@/types/protocol/stu'
-import BlockBauchschmerzCard from '../blocks/BlockBauchschmerzCard.vue'
+import StuAbdomen from './StuAbdomen.vue'
 import StuHead from './StuHead.vue'
 import StuNeck from './StuNeck.vue'
+import StuPelvis from './StuPelvis.vue'
 import StuThorax from './StuThorax.vue'
 const store = useDokuStore()
 const stu = computed(() => store.doku.stu)
