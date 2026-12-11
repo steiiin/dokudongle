@@ -239,7 +239,7 @@ describe('STU reporting', () => {
     store.doku.stu.back.stepOff.value = true
     store.doku.stu.backLevels.tenderness = ['obere BWS', 'LWS']
     expect(store.stuResult.regions.back.text).toContain('lokaler Druckschmerz (NRS ≥ 5) (obere BWS, LWS)')
-    expect(store.stuResult.regions.back.text).toContain('Stufenbildung (Höhe nicht näher bezeichnet)')
+    expect(store.stuResult.regions.back.text).toContain('Deformität/Stufenbildung (Höhe nicht näher bezeichnet)')
     store.doku.stu.regions.back = 'unexamined'
     expect(store.stuResult.hasPositiveFindings).toBe(false)
     expect(store.stuResult.regions.back.text).toBe('nicht untersucht')

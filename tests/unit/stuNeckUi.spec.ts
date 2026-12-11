@@ -11,7 +11,6 @@ import DodoInputToggle from '@/components/inputs/DodoInputToggle.vue'
 import DodoInputSelect from '@/components/inputs/DodoInputSelect.vue'
 import DodoInputSelectChips from '@/components/inputs/DodoInputSelectChips.vue'
 import DodoExaminationItem from '@/components/examination/DodoExaminationItem.vue'
-import DodoToggleChip from '@/components/inputs/DodoToggleChip.vue'
 import SampleSymptomsTrauma from '@/views/doku/sample/SampleSymptomsTrauma.vue'
 
 vi.mock('@/store/persistence', () => ({
@@ -160,7 +159,7 @@ describe('Direct Hals/HWS findings', () => {
   })
 })
 
-describe('User changes to optional back findings', () => {
+describe('User changes to optional findings', () => {
   test('emits explicit new assessment and value only on user interaction', async () => {
     const finding = AssessedValue.unassessed(true)
     const wrapper = shallowMount(StuBoolean, { props: { id: 'test-finding', label: 'Befund', finding }, global })
@@ -172,50 +171,5 @@ describe('User changes to optional back findings', () => {
     expect(wrapper.emitted('user-change')?.at(-1)).toEqual([{ assessed: true, value: false }])
     await wrapper.get('.remove-examination').trigger('click')
     expect(wrapper.emitted('user-change')?.at(-1)).toEqual([{ assessed: false, value: false }])
-  })
-
-  test('couples positive back pain and reactivation while preserving removal and height selections', async () => {
-    const store = useDokuStore()
-    const spine = store.doku.sampler.symptoms.trauma.spine
-    const wrapper = shallowMount(StuCard, { global })
-    const back = wrapper.get('[data-stu-region="back"]')
-    const pain = wrapper.findAllComponents(StuBoolean).find(input => input.props('id') === 'stu-back-tenderness')!
-    expect(pain.props('label')).toBe('Lokaler Druckschmerz (NRS ≥ 5)')
-    pain.getComponent(DodoInputToggle).vm.$emit('update:modelValue', true)
-    await nextTick()
-    const level = back.findAllComponents(DodoToggleChip).find((chip: VueWrapper) => chip.text() === 'LWS')!
-    level.vm.$emit('update:modelValue', true)
-    await nextTick()
-    expect(spine.needPainTreatment).toBe(true)
-    expect(spine.immoState.title).toBe('Immo-Ampel Rot')
-    expect(store.stuResult.regions.back.summary).toContain('lokaler Druckschmerz (NRS ≥ 5) (LWS)')
-
-    pain.getComponent(DodoInputToggle).vm.$emit('update:modelValue', false)
-    await nextTick()
-    expect(spine.needPainTreatment).toBe(true)
-    expect(store.stuResult.regions.back.text).toContain('kein lokaler Druckschmerz mit NRS ≥ 5')
-    pain.getComponent(DodoInputToggle).vm.$emit('update:modelValue', true)
-    await nextTick()
-    await pain.get('.remove-examination').trigger('click')
-    expect(store.doku.stu.back.tenderness.assessed).toBe(false)
-    expect(store.doku.stu.back.tenderness.value).toBe(true)
-    expect(spine.needPainTreatment).toBe(true)
-    spine.needPainTreatment = false
-    await nextTick()
-    expect(store.doku.stu.back.tenderness.value).toBe(true)
-    await pain.get('.activate-examination').trigger('click')
-    expect(spine.needPainTreatment).toBe(true)
-    expect(store.stuResult.regions.back.summary).toContain('lokaler Druckschmerz (NRS ≥ 5) (LWS)')
-
-    spine.needPainTreatment = false
-    pain.getComponent(DodoInputToggle).vm.$emit('update:modelValue', false)
-    await nextTick()
-    await pain.get('.remove-examination').trigger('click')
-    await pain.get('.activate-examination').trigger('click')
-    expect(spine.needPainTreatment).toBe(false)
-    const guarding = wrapper.findAllComponents(StuBoolean).find(input => input.props('id') === 'stu-back-guarding')!
-    guarding.getComponent(DodoInputToggle).vm.$emit('update:modelValue', true)
-    await nextTick()
-    expect(spine.needPainTreatment).toBe(false)
   })
 })

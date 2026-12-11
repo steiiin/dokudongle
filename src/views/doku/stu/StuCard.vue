@@ -7,6 +7,7 @@
         <StuThorax v-else-if="region === 'thorax'" />
         <StuAbdomen v-else-if="region === 'abdomen'" />
         <StuPelvis v-else-if="region === 'pelvis'" />
+        <StuBack v-else-if="region === 'back'" />
         <template v-else>
           <DodoInputSelect v-model="stu.regions[region]" label="Untersuchung" :options="statusOptions" lines="full" />
           <template v-if="stu.regions[region] === 'examined'">
@@ -22,23 +23,6 @@
                 <StuBoolean v-for="(title, key) in thighLabels" :id="`stu-thigh-${side}-${key}`" :key="key" :label="title" :finding="stu.thighs[side][key]" />
               </template>
             </template>
-
-            <template v-if="region === 'back'">
-              <IonItem><IonLabel class="ion-text-wrap">Rückenuntersuchung spätestens bei Umlagerung.</IonLabel></IonItem>
-              <template v-for="(title, key) in backLabels" :key="key">
-                <StuBoolean :id="`stu-back-${key}`" :label="title" :finding="stu.back[key]"
-                  @user-change="onBackFindingChange(key, $event)" />
-                <IonItem v-if="stu.back[key].matches(true)">
-                  <div class="stu-levels">
-                    <span>Ungefähre Höhe: {{ title }}</span>
-                    <div>
-                      <DodoToggleChip v-for="level in stuBackLevels" :key="level" color="warning"
-                        :model-value="stu.backLevels[key].includes(level)" @update:model-value="toggleLevel(key, level, $event)">{{ level }}</DodoToggleChip>
-                    </div>
-                  </div>
-                </IonItem>
-              </template>
-            </template>
           </template>
         </template>
       </DodoItemModal>
@@ -49,8 +33,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDokuStore } from '@/store/doku'
-import { stuRegions, stuBackLevels, type StuBackLevel, type StuExamination } from '@/types/protocol/stu'
+import { stuRegions } from '@/types/protocol/stu'
 import StuAbdomen from './StuAbdomen.vue'
+import StuBack from './StuBack.vue'
 import StuHead from './StuHead.vue'
 import StuNeck from './StuNeck.vue'
 import StuPelvis from './StuPelvis.vue'
@@ -63,18 +48,8 @@ const limbLabels = { armLeft: 'Arm links', armRight: 'Arm rechts', legLeft: 'Bei
 const dmsOptions = [{ value: 'iO', label: 'Intakt' }, { value: 'gestoert', label: 'Gestört' }, { value: '', label: 'Nicht beurteilbar' }]
 const thighSides = { left: 'links', right: 'rechts' }
 const thighLabels = { swelling: 'Schwellung', deformity: 'Fehlstellung', tenderness: 'Druckschmerz', instability: 'Instabilität', crepitation: 'Krepitation' }
-const backLabels = { injury: 'Sichtbare Verletzung', stepOff: 'Stufenbildung', tenderness: 'Lokaler Druckschmerz (NRS ≥ 5)', guarding: 'Muskelhartspann' }
-function onBackFindingChange(key: keyof StuExamination['back'], finding: { assessed: boolean; value: boolean }) {
-  if (key === 'tenderness' && finding.assessed) store.setStuSpineTenderness('back', finding.value)
-}
-function toggleLevel(key: keyof StuExamination['back'], level: StuBackLevel, selected: boolean) {
-  stu.value.backLevels[key] = stu.value.backLevels[key].filter(value => value !== level)
-  if (selected) stu.value.backLevels[key].push(level)
-}
 </script>
 
 <style scoped>
 ion-card { --card-bg: #f28e2b60; }
-.stu-levels { padding: .5rem 0; min-width: 0; }
-.stu-levels > div { display: flex; flex-wrap: wrap; }
 </style>

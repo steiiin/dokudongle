@@ -33,7 +33,7 @@ describe('STU on mobile', () => {
     cy.get('[data-testid="stu-card"] [data-injury-add]').should('not.exist')
     for (const region of regions) {
       openRegion(region)
-      cy.get('ion-modal:visible').last().should('contain.text', region === 'head' ? 'Kopf/Gesicht' : region === 'neck' ? 'Hals/HWS' : region === 'thorax' ? 'Thorax' : region === 'abdomen' ? 'Abdomen' : region === 'pelvis' ? 'Becken' : 'Untersuchung')
+      cy.get('ion-modal:visible').last().should('contain.text', region === 'head' ? 'Kopf/Gesicht' : region === 'neck' ? 'Hals/HWS' : region === 'thorax' ? 'Thorax' : region === 'abdomen' ? 'Abdomen' : region === 'pelvis' ? 'Becken' : region === 'back' ? 'Rücken/Wirbelsäule' : 'Untersuchung')
       cy.get('ion-modal:visible [data-injury-add]').should('not.exist')
       cy.contains('ion-modal:visible ion-item', 'Verletzungen').should('not.exist')
       cy.get('ion-modal:visible').last().then($modal => {
@@ -160,9 +160,7 @@ describe('STU on mobile', () => {
 
   for (const region of ['neck', 'back'] as const) {
     it(`enables the spine symptom from ${region} pain without clearing it or syncing backwards`, () => {
-      const pain = () => cy.get(region === 'neck'
-        ? 'ion-modal:visible #stu-neck-tenderness ion-toggle'
-        : 'ion-modal:visible [data-examination="stu-back-tenderness"] ion-toggle')
+      const pain = () => cy.get(`ion-modal:visible #stu-${region}-tenderness ion-toggle`)
       const symptom = () => cy.contains('.stu-spine ion-toggle', 'Wirbelsäulenschmerz')
       openRegion(region)
       cy.get('ion-modal:visible').should('contain.text', 'Lokaler Druckschmerz (NRS ≥ 5)')
@@ -180,14 +178,8 @@ describe('STU on mobile', () => {
       cy.get('#report').should('not.contain.text', 'ImmoAmpel Rot - starker Wirbelsäulenschmerz')
       openRegion(region)
       pain().should('have.prop', 'checked', true)
-      if (region === 'back') {
-        cy.get('ion-modal:visible [data-examination="stu-back-tenderness"] .remove-examination').scrollIntoView().click()
-        cy.get('#report').should('not.contain.text', 'ImmoAmpel Rot - starker Wirbelsäulenschmerz')
-        cy.get('ion-modal:visible [data-examination="stu-back-tenderness"] .activate-examination').click()
-      } else {
-        pain().scrollIntoView().click()
-        pain().click()
-      }
+      pain().scrollIntoView().click()
+      pain().click()
       cy.get('#report').should('contain.text', 'ImmoAmpel Rot - starker Wirbelsäulenschmerz')
       closeModal()
       symptom().should('have.prop', 'checked', true)
@@ -348,6 +340,31 @@ describe('STU on mobile', () => {
     cy.get('ion-modal:visible [data-head-injury-example]').should('not.exist')
   })
 
+  it('groups direct back toggles with their height chips and separates only findings', () => {
+    openRegion('back')
+    cy.get('ion-modal:visible ion-select, ion-modal:visible .activate-examination, ion-modal:visible .remove-examination').should('not.exist')
+    cy.get('ion-modal:visible').should('not.contain.text', 'Untersuchung').and('not.contain.text', 'Ungefähre Höhe')
+    const labels = ['Lokaler Druckschmerz (NRS ≥ 5)', 'Sichtbare Verletzung', 'Deformität/Stufenbildung', 'Muskelhartspann']
+    cy.get('ion-modal:visible ion-toggle').should('have.length', 4).each(($toggle, index) => {
+      expect($toggle.text().trim()).to.equal(labels[index])
+      cy.wrap($toggle).closest('ion-item').should('have.prop', 'lines', index === 3 ? 'none' : 'full')
+    })
+    cy.screenshot('stu-mobile-back-inactive', { capture: 'viewport' })
+    for (const [index, key] of ['tenderness', 'injury', 'stepOff', 'guarding'].entries()) {
+      const group = () => cy.get(`ion-modal:visible [data-stu-field="${key}"]`)
+      group().find('ion-toggle').scrollIntoView().click()
+      group().find('ion-item').should('have.length', 2).first().should('have.prop', 'lines', 'none')
+      group().find('ion-item').last().should('have.prop', 'lines', index === 3 ? 'none' : 'full')
+      group().find('ion-chip').should('have.length', 4)
+      group().contains('ion-chip', 'LWS').click()
+    }
+    cy.get('#report').should('contain.text', 'Rücken/Wirbelsäule: lokaler Druckschmerz (NRS ≥ 5) (LWS); sichtbare Verletzung (LWS); Deformität/Stufenbildung (LWS); Muskelhartspann (LWS).')
+    cy.get('ion-modal:visible ion-content').invoke('prop', 'scrollWidth').should('be.at.most', 375)
+    cy.get('ion-modal:visible #stu-back-tenderness').scrollIntoView()
+    cy.screenshot('stu-mobile-back-active', { capture: 'viewport' })
+    closeModal()
+  })
+
   it('edits independent pDMS and localized back findings', () => {
     openRegion('limbs')
     cy.contains('ion-modal:visible ion-select', 'pDMS Arm links').click()
@@ -355,15 +372,17 @@ describe('STU on mobile', () => {
     cy.get('#report').should('contain.text', 'Arm li.: pDMS gestört')
     closeModal()
     openRegion('back')
-    cy.get('ion-modal:visible [data-examination="stu-back-tenderness"] ion-toggle').click()
+    cy.get('ion-modal:visible #stu-back-tenderness ion-toggle').click()
     cy.contains('ion-modal:visible ion-chip', 'obere BWS').click()
     cy.contains('ion-modal:visible ion-chip', 'LWS').click()
-    cy.get('ion-modal:visible [data-examination="stu-back-tenderness"] ion-toggle').should('have.prop', 'checked', true)
+    cy.get('ion-modal:visible #stu-back-tenderness ion-toggle').should('have.prop', 'checked', true)
     cy.get('#report').should('contain.text', 'lokaler Druckschmerz (NRS ≥ 5) (obere BWS, LWS)')
     cy.screenshot('stu-mobile-back', { capture: 'viewport' })
-    cy.contains('ion-modal:visible ion-select', 'Untersuchung').scrollIntoView().click()
-    cy.contains('ion-popover:visible ion-item', 'Nicht beurteilbar').click()
-    cy.get('#report').should('contain.text', 'Rücken/Wirbelsäule: nicht beurteilbar').and('not.contain.text', 'lokaler Druckschmerz (NRS ≥ 5) (obere BWS, LWS)')
+    cy.get('ion-modal:visible #stu-back-tenderness ion-toggle').click()
+    cy.get('ion-modal:visible ion-chip').should('not.exist')
+    cy.get('#report').should('contain.text', 'kein lokaler Druckschmerz mit NRS ≥ 5')
+    cy.get('ion-modal:visible #stu-back-tenderness ion-toggle').click()
+    cy.get('#report').should('contain.text', 'lokaler Druckschmerz (NRS ≥ 5) (obere BWS, LWS)')
     closeModal()
   })
 
