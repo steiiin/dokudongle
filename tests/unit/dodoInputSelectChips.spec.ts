@@ -22,6 +22,7 @@ const mountSelect = (props: {
   customOptionLabel?: string
   emptyLabel?: string
   requireSelection?: boolean
+  closeOnSelectValues?: readonly SelectValue[]
 } = {}) => {
   const wrapper = shallowMount(DodoInputSelectChips, {
     props: {
@@ -50,6 +51,33 @@ const edit = async (wrapper: Wrapper, value: string) => {
 }
 
 describe('DodoInputSelectChips', () => {
+  test('closes only when adding a configured value and emits dismiss after restoring focus', async () => {
+    const wrapper = mountSelect({ modelValue: ['a'], closeOnSelectValues: ['b'] })
+    await wrapper.get('.dd-input-select-chips').trigger('click')
+    await chip(wrapper, 'Beta').trigger('click')
+    expect(model(wrapper)).toEqual(['a', 'b'])
+    expect(wrapper.getComponent(IonModal).props('isOpen')).toBe(false)
+    expect(wrapper.emitted('ionDismiss')).toBeUndefined()
+    await acceptUpdate(wrapper)
+    const trigger = wrapper.get('.dd-input-select-chips').element as HTMLButtonElement
+    const restoreFocus = vi.spyOn(trigger, 'focus').mockImplementation(() => {
+      expect(wrapper.emitted('ionDismiss')).toBeUndefined()
+    })
+    wrapper.getComponent(IonModal).vm.$emit('didDismiss')
+    await nextTick()
+    expect(restoreFocus).toHaveBeenCalledOnce()
+    expect(wrapper.emitted('ionDismiss')).toHaveLength(1)
+    await wrapper.get('.dd-input-select-chips').trigger('click')
+    await chip(wrapper, 'Beta').trigger('click')
+    expect(model(wrapper)).toEqual(['a'])
+    expect(wrapper.getComponent(IonModal).props('isOpen')).toBe(true)
+    await acceptUpdate(wrapper)
+    await chip(wrapper, 'Alpha').trigger('click')
+    await acceptUpdate(wrapper)
+    await chip(wrapper, 'Alpha').trigger('click')
+    expect(wrapper.getComponent(IonModal).props('isOpen')).toBe(true)
+  })
+
   test('appends, edits and removes custom text while retaining toggleable presets after reopening', async () => {
     const wrapper = mountSelect({ modelValue: ['a'], allowCustom: true, customMode: 'append', customOptionLabel: 'Sonstige' })
     await wrapper.get('.dd-input-select-chips').trigger('click')

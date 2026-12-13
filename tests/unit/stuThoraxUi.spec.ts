@@ -99,7 +99,7 @@ describe('Direct Thorax findings', () => {
     toggle(wrapper, 'penetrating').vm.$emit('update:modelValue', true)
     await nextTick()
     expect(toggle(wrapper, 'suckingWound').props('modelValue')).toBe(false)
-    expect(store.generatedProtocol).toContain('keine luftsaugende Thoraxwunde')
+    expect(store.generatedProtocol).not.toContain('keine luftsaugende Thoraxwunde')
   })
 
   test('updates shared chest-wall instability and marks Thorax examined', async () => {
@@ -116,7 +116,7 @@ describe('Direct Thorax findings', () => {
     toggle(wrapper, 'instability').vm.$emit('update:modelValue', false)
     await nextTick()
     expect(store.doku.sampler.symptoms.trauma.thorax.hasUnstableChestWall).toBe(false)
-    expect(store.stuResult.regions.thorax.text).toContain('Thoraxwand in zwei Ebenen stabil')
+    expect(store.stuResult.regions.thorax.text).toBe('')
     expect(store.context.isCritical).toBe(false)
     expect(JSON.stringify(store.doku.stu.thorax)).toBe(before)
   })

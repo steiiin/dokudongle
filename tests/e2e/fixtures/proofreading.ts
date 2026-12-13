@@ -13,6 +13,7 @@ import '@ionic/vue/css/core.css'
 import '@ionic/vue/css/normalize.css'
 import '@ionic/vue/css/structure.css'
 import '@ionic/vue/css/typography.css'
+import '../../../src/theme/variables.css'
 
 const params = new URLSearchParams(location.search)
 const controlledPopover = params.has('popover')

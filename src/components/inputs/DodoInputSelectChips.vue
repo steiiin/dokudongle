@@ -88,6 +88,7 @@ const props = withDefaults(defineProps<{
   options: readonly (OptionInput | readonly OptionInput[])[]
   emptyLabel?: string
   requireSelection?: boolean
+  closeOnSelectValues?: readonly SelectValue[]
   allowCustom?: boolean
   customMode?: 'replace' | 'append'
   customOptionLabel?: string
@@ -99,12 +100,14 @@ const props = withDefaults(defineProps<{
 }>(), {
   emptyLabel: 'Keiner',
   requireSelection: false,
+  closeOnSelectValues: () => [],
   customMode: 'replace',
   customOptionLabel: 'Andere',
 })
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: SelectValue[]): void
+  (e: 'ionDismiss'): void
 }>()
 
 const isOptionRow = (option: OptionInput | readonly OptionInput[]): option is readonly OptionInput[] =>
@@ -216,6 +219,7 @@ const onDismiss = async () => {
   } else {
     trigger.value?.focus()
   }
+  emit('ionDismiss')
 }
 
 const resetCustom = () => {
@@ -235,6 +239,7 @@ const toggleValue = (value: SelectValue) => {
   if (isCustomMode.value && props.customMode === 'replace') {
     resetCustom()
     updateModel([value])
+    if (props.closeOnSelectValues.includes(value)) isDialogOpen.value = false
     return
   }
   const selected = selectedValues.value.includes(value)
@@ -242,6 +247,7 @@ const toggleValue = (value: SelectValue) => {
     && (selectedValues.value.length === 1 || (isKnown(value) && selectedOptionCount.value === 1))) return
   if (selected && value === customEntry.value) resetCustom()
   updateModel(selected ? selectedValues.value.filter(entry => entry !== value) : [...selectedValues.value, value])
+  if (!selected && props.closeOnSelectValues.includes(value)) isDialogOpen.value = false
 }
 
 const enterCustom = () => {

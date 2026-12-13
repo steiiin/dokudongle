@@ -124,6 +124,7 @@ export const hematuriaOptions = [
 
 export const urinaryOutputOptions: readonly ExcretionsOption[] = [
   { label: 'Verringert',   color: 'warning', value: 'verringerte Ausfuhr' },
+  { label: 'Erhöht',       color: 'warning', value: 'erhöhte Ausfuhr' },
   { label: 'Harnverhalt',  color: 'warning' },
   { label: 'Harndrang',    color: 'success', value: 'ständiger Harndrang' },
   { label: 'Erschwert',    color: 'success', value: 'erschwert' },
@@ -187,8 +188,11 @@ export function normalizeUrinaryDetails(details: ExcretionsUrinaryDetails): Excr
   const retention = details.output.includes('Harnverhalt')
   const kidneyFindings = ['Nierenklopfschmerz', 'Nierenlager Frei']
   const lastKidneyFinding = details.pain.filter(value => kidneyFindings.includes(value)).pop()
+  const amounts = ['Verringert', 'Erhöht']
+  const lastAmount = details.output.filter(value => amounts.includes(value)).pop()
   const output = retention
-    ? details.output.filter(value => value !== 'Verringert' && value !== 'Erschwert') : details.output
+    ? details.output.filter(value => !amounts.includes(value) && value !== 'Erschwert')
+    : details.output.filter(value => !amounts.includes(value) || value === lastAmount)
   const pain = details.pain.filter(value => !kidneyFindings.includes(value) || value === lastKidneyFinding)
   return {
     ...details,
@@ -204,12 +208,12 @@ export function renderExcretionsUrinaryText(input: ExcretionsUrinaryDetails): st
   const selected = (options: readonly ExcretionsOption[], values: string[]) =>
     options.filter(entry => values.includes(entry.label)).map(entry => entry.value ?? entry.label).join(', ')
   const hasOutput = (label: string) => details.output.includes(label)
+  const amount = hasOutput('Erhöht') ? 'erhöhte Ausfuhr' : hasOutput('Verringert') ? 'verringerte Ausfuhr' : ''
   const output = [
     hasOutput('Harndrang') ? 'ständiger Harndrang' : '',
     hasOutput('Harnverhalt') ? 'Harnverhalt' : '',
     hasOutput('Erschwert') ? 'Wasserlassen erschwert' : '',
-    hasOutput('Verringert')
-      ? `${hasOutput('Harndrang') || hasOutput('Erschwert') ? '' : 'beim Wasserlassen '}verringerte Ausfuhr` : '',
+    amount ? `${hasOutput('Harndrang') || hasOutput('Erschwert') ? '' : 'beim Wasserlassen '}${amount}` : '',
   ].filter(Boolean).join(', ')
   const anomalies = selected(urinaryAnomaliesOptions, details.anomalies)
   return capitalizeBegin(concatDoku([

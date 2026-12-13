@@ -21,6 +21,10 @@ const cases = [
   ['Der Patient sind wach.', 'DE_SUBJECT_VERB_AGREEMENT', 'ist'],
   ['Der Patient ist ist wach.', 'GERMAN_WORD_REPEAT_RULE', 'ist'],
   ['Der Patient hat schmerzen.', 'SCHNUPFEN_SUBST', 'Schmerzen'],
+  ['Schnerzen', 'GERMAN_SPELLER_RULE', 'Schmerzen'],
+  ['Schnerzen', 'GERMAN_SPELLER_RULE', 'Scherzen'],
+  ['Schmerzen', null, null],
+  ['Scherzen', null, null],
   ['Leberzirrhose Leberzirrhosen Schienung Schienungen Tremor Reflux.', null, null],
 ]
 const checks = cases.map(([text, rule, replacement]) => {

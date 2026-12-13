@@ -8,6 +8,7 @@ import '@ionic/vue/css/normalize.css'
 import '@ionic/vue/css/structure.css'
 import '@ionic/vue/css/typography.css'
 import '@ionic/vue/css/palettes/dark.class.css'
+import '../../../src/theme/variables.css'
 
 document.documentElement.classList.toggle('ion-palette-dark', new URLSearchParams(location.search).has('dark'))
 

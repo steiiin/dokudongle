@@ -93,3 +93,19 @@ ion-header ion-buttons {
 .dd-modal-header-toolbar ion-buttons {
   flex-shrink: 0;
 }
+
+/* Gemeinsame Werttypografie; Beschriftungen und Auswahloptionen bleiben unabhängig. */
+ion-select::part(text),
+ion-select::part(placeholder),
+ion-input .native-wrapper .native-input,
+ion-input .native-wrapper .native-input::placeholder,
+.dd-input-select-chips__summary,
+.dd-input-select-lr__button-label,
+ion-note.dd-item-modal__value,
+ion-label p.dd-item-modal__value {
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-kerning: none;
+}

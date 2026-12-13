@@ -31,18 +31,18 @@ describe('STU head findings', () => {
     expect(store.doku.stu.head.skullDeformity.assessed).toBe(false)
     expect(result.summary).toBe('Unauffällig')
     expect(result.positive).toBe(false)
-    expect(result.text).toContain('Ohren frei; Nase frei')
+    expect(result.text).toBe('')
     expect(result.text).not.toContain('Schädeldeformität')
     expect(result.text).not.toContain('Kopfverletzung')
     expect(result.text).not.toContain('bewusstlos')
     expect(result.text).not.toContain('Kopfschmerzen')
   })
 
-  test('an explicitly documented skull negative appears, and a positive replaces it', () => {
+  test('omits an explicitly documented skull negative and reports a positive', () => {
     const store = setup()
     const finding = store.doku.stu.head.skullDeformity
     finding.assessed = true
-    expect(store.stuResult.regions.head.text).toContain('keine Schädeldeformität/Stufenbildung')
+    expect(store.stuResult.regions.head.text).toBe('')
     expect(store.stuResult.hasPositiveFindings).toBe(false)
     finding.value = true
     expect(store.stuResult.regions.head.text).toContain('Schädeldeformität/Stufenbildung')
@@ -51,11 +51,11 @@ describe('STU head findings', () => {
   })
 
   test.each<[Discharge, string]>([
-    ['none', 'Nase frei'], ['bloody', 'blutiger Ausfluss Nase'], ['clear', 'Liquoraustritt Nase'],
+    ['none', ''], ['bloody', 'blutiger Ausfluss Nase'], ['clear', 'Liquoraustritt Nase'],
   ])('renders the single nasal selection %s without inventing a side', (value, text) => {
     const store = setup()
     store.doku.stu.head.nose.value = { left: value, right: value }
-    expect(store.stuResult.regions.head.text).toContain(text)
+    expect(store.stuResult.regions.head.text).toBe(text)
     expect(store.stuResult.regions.head.text).not.toMatch(/Nase (li\.|re\.)/)
     expect(store.stuResult.hasPositiveFindings).toBe(value !== 'none')
   })

@@ -74,8 +74,10 @@ const details = computed(() => store.doku.textAreaBlocks.excretions_urinary.deta
 const hasDetails = computed(() => Boolean(renderExcretionsUrinaryText(details.value).trim()))
 const hasRetention = computed(() => details.value.output.includes('Harnverhalt'))
 const outputOptions = computed(() => urinaryOutputOptions.filter(entry => {
-  if (entry.label === 'Harnverhalt') return !details.value.output.some(value => value === 'Verringert' || value === 'Erschwert')
-  if (entry.label === 'Verringert' || entry.label === 'Erschwert') return !hasRetention.value
+  if (entry.label === 'Harnverhalt') return !details.value.output.some(value => ['Verringert', 'Erhöht', 'Erschwert'].includes(value))
+  if (entry.label === 'Verringert') return !hasRetention.value && !details.value.output.includes('Erhöht')
+  if (entry.label === 'Erhöht') return !hasRetention.value && !details.value.output.includes('Verringert')
+  if (entry.label === 'Erschwert') return !hasRetention.value
   return true
 }))
 const painOptions = computed(() => urinaryPainOptions.filter(entry => {
@@ -90,7 +92,7 @@ watch(details, currentDetails => {
 
 function toggleSelection(field: 'output' | 'pain' | 'anomalies', label: string, enabled: boolean) {
   let values = details.value[field].filter(value => value !== label)
-  if (enabled && field === 'output' && (label === 'Verringert' || label === 'Erschwert')) {
+  if (enabled && field === 'output' && ['Verringert', 'Erhöht', 'Erschwert'].includes(label)) {
     values = values.filter(value => value !== 'Harnverhalt')
   }
   Object.assign(details.value, normalizeUrinaryDetails({

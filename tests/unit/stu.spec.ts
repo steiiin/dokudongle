@@ -28,22 +28,58 @@ function outputBlock(store: ReturnType<typeof setup>, block: string) {
 }
 
 describe('STU reporting', () => {
-  test('normal defaults belong to trauma symptoms, positive findings move the entire examination after C', () => {
+  test('omits normal STU and places only positive regions after C', () => {
     const store = setup()
     expect(store.stuResult.hasPositiveFindings).toBe(false)
     expect(store.stuResult.regions.limbs.summary).toBe('Unauffällig')
-    expect(store.stuResult.text).not.toContain('pDMS')
+    expect(store.stuResult.text).toBe('')
     expect(outputBlock(store, 'abcde')).not.toContain('STU:')
-    expect(outputBlock(store, 'sampler')).toContain('STU:')
+    expect(outputBlock(store, 'sampler')).not.toContain('STU:')
     store.doku.stu.head.periorbital.value.left = true
+    expect(store.stuResult.text).toBe('Kopf/Gesicht: Monokelhämatom li.')
     expect(store.context.verbosity).toBe(ProtocolVerbosity.NORMAL)
     const text = store.generatedProtocol
     expect(text.indexOf('C:')).toBeLessThan(text.indexOf('STU:'))
     expect(text.indexOf('STU:')).toBeLessThan(text.indexOf('D:'))
     expect(text.indexOf('D:')).toBeLessThan(text.indexOf('E:'))
     expect(outputBlock(store, 'sampler')).not.toContain('STU:')
-    expect(outputBlock(store, 'abcde')).toContain('kein lokaler Druckschmerz mit NRS ≥ 5')
+    expect(outputBlock(store, 'abcde')).not.toContain('kein lokaler Druckschmerz mit NRS ≥ 5')
     expect(store.generatedOutput.spans.map(span => text.slice(span.start, span.end)).join('')).toBe(text)
+  })
+
+  test('keeps investigation gaps in UI summaries without reporting them or changing saved findings', () => {
+    const store = setup()
+    store.doku.stu.head.ear.value.left = 'bloody'
+    store.doku.stu.head.nose.assessed = false
+    store.doku.stu.neck.tenderness.value = true
+    store.doku.stu.neck.tenderness.assessed = false
+    store.doku.stu.regions.thorax = 'unexamined'
+    store.doku.stu.thorax.penetrating.value = true
+    store.doku.stu.regions.back = 'unassessable'
+    store.doku.stu.back.guarding.value = true
+    const saved = JSON.stringify(store.doku)
+    expect(store.stuResult.text).toBe('Kopf/Gesicht: Ohr li.: blutiger Ausfluss.')
+    expect(store.stuResult.regions.neck.summary).toBe('Teilweise untersucht / nicht beurteilbar')
+    expect(store.stuResult.regions.thorax.summary).toBe('nicht untersucht')
+    expect(store.stuResult.regions.back.summary).toBe('nicht beurteilbar')
+    store.doku.stu.head.ear.value.left = 'none'
+    expect(store.stuResult.text).toBe('')
+    expect(store.generatedProtocol).not.toContain('STU:')
+    store.doku.stu.head.ear.value.left = 'bloody'
+    expect(JSON.stringify(store.doku)).toBe(saved)
+  })
+
+  test('keeps full legacy injury details and heights while shortening only the card summary', () => {
+    const store = setup()
+    const description = 'rechts paravertebral; ' + 'ausführlicher Freitext '.repeat(8).trim()
+    store.doku.stu.injuries.push({ region: 'back', kinds: ['Wunde'], description })
+    store.doku.stu.backLevels.injury = ['LWS', 'obere BWS']
+    store.doku.stu.back.guarding.value = true
+    store.doku.stu.backLevels.guarding = ['LWS']
+    expect(store.stuResult.text).toBe(`Rücken/WS: Wunde: ${description}; Verletzungshöhe: obere BWS, LWS; Muskelhartspann LWS.`)
+    expect(store.stuResult.regions.back.summary.length).toBeLessThanOrEqual(110)
+    expect(store.stuResult.regions.back.summary.endsWith('…')).toBe(true)
+    expect(store.stuResult.text).not.toContain('…')
   })
 
   test.each([[true, false, 'Monokelhämatom li.'], [false, true, 'Monokelhämatom re.'], [true, true, 'Brillenhämatom']] as const)('maps orbital findings %s/%s', (left, right, expected) => {
@@ -162,7 +198,7 @@ describe('STU reporting', () => {
     expect(store.stuResult.regions.thorax.text).not.toContain('luftsaugende Thoraxwunde')
     thorax.suckingWound.assessed = true
     thorax.suckingWound.value = false
-    expect(store.stuResult.regions.thorax.text).toContain('penetrierende Verletzung; keine luftsaugende Thoraxwunde; asymmetrische Thoraxexkursion')
+    expect(store.stuResult.regions.thorax.text).toContain('penetrierende Verletzung; asymmetrische Thoraxexkursion')
     expect(store.stuResult.regions.thorax.summary).not.toContain('luftsaugende Thoraxwunde')
   })
 
@@ -189,6 +225,7 @@ describe('STU reporting', () => {
     store.doku.stu.abdomen.tenderness.value = true
     store.doku.sampler.symptoms.additionalSymptoms.setText('Eigener Text bleibt.')
     expect(store.generatedProtocol.match(/stechend/g)).toHaveLength(1)
+    expect(store.stuResult.regions.abdomen.text).toContain('(stark)')
     expect(outputBlock(store, 'sampler')).not.toContain('stechend')
     expect(outputBlock(store, 'sampler')).toContain('Eigener Text bleibt.')
     store.setTextAreaBlockActive('bauchschmerz.symptoms', false)
@@ -205,10 +242,11 @@ describe('STU reporting', () => {
     const store = setup()
     const pelvis = store.doku.sampler.symptoms.trauma.pelvis
     pelvis.hasHemodynamicInstability = shock
-    expect(store.stuResult.regions.pelvis.text).toContain('S-KIPS negativ')
+    expect(store.stuResult.regions.pelvis.text).not.toContain('S-KIPS')
     for (const key of ['hasHighEnergyMechanism', 'hasObviousInjuries', 'spontaneousPain', 'pressurePain'] as const) {
       pelvis[key] = true
-      expect(store.stuResult.regions.pelvis.text).toContain(`S-KIPS ${shock ? 'positiv' : 'negativ'}`)
+      expect(store.stuResult.regions.pelvis.text.includes('S-KIPS positiv')).toBe(shock)
+      expect(store.stuResult.regions.pelvis.text).not.toContain('S-KIPS negativ')
       expect(store.stuResult.regions.pelvis.summary).not.toContain('S-KIPS')
       pelvis[key] = false
     }
@@ -220,20 +258,31 @@ describe('STU reporting', () => {
     expect(store.stuResult.hasPositiveFindings).toBe(true)
   })
 
+  test('keeps kinematics as context without making it an independent positive finding', () => {
+    const store = setup()
+    store.doku.sampler.symptoms.trauma.pelvis.hasHighEnergyMechanism = true
+    expect(store.stuResult.hasPositiveFindings).toBe(false)
+    expect(store.stuResult.text).toBe('')
+    store.doku.stu.head.periorbital.value.left = true
+    expect(store.stuResult.text).not.toContain('Becken:')
+    store.doku.sampler.symptoms.trauma.pelvis.hasHemodynamicInstability = true
+    expect(store.stuResult.regions.pelvis.text).toBe('Schock; passende Kinematik; S-KIPS positiv')
+  })
+
   test('renders pDMS only for active injured limbs', () => {
     const store = setup()
     const limbs = store.doku.sampler.symptoms.trauma.limbs
     store.setLimbInjured('armLeft', true)
     limbs.armLeft.dms.state = 'gestoert'
     limbs.armLeft.dms.deficit = 'Taubheit'
-    expect(store.stuResult.regions.limbs.text).toContain('Linker Arm: Verletzung. pDMS gestört (Taubheit)')
+    expect(store.stuResult.regions.limbs.text).toContain('Arm li.: Verletzung; Arm li.: pDMS gestört (Taubheit)')
     expect(store.stuResult.hasPositiveFindings).toBe(true)
     limbs.armLeft.dms.state = ''
-    expect(store.stuResult.regions.limbs.text).toContain('pDMS nicht anwendbar')
+    expect(store.stuResult.regions.limbs.text).not.toContain('pDMS nicht anwendbar')
     expect(store.stuResult.regions.limbs.text).not.toContain('Taubheit')
     store.setLimbInjured('armLeft', false)
     expect(store.stuResult.hasPositiveFindings).toBe(false)
-    expect(store.stuResult.regions.limbs.text).toBe('Keine Verletzung dokumentiert')
+    expect(store.stuResult.regions.limbs.text).toBe('')
   })
 
   test('keeps back heights with each finding and excludes unexamined regions', () => {
@@ -241,11 +290,12 @@ describe('STU reporting', () => {
     store.doku.stu.back.tenderness.value = true
     store.doku.stu.back.stepOff.value = true
     store.doku.stu.backLevels.tenderness = ['obere BWS', 'LWS']
-    expect(store.stuResult.regions.back.text).toContain('lokaler Druckschmerz (NRS ≥ 5) (obere BWS, LWS)')
-    expect(store.stuResult.regions.back.text).toContain('Deformität/Stufenbildung (Höhe nicht näher bezeichnet)')
+    expect(store.stuResult.regions.back.text).toContain('Druckschmerz NRS ≥ 5 obere BWS, LWS')
+    expect(store.stuResult.regions.back.text).toContain('Deformität/Stufenbildung')
     store.doku.stu.regions.back = 'unexamined'
     expect(store.stuResult.hasPositiveFindings).toBe(false)
-    expect(store.stuResult.regions.back.text).toBe('nicht untersucht')
+    expect(store.stuResult.regions.back.text).toBe('')
+    expect(store.stuResult.regions.back.summary).toBe('nicht untersucht')
     store.doku.stu.regions.back = 'examined'
     expect(store.stuResult.hasPositiveFindings).toBe(true)
   })
@@ -384,7 +434,8 @@ describe('STU persistence and migration', () => {
     } })
     const store = useDokuStore()
     await store.hydrateFromStorage()
-    expect(store.stuResult.regions.limbs.text).toContain('Linker Arm: Verletzung. pDMS nicht erhoben')
+    expect(store.stuResult.regions.limbs.text).toBe('Arm li.: Verletzung')
+    expect(store.generatedProtocol).not.toContain('pDMS')
   })
 })
 

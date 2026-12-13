@@ -1,9 +1,9 @@
 {
   "artifacts": [
     {
-      "bytes": 11521209,
-      "path": "public/proofreading/0.2.8/de-DE-medical.448f70555138875e.pack.bin",
-      "sha256": "448f70555138875e45c481b1fa454e2208b0321672a2022692d0f68481f8bb86"
+      "bytes": 11521205,
+      "path": "public/proofreading/0.2.8/de-DE-medical.d964cd8baaa4d856.pack.bin",
+      "sha256": "d964cd8baaa4d85625988a66c584bd14aef9dc7d4f6ed4526f72ea479ad568aa"
     },
     {
       "bytes": 4433406,
@@ -16,12 +16,12 @@
       "sha256": "049eea95c139b0f7817b666d8e21c2a8ea61b2e6337ae14d42c77abf7fad3a54"
     },
     {
-      "bytes": 1511,
+      "bytes": 1526,
       "path": "src/assets/dictionaries/medical-forms.json",
-      "sha256": "915123b3aa8fc8c9c6fe0045316f3d8eccea46783d74cc6e12d0c86918601660"
+      "sha256": "130e92b3c7e24c3c7a0ded00f1ab276e8a1130484e900756413f8ae6c2d9090b"
     }
   ],
-  "buildInputSha256": "2ec4f89bb04bd8be80f161ac1c0d28395bd468b714a4d32785aaf33c79e61572",
+  "buildInputSha256": "42ca0b77815ba59eab1f57dfd2e8e2b1c920387df45dc465638a17ed99cb0f79",
   "excludedResources": [
     "de/hunspell/de_AT.aff",
     "de/hunspell/de_AT.dic",
@@ -37,19 +37,19 @@
     "de/hunspell/spelling-de-CH.txt"
   ],
   "language": "de-DE",
-  "medicalWordCount": 86,
+  "medicalWordCount": 87,
   "notices": {
     "bytes": 156148,
     "sha256": "049eea95c139b0f7817b666d8e21c2a8ea61b2e6337ae14d42c77abf7fad3a54",
     "url": "proofreading/0.2.8/notices.049eea95c139b0f7.txt"
   },
   "pack": {
-    "bytes": 11521209,
+    "bytes": 11521205,
     "compression": "gzip",
-    "sha256": "448f70555138875e45c481b1fa454e2208b0321672a2022692d0f68481f8bb86",
-    "uncompressedBytes": 32086516,
-    "uncompressedSha256": "77a9c19191469d9dce670a27b7bf577802b4a688e61d5945985782df5adc0779",
-    "url": "proofreading/0.2.8/de-DE-medical.448f70555138875e.pack.bin"
+    "sha256": "d964cd8baaa4d85625988a66c584bd14aef9dc7d4f6ed4526f72ea479ad568aa",
+    "uncompressedBytes": 32086526,
+    "uncompressedSha256": "919306a99297577b9f35195e0a638ae08318d627dd002b6a9793ee2c20f0e4bb",
+    "url": "proofreading/0.2.8/de-DE-medical.d964cd8baaa4d856.pack.bin"
   },
   "prunedElements": {
     "category": 11,

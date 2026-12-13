@@ -18,6 +18,12 @@ const issue = (original = 'Patietn', replacements = ['Patient'], start = 0): Pro
   start, end: start + original.length, original, replacements, ruleId: 'GERMAN_SPELLER_RULE', kind: 'spelling', message: 'Schreibweise prüfen', action: 'suggest',
 })
 const flush = async () => { for (let i = 0; i < 10; i++) await Promise.resolve() }
+// Suggestions observed with the bundled LingoTweaker 0.2.8 engine for "Schnerzen".
+const schnerzenSuggestions = [
+  'Gneisen', 'Scherzen', 'Schneisen', 'Schmerzen', 'Schwärzen', 'Schnäuzen', 'Schnäpsen',
+  'Schwarzen', 'Schweren', 'Schnellen', 'Gleisen', 'Grenzen', 'Schnecken', 'Schneiden',
+  'Scherben', 'Schwersten', 'Generälen', 'Genesen', 'Gnesen', 'Glänzen',
+]
 
 describe('proofreading ranges and encoding', () => {
   test.each([
@@ -63,6 +69,32 @@ describe('correction policy', () => {
     expect(getAutomaticReplacement(issue('der', ['Der']), context)).toBe('Der')
     expect(getAutomaticReplacement(issue('krankehaus', ['kranke Haus', 'Krankenhaus']), context)).toBeNull()
   })
+  test('resolves a spelling tie using medical vocabulary regardless of engine order', () => {
+    for (const replacements of [schnerzenSuggestions, [...schnerzenSuggestions].reverse()]) {
+      expect(getAutomaticReplacement(issue('Schnerzen', replacements), context)).toBe('Schmerzen')
+    }
+  })
+  test('keeps unresolved medical and capitalization ties manual', () => {
+    expect(getAutomaticReplacement(issue('Feler', ['Fehler', 'Feder']), {
+      ...context, medicalWords: new Set(['fehler', 'feder']),
+    })).toBeNull()
+    expect(getAutomaticReplacement(issue('schnerzen', ['scherzen', 'schmerzen', 'Schmerzen']), context)).toBeNull()
+    expect(getAutomaticReplacement(issue('schmerzen', ['Schmerzen', 'SCHMERZEN']), context)).toBeNull()
+  })
+  test('retains distance, casing, length and protected-word rules with medical preference', () => {
+    expect(getAutomaticReplacement(issue('Feler', ['Fehler', 'Fieber']), {
+      ...context, medicalWords: new Set(['fieber']),
+    })).toBe('Fehler')
+    expect(getAutomaticReplacement(issue('schnerzen', ['scherzen', 'schmerzen']), context)).toBe('schmerzen')
+    expect(getAutomaticReplacement(issue('schmerzen', ['Scherzen', 'Schmerzen']), context)).toBe('Schmerzen')
+    expect(getAutomaticReplacement(issue('Hert', ['Herz', 'Herd']), {
+      ...context, medicalWords: new Set(['herz']),
+    })).toBeNull()
+    expect(getAutomaticReplacement(issue('SCHNERZEN', ['SCHERZEN', 'SCHMERZEN']), context)).toBeNull()
+    expect(getAutomaticReplacement(issue('Schnerzen', schnerzenSuggestions), {
+      ...context, userWords: new Set(['schnerzen']),
+    })).toBeNull()
+  })
   test.each(['Leberzirrhose', 'Schienung', 'Tremor', 'Reflux', 'keine', 'nicht', 'ASS', 'RR', '1,5 mg', 'i.v.'])('protects %s', word => {
     expect(getAutomaticReplacement(issue(word, [word + 's']), context)).toBeNull()
   })
@@ -96,6 +128,48 @@ function editor() {
   }
 }
 describe('editor scheduling and transactions', () => {
+  test('ranks medical suggestions first for pasted text while retaining selectable alternatives', async () => {
+    const e = editor(); e.type('', 'Schnerzen ', 'insertFromPaste')
+    e.result(0, [issue('Schnerzen', schnerzenSuggestions)]); await flush()
+    expect(e.current.text).toBe('Schnerzen ')
+    expect(e.issues[0].replacements.slice(0, 2)).toEqual(['Schmerzen', 'Scherzen'])
+    expect(e.issues[0].replacements).toEqual(expect.arrayContaining(schnerzenSuggestions))
+    expect(e.session.replace(e.issues[0], 'Scherzen')).toBe(true)
+    expect(e.current.text).toBe('Scherzen ')
+  })
+  test('autocorrects a medical tie at word completion and respects undo rejection', async () => {
+    const e = editor(); e.type('Schnerzen', 'Schnerzen ')
+    e.result(0, [issue('Schnerzen', schnerzenSuggestions)]); await flush()
+    expect(e.current.text).toBe('Schmerzen ')
+    expect(e.current.selectionStart).toBe('Schmerzen '.length)
+    expect(e.session.undo()).toBe(true)
+    expect(e.current.text).toBe('Schnerzen ')
+    e.result(1, [issue('Schnerzen', schnerzenSuggestions)]); await flush()
+    e.type('Schnerzen ', 'Schnerzen .')
+    e.result(2, [issue('Schnerzen', schnerzenSuggestions)]); await flush()
+    expect(e.current.text).toBe('Schnerzen .')
+    expect(e.reject).toHaveBeenCalledWith(expect.objectContaining({ original: 'Schnerzen' }), 'Schmerzen')
+  })
+  test('preserves closer general candidates and engine order for remaining ties', async () => {
+    const e = editor(); e.words.medical = ['Fieber']
+    e.type('', 'Feler ', 'insertFromPaste')
+    e.result(0, [issue('Feler', ['Fieber', 'Feder', 'Fehler'])]); await flush()
+    expect(e.issues[0].replacements).toEqual(['Feder', 'Fehler', 'Fieber'])
+    expect(e.issues[0].action).toBe('suggest')
+  })
+  test('ranks lowercase medical variants without resolving casing ambiguity automatically', async () => {
+    const e = editor(); e.type('schnerzen', 'schnerzen ')
+    e.result(0, [issue('schnerzen', ['scherzen', 'schmerzen'])]); await flush()
+    expect(e.current.text).toBe('schnerzen ')
+    expect(e.issues[0].replacements).toEqual(['schmerzen', 'Schmerzen', 'scherzen'])
+    expect(e.issues[0].action).toBe('suggest')
+  })
+  test.each(['Scherzen', 'Schmerzen'])('preserves correctly spelled %s', async word => {
+    const e = editor(); e.type(word, `${word} `)
+    e.result(0, []); await flush()
+    expect(e.current.text).toBe(`${word} `)
+    expect(e.issues).toEqual([])
+  })
   test('coalesces requests and rejects stale text even after returning to the same spelling', async () => {
     const e = editor(); e.type('Patietn', 'Patietn '); e.type('Patietn ', 'Patietn .'); e.type('Patietn .', 'Patietn ')
     expect(e.requests).toHaveLength(1)

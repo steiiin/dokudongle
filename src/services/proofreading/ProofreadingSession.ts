@@ -141,7 +141,8 @@ export class ProofreadingSession {
             if (issue.kind === 'spelling') {
               const extra = [...words.medical, ...words.user].filter(word => damerauLevenshtein(word, issue.original) <= 2)
               issue.replacements = [...new Set([...issue.replacements, ...extra])].sort((a, b) =>
-                damerauLevenshtein(a, issue.original) - damerauLevenshtein(b, issue.original))
+                damerauLevenshtein(a, issue.original) - damerauLevenshtein(b, issue.original)
+                || Number(medical.has(lexiconKey(b))) - Number(medical.has(lexiconKey(a))))
             }
             const segment = job.request.segments.find(range => range.start <= issue.start && range.end >= issue.end)
             // Grammar ranges can omit an abbreviation's final dot (e.g. "Pat").

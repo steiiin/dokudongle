@@ -1688,7 +1688,6 @@ export const useDokuStore = defineStore('doku', {
         // SAMPLE
         if (this.context.isTrauma) {
           add('sampler', breakDoku([
-            this.stuResult.hasPositiveFindings ? '' : `STU:\n${this.stuResult.text}`,
             state.doku.sampler.symptoms.trauma.head.generateText(),
             state.doku.sampler.symptoms.trauma.spine.generateText(),
           ], true))

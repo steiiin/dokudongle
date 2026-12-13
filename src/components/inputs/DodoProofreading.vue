@@ -119,7 +119,7 @@ const measure = () => {
   const box = input.getBoundingClientRect(), origin = host.getBoundingClientRect()
   const mirror = document.createElement('div')
   mirror.setAttribute('aria-hidden', 'true')
-  const properties = ['font-family', 'font-size', 'font-weight', 'font-style', 'font-variant', 'line-height', 'letter-spacing', 'word-spacing', 'text-transform', 'text-indent', 'text-align', 'tab-size', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'direction']
+  const properties = ['font-family', 'font-size', 'font-weight', 'font-style', 'font-variant', 'font-kerning', 'line-height', 'letter-spacing', 'word-spacing', 'text-transform', 'text-indent', 'text-align', 'tab-size', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'direction']
   for (const property of properties) mirror.style.setProperty(property, style.getPropertyValue(property))
   Object.assign(mirror.style, { position: 'fixed', visibility: 'hidden', pointerEvents: 'none', left: `${box.left + input.clientLeft}px`, top: `${box.top + input.clientTop}px`, width: `${input.clientWidth}px`, boxSizing: 'border-box', whiteSpace: input instanceof HTMLTextAreaElement ? 'pre-wrap' : 'pre', overflowWrap: 'break-word' })
   if (input instanceof HTMLInputElement) mirror.style.lineHeight = `${input.clientHeight - parseFloat(style.paddingTop || '0') - parseFloat(style.paddingBottom || '0')}px`

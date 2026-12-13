@@ -325,8 +325,10 @@ function resetEdema() {
   store.doku.xabCde.edema.value = { grade: 'keine Ödeme', variation: 'bekannt' }
 }
 
-watch(() => store.doku.xabCde.edema.value.grade, (v) => {
-  if (v == 'keine Ödeme') { store.doku.xabCde.edema.value.variation = '' }
+watch([() => store.doku.xabCde.edema.value, () => store.doku.xabCde.edema.value.grade], ([edema, grade], [previousEdema]) => {
+  // Beim Zurücksetzen oder Laden gelten die Werte des neuen Befundobjekts.
+  if (edema !== previousEdema) return
+  if (grade == 'keine Ödeme') { edema.variation = '' }
 })
 
 </script>
