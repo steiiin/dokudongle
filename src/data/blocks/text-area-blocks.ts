@@ -1,3 +1,4 @@
+import { injurySourceIds, limbKeys, renderInjuredLimb } from '@/data/blocks/injuries'
 import type { UnwrapRef } from 'vue'
 import type { KopfschmerzBlockSourceState } from '@/types/blocks/kopfschmerz'
 import { createKopfschmerzBlockState, KopfschmerzTextAreaBlock } from '@/data/blocks/kopfschmerz'
@@ -30,7 +31,7 @@ export type TextAreaBlockState = Record<string, TextAreaBlockSourceState> & {
   bauchschmerz: BauchschmerzBlockSourceState
 }
 
-type BlockSourceProtocol = Pick<UnwrapRef<Protocol>, 'flavors' | 'xAbcde' | 'xabcDe' | 'xabcdE' | 'textAreaBlocks'>
+type BlockSourceProtocol = Pick<UnwrapRef<Protocol>, 'flavors' | 'xAbcde' | 'xabcDe' | 'xabcdE' | 'textAreaBlocks' | 'sampler'>
 
 export interface TextAreaBlockSource {
   id: string
@@ -38,6 +39,7 @@ export interface TextAreaBlockSource {
   outputs: TextAreaBlock[]
   isAvailable: (protocol: BlockSourceProtocol) => boolean
   createState?: () => TextAreaBlockSourceState
+  resolveState?: (protocol: BlockSourceProtocol) => TextAreaBlockSourceState
 }
 
 const verlegungFields: TextAreaBlockField[] = [
@@ -111,6 +113,16 @@ export const TEXT_AREA_BLOCK_SOURCES: readonly TextAreaBlockSource[] = [
     createState: createIntoxicationBlockState,
     outputs: [new IntoxicationTextAreaBlock()],
   },
+  ...limbKeys.map(key => ({
+    id: injurySourceIds[key], fields: [],
+    isAvailable: (protocol: BlockSourceProtocol) => protocol.flavors.trauma && protocol.sampler.symptoms.trauma.limbs[key].isInjured,
+    resolveState: (protocol: BlockSourceProtocol) => ({
+      values: { INJURY: renderInjuredLimb(key, protocol.sampler.symptoms.trauma.limbs[key]) },
+      active: protocol.textAreaBlocks[injurySourceIds[key]].active,
+    }),
+    outputs: [new TextAreaBlock(`${injurySourceIds[key]}.findings`, injurySourceIds[key], 'stu.limbs',
+      '<INJURY>', [{ key: 'INJURY' }], false, 'warning')],
+  })),
 ]
 
 export function createTextAreaBlockSourceState(source: TextAreaBlockSource): TextAreaBlockSourceState {
@@ -128,7 +140,10 @@ export function createTextAreaBlockState(): TextAreaBlockState {
 export function resolveTextAreaBlocks(protocol: BlockSourceProtocol) {
   return TEXT_AREA_BLOCK_SOURCES.filter(source => source.isAvailable(protocol)).flatMap(source =>
     source.outputs.flatMap(output => {
-      const block = output.render(protocol.textAreaBlocks[source.id])
+      const block = output.render(source.resolveState?.(protocol) ?? protocol.textAreaBlocks[source.id])
+      if (block && source.id === 'bauchschmerz' && protocol.flavors.trauma) {
+        return [{ ...block, target: 'stu.abdomen' }]
+      }
       return block ? [block] : []
     }))
 }

@@ -539,7 +539,7 @@ export class AbcdeDisability {
           textIf(this.zops.adultText, this.isExamined('zops') && !isPediatric),
         ],
         this.gcsScore < 14 ? `GCS ${this.gcsScore}` : '',
-        textIf(headache, this.isExamined('headache')),
+        textIf(headache, this.isExamined('headache') && (this.headache || !getCtx().isTrauma)),
         this.dizzinessText,
         textIf(this.vision.value ? 'Sehstörungen' : onNormal('keine Sehstörung'), this.vision.isAssessed),
         textIf(this.neuro.value.summaryText, this.neuro.isAssessed),

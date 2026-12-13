@@ -1,8 +1,16 @@
 <template>
 
+    <SampleInjuries v-if="ctx.isTrauma" />
+
+    <template v-if="ctx.isTrauma">
+      <template v-for="key in activeInjuredLimbs" :key="key">
+        <BlockInjuredArm v-if="key === 'armLeft' || key === 'armRight'" :limb-key="key" />
+        <BlockInjuredLeg v-else :limb-key="key" />
+      </template>
+    </template>
     <hr v-if="ctx.isTrauma">
 
-    <BlockKopfschmerzCard v-if="ctx.requireSampleSymptoms && ctx.hasHeadache" />
+    <BlockKopfschmerzCard v-if="ctx.requireSampleSymptoms && !ctx.isTrauma && ctx.hasHeadache" />
 
     <BlockSehenCard v-if="ctx.requireSampleSymptoms && store.doku.xabcDe.vision.matches(true)" />
 
@@ -14,7 +22,7 @@
     <BlockExcretionsUrinaryCard
       v-if="ctx.requireSampleSymptoms && store.doku.xabcdE.excretions.isAssessed && store.doku.xabcdE.excretions.value.urinaryAbnormalities" />
 
-    <BlockBauchschmerzCard v-if="ctx.requireSampleSymptoms && ctx.hasAbdominalIssue" />
+    <BlockBauchschmerzCard v-if="ctx.requireSampleSymptoms && !ctx.isTrauma && ctx.hasAbdominalIssue" />
 
     <DodoInputTextArea v-model="store.doku.sampler.symptoms.additionalSymptoms"
       assist-context-id="sampler.symptoms"
@@ -40,9 +48,14 @@ import BlockSehenCard from '../blocks/BlockSehenCard.vue'
 import BlockExcretionsBowelsCard from '../blocks/BlockExcretionsBowelsCard.vue'
 import BlockExcretionsUrinaryCard from '../blocks/BlockExcretionsUrinaryCard.vue'
 import BlockBauchschmerzCard from '../blocks/BlockBauchschmerzCard.vue'
+import { limbKeys } from '@/data/blocks/injuries'
+import BlockInjuredArm from '../blocks/BlockInjuredArm.vue'
+import BlockInjuredLeg from '../blocks/BlockInjuredLeg.vue'
+import SampleInjuries from './SampleInjuries.vue'
 
 const store = useDokuStore()
 const ctx = computed(() => store.context)
+const activeInjuredLimbs = computed(() => limbKeys.filter(key => store.doku.sampler.symptoms.trauma.limbs[key].isInjured))
 
 // ############################################################################
 

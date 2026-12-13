@@ -4,6 +4,7 @@
     @update:assessed="onChange">
     <DodoInputToggle :model-value="modelValue" lines="none" @update:model-value="onChange">
       {{ label }}
+      <template #label-end><slot name="label-end" /></template>
     </DodoInputToggle>
   </DodoExaminationItem>
 </template>

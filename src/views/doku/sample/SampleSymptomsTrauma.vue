@@ -1,55 +1,7 @@
 <template>
   <div>
 
-    <IonCard class="stu-head">
-
-      <IonCardHeader>
-        <IonCardTitle>Kopf</IonCardTitle>
-      </IonCardHeader>
-      <IonCardContent>
-        <IonList>
-
-          <DodoInputToggle :lines="fullIf(store.doku.sampler.symptoms.trauma.head.isInjured)" v-model="store.doku.sampler.symptoms.trauma.head.isInjured">
-            Kopftrauma plausibel?
-          </DodoInputToggle>
-
-          <template v-if="store.doku.sampler.symptoms.trauma.head.isInjured">
-
-            <DodoInputToggle lines="inset" v-model="store.doku.sampler.symptoms.trauma.head.wasInitiallyUnconscious">
-              Initial Bewusstlos?
-            </DodoInputToggle>
-
-            <DodoInputSelect v-if="!store.doku.sampler.symptoms.trauma.head.isAmnesiaUnassessable"
-              v-model="store.doku.sampler.symptoms.trauma.head.Amnesia"
-              label="Amnesie" :lines="isSHTStateVisible ? 'full' : 'none'"
-              :options="[
-                { value: '', label: 'Keine/Unklar' },
-                { value: 'retrograd', label: 'Retrograd' },
-                { value: 'anterograd', label: 'Anterograd' },
-                { value: 'beides', label: 'Beides' },
-              ]">
-            </DodoInputSelect>
-
-            <DodoInputSelect v-if="ctx.isNonVerbal"
-              v-model="store.doku.sampler.symptoms.trauma.head.Anisocoria"
-              label="Anisokorie" lines="full"
-              :options="[
-                { value: '', label: 'Seitengleich' },
-                { value: 'li_gt_re', label: 'Li > Re' },
-                { value: 're_gt_li', label: 'Re > Li' },
-              ]">
-            </DodoInputSelect>
-
-            <DodoStateItem
-              :title="store.doku.sampler.symptoms.trauma.head.headState.title"
-              :description="store.doku.sampler.symptoms.trauma.head.headState.description">
-            </DodoStateItem>
-
-          </template>
-
-        </IonList>
-      </IonCardContent>
-    </IonCard>
+    <SampleSymptomsHead />
 
     <IonCard class="stu-spine">
 
@@ -57,35 +9,36 @@
         <IonCardTitle>Wirbelsäule</IonCardTitle>
       </IonCardHeader>
       <IonCardContent>
-        <IonList lines="inset">
+        <IonList>
 
-          <DodoInputToggle :lines="stepline(store.doku.sampler.symptoms.trauma.spine.hasObviousSevereInjury)" v-model="store.doku.sampler.symptoms.trauma.spine.hasObviousSevereInjury">
-            Offensichtlich Schwerverletzt?
-          </DodoInputToggle>
+          <DodoInputToggleOptional id="symptom-spine-severe-injury" label="Offensichtlich schwerverletzt?"
+            lines="full" :model-value="store.doku.sampler.symptoms.trauma.spine.hasObviousSevereInjury"
+            @update:model-value="store.setSpineCriterion('hasObviousSevereInjury', $event)" />
 
           <template v-if="!store.doku.sampler.symptoms.trauma.spine.hasObviousSevereInjury">
 
-            <DodoInputToggle :lines="stepline(store.doku.sampler.symptoms.trauma.spine.needPainTreatment)" v-model="store.doku.sampler.symptoms.trauma.spine.needPainTreatment">
-              Wirbelsäulenschmerz <b>(NRS &ge; 5)</b>?
-            </DodoInputToggle>
+            <DodoInputToggleOptional id="symptom-spine-pain" label="Wirbelsäulenschmerz (NRS ≥ 5)?"
+              lines="full" :model-value="store.doku.sampler.symptoms.trauma.spine.needPainTreatment"
+              @update:model-value="store.setSpineCriterion('needPainTreatment', $event)" />
 
             <template v-if="!store.doku.sampler.symptoms.trauma.spine.needPainTreatment">
 
-              <DodoInputToggle :lines="stepline(store.doku.sampler.symptoms.trauma.spine.hasFallFromOver3m)" v-model="store.doku.sampler.symptoms.trauma.spine.hasFallFromOver3m">
-                Sturz <b>&gt; 3m</b>?
-              </DodoInputToggle>
+              <DodoInputToggleOptional id="symptom-spine-fall" label="Sturz > 3m?"
+                lines="full" :model-value="store.doku.sampler.symptoms.trauma.spine.hasFallFromOver3m"
+                @update:model-value="store.setSpineCriterion('hasFallFromOver3m', $event)" />
 
               <template v-if="!store.doku.sampler.symptoms.trauma.spine.hasFallFromOver3m">
 
-                <DodoInputToggle :lines="stepline(store.doku.sampler.symptoms.trauma.spine.hasSupraclavicularInjury)" v-model="store.doku.sampler.symptoms.trauma.spine.hasSupraclavicularInjury">
-                  Supraklavikuläre Verletzung?
-                </DodoInputToggle>
+                <DodoInputToggleOptional id="symptom-spine-supraclavicular" label="Supraklavikuläre Verletzung?"
+                  lines="full" :model-value="store.doku.sampler.symptoms.trauma.spine.hasSupraclavicularInjury"
+                  @update:model-value="store.setSpineCriterion('hasSupraclavicularInjury', $event)" />
 
                 <template v-if="!store.doku.sampler.symptoms.trauma.spine.hasSupraclavicularInjury">
 
-                  <DodoInputToggle lines="full" v-model="store.doku.sampler.symptoms.trauma.spine.hasSevereThoracoabdominalInjury">
-                    Schwere thorakoabdominelle Verletzung?
-                  </DodoInputToggle>
+                  <DodoInputToggleOptional id="symptom-spine-thoracoabdominal" label="Schwere thorakoabdominelle Verletzung?"
+                    :lines="store.doku.sampler.symptoms.trauma.spine.usedImmo ? 'full' : 'none'"
+                    :model-value="store.doku.sampler.symptoms.trauma.spine.hasSevereThoracoabdominalInjury"
+                    @update:model-value="store.setSpineCriterion('hasSevereThoracoabdominalInjury', $event)" />
 
                 </template>
 
@@ -95,15 +48,15 @@
 
           </template>
 
-          <DodoStateItem :lines="store.doku.sampler.symptoms.trauma.spine.isImmoYellow ? 'full' : 'none'"
+          <!-- <DodoStateItem :lines="store.doku.sampler.symptoms.trauma.spine.isImmoYellow ? 'full' : 'none'"
             :title="store.doku.sampler.symptoms.trauma.spine.immoState.title"
             :description="store.doku.sampler.symptoms.trauma.spine.immoState.description">
-          </DodoStateItem>
+          </DodoStateItem> -->
 
-          <template v-if="store.doku.sampler.symptoms.trauma.spine.isImmoYellow">
+          <template v-if="store.doku.sampler.symptoms.trauma.spine.isImmoRed || store.doku.sampler.symptoms.trauma.spine.isImmoYellow">
 
             <DodoInputSelect v-model="store.doku.sampler.symptoms.trauma.spine.usedImmo"
-              label="Immobilisierung" lines="inset"
+              label="Immobilisierung" lines="full"
               :options="[
                 { value: '', label: 'Keine' },
                 { value: 'Vakuummatratze/Headblock', label: 'VM+Headblock' },
@@ -134,255 +87,13 @@
       </IonCardContent>
     </IonCard>
 
-    <IonCard class="stu-thorax">
-      <IonCardHeader>
-        <IonCardTitle>Thorax</IonCardTitle>
-      </IonCardHeader>
-      <IonCardContent>
-        <IonList>
-
-          <DodoInputToggle lines="none" v-model="store.doku.sampler.symptoms.trauma.thorax.hasUnstableChestWall">
-            Instabilität?
-          </DodoInputToggle>
-
-        </IonList>
-      </IonCardContent>
-    </IonCard>
-
-    <IonCard class="stu-pelvis">
-      <IonCardHeader>
-        <IonCardTitle>Becken</IonCardTitle>
-      </IonCardHeader>
-      <IonCardContent>
-        <IonList>
-
-          <DodoInputToggle :lines="fullIf(store.doku.sampler.symptoms.trauma.pelvis.hasHemodynamicInstability)" v-model="store.doku.sampler.symptoms.trauma.pelvis.hasHemodynamicInstability">
-            Patient schockig?
-          </DodoInputToggle>
-
-          <template v-if="store.doku.sampler.symptoms.trauma.pelvis.hasHemodynamicInstability">
-
-            <DodoInputToggle v-model="store.doku.sampler.symptoms.trauma.pelvis.hasHighEnergyMechanism">
-              Kinematik plausibel?
-            </DodoInputToggle>
-
-            <DodoInputToggle v-model="store.doku.sampler.symptoms.trauma.pelvis.hasObviousInjuries">
-              Sichtbare Verletzung?
-            </DodoInputToggle>
-
-            <DodoInputSelect v-model="store.doku.sampler.symptoms.trauma.pelvis.PelvisPainOccurence"
-              label="Schmerzen Becken" lines="none"
-              :options="[
-                { value: '', label: 'Keine' },
-                { value: 'spontan', label: 'Spontan' },
-                { value: 'palpation', label: 'Bei Palpation' },
-              ]">
-            </DodoInputSelect>
-
-          </template>
-
-        </IonList>
-      </IonCardContent>
-    </IonCard>
-
-    <IonCard class="stu-limbs">
-      <IonCardHeader>
-        <IonCardTitle>Extremitäten</IonCardTitle>
-      </IonCardHeader>
-      <IonCardContent>
-        <IonList lines="none">
-
-          <DodoInputSampleLimb v-model="store.doku.sampler.symptoms.trauma.limbs.armLeft"
-            label="Linker Arm" lines="inset">
-          </DodoInputSampleLimb>
-          <DodoInputSampleLimb v-model="store.doku.sampler.symptoms.trauma.limbs.armRight"
-            label="Rechter Arm" lines="inset">
-          </DodoInputSampleLimb>
-          <DodoInputSampleLimb v-model="store.doku.sampler.symptoms.trauma.limbs.legLeft"
-            label="Linkes Bein" lines="inset">
-          </DodoInputSampleLimb>
-          <DodoInputSampleLimb v-model="store.doku.sampler.symptoms.trauma.limbs.legRight"
-            label="Rechtes Bein" lines="none">
-          </DodoInputSampleLimb>
-
-        </IonList>
-      </IonCardContent>
-    </IonCard>
-
-    <IonCard v-if="store.doku.sampler.symptoms.trauma.injuries.length > 0" class="stu-injuries">
-      <IonCardHeader>
-        <IonCardTitle>Verletzungen</IonCardTitle>
-      </IonCardHeader>
-      <IonCardContent>
-        <IonList v-if="store.doku.sampler.symptoms.trauma.injuries.length > 0" lines="none" class="stu-injuries__list">
-          <IonItem v-for="(injury, index) in store.doku.sampler.symptoms.trauma.injuries"
-            :key="`${injury}-${index}`" lines="none" button @click="editInjury(index)">
-            <IonLabel>{{ injury }}</IonLabel>
-          </IonItem>
-        </IonList>
-        <IonButton fill="solid" color="light" @click="addInjury" class="stu-injuries__button">
-          <IonIcon slot="start" :icon="addCircle"></IonIcon>
-          Verletzung
-        </IonButton>
-      </IonCardContent>
-    </IonCard>
-
-    <IonButton
-      v-if="store.doku.sampler.symptoms.trauma.injuries.length === 0"
-      fill="solid" style="padding: .2rem .5rem"
-      color="light"
-      expand="block"
-      size="default"
-      @click="addInjury"
-    >
-      Verletzungen hinzufügen
-    </IonButton>
-
-    <IonModal :is-open="isInjuryModalOpen" @did-present="focusInjuryInput" @will-dismiss="cancelInjuryEdit">
-      <IonHeader>
-        <IonToolbar class="dd-modal-header-toolbar">
-          <IonButtons slot="start">
-            <IonButton @click="cancelInjuryEdit" aria-label="Abbrechen" title="Abbrechen">
-              <IonIcon slot="icon-only" :icon="closeOutline" aria-hidden="true" />
-            </IonButton>
-          </IonButtons>
-          <IonTitle type="ios">{{ injuryModalTitle }}</IonTitle>
-          <IonButtons slot="end">
-            <IonButton color="success" :disabled="!isInjuryValid" @click="saveInjury">
-              {{ isNewInjury ? 'Hinzufügen' : 'Speichern' }}
-            </IonButton>
-          </IonButtons>
-        </IonToolbar>
-      </IonHeader>
-      <IonContent>
-        <IonList>
-          <IonItemDivider>
-            <IonLabel>Verletzung</IonLabel>
-          </IonItemDivider>
-          <IonItem lines="none">
-            <DodoInputText ref="injuryInput" v-model="currentInjury"
-              label="" placeholder="z.B. Platzwunde Stirn">
-            </DodoInputText>
-          </IonItem>
-        </IonList>
-        <IonButton v-if="!isNewInjury" expand="block" fill="outline" color="danger"
-          style="margin: 1rem;" @click="deleteInjury">
-          Entfernen
-        </IonButton>
-      </IonContent>
-    </IonModal>
-
   </div>
 </template>
 
 <script setup lang="ts">
 
-import { closeOutline, addCircle } from 'ionicons/icons'
-import { computed, ref } from 'vue'
-
-import { basicCap } from '@/utils/autocorrect/basic'
-import { fullIf } from '@/utils/filter'
-
+import SampleSymptomsHead from './SampleSymptomsHead.vue'
 import { useDokuStore } from '@/store/doku'
 const store = useDokuStore()
-const ctx = computed(() => store.context)
-
-// ############################################################################
-
-const stepline = (expr: boolean): 'full' | 'inset' => expr ? 'full' : 'inset'
-
-// ############################################################################
-
-const isSHTStateVisible = computed(() => !!store.doku.sampler.symptoms.trauma.head.headState.title)
-
-// ############################################################################
-
-const isInjuryModalOpen = ref(false)
-const isNewInjury = ref(true)
-const currentInjury = ref('')
-const currentInjuryIndex = ref(-1)
-const injuryInput = ref<any | null>(null)
-
-const focusInjuryInput = () => {
-  setTimeout(() => { injuryInput.value?.setFocus?.() }, 300)
-}
-
-const addInjury = () => {
-  isNewInjury.value = true
-  currentInjury.value = ''
-  currentInjuryIndex.value = -1
-  isInjuryModalOpen.value = true
-}
-
-const editInjury = (index: number) => {
-  isNewInjury.value = false
-  currentInjury.value = store.doku.sampler.symptoms.trauma.injuries[index]
-  currentInjuryIndex.value = index
-  isInjuryModalOpen.value = true
-}
-
-const cancelInjuryEdit = () => {
-  isNewInjury.value = true
-  currentInjury.value = ''
-  currentInjuryIndex.value = -1
-  isInjuryModalOpen.value = false
-}
-
-const saveInjury = () => {
-  if (!isInjuryValid.value) return
-
-  const injury = basicCap(currentInjury.value.trim())
-  const updated = [...store.doku.sampler.symptoms.trauma.injuries]
-  if (isNewInjury.value) {
-    updated.push(injury)
-  } else {
-    updated[currentInjuryIndex.value] = injury
-  }
-  store.doku.sampler.symptoms.trauma.injuries = updated
-  isInjuryModalOpen.value = false
-}
-
-const deleteInjury = () => {
-  if (currentInjuryIndex.value < 0) return
-
-  const updated = [...store.doku.sampler.symptoms.trauma.injuries]
-  updated.splice(currentInjuryIndex.value, 1)
-  store.doku.sampler.symptoms.trauma.injuries = updated
-  isInjuryModalOpen.value = false
-}
-
-const injuryModalTitle = computed(() => {
-  return isNewInjury.value
-    ? 'Neue Verletzung'
-    : (currentInjury.value.trim() || 'Verletzung')
-})
-
-const isInjuryValid = computed(() => {
-  const normalized = currentInjury.value.trim().toLowerCase()
-  if (!normalized) return false
-
-  return !store.doku.sampler.symptoms.trauma.injuries.some((injury, index) => (
-    injury.trim().toLowerCase() === normalized
-    && (isNewInjury.value || index !== currentInjuryIndex.value)
-  ))
-})
 
 </script>
-<style lang="scss" scoped>
-
-  .stu-injuries {
-
-    &__list {
-
-      padding: .5rem 0 0 0;
-
-    }
-
-    &__button {
-
-      margin: .5rem;
-
-    }
-  }
-
-</style>

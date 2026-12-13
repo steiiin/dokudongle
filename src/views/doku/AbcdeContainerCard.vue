@@ -5,6 +5,7 @@
     <AbcdeAirwayCard />
     <AbcdeBreathingCard />
     <AbcdeCirculationCard />
+    <StuCard v-if="ctx.isTrauma" />
     <AbcdeDisabilityCard />
     <AbcdeExposureCard />
 
@@ -19,6 +20,7 @@ import AbcdeBreathingCard from './abcde/AbcdeBreathingCard.vue'
 import AbcdeCirculationCard from './abcde/AbcdeCirculationCard.vue'
 import AbcdeDisabilityCard from './abcde/AbcdeDisabilityCard.vue'
 import AbcdeExposureCard from './abcde/AbcdeExposureCard.vue'
+import StuCard from './stu/StuCard.vue'
 
 import { computed } from 'vue'
 

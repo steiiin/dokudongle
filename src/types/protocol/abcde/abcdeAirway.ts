@@ -1,6 +1,8 @@
 import { breakDoku, capitalizeBegin, concatDoku, prefix } from "@/utils/text"
 import { assessedText, onNormal, textIf } from "@/utils/filter"
 import { AssessedValue } from "../input"
+import { useDokuStore } from '@/store/doku'
+import { sharedStuFindingActive } from '../stu'
 
 // ############################################################################
 
@@ -39,7 +41,7 @@ export class AbcdeAirway {
   get needTreatment(): boolean {
     return !this.isBreathing
       || this.stridor.matches(true)
-      || this.trachealDeviation.matches(true)
+      || (sharedStuFindingActive(useDokuStore().doku, 'neck') && this.trachealDeviation.matches(true))
       || !this.noObstruction
   }
 
@@ -72,7 +74,7 @@ export class AbcdeAirway {
         this.stridor.value ? 'Stridor' : 'kein Stridor',
         this.stridor.isAssessed
       ),
-      assessedText(this.trachealDeviation, 'Trachea verschoben', 'keine Trachealverschiebung'),
+      useDokuStore().context.isTrauma ? '' : assessedText(this.trachealDeviation, 'Trachea verschoben', 'keine Trachealverschiebung'),
       this.hasTongueBite
         ? 'Zungenbiss'
         : onNormal('kein Zungenbiss')

@@ -5,6 +5,7 @@ import { Setting } from "./protocol/setting"
 import { TreatmentSaamed } from "./protocol/treatment/treatmentSaamed"
 import { TreatmentSaatreats } from "./protocol/treatment/treatmentSaatreats"
 import { TreatmentRedflags } from "./protocol/treatment/treatmentRedflags"
+import { StuExamination } from './protocol/stu'
 
 export { PregnancySpan } from "./protocol/pregnancy"
 export type { PregnancyTrimester } from "./protocol/pregnancy"
@@ -28,6 +29,7 @@ export interface Protocol {
   xabCde: AbcdeCirculation,
   xabcDe: AbcdeDisability,
   xabcdE: AbcdeExposure,
+  stu: StuExamination,
 
   sampler: Sampler,
 
@@ -63,6 +65,7 @@ export function resetProtocol(): Protocol {
     xabCde: new AbcdeCirculation(),
     xabcDe: new AbcdeDisability(),
     xabcdE: new AbcdeExposure(),
+    stu: new StuExamination(),
 
     sampler: new Sampler(),
 

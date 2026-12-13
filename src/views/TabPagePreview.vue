@@ -32,6 +32,7 @@
     <DodoProtocolCheckModal
       :is-open="isCheckModalOpen"
       :is-checking="isChecking"
+      :progress="checkProgress"
       :result="checkResult"
       :check-error="checkError"
       @close="closeCheckModal"
@@ -46,24 +47,28 @@ import DodoPreviewEditor from '@/components/protocol/DodoPreviewEditor.vue'
 
 import protocolCheckService, {
   type ProtocolCheckResult,
+  type ProtocolCheckProgress,
 } from '@/services/protocol-check'
 import { useDokuStore } from '@/store/doku'
 import { getMainHeaderMode } from '@/utils/ionic-mode'
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 const mainHeaderMode = getMainHeaderMode()
 const store = useDokuStore()
 
 const localPreview = computed(() => store.effectiveProtocolText)
 const isCheckModalOpen = ref(false)
 const isChecking = ref(false)
+const checkProgress = ref<ProtocolCheckProgress>('checking')
 const checkResult = ref<ProtocolCheckResult | null>(null)
 const checkError = ref(false)
 
 let checkVersion = 0
+onBeforeUnmount(() => { checkVersion++ })
 watch(localPreview, () => {
   checkVersion++
   isCheckModalOpen.value = false
   isChecking.value = false
+  checkProgress.value = 'checking'
   checkResult.value = null
   checkError.value = false
 })
@@ -75,12 +80,17 @@ const checkProtocol = async () => {
   const version = ++checkVersion
   isCheckModalOpen.value = true
   isChecking.value = true
+  checkProgress.value = 'checking'
   checkResult.value = null
   checkError.value = false
 
   try {
     const result = await protocolCheckService.getCachedResult(protocolText)
-      ?? await protocolCheckService.checkProtocol(protocolText)
+      ?? await protocolCheckService.checkProtocol(protocolText, {
+        onProgress: phase => {
+          if (version === checkVersion) checkProgress.value = phase
+        },
+      })
     if (version === checkVersion) checkResult.value = result
   }
   catch {

@@ -16,6 +16,7 @@ import AbcdeAirwayCard from '../../../src/views/doku/abcde/AbcdeAirwayCard.vue'
 import AbcdeCirculationCard from '../../../src/views/doku/abcde/AbcdeCirculationCard.vue'
 import AbcdeDisabilityCard from '../../../src/views/doku/abcde/AbcdeDisabilityCard.vue'
 import AbcdeExposureCard from '../../../src/views/doku/abcde/AbcdeExposureCard.vue'
+import SampleSymptomsTrauma from '../../../src/views/doku/sample/SampleSymptomsTrauma.vue'
 import SampleSymptomsCard from '../../../src/views/doku/sample/SampleSymptomsCard.vue'
 import SamplePlerCard from '../../../src/views/doku/sample/SamplePlerCard.vue'
 import AbcdeContainerCard from '../../../src/views/doku/AbcdeContainerCard.vue'
@@ -55,7 +56,8 @@ createApp(defineComponent({
     const select = ref<InstanceType<typeof DodoInputSelect>>()
     return () => h(IonApp, {}, () => h(IonContent, {}, () => [
       ...(params.has('all') ? [h(AbcdeContainerCard)] : disability ? [h(AbcdeDisabilityCard)] : exposure ? [h(AbcdeExposureCard)] : circulation ? [h(AbcdeCirculationCard)] : [h(AbcdeAirwayCard), h(AbcdeBreathingCard)]),
-      ...(params.has('shortcuts') ? [h('div', { id: 'original-block-forms' }, [h(SampleSymptomsCard), h(SamplePlerCard)])] : []),
+      ...(params.has('shortcuts') ? [h('div', { id: 'original-block-forms' }, [...(store.context.isTrauma ? [h(SampleSymptomsTrauma)] : []), h(SampleSymptomsCard), h(SamplePlerCard)])] : []),
+      ...(params.has('symptoms') && !params.has('shortcuts') ? [...(store.context.isTrauma ? [h(SampleSymptomsTrauma)] : []), h(SampleSymptomsCard)] : []),
       h('button', { id: 'toggle-nonverbal', onClick: () => store.setFlavor('non_verbal', !store.doku.flavors.non_verbal) }, 'Nonverbal wechseln'),
       h('pre', { id: 'report', style: { whiteSpace: 'pre-wrap' } }, store.generatedProtocol),
       h(DodoExaminationCard, { title: 'Controls' }, () => [

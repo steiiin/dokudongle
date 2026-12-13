@@ -1,3 +1,4 @@
+import { deferred } from './helpers/protocol-stream'
 import { IonContent, IonFabButton } from '@ionic/vue'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import { reactive } from 'vue'
@@ -56,7 +57,7 @@ describe('TabPagePreview protocol check', () => {
     await fab.trigger('click')
 
     expect(protocolCheckService.checkProtocol).toHaveBeenCalledOnce()
-    expect(protocolCheckService.checkProtocol).toHaveBeenCalledWith(generatedProtocol)
+    expect(protocolCheckService.checkProtocol).toHaveBeenCalledWith(generatedProtocol, { onProgress: expect.any(Function) })
     expect(fab.props('disabled')).toBe(true)
     expect(wrapper.getComponent(DodoProtocolCheckModal).props()).toMatchObject({
       isOpen: true,
@@ -194,4 +195,42 @@ describe('TabPagePreview protocol check', () => {
     expect(content.classes()).toContain('dongle-connecting')
     expect(wrapper.classes()).not.toContain('dongle-connecting')
   })
+
+  test('updates progress, resets on retry, and ignores callbacks from earlier checks', async () => {
+    const first = deferred<ProtocolCheckResult>()
+    const retry = deferred<ProtocolCheckResult>()
+    vi.mocked(protocolCheckService.checkProtocol)
+      .mockReturnValueOnce(first.promise).mockReturnValueOnce(retry.promise)
+    const wrapper = mountPreview()
+    await wrapper.getComponent(IonFabButton).trigger('click')
+    await flushPromises()
+    const modal = wrapper.getComponent(DodoProtocolCheckModal)
+    const firstProgress = vi.mocked(protocolCheckService.checkProtocol).mock.calls[0][1]!.onProgress!
+    firstProgress('receiving')
+    await wrapper.vm.$nextTick()
+    expect(modal.props('progress')).toBe('receiving')
+    expect(modal.props('result')).toBeNull()
+    first.reject(new Error('Interrupted'))
+    await flushPromises()
+    expect(modal.props('checkError')).toBe(true)
+    modal.vm.$emit('retry')
+    await flushPromises()
+    expect(modal.props('progress')).toBe('checking')
+    firstProgress('receiving')
+    await wrapper.vm.$nextTick()
+    expect(modal.props('progress')).toBe('checking')
+    const retryProgress = vi.mocked(protocolCheckService.checkProtocol).mock.calls[1][1]!.onProgress!
+    retryProgress('receiving')
+    await wrapper.vm.$nextTick()
+    expect(modal.props('progress')).toBe('receiving')
+    reactive(mocks.store).effectiveProtocolText = 'Edited protocol'
+    await wrapper.vm.$nextTick()
+    retryProgress('receiving')
+    await wrapper.vm.$nextTick()
+    expect(modal.props()).toMatchObject({ isOpen: false, progress: 'checking', result: null })
+    retry.resolve(successfulResult)
+    await flushPromises()
+    expect(modal.props('result')).toBeNull()
+  })
+
 })

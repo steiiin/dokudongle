@@ -6,6 +6,7 @@ import { assessedText, textDef, textIf } from "@/utils/filter"
 import { AssessedValue, ProtocolStateValue, PSV } from "../input"
 
 import { useDokuStore } from "@/store/doku"
+import { sharedStuFindingActive } from '../stu'
 function getCtx() { return useDokuStore().context }
 
 // ############################################################################
@@ -68,8 +69,8 @@ export class AbcdeBreathing {
       || this.retractions.matches(true)
       || (this.auscultation.assessed && hasAuscultationFindings(this.auscultation.value))
       || this.paradoxical.matches(true)
-      || this.jugularVenousDistension.matches(true)
-      || this.emphysema.matches(true)
+      || (sharedStuFindingActive(useDokuStore().doku, 'neck') && this.jugularVenousDistension.matches(true))
+      || (sharedStuFindingActive(useDokuStore().doku, 'emphysema') && this.emphysema.matches(true))
   }
 
   // #####################################################################
@@ -90,8 +91,8 @@ export class AbcdeBreathing {
       && !this.accessoryMuscles.matches(true)
       && !this.retractions.matches(true)
       && !this.paradoxical.matches(true)
-      && !this.jugularVenousDistension.matches(true)
-      && !this.emphysema.matches(true)
+      && !(sharedStuFindingActive(useDokuStore().doku, 'neck') && this.jugularVenousDistension.matches(true))
+      && !(sharedStuFindingActive(useDokuStore().doku, 'emphysema') && this.emphysema.matches(true))
     )
   }
 
@@ -167,8 +168,8 @@ export class AbcdeBreathing {
         assessedText(this.retractions, 'Einziehungen', 'keine Einziehungen'),
         assessedText(this.paradoxical, 'paradoxe Atmung', 'keine paradoxe Atmung'),
       ],
-      assessedText(this.jugularVenousDistension, 'Halsvenenstauung', 'keine Halsvenenstauung'),
-      assessedText(this.emphysema, 'subkutanes Emphysem', 'kein subkutanes Emphysem'),
+      getCtx().isTrauma ? '' : assessedText(this.jugularVenousDistension, 'Halsvenenstauung', 'keine Halsvenenstauung'),
+      getCtx().isTrauma ? '' : assessedText(this.emphysema, 'subkutanes Emphysem', 'kein subkutanes Emphysem'),
     ])
   }
 

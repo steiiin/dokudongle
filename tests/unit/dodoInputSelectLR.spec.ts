@@ -25,20 +25,21 @@ const mountSelect = (props: {
 })
 
 describe('DodoInputSelectLR', () => {
-  test('shows option labels in a reactive summary and keeps side button labels fixed', async () => {
+  test('shows reactive option labels on the side buttons without a separate summary', async () => {
     const wrapper = mountSelect()
-    const summary = () => wrapper.get('[aria-live="polite"]').text()
-    expect(summary()).toBe('Li: Ohne Absinken • Re: Absinken')
     const buttons = wrapper.findAllComponents(IonButton)
-    expect(buttons.map(button => button.text())).toEqual(['Li', 'Re'])
+    expect(buttons.map(button => button.text())).toEqual(['Li: Ohne Absinken', 'Re: Absinken'])
     expect(buttons.map(button => button.attributes('aria-label')))
-      .toEqual(['Armhalteversuch: Li', 'Armhalteversuch: Re'])
+      .toEqual(['Armhalteversuch: Li: Ohne Absinken', 'Armhalteversuch: Re: Absinken'])
+    expect(wrapper.get('.dd-input-select-lr__label').text()).toBe('Armhalteversuch')
 
     await wrapper.setProps({ left: 'drop', right: 'steady', description: 'Arme ausstrecken' })
-    expect(summary()).toBe('Li: Absinken • Re: Ohne Absinken')
+    expect(buttons.map(button => button.text())).toEqual(['Li: Absinken', 'Re: Ohne Absinken'])
+    expect(buttons.map(button => button.attributes('aria-label')))
+      .toEqual(['Armhalteversuch: Li: Absinken', 'Armhalteversuch: Re: Ohne Absinken'])
     expect(wrapper.text()).toContain('Arme ausstrecken')
     await wrapper.setProps({ options: [{ value: 'drop', label: 'Voll Absinken' }] })
-    expect(summary()).toBe('Li: Voll Absinken • Re: steady')
+    expect(buttons.map(button => button.text())).toEqual(['Li: Voll Absinken', 'Re: steady'])
     expect(wrapper.emitted('update:left')).toBeUndefined()
     expect(wrapper.emitted('update:right')).toBeUndefined()
   })
@@ -78,7 +79,7 @@ describe('DodoInputSelectLR', () => {
 
   test('preserves numeric zero and distinguishes numeric from string values', async () => {
     const wrapper = mountSelect({ left: 0, right: '0', options: [0, '0', 1, 'Other'] })
-    expect(wrapper.get('[aria-live="polite"]').text()).toBe('Li: 0 • Re: 0')
+    expect(wrapper.findAllComponents(IonButton).map(button => button.text())).toEqual(['Li: 0', 'Re: 0'])
     await wrapper.findAllComponents(IonButton)[1].trigger('click')
     const options = wrapper.getComponent(IonPopover).findAllComponents(IonItem)
     expect(options[0].attributes('aria-current')).toBeUndefined()
@@ -92,7 +93,8 @@ describe('DodoInputSelectLR', () => {
       left: '', right: 'drop', emptyLabel: 'Nicht anwendbar',
       options: [{ value: '', label: 'Empty' }, { value: 'drop', label: 'Absinken' }],
     })
-    expect(wrapper.get('[aria-live="polite"]').text()).toBe('Li: Nicht anwendbar • Re: Absinken')
+    expect(wrapper.findAllComponents(IonButton).map(button => button.text()))
+      .toEqual(['Li: Nicht anwendbar', 'Re: Absinken'])
     await wrapper.findAllComponents(IonButton)[1].trigger('click')
     const options = wrapper.getComponent(IonPopover).findAllComponents(IonItem)
     expect(options.map(option => option.text())).toEqual(['Nicht anwendbar', 'Absinken'])
@@ -102,9 +104,9 @@ describe('DodoInputSelectLR', () => {
 
   test('uses an explicit empty option label or a dash, and preserves unknown values', async () => {
     const wrapper = mountSelect({ left: '', right: 'legacy', options: [{ value: '', label: 'Keine' }] })
-    expect(wrapper.get('[aria-live="polite"]').text()).toBe('Li: Keine • Re: legacy')
+    expect(wrapper.findAllComponents(IonButton).map(button => button.text())).toEqual(['Li: Keine', 'Re: legacy'])
     await wrapper.setProps({ options: [] })
-    expect(wrapper.get('[aria-live="polite"]').text()).toBe('Li: — • Re: legacy')
+    expect(wrapper.findAllComponents(IonButton).map(button => button.text())).toEqual(['Li: —', 'Re: legacy'])
     expect(wrapper.getComponent(IonPopover).findAllComponents(IonItem)).toHaveLength(0)
     expect(wrapper.emitted('update:left')).toBeUndefined()
     expect(wrapper.emitted('update:right')).toBeUndefined()

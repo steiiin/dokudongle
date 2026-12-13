@@ -1,3 +1,4 @@
+import { completedEvent, deferred, protocolStream, textEvent } from './helpers/protocol-stream'
 import { IonButton, IonFabButton, IonPopover, IonSpinner } from '@ionic/vue'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import type OpenAI from 'openai'
@@ -7,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import DodoProtocolCheckModal from '@/components/protocol/DodoProtocolCheckModal.vue'
 import DodoSendAction from '@/components/dongle/DodoSendAction.vue'
-import { ProtocolCheckService, type ProtocolCheckResult } from '@/services/protocol-check'
+import { ProtocolCheckService, type ProtocolCheckOptions, type ProtocolCheckResult } from '@/services/protocol-check'
 import TabPagePreview from '@/views/TabPagePreview.vue'
 import type { OutputGroupText } from '@/utils/separated-output'
 
@@ -78,7 +79,7 @@ const findingResult: ProtocolCheckResult = {
     severity: 'medium',
     confidence: 0.8,
     message: 'Kontext fehlt.',
-    evidence: ['Unklare Angabe'],
+    evidence: ['Unklare Angabe', 'Weitere Angabe'],
     check: 'Kontext ergänzen.',
   }],
 }
@@ -107,10 +108,10 @@ const modal = (wrapper: ReturnType<typeof mountAction>) =>
   wrapper.getComponent(DodoProtocolCheckModal)
 
 const useRealCheckCache = (result: ProtocolCheckResult) => {
-  const create = vi.fn().mockResolvedValue({ output_text: JSON.stringify(result) })
+  const create = vi.fn().mockImplementation(() => Promise.resolve(protocolStream(JSON.stringify(result))))
   const client = { responses: { create } } as unknown as Pick<OpenAI, 'responses'>
   const service = new ProtocolCheckService(client)
-  mocks.checkProtocol.mockImplementation(text => service.checkProtocol(text))
+  mocks.checkProtocol.mockImplementation((text, options) => service.checkProtocol(text, options))
   mocks.getCachedResult.mockImplementation(text => service.getCachedResult(text))
   return { service, create }
 }
@@ -204,7 +205,9 @@ describe('DodoSendAction protocol check', () => {
     expect(mocks.sendProtocol).not.toHaveBeenCalled()
     expect(modal(wrapper).props('result')).toBeNull()
 
-    expect(create).toHaveBeenCalledWith(expect.objectContaining({ input: originalText }))
+    expect(create).toHaveBeenCalledWith(expect.objectContaining({
+      input: expect.arrayContaining([{ role: 'user', content: [{ type: 'input_text', text: originalText }] }]),
+    }), expect.objectContaining({ signal: expect.any(AbortSignal) }))
     expect(await service.getCachedResult(originalText)).toEqual(findingResult)
     expect(await service.getCachedResult(mocks.store.effectiveProtocolText)).toBeNull()
   })
@@ -214,7 +217,7 @@ describe('DodoSendAction protocol check', () => {
     const wrapper = mountAction()
     await sendButton(wrapper).trigger('click')
     await flushPromises()
-    expect(mocks.checkProtocol).toHaveBeenCalledWith('Manually edited protocol')
+    expect(mocks.checkProtocol).toHaveBeenCalledWith('Manually edited protocol', { onProgress: expect.any(Function) })
     expect(mocks.sendProtocol).toHaveBeenCalledExactlyOnceWith('Manually edited protocol')
   })
 
@@ -289,7 +292,7 @@ describe('DodoSendAction protocol check', () => {
 
     expect(mocks.getNetworkStatus).toHaveBeenCalledOnce()
     expect(mocks.checkProtocol).toHaveBeenCalledOnce()
-    expect(mocks.checkProtocol).toHaveBeenCalledWith('Generated protocol text')
+    expect(mocks.checkProtocol).toHaveBeenCalledWith('Generated protocol text', { onProgress: expect.any(Function) })
     expect(mocks.sendProtocol).toHaveBeenCalledOnce()
     expect(mocks.scrollToTop).toHaveBeenCalledOnce()
   })
@@ -502,7 +505,7 @@ describe('DodoSendAction protocol check', () => {
     const wrapper = mountAction()
     await sendButton(wrapper).trigger('click')
     await flushPromises()
-    expect(mocks.checkProtocol).toHaveBeenCalledWith('Generated protocol text')
+    expect(mocks.checkProtocol).toHaveBeenCalledWith('Generated protocol text', { onProgress: expect.any(Function) })
     expect(mocks.sendProtocol).not.toHaveBeenCalled()
     expect(wrapper.getComponent(IonPopover).props('isOpen')).toBe(true)
     expect(wrapper.get('[data-output-group="empty"]').attributes('disabled')).toBe('true')
@@ -584,4 +587,55 @@ describe('DodoSendAction protocol check', () => {
     expect(mocks.sendProtocol).not.toHaveBeenCalled()
     expect(sendButton(wrapper).props('disabled')).toBe(false)
   })
+
+  test('waits for stream completion before automatic transmission', async () => {
+    const { create } = useRealCheckCache(cleanResult)
+    const finish = deferred<void>()
+    create.mockImplementationOnce(async () => (async function* () {
+      yield textEvent(JSON.stringify(cleanResult))
+      await finish.promise
+      yield completedEvent(JSON.stringify(cleanResult))
+    })())
+    const wrapper = mountAction()
+    await sendButton(wrapper).trigger('click')
+    await vi.waitFor(() => expect(modal(wrapper).props('progress')).toBe('receiving'))
+    expect(modal(wrapper).props()).toMatchObject({ isChecking: true, result: null })
+    expect(mocks.sendProtocol).not.toHaveBeenCalled()
+    finish.resolve()
+    await vi.waitFor(() => expect(mocks.sendProtocol).toHaveBeenCalledOnce())
+  })
+
+  test('resets progress on retry and ignores progress after protocol edits', async () => {
+    const first = deferred<ProtocolCheckResult>()
+    const retry = deferred<ProtocolCheckResult>()
+    mocks.checkProtocol.mockReturnValueOnce(first.promise).mockReturnValueOnce(retry.promise)
+    const wrapper = mountAction()
+    await sendButton(wrapper).trigger('click')
+    await flushPromises()
+    const firstProgress = (mocks.checkProtocol.mock.calls[0][1] as ProtocolCheckOptions).onProgress!
+    firstProgress('receiving')
+    await wrapper.vm.$nextTick()
+    expect(modal(wrapper).props('progress')).toBe('receiving')
+    first.reject(new Error('Interrupted'))
+    await flushPromises()
+    modal(wrapper).vm.$emit('retry')
+    await flushPromises()
+    expect(modal(wrapper).props('progress')).toBe('checking')
+    firstProgress('receiving')
+    await wrapper.vm.$nextTick()
+    expect(modal(wrapper).props('progress')).toBe('checking')
+    const retryProgress = (mocks.checkProtocol.mock.calls[1][1] as ProtocolCheckOptions).onProgress!
+    retryProgress('receiving')
+    await wrapper.vm.$nextTick()
+    expect(modal(wrapper).props('progress')).toBe('receiving')
+    reactive(mocks.store).effectiveProtocolText = 'Edited protocol'
+    await wrapper.vm.$nextTick()
+    retryProgress('receiving')
+    await wrapper.vm.$nextTick()
+    expect(modal(wrapper).props('progress')).toBe('checking')
+    retry.resolve(cleanResult)
+    await flushPromises()
+    expect(mocks.sendProtocol).not.toHaveBeenCalled()
+  })
+
 })

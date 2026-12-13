@@ -96,7 +96,7 @@
       </DodoItemModal>
     </DodoExaminationItem>
 
-    <DodoExaminationItem id="abdominal" label="Bauchschmerz" show-line="full"
+    <DodoExaminationItem v-if="!ctx.isTrauma" id="abdominal" label="Bauchschmerz" show-line="full"
       :assessed="true" :removable="false">
       <DodoInputToggle :model-value="store.context.hasAbdominalIssue"
         @update:model-value="store.setAbdominalPainEnabled" lines="none">
