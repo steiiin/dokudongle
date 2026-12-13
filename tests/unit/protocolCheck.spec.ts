@@ -1,4 +1,7 @@
 import type OpenAI from 'openai'
+import type { ResponseStreamEvent } from 'openai/resources/responses/responses'
+import { PROTOCOL_CHECK_INSTRUCTIONS } from '@/services/protocol-check-prompt'
+import { completedEvent, deferred, protocolStream, textEvent } from './helpers/protocol-stream'
 import { webcrypto } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
@@ -24,14 +27,14 @@ const validResult: ProtocolCheckResult = {
       severity: 'medium',
       confidence: 0.7,
       message: 'Kontext fehlt.',
-      evidence: [],
+      evidence: ['Angabe A', 'Angabe B'],
       check: 'Einsatzkontext ergänzen.',
     },
   ],
 }
 
 const createService = (outputText: string) => {
-  const create = vi.fn().mockResolvedValue({ output_text: outputText })
+  const create = vi.fn<(...args: any[]) => Promise<AsyncGenerator<ResponseStreamEvent>>>().mockImplementation(() => Promise.resolve(protocolStream(outputText)))
   const client = { responses: { create } } as unknown as Pick<OpenAI, 'responses'>
   return { service: new ProtocolCheckService(client), create }
 }
@@ -43,6 +46,7 @@ describe('ProtocolCheckService', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals()
+    vi.useRealTimers()
   })
 
   test.each([
@@ -68,7 +72,7 @@ describe('ProtocolCheckService', () => {
       await service.checkProtocol(changedText)
 
       expect(create).toHaveBeenCalledTimes(2)
-      expect(create).toHaveBeenLastCalledWith(expect.objectContaining({ input: changedText }))
+      expect(create.mock.calls.at(-1)?.[0].input[1].content[0].text).toBe(changedText)
       expect(await service.getCachedResult('Protocol text')).toBeNull()
       expect(await service.getCachedResult(changedText)).toEqual(validResult)
     },
@@ -76,7 +80,7 @@ describe('ProtocolCheckService', () => {
 
   test('shares pending requests for identical text', async () => {
     const { service, create } = createService('')
-    let resolveCheck!: (response: { output_text: string }) => void
+    let resolveCheck!: (response: AsyncGenerator<ResponseStreamEvent>) => void
     create.mockReturnValue(new Promise(resolve => { resolveCheck = resolve }))
 
     const first = service.checkProtocol('Protocol text')
@@ -84,20 +88,20 @@ describe('ProtocolCheckService', () => {
     const second = service.checkProtocol('Protocol text')
     expect(await service.getCachedResult('Protocol text')).toBeNull()
 
-    resolveCheck({ output_text: JSON.stringify(validResult) })
+    resolveCheck(protocolStream(JSON.stringify(validResult)))
     await expect(Promise.all([first, second])).resolves.toEqual([validResult, validResult])
     expect(create).toHaveBeenCalledOnce()
   })
 
   test('an older response cannot overwrite the latest completed check', async () => {
     const { service, create } = createService(JSON.stringify(validResult))
-    let resolveOlder!: (response: { output_text: string }) => void
+    let resolveOlder!: (response: AsyncGenerator<ResponseStreamEvent>) => void
     create.mockReturnValueOnce(new Promise(resolve => { resolveOlder = resolve }))
 
     const older = service.checkProtocol('Older text')
     await vi.waitFor(() => expect(create).toHaveBeenCalledOnce())
     await service.checkProtocol('Newer text')
-    resolveOlder({ output_text: JSON.stringify({ status: 'ok', issues: [] }) })
+    resolveOlder(protocolStream(JSON.stringify({ status: 'ok', issues: [] })))
     await older
 
     expect(await service.getCachedResult('Newer text')).toEqual(validResult)
@@ -121,11 +125,18 @@ describe('ProtocolCheckService', () => {
 
     expect(create).toHaveBeenCalledOnce()
     expect(create).toHaveBeenCalledWith({
-      prompt: {
-        id: 'pmpt_6a86a59a9adc8195b2eb122f911e4ed60f5307a072889169',
-      },
-      input: 'Protocol text',
+      model: 'gpt-6.2-sol-healthcare',
+      service_tier: 'default',
+      stream: true,
+      store: false,
+      tools: [],
+      reasoning: { effort: 'medium', mode: 'standard' },
+      input: [
+        { role: 'developer', content: [{ type: 'input_text', text: PROTOCOL_CHECK_INSTRUCTIONS }] },
+        { role: 'user', content: [{ type: 'input_text', text: 'Protocol text' }] },
+      ],
       text: {
+        verbosity: 'medium',
         format: {
           type: 'json_schema',
           name: 'dd-check-v1',
@@ -157,12 +168,15 @@ describe('ProtocolCheckService', () => {
                     },
                     confidence: {
                       type: 'number',
+                      minimum: 0,
+                      maximum: 1,
                     },
                     message: {
                       type: 'string',
                     },
                     evidence: {
                       type: 'array',
+                      minItems: 2,
                       items: {
                         type: 'string',
                       },
@@ -181,7 +195,7 @@ describe('ProtocolCheckService', () => {
           },
         },
       },
-    })
+    }, { signal: expect.any(AbortSignal), maxRetries: 0, timeout: 60_000 })
   })
 
   test('parses successful and multi-issue responses without changing issue order', async () => {
@@ -215,15 +229,15 @@ describe('ProtocolCheckService', () => {
     const { service, create } = createService(outputText)
     await expect(service.checkProtocol('Protocol')).rejects.toBeInstanceOf(ProtocolCheckError)
     expect(await service.getCachedResult('Protocol')).toBeNull()
-    create.mockResolvedValue({ output_text: JSON.stringify(validResult) })
+    create.mockImplementation(() => Promise.resolve(protocolStream(JSON.stringify(validResult))))
     await expect(service.checkProtocol('Protocol')).resolves.toEqual(validResult)
     expect(create).toHaveBeenCalledTimes(2)
   })
 
   test('rejects non-finite confidence values after runtime validation', async () => {
-    const create = vi.fn().mockResolvedValue({
-      output_text: '{"status":"warning","issues":[{"type":"context_gap","severity":"low","confidence":1e400,"message":"Missing","evidence":[],"check":"Review"}]}',
-    })
+    const create = vi.fn().mockImplementation(() => Promise.resolve(protocolStream(
+      '{"status":"warning","issues":[{"type":"context_gap","severity":"low","confidence":1e400,"message":"Missing","evidence":["A","B"],"check":"Review"}]}',
+    )))
     const client = { responses: { create } } as unknown as Pick<OpenAI, 'responses'>
 
     await expect(new ProtocolCheckService(client).checkProtocol('Protocol'))
@@ -245,4 +259,134 @@ describe('ProtocolCheckService', () => {
       expect((error as ProtocolCheckError).cause).toBe(timeout)
     }
   })
+
+  test.each([
+    ['negative confidence', { ...validResult, issues: [{ ...validResult.issues[0], confidence: -0.1 }] }],
+    ['confidence above one', { ...validResult, issues: [{ ...validResult.issues[0], confidence: 1.1 }] }],
+    ['one evidence excerpt', { ...validResult, issues: [{ ...validResult.issues[0], evidence: ['A'] }] }],
+    ['no evidence excerpts', { ...validResult, issues: [{ ...validResult.issues[0], evidence: [] }] }],
+    ['ok with issues', { ...validResult, status: 'ok' }],
+    ['warning without issues', { status: 'warning', issues: [] }],
+  ])('rejects %s without caching', async (_label, result) => {
+    const { service } = createService(JSON.stringify(result))
+    await expect(service.checkProtocol('Protocol')).rejects.toBeInstanceOf(ProtocolCheckError)
+    expect(await service.getCachedResult('Protocol')).toBeNull()
+  })
+
+  test('shares progress, immediately informs late subscribers, and waits for completion', async () => {
+    const { service, create } = createService('')
+    const startOutput = deferred<void>()
+    const finish = deferred<void>()
+    create.mockImplementation(async () => (async function* () {
+      await startOutput.promise
+      yield textEvent(JSON.stringify(validResult))
+      await finish.promise
+      yield completedEvent(JSON.stringify(validResult))
+    })())
+    const firstProgress = vi.fn()
+    const secondProgress = vi.fn()
+    const lateProgress = vi.fn()
+    const settled = vi.fn()
+    const first = service.checkProtocol('Protocol', { onProgress: firstProgress }).then(settled)
+    const second = service.checkProtocol('Protocol', { onProgress: secondProgress })
+    await vi.waitFor(() => expect(secondProgress).toHaveBeenCalledWith('checking'))
+    startOutput.resolve()
+    await vi.waitFor(() => expect(firstProgress).toHaveBeenLastCalledWith('receiving'))
+    expect(settled).not.toHaveBeenCalled()
+    expect(await service.getCachedResult('Protocol')).toBeNull()
+    const late = service.checkProtocol('Protocol', { onProgress: lateProgress })
+    await vi.waitFor(() => expect(lateProgress).toHaveBeenCalledExactlyOnceWith('receiving'))
+    finish.resolve()
+    await Promise.all([first, second, late])
+    expect(settled).toHaveBeenCalledWith(validResult)
+    expect(firstProgress.mock.calls).toEqual([['checking'], ['receiving']])
+    expect(secondProgress.mock.calls).toEqual([['checking'], ['receiving']])
+    expect(create).toHaveBeenCalledOnce()
+    await service.checkProtocol('Other protocol')
+    expect(firstProgress).toHaveBeenCalledTimes(2)
+    expect(lateProgress).toHaveBeenCalledOnce()
+  })
+
+  test.each([
+    { type: 'response.failed', response: { status: 'failed', error: { code: 'server_error', message: 'Failure' } } },
+    { type: 'response.incomplete', response: { status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' } } },
+    { type: 'response.refusal.delta', delta: 'Refused' },
+    { type: 'response.refusal.done', refusal: 'Refused' },
+    { type: 'error', code: 'server_error', message: 'Failure' },
+  ])('rejects $type even after valid JSON, preserves details, and permits retry', async event => {
+    const { service, create } = createService(JSON.stringify(validResult))
+    const closed = vi.fn()
+    create.mockImplementationOnce(async () => (async function* () {
+      try {
+        yield textEvent(JSON.stringify(validResult))
+        yield event as ResponseStreamEvent
+        yield completedEvent()
+      } finally { closed() }
+    })())
+    const progress = vi.fn()
+    await expect(service.checkProtocol('Protocol', { onProgress: progress })).rejects.toMatchObject({
+      name: 'ProtocolCheckError', cause: event,
+    })
+    expect(closed).toHaveBeenCalledOnce()
+    expect(await service.getCachedResult('Protocol')).toBeNull()
+    const count = progress.mock.calls.length
+    await expect(service.checkProtocol('Protocol')).resolves.toEqual(validResult)
+    expect(progress).toHaveBeenCalledTimes(count)
+  })
+
+  test.each(['missing completion', 'connection lost'])('rejects %s after output', async failure => {
+    const { service, create } = createService('')
+    const connectionError = new Error('Connection lost')
+    create.mockImplementationOnce(async () => (async function* () {
+      yield textEvent(JSON.stringify(validResult))
+      if (failure === 'connection lost') throw connectionError
+    })())
+    await expect(service.checkProtocol('Protocol')).rejects.toMatchObject({
+      name: 'ProtocolCheckError',
+      cause: failure === 'connection lost' ? connectionError : expect.any(Error),
+    })
+    expect(await service.getCachedResult('Protocol')).toBeNull()
+  })
+
+  test.each(['connection', 'stream', 'silent stream'])('aborts a stalled %s after 60 seconds and releases resources', async stage => {
+    vi.useFakeTimers()
+    const { service, create } = createService(JSON.stringify(validResult))
+    const closed = vi.fn()
+    let signal!: AbortSignal
+    create.mockImplementationOnce(async (_payload, options) => {
+      signal = options.signal
+      const aborted = new Promise<never>((_resolve, reject) => {
+        signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+      })
+      if (stage === 'connection') return aborted
+      return (async function* () {
+        try {
+          yield textEvent('{')
+          if (stage === 'silent stream') await aborted.catch(() => undefined)
+          else await aborted
+        } finally { closed() }
+      })()
+    })
+    const failure = expect(service.checkProtocol('Protocol')).rejects.toMatchObject({
+      name: 'ProtocolCheckError', cause: expect.objectContaining({ message: 'The protocol check timed out.' }),
+    })
+    await vi.waitFor(() => expect(create).toHaveBeenCalledOnce())
+    await vi.advanceTimersByTimeAsync(60_000)
+    await failure
+    expect(signal.aborted).toBe(true)
+    if (stage !== 'connection') expect(closed).toHaveBeenCalledOnce()
+    expect(vi.getTimerCount()).toBe(0)
+    expect(await service.getCachedResult('Protocol')).toBeNull()
+    await expect(service.checkProtocol('Protocol')).resolves.toEqual(validResult)
+    expect(create).toHaveBeenCalledTimes(2)
+  })
+
+  test('cleans up the request signal and deadline on success', async () => {
+    vi.useFakeTimers()
+    const { service, create } = createService(JSON.stringify(validResult))
+    await service.checkProtocol('Protocol')
+    expect(create.mock.calls[0][1].signal.aborted).toBe(true)
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
 })

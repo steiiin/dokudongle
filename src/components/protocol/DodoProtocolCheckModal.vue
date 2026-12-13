@@ -18,7 +18,7 @@
     <IonContent class="ion-padding">
       <div v-if="isChecking" class="check-state" role="status" aria-live="polite">
         <IonSpinner name="crescent"></IonSpinner>
-        <p>Das Protokoll wird geprüft …</p>
+        <p>{{ progress === 'receiving' ? 'Prüfergebnis wird empfangen …' : 'Protokoll wird geprüft …' }}</p>
       </div>
 
       <div v-else-if="checkError" class="check-state check-error" role="alert">
@@ -72,11 +72,13 @@ import type {
   ProtocolCheckIssueSeverity,
   ProtocolCheckIssueType,
   ProtocolCheckResult,
+  ProtocolCheckProgress,
 } from '@/services/protocol-check'
 
 const props = withDefaults(defineProps<{
   isOpen: boolean
   isChecking: boolean
+  progress?: ProtocolCheckProgress
   result: ProtocolCheckResult | null
   checkError: boolean
   errorMessage?: string
@@ -84,6 +86,7 @@ const props = withDefaults(defineProps<{
 }>(), {
   errorMessage: 'Das Protokoll konnte nicht geprüft werden. Bitte versuche es erneut.',
   allowSendAnyway: false,
+  progress: 'checking',
 })
 
 const emit = defineEmits<{

@@ -92,4 +92,17 @@ describe('DodoProtocolCheckModal', () => {
     expect(wrapper.text()).toContain('Erneut prüfen')
     expect(wrapper.text()).toContain('Trotzdem senden')
   })
+
+  test('shows phase labels without exposing findings before completion', async () => {
+    const wrapper = mountModal({ isChecking: true })
+    expect(wrapper.text()).toContain('Protokoll wird geprüft …')
+    expect(wrapper.text()).not.toContain('Erste Auffälligkeit')
+    await wrapper.setProps({ progress: 'receiving' })
+    expect(wrapper.text()).toContain('Prüfergebnis wird empfangen …')
+    expect(wrapper.text()).not.toContain('Erste Auffälligkeit')
+    await wrapper.setProps({ isChecking: false })
+    expect(wrapper.text()).toContain('Erste Auffälligkeit')
+    expect(wrapper.text()).not.toContain('Prüfergebnis wird empfangen …')
+  })
+
 })

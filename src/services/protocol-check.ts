@@ -1,5 +1,23 @@
 import OpenAI from 'openai'
-import type { ResponseCreateParamsNonStreaming } from 'openai/resources/responses/responses'
+import type { ResponseCreateParamsStreaming } from 'openai/resources/responses/responses'
+import { PROTOCOL_CHECK_INSTRUCTIONS } from './protocol-check-prompt'
+
+export type ProtocolCheckProgress = 'checking' | 'receiving'
+
+export interface ProtocolCheckOptions {
+  onProgress?: (phase: ProtocolCheckProgress) => void
+}
+
+interface PendingCheck {
+  promise: Promise<ProtocolCheckResult>
+  phase: ProtocolCheckProgress
+  listeners: Set<NonNullable<ProtocolCheckOptions['onProgress']>>
+}
+
+// Die installierten SDK-Typen enthalten den unterstützten Standardmodus noch nicht.
+type ProtocolCheckRequest = ResponseCreateParamsStreaming & {
+  reasoning: NonNullable<ResponseCreateParamsStreaming['reasoning']> & { mode: 'standard' }
+}
 
 export type ProtocolCheckStatus = 'ok' | 'warning'
 
@@ -25,7 +43,7 @@ export interface ProtocolCheckResult {
   issues: ProtocolCheckIssue[]
 }
 
-const PROTOCOL_CHECK_PROMPT_ID = 'pmpt_6a86a59a9adc8195b2eb122f911e4ed60f5307a072889169'
+const PROTOCOL_CHECK_TIMEOUT_MS = 60_000
 
 const PROTOCOL_CHECK_SCHEMA = {
   type: 'object',
@@ -54,12 +72,15 @@ const PROTOCOL_CHECK_SCHEMA = {
           },
           confidence: {
             type: 'number',
+            minimum: 0,
+            maximum: 1,
           },
           message: {
             type: 'string',
           },
           evidence: {
             type: 'array',
+            minItems: 2,
             items: {
               type: 'string',
             },
@@ -119,8 +140,10 @@ const isProtocolCheckIssue = (value: unknown): value is ProtocolCheckIssue => {
     && ISSUE_SEVERITIES.has(value.severity)
     && typeof value.confidence === 'number'
     && Number.isFinite(value.confidence)
+    && value.confidence >= 0 && value.confidence <= 1
     && typeof value.message === 'string'
     && Array.isArray(value.evidence)
+    && value.evidence.length >= 2
     && value.evidence.every((item) => typeof item === 'string')
     && typeof value.check === 'string'
 }
@@ -133,6 +156,7 @@ const isProtocolCheckResult = (value: unknown): value is ProtocolCheckResult => 
   return (value.status === 'ok' || value.status === 'warning')
     && Array.isArray(value.issues)
     && value.issues.every(isProtocolCheckIssue)
+    && (value.status === 'ok' ? value.issues.length === 0 : value.issues.length > 0)
 }
 
 export class ProtocolCheckError extends Error {
@@ -145,36 +169,50 @@ export class ProtocolCheckError extends Error {
 export class ProtocolCheckService {
   private client?: Pick<OpenAI, 'responses'>
   private cachedCheck?: { hash: string; result: ProtocolCheckResult; requestId: number }
-  private pendingChecks = new Map<string, Promise<ProtocolCheckResult>>()
+  private pendingChecks = new Map<string, PendingCheck>()
   private nextRequestId = 0
 
   constructor(client?: Pick<OpenAI, 'responses'>) {
     this.client = client
   }
 
-  async checkProtocol(protocolText: string): Promise<ProtocolCheckResult> {
+  async checkProtocol(protocolText: string, options: ProtocolCheckOptions = {}): Promise<ProtocolCheckResult> {
     const requestId = ++this.nextRequestId
     const hash = await this.hashProtocol(protocolText)
 
     if (this.cachedCheck?.hash === hash) return this.cachedCheck.result
 
-    const pendingCheck = this.pendingChecks.get(hash)
-    if (pendingCheck) return pendingCheck
+    let pending = this.pendingChecks.get(hash)
+    if (!pending) {
+      const listeners: PendingCheck['listeners'] = new Set()
+      const entry: PendingCheck = {
+        phase: 'checking',
+        listeners,
+        // Erst nach Registrierung aller Zustände mit der Anfrage beginnen.
+        promise: Promise.resolve().then(() => this.requestProtocolCheck(protocolText, phase => {
+          if (entry.phase === phase) return
+          entry.phase = phase
+          for (const listener of listeners) listener(phase)
+        })).then(result => {
+          // Eine langsamere, ältere Prüfung darf kein neueres abgeschlossenes Ergebnis ersetzen.
+          if (!this.cachedCheck || requestId > this.cachedCheck.requestId) {
+            this.cachedCheck = { hash, result, requestId }
+          }
+          return result
+        }).finally(() => {
+          listeners.clear()
+          this.pendingChecks.delete(hash)
+        }),
+      }
+      pending = entry
+      this.pendingChecks.set(hash, pending)
+    }
 
-    const check = this.requestProtocolCheck(protocolText)
-      .then(result => {
-        // Eine langsamere, ältere Prüfung darf kein neueres abgeschlossenes Ergebnis ersetzen.
-        if (!this.cachedCheck || requestId > this.cachedCheck.requestId) {
-          this.cachedCheck = { hash, result, requestId }
-        }
-        return result
-      })
-      .finally(() => {
-        this.pendingChecks.delete(hash)
-      })
-
-    this.pendingChecks.set(hash, check)
-    return check
+    if (options.onProgress) {
+      pending.listeners.add(options.onProgress)
+      options.onProgress(pending.phase)
+    }
+    return pending.promise
   }
 
   async getCachedResult(protocolText: string): Promise<ProtocolCheckResult | null> {
@@ -187,15 +225,26 @@ export class ProtocolCheckService {
     return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('')
   }
 
-  private async requestProtocolCheck(protocolText: string): Promise<ProtocolCheckResult> {
+  private async requestProtocolCheck(
+    protocolText: string,
+    onProgress: NonNullable<ProtocolCheckOptions['onProgress']>,
+  ): Promise<ProtocolCheckResult> {
     let responseText: string
 
     try {
       responseText = await this.callAI({
-        prompt: { id: PROTOCOL_CHECK_PROMPT_ID },
-        input: protocolText,
-        text: { format: PROTOCOL_CHECK_RESPONSE_FORMAT },
-      })
+        model: 'gpt-6.2-sol-healthcare',
+        service_tier: 'default',
+        input: [
+          { role: 'developer', content: [{ type: 'input_text', text: PROTOCOL_CHECK_INSTRUCTIONS }] },
+          { role: 'user', content: [{ type: 'input_text', text: protocolText }] },
+        ],
+        text: { format: PROTOCOL_CHECK_RESPONSE_FORMAT, verbosity: 'medium' },
+        reasoning: { effort: 'medium', mode: 'standard' },
+        tools: [],
+        stream: true,
+        store: false,
+      }, onProgress)
     }
     catch (error) {
       throw new ProtocolCheckError('The protocol check request failed.', { cause: error })
@@ -220,9 +269,49 @@ export class ProtocolCheckService {
     return parsed
   }
 
-  private async callAI(payload: ResponseCreateParamsNonStreaming): Promise<string> {
-    const response = await this.getClient().responses.create(payload)
-    return response.output_text
+  private async callAI(
+    payload: ProtocolCheckRequest,
+    onProgress: NonNullable<ProtocolCheckOptions['onProgress']>,
+  ): Promise<string> {
+    const controller = new AbortController()
+    // Der SDK-Timeout endet beim Empfang der Header; diese Frist umfasst auch den Stream.
+    const timer = setTimeout(() => controller.abort(new Error('The protocol check timed out.')), PROTOCOL_CHECK_TIMEOUT_MS)
+    let output = ''
+    try {
+      const stream = await this.getClient().responses.create(payload, {
+        signal: controller.signal,
+        maxRetries: 0,
+        timeout: PROTOCOL_CHECK_TIMEOUT_MS,
+      })
+      for await (const event of stream) {
+        switch (event.type) {
+          case 'response.output_text.delta':
+            output += event.delta
+            onProgress('receiving')
+            break
+          case 'response.completed':
+            if (event.response.status !== 'completed') throw event.response
+            return output
+          case 'response.refusal.delta':
+          case 'response.refusal.done':
+          case 'response.failed':
+          case 'response.incomplete':
+          case 'error':
+            throw event
+        }
+      }
+      controller.signal.throwIfAborted()
+      throw new Error('The protocol check stream ended without completion.')
+    }
+    catch (error) {
+      // Das SDK kann einen Abbruch als leeres Stream-Ende oder generischen Fehler melden.
+      if (controller.signal.aborted) throw controller.signal.reason
+      throw error
+    }
+    finally {
+      clearTimeout(timer)
+      controller.abort()
+    }
   }
 
   private getClient(): Pick<OpenAI, 'responses'> {
@@ -230,7 +319,8 @@ export class ProtocolCheckService {
       this.client = new OpenAI({
         apiKey: import.meta.env.VITE_OPENAI_API_KEY,
         dangerouslyAllowBrowser: true,
-        timeout: 10 * 1000,
+        timeout: PROTOCOL_CHECK_TIMEOUT_MS,
+        maxRetries: 0,
       })
     }
 
