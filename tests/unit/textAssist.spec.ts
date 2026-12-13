@@ -516,10 +516,15 @@ describe('text assist integration', () => {
   })
 
   test('leaves removed or ambiguous medical terms unchanged', async () => {
-    for (const term of ['Schmerzne', 'Tachykardje', 'Tachykardie']) {
+    for (const term of ['Tachykardje', 'Tachykardie']) {
       const update = await service.processInput(change(`unsupported-${term}`, term, `${term} `))
       expect(update.mutation).toBeUndefined()
     }
+  })
+
+  test('prefers the newly included medical spelling Schmerzen', async () => {
+    const update = await service.processInput(change('medical-schmerzen', 'Schmerzne', 'Schmerzne '))
+    expect(update.mutation?.replacement).toBe('Schmerzen')
   })
 
   test.each(['patinet', 'Patinet'])('corrects %s with Hunspell and restores it on Backspace', async typed => {

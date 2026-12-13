@@ -21,6 +21,10 @@ export function getAutomaticReplacement(issue: ProofreadingIssue, context: Proof
     else if (!caseOnly.length && Array.from(issue.original).length >= 5) {
       const nearest = candidates.filter(candidate => damerauLevenshtein(issue.original, candidate) === 1)
       if (nearest.length === 1) replacement = nearest[0]
+      else {
+        const medical = nearest.filter(candidate => context.medicalWords?.has(lexiconKey(candidate)))
+        if (medical.length === 1) replacement = medical[0]
+      }
     }
   } else if (issue.kind === 'grammar' && AUTO_GRAMMAR_RULES.has(issue.ruleId) && candidates.length === 1) {
     if (issue.ruleId === 'DE_CASE' && context.atSegmentStart && (!context.startsSentence || context.protocolFragment)) return null

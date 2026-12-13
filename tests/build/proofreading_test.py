@@ -32,7 +32,7 @@ class ProofreadingBuildTests(unittest.TestCase):
 
     def test_medical_affixes_are_expanded_not_reinterpreted_as_lt_flags(self):
         words = build.medical_forms()
-        for word in ['Leberzirrhose', 'Leberzirrhosen', 'Schienung', 'Schienungen', 'Tremor', 'Reflux']:
+        for word in ['Leberzirrhose', 'Leberzirrhosen', 'Schienung', 'Schienungen', 'Schmerzen', 'Tremor', 'Reflux']:
             self.assertIn(word, words)
         self.assertFalse(any('/' in word for word in words))
 
