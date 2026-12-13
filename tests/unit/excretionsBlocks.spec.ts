@@ -118,6 +118,10 @@ describe('Excretions text rendering', () => {
     [{ output: ['Harnverhalt'] }, 'Harnverhalt.'],
     [{ output: ['Erschwert'] }, 'Wasserlassen erschwert.'],
     [{ output: ['Verringert'] }, 'Beim Wasserlassen verringerte Ausfuhr.'],
+    [{ output: ['Erhöht'] }, 'Beim Wasserlassen erhöhte Ausfuhr.'],
+    [{ output: ['Erhöht', 'Erschwert'] }, 'Wasserlassen erschwert, erhöhte Ausfuhr.'],
+    [{ output: ['Erhöht', 'Harndrang'] }, 'Ständiger Harndrang, erhöhte Ausfuhr.'],
+    [{ output: ['Erhöht', 'Erschwert', 'Harndrang'] }, 'Ständiger Harndrang, Wasserlassen erschwert, erhöhte Ausfuhr.'],
     [{ output: ['Verringert', 'Erschwert'] }, 'Wasserlassen erschwert, verringerte Ausfuhr.'],
     [{ output: ['Harndrang'] }, 'Ständiger Harndrang.'],
     [{ output: ['Erschwert', 'Harndrang'] }, 'Ständiger Harndrang, Wasserlassen erschwert.'],
@@ -147,11 +151,22 @@ describe('Excretions text rendering', () => {
   ])('renders contradictory stored findings without mutating them: %j', (pain, expected) => {
     const state = createExcretionsUrinaryBlockState()
     Object.assign(state.details, {
-      output: ['Verringert', 'Harnverhalt', 'Erschwert'], pain,
+      output: ['Verringert', 'Harnverhalt', 'Erhöht', 'Erschwert'], pain,
       anomalies: ['Dunkel'], hematuria: 'viel Blut im Urin',
     })
     const before = JSON.stringify(state)
     expect(urinary.render(state)?.text).toBe(`Harnverhalt; ${expected}.`)
+    expect(JSON.stringify(state)).toBe(before)
+  })
+
+  test.each([
+    ['Verringert', 'Erhöht', 'erhöhte'],
+    ['Erhöht', 'Verringert', 'verringerte'],
+  ])('renders the last stored amount without mutating findings: %s, %s', (first, last, adjective) => {
+    const state = createExcretionsUrinaryBlockState()
+    state.details.output = [first, 'Harndrang', last]
+    const before = JSON.stringify(state)
+    expect(urinary.render(state)?.text).toBe(`Ständiger Harndrang, ${adjective} Ausfuhr.`)
     expect(JSON.stringify(state)).toBe(before)
   })
 
@@ -230,11 +245,13 @@ describe('Excretions text rendering', () => {
 })
 
 describe('Excretions modal editing', () => {
-  test.each(['Verringert', 'Erschwert'])('hides retention for %s and allows both output findings', async first => {
+  test.each([
+    ['Verringert', 'Erschwert'], ['Erschwert', 'Verringert'],
+    ['Erhöht', 'Erschwert'], ['Erschwert', 'Erhöht'],
+  ])('hides retention for %s and allows combining with %s', async (first, second) => {
     const store = useDokuStore()
     const card = shallowMount(BlockExcretionsUrinaryCard, modalOptions)
     const chip = (label: string) => card.findAllComponents(DodoToggleChip).find(entry => entry.text() === label)
-    const second = first === 'Verringert' ? 'Erschwert' : 'Verringert'
     chip(first)!.vm.$emit('update:modelValue', true)
     await nextTick()
     expect(chip('Harnverhalt')).toBeUndefined()
@@ -247,6 +264,28 @@ describe('Excretions modal editing', () => {
     chip(second)!.vm.$emit('update:modelValue', false)
     await nextTick()
     expect(chip('Harnverhalt')).toBeDefined()
+  })
+
+  test.each([
+    ['Erhöht', 'Verringert'], ['Verringert', 'Erhöht'],
+  ])('hides %s when %s is selected and restores it after deselection', async (first, second) => {
+    const store = useDokuStore()
+    const card = shallowMount(BlockExcretionsUrinaryCard, modalOptions)
+    const chip = (label: string) => card.findAllComponents(DodoToggleChip).find(entry => entry.text() === label)
+    chip('Harndrang')!.vm.$emit('update:modelValue', true)
+    chip(second)!.vm.$emit('update:modelValue', true)
+    await nextTick()
+    expect(chip(first)).toBeUndefined()
+    expect(chip('Harnverhalt')).toBeUndefined()
+    expect(store.doku.textAreaBlocks.excretions_urinary.details.output).toEqual(['Harndrang', second])
+    chip(second)!.vm.$emit('update:modelValue', false)
+    await nextTick()
+    expect(chip(first)).toBeDefined()
+    expect(chip('Harnverhalt')).toBeDefined()
+    chip(first)!.vm.$emit('update:modelValue', true)
+    await nextTick()
+    expect(chip(second)).toBeUndefined()
+    expect(store.doku.textAreaBlocks.excretions_urinary.details.output).toEqual(['Harndrang', first])
   })
 
   test('retention hides conflicting chips and clears all anomalies even after reopening', async () => {
@@ -263,6 +302,7 @@ describe('Excretions modal editing', () => {
     chip('Harnverhalt')!.vm.$emit('update:modelValue', true)
     await nextTick()
     expect(details).toMatchObject({ output: ['Harndrang', 'Harnverhalt'], anomalies: [], hematuria: '' })
+    expect(chip('Erhöht')).toBeUndefined()
     expect(chip('Verringert')).toBeUndefined()
     expect(chip('Erschwert')).toBeUndefined()
     expect(chip('Dunkel')).toBeUndefined()
@@ -275,6 +315,7 @@ describe('Excretions modal editing', () => {
     expect(hematuria()).toBeUndefined()
     chip('Harnverhalt')!.vm.$emit('update:modelValue', false)
     await nextTick()
+    expect(chip('Erhöht')).toBeDefined()
     expect(chip('Verringert')).toBeDefined()
     expect(chip('Erschwert')).toBeDefined()
     expect(chip('Dunkel')!.props('modelValue')).toBe(false)
@@ -705,12 +746,37 @@ describe('Excretions source lifecycle', () => {
   })
 
   test.each([
+    { output: ['Erhöht', 'Harndrang'], amount: 'Erhöht', adjective: 'erhöhte' },
+    { output: ['Verringert', 'Harndrang', 'Erhöht'], amount: 'Erhöht', adjective: 'erhöhte' },
+    { output: ['Erhöht', 'Harndrang', 'Verringert'], amount: 'Verringert', adjective: 'verringerte' },
+  ])('restores urinary amounts and resolves conflicting stored values: $output', async ({ output, amount, adjective }) => {
+    const store = setup()
+    store.doku.textAreaBlocks.excretions_urinary.details.output = output
+    await store.persistToStorage()
+    vi.mocked(loadDokuState).mockResolvedValue(vi.mocked(saveDokuState).mock.lastCall![0])
+    setActivePinia(createPinia())
+    const restored = useDokuStore()
+    await restored.hydrateFromStorage()
+    expect(restored.doku.textAreaBlocks.excretions_urinary.details.output).toEqual(
+      output.filter(value => value === 'Harndrang' || value === amount),
+    )
+    expect(restored.textAreaBlocks.find(block => block.id === urinaryId)?.text).toBe(
+      `Ständiger Harndrang, ${adjective} Ausfuhr.`,
+    )
+    const card = shallowMount(BlockExcretionsUrinaryCard, modalOptions)
+    const chip = (label: string) => card.findAllComponents(DodoToggleChip).find(entry => entry.text() === label)
+    expect(chip(amount)?.props('modelValue')).toBe(true)
+    expect(chip(amount === 'Erhöht' ? 'Verringert' : 'Erhöht')).toBeUndefined()
+    expect(chip('Harnverhalt')).toBeUndefined()
+  })
+
+  test.each([
     ['Nierenklopfschmerz', 'Nierenlager Frei'],
     ['Nierenlager Frei', 'Nierenklopfschmerz'],
   ])('hydration normalizes contradictory urinary findings: %s, %s', async (first, last) => {
     const store = setup()
     Object.assign(store.doku.textAreaBlocks.excretions_urinary.details, {
-      output: ['Verringert', 'Harnverhalt', 'Erschwert', 'Harndrang'],
+      output: ['Verringert', 'Harnverhalt', 'Erhöht', 'Erschwert', 'Harndrang'],
       pain: [first, 'Brennen', last], anomalies: ['Dunkel', 'Trübe'], hematuria: 'viel Blut im Urin',
     })
     await store.persistToStorage()
@@ -729,6 +795,7 @@ describe('Excretions source lifecycle', () => {
     expect(labels).toContain(last)
     expect(labels).not.toContain(first)
     expect(labels).not.toContain('Verringert')
+    expect(labels).not.toContain('Erhöht')
     expect(labels).not.toContain('Erschwert')
     expect(card.text()).not.toContain('Anomalien')
   })
