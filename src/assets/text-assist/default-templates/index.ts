@@ -5,7 +5,7 @@ const defaultTemplates: Readonly<Record<string, readonly TemplateNode[]>> = {
     kind: 'template',
     id: 'arrival',
     label: 'Bei Eintreffen',
-    text: 'Bei Eintreffen ',
+    text: 'Beim Eintreffen ',
     followUp: {
       kind: 'words',
       words: [

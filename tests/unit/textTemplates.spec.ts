@@ -15,7 +15,7 @@ const location: TextTemplate = { kind: 'template', id: 'hospital', label: 'Zielk
 describe('template catalog and insertion', () => {
   test('exposes the starter menus in Situation and Verlauf', () => {
     expect(templatesForContext('situation')).toMatchObject([{
-      kind: 'template', label: 'Bei Eintreffen', text: 'Bei Eintreffen ',
+      kind: 'template', label: 'Bei Eintreffen', text: 'Beim Eintreffen ',
       followUp: { kind: 'words', words: [
         'sitzend', 'liegend', 'in Rückenlage', 'in Bauchlage', 'stehend',
         'in Stabiler Seitenlage', 'in Embryonalstellung', 'im Fahrzeug',
