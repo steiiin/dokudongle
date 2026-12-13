@@ -23,12 +23,13 @@ beforeEach(() => {
 })
 
 const normalEdema = { grade: 'keine Ödeme', variation: '' } as const
+const defaultEdema = { grade: 'keine Ödeme', variation: 'bekannt' } as const
 const abnormalEdema = { grade: 'Unterschenkelödeme', variation: 'zunehmend' } as const
 
 describe('Circulation assessment semantics', () => {
   test('defaults to unassessed findings', () => {
     const circulation = useDokuStore().doku.xabCde
-    expect(circulation.edema).toEqual(AssessedValue.unassessed(normalEdema))
+    expect(circulation.edema).toEqual(AssessedValue.unassessed(defaultEdema))
     expect(circulation.ecg).toEqual(AssessedValue.unassessed(createEcgFinding()))
     expect(circulation.edemaText).toBe('')
     expect(circulation.ecgText).toBe('')
@@ -146,7 +147,7 @@ describe('Circulation persistence', () => {
     await store.hydrateFromStorage()
     await store.persistToStorage()
     const saved = vi.mocked(saveDokuState).mock.lastCall![0]
-    const expected = edema ?? { assessed: false, value: normalEdema }
+    const expected = edema ?? { assessed: false, value: defaultEdema }
     expect(saved.schemaVersion).toBe(1)
     expect(saved.doku.xabCde.edema).toEqual(expected)
     vi.mocked(loadDokuState).mockResolvedValueOnce(saved)

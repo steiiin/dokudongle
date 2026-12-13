@@ -106,7 +106,9 @@ const focusMinorDescription = async () => {
   if (sampleMedOnMinor.value) inputMinormedDescription.value?.setFocus()
 }
 
-watch(() => store.doku.sampler.medication.level, async (newV, oldV) => {
+watch([() => store.doku, () => store.doku.sampler.medication.level], ([protocol, newV], [previousProtocol, oldV]) => {
+  // Ein neues oder geladenes Protokoll bringt seine eigenen Werte mit.
+  if (protocol !== previousProtocol) return
   if (newV != oldV) {
     store.doku.sampler.medication.PlanMedication = []
     store.doku.sampler.medication.isPlanAvailable = true
@@ -120,7 +122,8 @@ watch(() => store.doku.sampler.medication.level, async (newV, oldV) => {
 const sampleMedOnMinor = computed(() => store.doku.sampler.medication.level == 'minor')
 const sampleMedOnMajor = computed(() => store.doku.sampler.medication.level == 'major')
 
-watch(() => ctx.value.isTrauma, () => {
+watch([() => store.doku, () => ctx.value.isTrauma], ([protocol], [previousProtocol]) => {
+  if (protocol !== previousProtocol) return
   store.doku.sampler.medication.TetanusStatus = ''
 })
 
