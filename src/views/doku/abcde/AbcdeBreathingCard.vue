@@ -114,7 +114,7 @@
       </DodoItemModal>
     </DodoExaminationItem>
 
-    <DodoExaminationItem id="jugularVenousDistension" label="Halsvenenstauung"
+    <DodoExaminationItem v-if="!store.context.isTrauma" id="jugularVenousDistension" label="Halsvenenstauung"
       v-model:assessed="store.doku.xaBcde.jugularVenousDistension.assessed"
       show-line="full"
       @select="store.doku.xaBcde.jugularVenousDistension.value = true"
@@ -124,7 +124,7 @@
       </DodoInputToggle>
     </DodoExaminationItem>
 
-    <DodoExaminationItem id="emphysema" label="Subkutanes Emphysem"
+    <DodoExaminationItem v-if="!store.context.isTrauma" id="emphysema" label="Subkutanes Emphysem"
       v-model:assessed="store.doku.xaBcde.emphysema.assessed"
       show-line="full"
       @select="store.doku.xaBcde.emphysema.value = true"

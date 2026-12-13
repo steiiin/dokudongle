@@ -14,6 +14,42 @@ const pressKey = (key: 'Enter' | 'Escape') => {
   }))
 }
 
+const expectSideLabels = (row: string, left: string, right: string) => {
+  cy.get(row).find('ion-button').eq(0).should('contain.text', `Li: ${left}`)
+  cy.get(row).find('ion-button').eq(1).should('contain.text', `Re: ${right}`)
+}
+
+const expectRightIconAligned = () => {
+  cy.contains('ion-modal:visible ion-select.dd-input-select', 'Fazialisparese')
+    .shadow().find('[part="icon"]').then(icon => {
+      cy.get('@right').find('ion-icon').should(right => {
+        expect(right[0].getBoundingClientRect().right)
+          .to.be.closeTo(icon[0].getBoundingClientRect().right, 1)
+      })
+    })
+}
+
+const expectRowFits = (row: JQuery<HTMLElement>) => {
+  expect(row[0].scrollWidth).to.be.at.most(row[0].clientWidth)
+  const bounds = row[0].getBoundingClientRect()
+  row.find('ion-button').each((_, element) => {
+    const button = element.getBoundingClientRect()
+    expect(button.left).to.be.at.least(bounds.left - 1)
+    expect(button.right).to.be.at.most(bounds.right + 1)
+    expect(button.bottom).to.be.at.most(bounds.bottom + 1)
+    const native = element.shadowRoot!.querySelector('button')!
+    expect(native.scrollWidth).to.be.at.most(native.clientWidth)
+    expect(native.scrollHeight).to.be.at.most(native.clientHeight)
+    element.querySelectorAll('.dd-input-select-lr__button-label, ion-icon').forEach(child => {
+      const content = child.getBoundingClientRect()
+      expect(content.left).to.be.at.least(button.left - 1)
+      expect(content.right).to.be.at.most(button.right + 1)
+      expect(content.top).to.be.at.least(button.top - 1)
+      expect(content.bottom).to.be.at.most(button.bottom + 1)
+    })
+  })
+}
+
 describe('Paired motor assessment selectors', () => {
   for (const width of [320, 1024]) {
     it(`selects each side independently and fits at ${width}px`, () => {
@@ -22,19 +58,20 @@ describe('Paired motor assessment selectors', () => {
       const url = new URL('/tabs/doku', Cypress.config('baseUrl')!)
       url.hostname = width === 320 ? '127.0.0.1' : 'localhost'
       cy.visit(url.href)
-      cy.contains('ion-label', 'Neuro-Befund').click({ scrollBehavior: 'center' })
+      cy.get('[data-examination="neuro"] .activate-examination').click({ scrollBehavior: 'center' })
       cy.get('ion-modal:visible').should('contain.text', 'Neurologischer Befund')
       cy.contains('.dd-input-select-lr', 'Armhalteversuch').as('arms')
       cy.contains('.dd-input-select-lr', 'Beinhalteversuch').as('legs')
-      cy.get('@arms').should('contain.text', 'Li: Ohne Absinken • Re: Ohne Absinken')
+      expectSideLabels('@arms', 'Ohne Absinken', 'Ohne Absinken')
+      cy.get('@arms').find('.dd-input-select-lr__label').should('have.text', 'Armhalteversuch')
 
-      cy.get('@arms').contains('ion-button', 'Li').as('left')
-      cy.get('@left').shadow().find('button').should('have.attr', 'aria-label', 'Armhalteversuch: Li')
+      cy.get('@arms').contains('ion-button', /^Li:/).as('left')
+      cy.get('@left').shadow().find('button').should('have.attr', 'aria-label', 'Armhalteversuch: Li: Ohne Absinken')
       cy.get('@left').click()
       cy.get('ion-popover:visible').as('popover')
       cy.get('@popover').find('ion-item[aria-current="true"]').should('have.text', 'Ohne Absinken')
       cy.get('@popover').shadow().find('[part="content"]').then(content => {
-        cy.get('@left').then(button => {
+        cy.get('@left').should(button => {
           const anchor = button[0].getBoundingClientRect()
           const bounds = content[0].getBoundingClientRect()
           expect(bounds.left).to.be.lessThan(anchor.right)
@@ -45,10 +82,11 @@ describe('Paired motor assessment selectors', () => {
       cy.get('@popover').contains('ion-item', 'Voll Absinken').click()
       cy.get('ion-popover:visible').should('not.exist')
       cy.get('ion-popover ion-content').should('not.exist')
-      cy.get('@arms').should('contain.text', 'Li: Voll Absinken • Re: Ohne Absinken')
-      cy.get('@legs').should('contain.text', 'Li: Ohne Absinken • Re: Ohne Absinken')
+      expectSideLabels('@arms', 'Voll Absinken', 'Ohne Absinken')
+      expectSideLabels('@legs', 'Ohne Absinken', 'Ohne Absinken')
+      cy.get('@left').shadow().find('button').should('have.attr', 'aria-label', 'Armhalteversuch: Li: Voll Absinken')
 
-      cy.get('@arms').contains('ion-button', 'Re').as('right')
+      cy.get('@arms').contains('ion-button', /^Re:/).as('right')
       // Native focus/events preserve shadow-DOM retargeting through Ionic's focus trap.
       cy.get('@right').should('be.visible').shadow().find('button').then(button => { button[0].focus(); expectNativeFocus(button) })
       cy.get('@right').shadow().find('button').should(expectNativeFocus)
@@ -59,7 +97,8 @@ describe('Paired motor assessment selectors', () => {
       pressKey('Enter')
       cy.get('ion-popover:visible').should('not.exist')
       cy.get('ion-popover ion-content').should('not.exist')
-      cy.get('@arms').should('contain.text', 'Li: Voll Absinken • Re: Leichtes Absinken')
+      expectSideLabels('@arms', 'Voll Absinken', 'Leichtes Absinken')
+      cy.get('@right').shadow().find('button').should('have.attr', 'aria-label', 'Armhalteversuch: Re: Leichtes Absinken')
       cy.get('@right').shadow().find('button').should(expectNativeFocus)
 
       pressKey('Enter')
@@ -67,29 +106,62 @@ describe('Paired motor assessment selectors', () => {
       pressKey('Escape')
       cy.get('ion-popover:visible').should('not.exist')
       cy.get('ion-popover ion-content').should('not.exist')
-      cy.get('@arms').should('contain.text', 'Li: Voll Absinken • Re: Leichtes Absinken')
+      expectSideLabels('@arms', 'Voll Absinken', 'Leichtes Absinken')
       cy.get('@right').shadow().find('button').should(expectNativeFocus)
 
-      cy.get('@legs').contains('ion-button', 'Li').click()
+      cy.get('@legs').contains('ion-button', /^Li:/).click()
       cy.get('ion-popover:visible').contains('ion-item', 'Nur Restbewegung').click()
       cy.get('ion-popover:visible').should('not.exist')
       cy.get('ion-popover ion-content').should('not.exist')
-      cy.get('@legs').contains('ion-button', 'Re').click()
+      cy.get('@legs').contains('ion-button', /^Re:/).click()
       cy.get('ion-popover:visible').contains('ion-item', 'Keine Bewegung').click()
       cy.get('ion-popover:visible').should('not.exist')
       cy.get('ion-popover ion-content').should('not.exist')
-      cy.get('@legs').should('contain.text', 'Li: Nur Restbewegung • Re: Keine Bewegung')
-      cy.get('@arms').should('contain.text', 'Li: Voll Absinken • Re: Leichtes Absinken')
+      expectSideLabels('@legs', 'Nur Restbewegung', 'Keine Bewegung')
+      expectSideLabels('@arms', 'Voll Absinken', 'Leichtes Absinken')
 
-      cy.get('.dd-input-select-lr').each(row => {
-        expect(row[0].scrollWidth).to.be.at.most(row[0].clientWidth)
-        const bounds = row[0].getBoundingClientRect()
-        row.find('ion-button, [aria-live="polite"]').each((_, element) => {
-          const child = element.getBoundingClientRect()
-          expect(child.left).to.be.at.least(bounds.left - 1)
-          expect(child.right).to.be.at.most(bounds.right + 1)
-          expect(child.bottom).to.be.at.most(bounds.bottom + 1)
+      cy.get('.dd-input-select-lr').each(expectRowFits)
+      expectRightIconAligned()
+
+      // Stress the rendered layout without changing the persisted assessment.
+      cy.get('@arms').find('.dd-input-select-lr__button-label').eq(0).invoke('text', 'Li: Frei')
+      cy.get('@arms').find('.dd-input-select-lr__button-label').eq(1).invoke('text', 'Re: Frei')
+      cy.get('@arms').find('.dd-input-select-lr__buttons').then(group => {
+        group[0].style.width = '100%'
+        const buttons = Array.from(group[0].querySelectorAll('ion-button'))
+        const gap = parseFloat(group[0].ownerDocument.defaultView!.getComputedStyle(group[0]).columnGap)
+        const combinedWidth = buttons.reduce((total, button) => total + button.getBoundingClientRect().width, gap)
+        const expectSingleLines = () => {
+          group[0].querySelectorAll('.dd-input-select-lr__button-label').forEach(label => {
+            const range = label.ownerDocument.createRange()
+            range.selectNodeContents(label)
+            expect(range.getClientRects().length).to.equal(1)
+          })
+        }
+
+        cy.wrap(group).invoke('css', 'width', `${combinedWidth + 1}px`).should(() => {
+          expect(buttons[1].getBoundingClientRect().top).to.equal(buttons[0].getBoundingClientRect().top)
+          expectSingleLines()
         })
+        expectRightIconAligned()
+        cy.wrap(group).invoke('css', 'width', `${combinedWidth - 1}px`).should(() => {
+          expect(buttons[1].getBoundingClientRect().top).to.be.at.least(buttons[0].getBoundingClientRect().bottom)
+          expectSingleLines()
+        })
+        expectRightIconAligned()
+        cy.wrap(group).invoke('css', 'width', '')
+      })
+
+      cy.get('@arms').find('.dd-input-select-lr__button-label').eq(0)
+        .invoke('text', `Li: ${'Eine sehr lange Beschreibung '.repeat(8)}`)
+      cy.get('@arms').find('.dd-input-select-lr__button-label').eq(1)
+        .invoke('text', `Re: ${'UnunterbrochenerText'.repeat(12)}`)
+      cy.get('@arms').should(expectRowFits)
+      expectRightIconAligned()
+      cy.get('@arms').find('.dd-input-select-lr__button-label').each(label => {
+        const range = label[0].ownerDocument.createRange()
+        range.selectNodeContents(label[0])
+        expect(range.getClientRects().length).to.be.greaterThan(1)
       })
     })
   }

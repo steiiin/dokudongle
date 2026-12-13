@@ -41,7 +41,7 @@ for (const width of [375, 1024]) {
 
     it('shares the yellow trauma chip with the SHT output and excludes other locations', () => {
       cy.viewport(width, 900)
-      cy.visit('/tests/e2e/fixtures/examination.html?disability&shortcuts&trauma')
+      cy.visit('/tests/e2e/fixtures/examination.html?all&shortcuts&trauma')
       cy.get('[data-block-source="kopfschmerz"]').scrollIntoView().click()
       cy.contains('ion-modal:visible ion-chip', 'Im Wundbereich').should('have.attr', 'color', 'warning')
       cy.get('#report').should('contain.text', 'Kopf: Kopfschmerzen - mgl. SHT.')
@@ -58,7 +58,7 @@ for (const width of [375, 1024]) {
       cy.get('#report').should('contain.text', 'Kopf: Kopfschmerzen - mgl. SHT.')
         .and('not.contain.text', 'Wundbereich')
       cy.get('ion-modal:visible ion-button[title="Zurück"]').click()
-      cy.contains('#original-block-forms ion-item', 'Kopfschmerzen').scrollIntoView().click()
+      cy.get('[data-examination="headache"] [data-block-source="kopfschmerz"]').scrollIntoView().click()
       cy.contains('ion-modal:visible ion-chip', 'Gesamter Kopf').should('have.class', 'DdToggleChip--bold').click()
       cy.contains('ion-modal:visible ion-chip', 'Links').should('have.class', 'DdToggleChip--inactive')
       cy.contains('ion-modal:visible ion-chip', 'Im Wundbereich').click().click()

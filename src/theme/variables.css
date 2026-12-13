@@ -65,7 +65,8 @@ ion-card.decent-card {
   border: 1px solid var(--card-bg);
 }
 
-ion-card-content.card-in-card .dd-input-textarea {
+ion-card-content.card-in-card .dd-input-textarea,
+ion-card-content.card-in-card .sample-injury-add {
   /* Behandlungsblock */
   margin: 8px 4px;
   width: calc(100% - 8px);

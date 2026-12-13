@@ -1,7 +1,10 @@
 import { onHigh, onNormal } from "@/utils/filter"
 import { concatDoku } from "@/utils/text"
 import { ProtocolStateValue, PSV, SIV, StateItemValue } from "../input"
+import type { LimbInjury, LimbDmsState } from '@/data/blocks/injuries'
+import { renderLimbDms } from '@/data/blocks/injuries'
 import { WOUND_LOCATION } from '@/data/blocks/kopfschmerz'
+import { hasImplicitHeadInjury, hasStuHeadFindings } from '../stu'
 
 import { useDokuStore } from "@/store/doku"
 function getCtx() { return useDokuStore().context }
@@ -37,6 +40,7 @@ export class SstHead {
   public wasInitiallyUnconscious: boolean
   public Amnesia: '' | 'retrograd' | 'anterograd' | 'beides'
   public Anisocoria: '' | 'li_gt_re' | 're_gt_li'
+  public documentNegatives = { injuryPlausible: false, initiallyUnconscious: false, headache: false }
 
   // ##########################################################################
 
@@ -49,6 +53,11 @@ export class SstHead {
   }
 
   // ##########################################################################
+
+  get isInjuryPlausible(): boolean
+  {
+    return this.isInjured || hasImplicitHeadInjury(useDokuStore().doku)
+  }
 
   get isAmnesiaUnassessable(): boolean
   {
@@ -69,7 +78,7 @@ export class SstHead {
 
   get hasSHTIndicators(): boolean
   {
-    return this.isInjured && (
+    return this.isInjuryPlausible && (
       getCtx().hasNausea
       || getCtx().hasEmesis
       || getCtx().hasDizziness
@@ -87,7 +96,10 @@ export class SstHead {
   get headPSV(): ProtocolStateValue
   {
 
-    if (this.isInjured)
+    const store = useDokuStore()
+    const stuHeadPositive = store.context.isTrauma && hasStuHeadFindings(store.doku)
+
+    if (this.isInjuryPlausible)
     {
 
       const hasHeadache = getCtx().hasHeadache
@@ -137,6 +149,8 @@ export class SstHead {
 
       }
 
+      if (stuHeadPositive) return PSV('Kopfverletzungsbefunde siehe STU')
+
       if (hasHeadache) {
         return PSV(
           'Schmerzen nur im Bereich der Wunde',
@@ -148,23 +162,29 @@ export class SstHead {
 
     }
 
-    return PSV(
-      onHigh('keine Verletzungen sichtbar; Gehörgänge/Nase frei; kein Anhalt SHT')
-    )
+    return PSV(stuHeadPositive ? 'Kopfverletzungsbefunde siehe STU' : '')
 
   }
 
   get headState(): StateItemValue
   {
     let _title = ''
-    if (this.isInjured && this.hasSHTIndicators) { _title = 'SHT möglich' }
-    else if (this.isInjured) { _title = 'SHT unwahrscheinlich' }
+    if (this.isInjuryPlausible && this.hasSHTIndicators) { _title = 'SHT möglich' }
+    else if (this.isInjuryPlausible && !hasStuHeadFindings(useDokuStore().doku)) { _title = 'SHT unwahrscheinlich' }
     return SIV(_title, this.headPSV.modalState)
   }
 
   get headText(): string
   {
-    const state = this.headPSV.protocolText
+    const store = useDokuStore()
+    const state = [
+      this.documentNegatives.injuryPlausible && !this.isInjured && !hasStuHeadFindings(store.doku)
+        ? 'keine plausible Kopfverletzung' : '',
+      this.documentNegatives.initiallyUnconscious && this.isInjuryPlausible && !this.wasInitiallyUnconscious
+        ? 'initial nicht bewusstlos' : '',
+      this.documentNegatives.headache && !store.doku.xabcDe.headache ? 'keine Kopfschmerzen' : '',
+      this.headPSV.protocolText,
+    ].filter(Boolean).join('; ')
     const line = (text: string) => `Kopf: ${text}${text.endsWith('.') ? '' : '.'}\n`
     return !state ? '' : line(state)
   }
@@ -177,6 +197,12 @@ export class SstHead {
   }
 
 }
+
+export const spineCriterionPriority = [
+  'hasObviousSevereInjury', 'needPainTreatment', 'hasFallFromOver3m',
+  'hasSupraclavicularInjury', 'hasSevereThoracoabdominalInjury',
+] as const
+export type SpineCriterion = typeof spineCriterionPriority[number]
 
 export class SstSpine {
 
@@ -298,7 +324,8 @@ export class SstPelvis {
   public hasHemodynamicInstability: boolean
   public hasHighEnergyMechanism: boolean
   public hasObviousInjuries: boolean
-  public PelvisPainOccurence: '' | 'spontan' | 'palpation'
+  public spontaneousPain = false
+  public pressurePain = false
 
   // ##########################################################################
 
@@ -307,7 +334,6 @@ export class SstPelvis {
     this.hasHemodynamicInstability = false
     this.hasHighEnergyMechanism = false
     this.hasObviousInjuries = false
-    this.PelvisPainOccurence = ''
   }
 
   // ##########################################################################
@@ -318,17 +344,13 @@ export class SstPelvis {
     {
 
       if (this.hasHighEnergyMechanism
-        || this.PelvisPainOccurence != ''
+        || this.spontaneousPain || this.pressurePain
         || this.hasObviousInjuries)
       {
 
         const _mechanism = this.hasHighEnergyMechanism ? 'Kinematik plausibel' : ''
         const _obvious = this.hasObviousInjuries ? 'sichtbare Verletzung' : ''
-        const _pain = (() => {
-          if (this.PelvisPainOccurence === 'spontan') return 'Schmerzen'
-          if (this.PelvisPainOccurence === 'palpation') return 'Schmerzen bei Palpation'
-          return ''
-        })()
+        const _pain = [this.spontaneousPain ? 'Spontanschmerz' : '', this.pressurePain ? 'Druckschmerz' : ''].filter(Boolean).join(', ')
         return `Becken: ${concatDoku([[ _mechanism, _obvious, _pain ]], false)} - S-KIPS positiv.`
 
       }
@@ -424,6 +446,7 @@ export class SstLimb {
 
   public isInjured: boolean
   public dms: SstLimbDms
+  public injuries: LimbInjury[] = []
 
   constructor()
   {
@@ -446,7 +469,7 @@ export class SstLimb {
     }
     else
     {
-      return onHigh('keine Verletzungen sichtbar; frei beweglich.')
+      return ''
     }
   }
 
@@ -454,7 +477,7 @@ export class SstLimb {
 
 export class SstLimbDms {
 
-  public state: '' | 'iO' | 'gestoert'
+  public state: LimbDmsState
   public deficit: string
 
   constructor()
@@ -470,7 +493,7 @@ export class SstLimbDms {
   get text(): string
   {
     if (!this.isApplicable) { return '' }
-    return this.isOkay ? 'pDMS iO' : ('pDMS gestört' + (this.deficit.length>0 ? ` (${this.deficit})` : ''))
+    return renderLimbDms(this)
   }
 
 }

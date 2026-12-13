@@ -20,6 +20,7 @@
     mode="md"
     :is-open="isCheckModalOpen"
     :is-checking="isChecking"
+    :progress="checkProgress"
     :result="checkResult"
     :check-error="checkError"
     :error-message="checkErrorMessage"
@@ -46,13 +47,13 @@
 
 <script setup lang="ts">
 
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { paperPlaneSharp, checkmarkCircle, ellipseOutline } from 'ionicons/icons'
 import { alertController } from '@ionic/core'
 import { Network } from '@capacitor/network'
 
 import { tryScrollingToTop } from '@/utils/input'
-import protocolCheckService, { type ProtocolCheckResult } from '@/services/protocol-check'
+import protocolCheckService, { type ProtocolCheckProgress, type ProtocolCheckResult } from '@/services/protocol-check'
 
 import { useDokuStore } from '@/store/doku'
 import type { OutputGroupText } from '@/utils/separated-output'
@@ -71,6 +72,9 @@ const isProcessing = ref(false)
 const isSending = ref(false)
 const isCheckModalOpen = ref(false)
 const isChecking = ref(false)
+const checkProgress = ref<ProtocolCheckProgress>('checking')
+let checkVersion = 0
+onBeforeUnmount(() => { checkVersion++ })
 const checkResult = ref<ProtocolCheckResult | null>(null)
 const checkError = ref(false)
 const checkErrorMessage = ref('')
@@ -101,6 +105,7 @@ const pendingChanged = () => pendingProtocol !== store.doku || pendingProtocolTe
   || pendingRevision !== store.outputRevision
 watch(() => [store.effectiveProtocolText, store.doku, store.outputRevision], () => {
   if (!isProcessing.value || !pendingChanged()) return
+  checkProgress.value = 'checking'
   checkResult.value = null
   checkError.value = true
   checkErrorMessage.value = CHANGED_MESSAGE
@@ -175,6 +180,8 @@ const confirmMissingInputs = async (): Promise<boolean> => {
 }
 
 const resetCheckState = () => {
+  checkVersion++
+  checkProgress.value = 'checking'
   isGroupPopoverOpen.value = false
   pendingGroups.value = []
   groupSendError.value = ''
@@ -263,7 +270,9 @@ const checkBeforeSend = async () => {
   if (isChecking.value || pendingProtocolText.value === null) return
 
   const protocolText = pendingProtocolText.value
+  const version = ++checkVersion
   isChecking.value = true
+  checkProgress.value = 'checking'
   checkResult.value = null
   checkError.value = false
   checkErrorMessage.value = ''
@@ -290,7 +299,11 @@ const checkBeforeSend = async () => {
       return
     }
 
-    const result = await protocolCheckService.checkProtocol(protocolText)
+    const result = await protocolCheckService.checkProtocol(protocolText, {
+      onProgress: phase => {
+        if (version === checkVersion && !pendingChanged()) checkProgress.value = phase
+      },
+    })
     if (pendingChanged()) { await transmitProtocol(); return }
 
     if (result.issues.length === 0) {

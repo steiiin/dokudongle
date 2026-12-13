@@ -5,6 +5,15 @@
       <slot name="trigger" :open="open" />
     </template>
 
+    <template v-if="trauma">
+      <DodoInputToggle :model-value="store.context.hasAbdominalIssue" @update:model-value="store.setStuAbdominalPainEnabled" lines="full">
+        Bauchschmerzen vorhanden?
+      </DodoInputToggle>
+      <DodoInputToggle v-if="store.context.hasAbdominalIssue" v-model="store.doku.textAreaBlocks.bauchschmerz.active['bauchschmerz.symptoms']" lines="full">
+        Schmerzdetails im Protokoll
+      </DodoInputToggle>
+    </template>
+
     <ion-item-divider>
       <ion-label>Region</ion-label>
     </ion-item-divider>
@@ -145,6 +154,7 @@ import {
 } from '@/data/blocks/bauchschmerz'
 
 const store = useDokuStore()
+defineProps<{ trauma?: boolean }>()
 const details = computed(() => store.doku.textAreaBlocks.bauchschmerz.details)
 const hasDetails = computed(() => Boolean(
   renderBauchschmerzText(details.value).trim() || details.value.severity

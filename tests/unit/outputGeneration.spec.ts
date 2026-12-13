@@ -15,6 +15,7 @@ describe('legacy protocol text compatibility', () => {
     store.doku.treatment.setText('Transport ohne Besonderheiten. Übergabe in der Notaufnahme.')
     store.doku.sampler.pler.PLER.setText('Letzte Mahlzeit vor zwei Stunden.')
     if (mode === 'nef') store.doku.course = ProtocolCourse.NEF_VOR_ORT
+    else if (mode === 'trauma') store.setFlavor('trauma', true)
     else if (mode !== 'normal') store.doku.flavors[mode] = true
     if (mode === 'trauma') store.doku.sampler.symptoms.trauma.injuries = ['Prellung Arm', 'Schürfwunde Bein']
     expect(store.generatedProtocol).toMatchSnapshot()

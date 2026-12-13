@@ -65,7 +65,7 @@
       </DodoInputToggle>
     </DodoExaminationItem>
 
-    <DodoExaminationItem id="trachealDeviation" label="Trachealverschiebung"
+    <DodoExaminationItem v-if="!store.context.isTrauma" id="trachealDeviation" label="Trachealverschiebung"
       v-model:assessed="store.doku.xAbcde.trachealDeviation.assessed"
       @select="store.doku.xAbcde.trachealDeviation.value = true"
       @remove="store.doku.xAbcde.trachealDeviation.value = false">
@@ -92,8 +92,10 @@ watch(() => store.doku.xAbcde.isBreathing, (v) => {
 
   store.doku.xAbcde.stridor.assessed = false
   store.doku.xAbcde.stridor.value = false
-  store.doku.xAbcde.trachealDeviation.assessed = false
-  store.doku.xAbcde.trachealDeviation.value = false
+  if (!store.context.isTrauma) {
+    store.doku.xAbcde.trachealDeviation.assessed = false
+    store.doku.xAbcde.trachealDeviation.value = false
+  }
   store.doku.xAbcde.mucosa.e = v ? 'rosig' : 'bläulich'
 
   store.doku.xaBcde.breathlessness = 'keine'
@@ -112,10 +114,12 @@ watch(() => store.doku.xAbcde.isBreathing, (v) => {
 
   store.doku.xaBcde.paradoxical.assessed = false
   store.doku.xaBcde.paradoxical.value = false
-  store.doku.xaBcde.jugularVenousDistension.assessed = false
-  store.doku.xaBcde.jugularVenousDistension.value = false
-  store.doku.xaBcde.emphysema.assessed = false
-  store.doku.xaBcde.emphysema.value = false
+  if (!store.context.isTrauma) {
+    store.doku.xaBcde.jugularVenousDistension.assessed = false
+    store.doku.xaBcde.jugularVenousDistension.value = false
+    store.doku.xaBcde.emphysema.assessed = false
+    store.doku.xaBcde.emphysema.value = false
+  }
 
 }, { flush: 'sync' })
 
