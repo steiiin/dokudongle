@@ -31,7 +31,8 @@ describe('STU reporting', () => {
   test('normal defaults belong to trauma symptoms, positive findings move the entire examination after C', () => {
     const store = setup()
     expect(store.stuResult.hasPositiveFindings).toBe(false)
-    expect(store.stuResult.text).toContain('pDMS intakt')
+    expect(store.stuResult.regions.limbs.summary).toBe('Unauffällig')
+    expect(store.stuResult.text).not.toContain('pDMS')
     expect(outputBlock(store, 'abcde')).not.toContain('STU:')
     expect(outputBlock(store, 'sampler')).toContain('STU:')
     store.doku.stu.head.periorbital.value.left = true
@@ -65,7 +66,7 @@ describe('STU reporting', () => {
   test('every independent assessed boolean contributes a positive finding and can be excluded', () => {
     const store = setup()
     const stu = store.doku.stu
-    const findings = [stu.head.skullDeformity, ...Object.values(stu.neck), ...Object.values(stu.thorax), ...Object.values(stu.abdomen), ...Object.values(stu.thighs.left), ...Object.values(stu.thighs.right), ...Object.values(stu.back)]
+    const findings = [stu.head.skullDeformity, ...Object.values(stu.neck), ...Object.values(stu.thorax), ...Object.values(stu.abdomen), ...Object.values(stu.back)]
     for (const finding of findings.filter(value => value !== stu.thorax.suckingWound && value !== stu.abdomen.tenderness)) {
       finding.assessed = true
       finding.value = true
@@ -219,18 +220,20 @@ describe('STU reporting', () => {
     expect(store.stuResult.hasPositiveFindings).toBe(true)
   })
 
-  test('renders disturbed pDMS regardless of injury and groups only identical findings', () => {
+  test('renders pDMS only for active injured limbs', () => {
     const store = setup()
     const limbs = store.doku.sampler.symptoms.trauma.limbs
+    store.setLimbInjured('armLeft', true)
     limbs.armLeft.dms.state = 'gestoert'
     limbs.armLeft.dms.deficit = 'Taubheit'
-    expect(limbs.armLeft.isInjured).toBe(false)
-    expect(store.stuResult.regions.limbs.text).toContain('Arm li.: pDMS gestört (Taubheit)')
+    expect(store.stuResult.regions.limbs.text).toContain('Linker Arm: Verletzung. pDMS gestört (Taubheit)')
     expect(store.stuResult.hasPositiveFindings).toBe(true)
     limbs.armLeft.dms.state = ''
-    expect(store.stuResult.hasPositiveFindings).toBe(false)
-    expect(store.stuResult.regions.limbs.text).toContain('Arm li.: pDMS nicht beurteilbar')
+    expect(store.stuResult.regions.limbs.text).toContain('pDMS nicht anwendbar')
     expect(store.stuResult.regions.limbs.text).not.toContain('Taubheit')
+    store.setLimbInjured('armLeft', false)
+    expect(store.stuResult.hasPositiveFindings).toBe(false)
+    expect(store.stuResult.regions.limbs.text).toBe('Keine Verletzung dokumentiert')
   })
 
   test('keeps back heights with each finding and excludes unexamined regions', () => {
@@ -333,6 +336,7 @@ describe('STU persistence and migration', () => {
     store.doku.stu.head.periorbital.value.right = true
     store.doku.stu.regions.back = 'unassessable'
     store.doku.stu.injuries.push({ region: 'thorax', kinds: ['Wunde', 'Blutung'], description: 'rechts lateral' })
+    store.setLimbInjured('armLeft', true)
     store.doku.sampler.symptoms.trauma.limbs.armLeft.dms.state = 'gestoert'
     const expected = store.generatedProtocol
     await store.persistToStorage()
@@ -380,7 +384,7 @@ describe('STU persistence and migration', () => {
     } })
     const store = useDokuStore()
     await store.hydrateFromStorage()
-    expect(store.stuResult.regions.limbs.text).toContain('Arm li.: Verletzung; pDMS nicht beurteilbar')
+    expect(store.stuResult.regions.limbs.text).toContain('Linker Arm: Verletzung. pDMS nicht erhoben')
   })
 })
 

@@ -21,23 +21,21 @@ import DodoInputSampleLimb from '@/components/inputs/DodoInputSampleLimb.vue'
 import { AssessedValue } from '@/types/protocol/input'
 import { SstLimb, SstLimbs } from '@/types/protocol/sample'
 
-const noVisibleInjuries = 'keine Verletzungen sichtbar; frei beweglich.'
-
 describe('SstLimbs', () => {
-  test('groups uninjured limbs despite a hidden pDMS state', () => {
+  test('omits uninjured limbs despite a hidden pDMS state', () => {
     const limbs = new SstLimbs()
     limbs.armLeft.dms.state = 'iO'
 
-    expect(limbs.generateText()).toBe(`Arme/Beine: ${noVisibleInjuries} \n`)
+    expect(limbs.generateText()).toBe('')
   })
 
-  test('groups uninjured limbs despite hidden pDMS deficits', () => {
+  test('omits uninjured limbs despite hidden pDMS deficits', () => {
     const limbs = new SstLimbs()
     limbs.armLeft.dms.state = 'gestoert'
     limbs.armLeft.dms.deficit = 'Taubheit'
     limbs.legRight.dms.deficit = 'nicht mehr sichtbar'
 
-    expect(limbs.generateText()).toBe(`Arme/Beine: ${noVisibleInjuries} \n`)
+    expect(limbs.generateText()).toBe('')
   })
 
   test('groups identical injured limbs', () => {
@@ -58,7 +56,7 @@ describe('SstLimbs', () => {
     limbs.armLeft.dms.state = 'iO'
 
     expect(limbs.generateText()).toBe(
-      `Arm (li.): pDMS iO \nArm (re.): ${noVisibleInjuries} \nBeine: ${noVisibleInjuries} \n`,
+      'Arm (li.): pDMS distal intakt \n',
     )
   })
 
@@ -71,7 +69,7 @@ describe('SstLimbs', () => {
     limbs.armRight.dms.state = 'iO'
 
     expect(limbs.generateText()).toBe(
-      `Arme: pDMS iO \nBeine: ${noVisibleInjuries} \n`,
+      'Arme: pDMS distal intakt \n',
     )
   })
 })

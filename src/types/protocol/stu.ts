@@ -2,6 +2,7 @@ import type { Protocol } from '@/types/protocol'
 import type { UnwrapRef } from 'vue'
 import { AssessedValue } from './input'
 import { assessmentActive } from './assessment'
+import { limbKeys, renderInjuredLimb } from '@/data/blocks/injuries'
 import { renderBauchschmerzText } from '@/data/blocks/bauchschmerz'
 
 export const stuRegions = {
@@ -21,11 +22,11 @@ export interface StuInjury {
 }
 const normal = () => AssessedValue.assessed(false)
 const sides = <T>(value: T) => AssessedValue.assessed({ left: value, right: value })
-const thigh = () => ({ swelling: normal(), deformity: normal(), tenderness: normal(), instability: normal(), crepitation: normal() })
 
 /** Additional STU findings. Existing ABCDE/SAMPLE findings remain at their canonical paths. */
 export class StuExamination {
   initialized = false
+  limbInjuriesVersion = 1
   regions: Record<StuRegion, StuStatus> = {
     head: 'examined', neck: 'examined', thorax: 'examined', abdomen: 'examined',
     pelvis: 'examined', limbs: 'examined', back: 'examined',
@@ -39,7 +40,6 @@ export class StuExamination {
   thorax = { penetrating: normal(), suckingWound: normal(), asymmetric: normal(), tenderness: normal(), crepitation: normal() }
   // Retain tenderness for saved-record compatibility; it is no longer evaluated or edited.
   abdomen = { penetrating: normal(), distended: normal(), tenderness: normal() }
-  thighs = { left: thigh(), right: thigh() }
   back = { injury: normal(), stepOff: normal(), tenderness: normal(), guarding: normal() }
   backLevels: Record<keyof StuExamination['back'], StuBackLevel[]> = { injury: [], stepOff: [], tenderness: [], guarding: [] }
   injuries: StuInjury[] = []
@@ -90,7 +90,7 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
   const regions = {} as Record<StuRegion, StuRegionResult>
   for (const region of Object.keys(stuRegions) as StuRegion[]) {
     const status = stu.regions[region]
-    if (status !== 'examined') {
+    if (region !== 'limbs' && status !== 'examined') {
       const text = status === 'unexamined' ? 'nicht untersucht' : 'nicht beurteilbar'
       regions[region] = { positive: false, text, summary: text }
       continue
@@ -183,25 +183,8 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
       positive ||= positiveSkips
     }
     if (region === 'limbs') {
-      const limbs = [
-        ['Arm li.', trauma.limbs.armLeft], ['Arm re.', trauma.limbs.armRight],
-        ['Bein li.', trauma.limbs.legLeft], ['Bein re.', trauma.limbs.legRight],
-      ] as const
-      const texts = limbs.map(([label, limb]) => {
-        const state = limb.dms.state
-        const detail = state === 'gestoert' ? `pDMS gestört${limb.dms.deficit.trim() ? ` (${limb.dms.deficit.trim()})` : ''}` : state === 'iO' ? 'pDMS intakt' : 'pDMS nicht beurteilbar'
-        incomplete ||= state === ''
-        return { label, text: `${limb.isInjured ? 'Verletzung; ' : ''}${detail}`, abnormal: state === 'gestoert' || limb.isInjured }
-      })
-      if (texts.every(value => value.text === texts[0].text)) add(`alle Extremitäten: ${texts[0].text}`, texts[0].abnormal)
-      else texts.forEach(value => add(`${value.label}: ${value.text}`, value.abnormal))
-      for (const side of ['left', 'right'] as const) {
-        const prefix = `Oberschenkel ${side === 'left' ? 'li.' : 're.'}`
-        const value = stu.thighs[side]
-        for (const [key, label] of [['swelling', 'Schwellung'], ['deformity', 'Fehlstellung'], ['tenderness', 'Druckschmerz'], ['instability', 'Instabilität'], ['crepitation', 'Krepitation']] as const) {
-          bool(value[key], `${prefix}: ${label}`, `${prefix}: ${key === 'tenderness' ? 'kein' : 'keine'} ${label}`)
-        }
-      }
+      for (const key of limbKeys) add(renderInjuredLimb(key, trauma.limbs[key]), trauma.limbs[key].isInjured)
+      if (!parts.length) add('Keine Verletzung dokumentiert')
     }
     if (region === 'back') {
       for (const [key, label, negative] of [
@@ -244,12 +227,13 @@ function injuryText(injury: StuInjury): string {
 export function legacyStu(): StuExamination {
   const stu = new StuExamination()
   stu.initialized = true
+  stu.limbInjuriesVersion = 0
   function unassess(value: unknown): void {
     if (!value || typeof value !== 'object') return
     if ('assessed' in value) (value as AssessedValue<unknown>).assessed = false
     else for (const child of Object.values(value)) unassess(child)
   }
-  for (const value of [stu.head, stu.neck, stu.thorax, stu.abdomen, stu.thighs, stu.back]) unassess(value)
+  for (const value of [stu.head, stu.neck, stu.thorax, stu.abdomen, stu.back]) unassess(value)
   return stu
 }
 
@@ -287,7 +271,7 @@ export function migrateStu(input: Record<string, unknown>): Record<string, unkno
       limbs: Object.fromEntries(['armLeft', 'armRight', 'legLeft', 'legRight'].map(key => {
         const limb = record(limbs[key])
         const dms = record(limb.dms)
-        const state = dms.state === 'iO' || dms.state === 'gestoert' ? dms.state : ''
+        const state = dms.state === 'iO' || dms.state === 'gestoert' || dms.state === '' ? dms.state : 'unassessed'
         return [key, { ...limb, dms: { state: limb.isInjured ? state : '', deficit: limb.isInjured && typeof dms.deficit === 'string' ? dms.deficit : '' } }]
       })),
     } } },

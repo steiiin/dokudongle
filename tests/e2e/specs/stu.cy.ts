@@ -33,7 +33,7 @@ describe('STU on mobile', () => {
     cy.get('[data-testid="stu-card"] [data-injury-add]').should('not.exist')
     for (const region of regions) {
       openRegion(region)
-      cy.get('ion-modal:visible').last().should('contain.text', region === 'head' ? 'Kopf/Gesicht' : region === 'neck' ? 'Hals/HWS' : region === 'thorax' ? 'Thorax' : region === 'abdomen' ? 'Abdomen' : region === 'pelvis' ? 'Becken' : region === 'back' ? 'Rücken/Wirbelsäule' : 'Untersuchung')
+      cy.get('ion-modal:visible').last().should('contain.text', region === 'head' ? 'Kopf/Gesicht' : region === 'neck' ? 'Hals/HWS' : region === 'thorax' ? 'Thorax' : region === 'abdomen' ? 'Abdomen' : region === 'pelvis' ? 'Becken' : region === 'back' ? 'Rücken/Wirbelsäule' : 'Verletzungen')
       cy.get('ion-modal:visible [data-injury-add]').should('not.exist')
       cy.contains('ion-modal:visible ion-item', 'Verletzungen').should('not.exist')
       cy.get('ion-modal:visible').last().then($modal => {
@@ -365,11 +365,12 @@ describe('STU on mobile', () => {
     closeModal()
   })
 
-  it('edits independent pDMS and localized back findings', () => {
+  it('edits active limb pDMS and localized back findings', () => {
     openRegion('limbs')
-    cy.contains('ion-modal:visible ion-select', 'pDMS Arm links').click()
+    cy.get('[data-examination="stu-limb-armLeft"] .activate-examination').click()
+    cy.contains('ion-modal:visible ion-select', 'pDMS').click()
     cy.contains('ion-popover:visible ion-item', 'Gestört').click()
-    cy.get('#report').should('contain.text', 'Arm li.: pDMS gestört')
+    cy.get('#report').should('contain.text', 'Linker Arm: Verletzung. pDMS gestört')
     closeModal()
     openRegion('back')
     cy.get('ion-modal:visible #stu-back-tenderness ion-toggle').click()

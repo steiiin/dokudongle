@@ -1,3 +1,5 @@
+import { migrateLimbInjuries } from '@/types/protocol/migrate-limb-injuries'
+import { injurySourceIds, type LimbKey, type LimbInjury } from '@/data/blocks/injuries'
 import { normalizeAuscultation } from '@/types/protocol/abcde/auscultation'
 import { normalizeEcgFinding } from '@/types/protocol/abcde/ecg'
 import { FirmwareUUID, DfuUUID } from '@/types/firmware'
@@ -340,7 +342,7 @@ function hydrateProtocolUnchecked(input: unknown): Protocol | null {
       },
     }
   }
-  normalizedInput = migrateStu(normalizedInput)
+  normalizedInput = migrateLimbInjuries(migrateStu(normalizedInput))
   const hydratedProtocol = hydrateLikeTemplate(resetProtocol(), normalizedInput)
   // Das alte Feld unterschied Vormund und Betreuer nicht. Die Originalangabe erhalten,
   // ohne daraus eine konkrete Vertretungsbefugnis abzuleiten oder neue Daten zu ersetzen.
@@ -1034,6 +1036,31 @@ export const useDokuStore = defineStore('doku', {
         this.isProtocolChanging = false
       }
     },
+    setLimbInjured(key: LimbKey, enabled: boolean) {
+      const limb = this.doku.sampler.symptoms.trauma.limbs[key]
+      if (limb.isInjured === enabled) return
+      limb.isInjured = enabled
+      limb.injuries = []
+      limb.dms.state = enabled ? 'iO' : ''
+      limb.dms.deficit = ''
+      this.doku.stu.regions.limbs = 'examined'
+      const source = TEXT_AREA_BLOCK_SOURCES.find(source => source.id === injurySourceIds[key])!
+      this.doku.textAreaBlocks[source.id] = createTextAreaBlockSourceState(source)
+    },
+    saveLimbInjury(key: LimbKey, injury: LimbInjury) {
+      const limb = this.doku.sampler.symptoms.trauma.limbs[key]
+      if (!limb.isInjured) return
+      const entry = toPersistable(injury)
+      const index = limb.injuries.findIndex(value => value.id === entry.id)
+      if (index < 0) limb.injuries.push(entry)
+      else limb.injuries.splice(index, 1, entry)
+      this.doku.stu.regions.limbs = 'examined'
+    },
+    removeLimbInjury(key: LimbKey, id: string) {
+      const limb = this.doku.sampler.symptoms.trauma.limbs[key]
+      limb.injuries = limb.injuries.filter(injury => injury.id !== id)
+    },
+
     setTextAreaBlockActive(id: string, active: boolean) {
       const source = TEXT_AREA_BLOCK_SOURCES.find(source => source.outputs.some(output => output.id === id))
       if (source?.isAvailable(this.doku)) this.doku.textAreaBlocks[source.id].active[id] = active

@@ -1,5 +1,5 @@
 <template>
-  <component :is="form.component" v-if="available">
+  <component :is="form.component" v-if="available" v-bind="formProps">
     <template #trigger="{ open }">
       <button type="button" class="dd-block-source-shortcut" :data-block-source="source"
         :aria-label="`${form.label} bearbeiten`" :title="`${form.label} bearbeiten`"
@@ -25,7 +25,14 @@ import BlockExcretionsBowelsCard from '@/views/doku/blocks/BlockExcretionsBowels
 import BlockExcretionsUrinaryCard from '@/views/doku/blocks/BlockExcretionsUrinaryCard.vue'
 import BlockBauchschmerzCard from '@/views/doku/blocks/BlockBauchschmerzCard.vue'
 
+import BlockInjuredArm from '@/views/doku/blocks/BlockInjuredArm.vue'
+import BlockInjuredLeg from '@/views/doku/blocks/BlockInjuredLeg.vue'
+
 const forms = {
+  injured_arm_left: { component: BlockInjuredArm, label: 'Linker Arm', props: { limbKey: 'armLeft' } },
+  injured_arm_right: { component: BlockInjuredArm, label: 'Rechter Arm', props: { limbKey: 'armRight' } },
+  injured_leg_left: { component: BlockInjuredLeg, label: 'Linkes Bein', props: { limbKey: 'legLeft' } },
+  injured_leg_right: { component: BlockInjuredLeg, label: 'Rechtes Bein', props: { limbKey: 'legRight' } },
   kopfschmerz: { component: BlockKopfschmerzCard, label: 'Kopfschmerzen' },
   schwangerschaft: { component: BlockSchwangerschaftCard, label: 'Schwangerschaft' },
   schwindel: { component: BlockSchwindelCard, label: 'Schwindel' },
@@ -38,6 +45,7 @@ const forms = {
 const props = defineProps<{ source: keyof typeof forms }>()
 const store = useDokuStore()
 const form = computed(() => forms[props.source])
+const formProps = computed(() => 'props' in form.value ? form.value.props : {})
 const available = computed(() =>
   (props.source === 'schwangerschaft' || store.context.requireSampleSymptoms)
   && TEXT_AREA_BLOCK_SOURCES.find(source => source.id === props.source)!.isAvailable(store.doku))

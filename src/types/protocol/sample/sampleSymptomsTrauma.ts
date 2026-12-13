@@ -1,6 +1,8 @@
 import { onHigh, onNormal } from "@/utils/filter"
 import { concatDoku } from "@/utils/text"
 import { ProtocolStateValue, PSV, SIV, StateItemValue } from "../input"
+import type { LimbInjury, LimbDmsState } from '@/data/blocks/injuries'
+import { renderLimbDms } from '@/data/blocks/injuries'
 import { WOUND_LOCATION } from '@/data/blocks/kopfschmerz'
 import { hasImplicitHeadInjury, hasStuHeadFindings } from '../stu'
 
@@ -444,6 +446,7 @@ export class SstLimb {
 
   public isInjured: boolean
   public dms: SstLimbDms
+  public injuries: LimbInjury[] = []
 
   constructor()
   {
@@ -466,7 +469,7 @@ export class SstLimb {
     }
     else
     {
-      return onHigh('keine Verletzungen sichtbar; frei beweglich.')
+      return ''
     }
   }
 
@@ -474,12 +477,12 @@ export class SstLimb {
 
 export class SstLimbDms {
 
-  public state: '' | 'iO' | 'gestoert'
+  public state: LimbDmsState
   public deficit: string
 
   constructor()
   {
-    this.state = 'iO'
+    this.state = ''
     this.deficit = ''
   }
 
@@ -490,7 +493,7 @@ export class SstLimbDms {
   get text(): string
   {
     if (!this.isApplicable) { return '' }
-    return this.isOkay ? 'pDMS iO' : ('pDMS gestört' + (this.deficit.length>0 ? ` (${this.deficit})` : ''))
+    return renderLimbDms(this)
   }
 
 }

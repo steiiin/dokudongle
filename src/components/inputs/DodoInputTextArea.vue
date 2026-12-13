@@ -15,7 +15,7 @@
       @click="openModal"
     >
       <IonIcon v-if="isMissingField" slot="start" :src="alertCircle" />
-      {{ title }} {{ triggerActionLabel }}
+      {{ triggerLabel ?? `${title} ${triggerActionLabel}` }}
     </IonButton>
 
     <IonModal
@@ -200,6 +200,7 @@ const rippleEnabled = isMaterialMode()
 const props = defineProps<{
   modelValue: EnhanceableText
   title: string
+  triggerLabel?: string
   placeholder?: string
   mandatory?: boolean
   inheritStyle?: boolean
