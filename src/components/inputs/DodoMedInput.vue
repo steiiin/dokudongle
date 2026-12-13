@@ -24,7 +24,7 @@
     </IonCardContent>
   </IonCard>
 
-  <IonModal :is-open="isModalOpen" @will-dismiss="cancelEdit" @did-dismiss="suggestionScope.reset()">
+  <IonModal :is-open="isModalOpen" @did-present="focusNewName" @will-dismiss="cancelEdit" @did-dismiss="suggestionScope.reset()">
     <IonHeader>
       <IonToolbar class="dd-modal-header-toolbar">
         <IonButtons slot="start">
@@ -57,7 +57,7 @@
           <IonItemDivider>
             <IonLabel>Einnahme</IonLabel>
           </IonItemDivider>
-          <DodoInputToggle lines="full" v-model="currentItem.isRegularly">
+          <DodoInputToggle lines="full" :model-value="currentItem.isRegularly" @update:model-value="setRegularly">
             Regelmäßige Einnahme?
           </DodoInputToggle>
           <IonItem lines="none" v-if="currentItem.isRegularly">
@@ -93,7 +93,8 @@
 
 <script setup lang="ts">
 
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref } from 'vue'
+import DodoInputText from './DodoInputText.vue'
 import { closeOutline, addCircle } from 'ionicons/icons'
 
 import DodoTextSuggestionHost from '@/components/text-assist/DodoTextSuggestionHost.vue'
@@ -116,7 +117,11 @@ const addNew = () => {
   currentNew.value = true
   currentItem.value = new SampleMedicationItem()
   isModalOpen.value = true
-  setTimeout(() => { inputName.value.$el.setFocus() }, 300)
+}
+
+const focusNewName = async () => {
+  await nextTick()
+  if (isModalOpen.value && currentNew.value) inputName.value?.setFocus()
 }
 
 const addFuzzyNew = () => {
@@ -185,17 +190,20 @@ const modalValid = computed(() => {
 })
 const modalSaveLabel = computed(() => currentNew.value ? 'Hinzufügen' : 'Speichern')
 
-const inputName = ref<any | null>(null)
-const inputCustom = ref<any | null>(null)
+const inputName = ref<InstanceType<typeof DodoInputText> | null>(null)
+const inputCustom = ref<InstanceType<typeof DodoInputText> | null>(null)
 
 // ############################################################################
 
-watch(() => currentItem.value.isRegularly, (v) => {
+const setRegularly = async (value: boolean) => {
+  if (value === currentItem.value.isRegularly) return
+  currentItem.value.isRegularly = value
   currentItem.value.TimesCustom = ''
-  if (!v) {
-    setTimeout(() => { inputCustom.value.$el.setFocus() }, 300)
+  await nextTick()
+  if (isModalOpen.value && !currentItem.value.isFuzzy && !currentItem.value.isRegularly) {
+    inputCustom.value?.setFocus()
   }
-})
+}
 
 </script>
 

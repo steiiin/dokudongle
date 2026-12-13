@@ -16,7 +16,8 @@
         </IonItem>
 
         <IonItem :lines="sampleMedOnMajor ? 'full' : 'none'">
-          <IonSelect label="Medikamente" interface="popover" v-model="store.doku.sampler.medication.level">
+          <IonSelect label="Medikamente" interface="popover" v-model="store.doku.sampler.medication.level"
+            @ionChange="pendingMinorFocus = $event.detail.value === 'minor'" @ionDismiss="focusMinorDescription">
             <IonSelectOption value="n/a">Keine Angabe</IonSelectOption>
             <IonSelectOption value="">Keine</IonSelectOption>
             <IonSelectOption value="unknown">Unklar</IonSelectOption>
@@ -86,7 +87,8 @@
 
 <script setup lang="ts">
 
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
+import DodoInputText from '@/components/inputs/DodoInputText.vue'
 import { noneIf } from '@/utils/filter'
 
 import { useDokuStore } from '@/store/doku'
@@ -95,16 +97,20 @@ const ctx = computed(() => store.context)
 
 // ############################################################################
 
-const inputMinormedDescription = ref<any | null>(null)
+const inputMinormedDescription = ref<InstanceType<typeof DodoInputText> | null>(null)
+let pendingMinorFocus = false
+const focusMinorDescription = async () => {
+  if (!pendingMinorFocus) return
+  pendingMinorFocus = false
+  await nextTick()
+  if (sampleMedOnMinor.value) inputMinormedDescription.value?.setFocus()
+}
 
 watch(() => store.doku.sampler.medication.level, async (newV, oldV) => {
   if (newV != oldV) {
     store.doku.sampler.medication.PlanMedication = []
     store.doku.sampler.medication.isPlanAvailable = true
     store.doku.sampler.medication.MinormedDescription = ''
-  }
-  if (newV == 'minor') {
-    setTimeout(() => { inputMinormedDescription.value?.$el.setFocus() }, 300)
   }
   if (newV == 'n/a') {
     store.doku.sampler.medication.TetanusStatus = ''

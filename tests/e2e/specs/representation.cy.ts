@@ -25,6 +25,26 @@ it('filters contact options and resets uncontacted when switching roles', () => 
 })
 
 for (const mode of ['md', 'ios']) {
+  it(`focuses other restrictions after automatic dismissal on a narrow screen (${mode})`, () => {
+    cy.viewport(320, 900)
+    cy.visit(`/tests/e2e/fixtures/representation.html?mode=${mode}`)
+    choose('Patientenverfügung', 'Vorhanden')
+    cy.get('ion-popover.select-popover').should('not.exist')
+    cy.get('.dd-input-select-chips').click()
+    cy.get('ion-modal:visible').contains('button', 'Keine Reanimation').click()
+    cy.get('ion-modal:visible').contains('button', 'Andere').click()
+    cy.get('ion-modal:visible').should('not.exist')
+    directive().find('ion-input input').should('be.focused').type('Keine Dialyse').blur()
+    cy.get('#report').should('contain.text', 'keine Reanimation; andere: Keine Dialyse.')
+    cy.get('.dd-input-select-chips').click()
+    cy.get('ion-modal:visible').contains('button', 'Andere').click()
+    cy.get('ion-modal:visible').should('be.visible')
+    directive().find('ion-input').should('not.exist')
+    cy.get('ion-modal:visible').contains('ion-button', 'Übernehmen').click()
+    cy.get('ion-modal:visible').should('not.exist')
+    cy.get('.dd-input-select-chips').should('be.focused')
+  })
+
   for (const width of [320, 1024]) {
     it(`captures representation without overflow at ${width}px (${mode})`, () => {
       cy.viewport(width, 900)
@@ -32,7 +52,7 @@ for (const mode of ['md', 'ios']) {
       cy.get('.representation-card ion-card-header').should('have.css', 'background-color', 'rgb(58, 37, 80)')
       cy.get('.representation-card').prev().should('contain.text', 'Angehörigenkontakte')
       cy.get('.representation-card .examination-item').should('not.exist')
-      representative().should('contain.text', 'Nein').and('have.class', 'item-lines-full').click()
+      representative().should('contain.text', 'Nein').and('have.class', 'item-lines-none').click()
       cy.get('ion-modal:visible').should('contain.text', 'Vertreter vorhanden?')
       cy.get('ion-modal:visible ion-input').should('not.exist')
       roleSelector().closest('ion-item').should('have.class', 'item-lines-none')
@@ -70,7 +90,7 @@ for (const mode of ['md', 'ios']) {
       cy.get('ion-modal:visible ion-input, ion-modal:visible .name-suggestion').should('not.exist')
       cy.get('ion-modal:visible').should('not.contain.text', 'Beteiligung')
       cy.get('ion-modal:visible ion-header ion-button').click()
-      representative().should('contain.text', 'Nein').and('have.class', 'item-lines-full')
+      representative().should('contain.text', 'Nein').and('have.class', 'item-lines-none')
 
       choose('Patientenverfügung', 'Vorhanden')
       directive().find('ion-select').shadow().find('[part="text"]').should(text => {
@@ -81,11 +101,17 @@ for (const mode of ['md', 'ios']) {
       cy.get('ion-modal:visible').contains('button', 'Keine Einschränkungen').click()
       cy.get('.dd-input-select-chips__chip').should('have.length', 2)
       cy.get('ion-modal:visible').contains('button', 'Andere').click()
-      cy.get('ion-modal:visible').contains('ion-button', 'Übernehmen').click()
       cy.get('ion-modal:visible').should('not.exist')
-      directive().find('ion-input input').type('Keine Dialyse').blur()
+      directive().find('ion-input input').should('be.focused').type('Keine Dialyse').blur()
       cy.get('#report').should('contain.text', 'Patientenverfügung vorhanden, keine Therapiebeschränkungen; andere: Keine Dialyse.')
         .and('not.contain.text', 'keine Reanimation')
+      cy.get('.dd-input-select-chips').click()
+      cy.get('ion-modal:visible').contains('button', 'Andere').click()
+      cy.get('ion-modal:visible').should('be.visible')
+      directive().find('ion-input').should('not.exist')
+      cy.get('ion-modal:visible').contains('ion-button', 'Übernehmen').click()
+      cy.get('ion-modal:visible').should('not.exist')
+      cy.get('.dd-input-select-chips').should('be.focused')
       cy.get('.representation-card ion-card-content ion-item').each(item => {
         const bounds = item[0].getBoundingClientRect()
         expect(bounds.width).to.be.greaterThan(0)

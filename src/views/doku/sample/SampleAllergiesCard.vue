@@ -6,7 +6,8 @@
     <IonCardContent>
       <IonList>
 
-        <DodoInputSelect label="Allergien" v-model="store.doku.sampler.allergies.level" lines="none"
+        <DodoInputSelect label="Allergien" :model-value="store.doku.sampler.allergies.level" lines="none"
+          @update:model-value="setAllergyLevel" @ionDismiss="focusAllergiesDescription"
           :options="[
             { value: 'n/a', label: 'Keine Angabe'},
             { value: '', label: 'Keine' },
@@ -31,20 +32,32 @@
 
 <script setup lang="ts">
 
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
+import DodoInputText from '@/components/inputs/DodoInputText.vue'
+import type { SelectValue } from '@/components/inputs/DodoInputSelect.vue'
 
 import { useDokuStore } from '@/store/doku'
 const store = useDokuStore()
 
 // ############################################################################
 
-const inputAllergiesDescription = ref<any|null>(null)
+const inputAllergiesDescription = ref<InstanceType<typeof DodoInputText> | null>(null)
+let pendingDescriptionFocus = false
+const setAllergyLevel = (value: SelectValue) => {
+  const level = value as typeof store.doku.sampler.allergies.level
+  pendingDescriptionFocus = level !== store.doku.sampler.allergies.level
+    && (level === 'minor' || level === 'major')
+  store.doku.sampler.allergies.level = level
+}
+const focusAllergiesDescription = async () => {
+  if (!pendingDescriptionFocus) return
+  pendingDescriptionFocus = false
+  await nextTick()
+  if (needInput.value) inputAllergiesDescription.value?.setFocus()
+}
 
-watch(() => store.doku.sampler.allergies.level, async (v) => {
+watch(() => store.doku.sampler.allergies.level, () => {
   store.doku.sampler.allergies.description = ''
-  if (v == 'minor' || v == 'major') {
-    setTimeout(() => { inputAllergiesDescription.value?.$el.setFocus() }, 300)
-  }
 })
 
 const needInput = computed(() => store.doku.sampler.allergies.level == 'minor' || store.doku.sampler.allergies.level == 'major')

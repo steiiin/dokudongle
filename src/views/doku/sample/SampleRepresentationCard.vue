@@ -12,10 +12,12 @@
           <template v-if="representation.advanceDirective.status === 'Vorhanden'">
             <DodoInputSelectChips :model-value="representation.advanceDirective.restrictions"
               label="Beschränkungen" :options="restrictionOptions" empty-label="k.A."
+              :close-on-select-values="['Andere']"
               :lines="representation.advanceDirective.restrictions.includes('Andere') ? 'none' : 'full'"
-              @update:model-value="representation.setRestrictions($event as TherapyRestriction[])" />
+              @update:model-value="setRestrictions($event as TherapyRestriction[])"
+              @ionDismiss="focusOtherRestriction" />
             <IonItem v-if="representation.advanceDirective.restrictions.includes('Andere')" lines="full">
-              <DodoInputText v-model="representation.advanceDirective.otherRestriction"
+              <DodoInputText ref="otherRestrictionInput" v-model="representation.advanceDirective.otherRestriction"
                 label="↳ Andere" placeholder="Therapiebeschränkung beschreiben" />
             </IonItem>
           </template>
@@ -63,6 +65,25 @@ import {
 
 const store = useDokuStore()
 const representation = computed(() => store.doku.sampler.representation)
+const otherRestrictionInput = ref<InstanceType<typeof DodoInputText> | null>(null)
+let pendingRestrictionFocus = false
+
+const setRestrictions = (restrictions: TherapyRestriction[]) => {
+  pendingRestrictionFocus = restrictions.includes('Andere')
+    && !representation.value.advanceDirective.restrictions.includes('Andere')
+  representation.value.setRestrictions(restrictions)
+}
+
+const focusOtherRestriction = async () => {
+  if (!pendingRestrictionFocus) return
+  pendingRestrictionFocus = false
+  await nextTick()
+  if (representation.value.advanceDirective.status === 'Vorhanden'
+    && representation.value.advanceDirective.restrictions.includes('Andere')) {
+    otherRestrictionInput.value?.setFocus()
+  }
+}
+
 const nameInput = ref<InstanceType<typeof DodoInputText> | null>(null)
 let pendingNameFocus = false
 
