@@ -42,6 +42,7 @@ declare module 'vue' {
     DodoInputToggle: typeof import('./src/components/inputs/DodoInputToggle.vue')['default']
     DodoInputToggleOptional: typeof import('./src/components/inputs/DodoInputToggleOptional.vue')['default']
     DodoItemModal: typeof import('./src/components/ui/DodoItemModal.vue')['default']
+    DodoLimbDms: typeof import('./src/components/protocol/DodoLimbDms.vue')['default']
     DodoListArticle: typeof import('./src/components/protocol/DodoListArticle.vue')['default']
     DodoListPreview: typeof import('./src/components/protocol/DodoListPreview.vue')['default']
     DodoMedInput: typeof import('./src/components/inputs/DodoMedInput.vue')['default']
@@ -114,5 +115,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SgarbossaKriterienCheck: typeof import('./src/components/inputs/ecg/SgarbossaKriterienCheck.vue')['default']
+    StuBoolean: typeof import('./src/components/stu/StuBoolean.vue')['default']
+    StuYesNo: typeof import('./src/components/stu/StuYesNo.vue')['default']
   }
 }
