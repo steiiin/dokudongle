@@ -117,7 +117,7 @@ describe('representation card', () => {
     expect(wrapper.findComponent(DodoInputSelectChips).exists()).toBe(false)
     status.vm.$emit('update:modelValue', 'Vorhanden')
     await nextTick()
-    expect(wrapper.getComponent(DodoInputSelectChips).props('label')).toBe('↳ Beschränkungen?')
+    expect(wrapper.getComponent(DodoInputSelectChips).props('label')).toBe('Beschränkungen')
     const chips = () => wrapper.findAll('.dd-input-select-chips__chip')
     const choose = async (label: string) => { await chips().find(chip => chip.text() === label)!.trigger('click') }
     await choose('Keine Reanimation')

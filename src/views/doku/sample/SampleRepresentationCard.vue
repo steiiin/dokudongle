@@ -11,9 +11,10 @@
             @update:model-value="representation.setDirectiveStatus($event as DirectiveStatus)" />
           <template v-if="representation.advanceDirective.status === 'Vorhanden'">
             <DodoInputSelectChips :model-value="representation.advanceDirective.restrictions"
-              label="Beschränkungen" :options="restrictionOptions" empty-label="k.A." lines="none"
+              label="Beschränkungen" :options="restrictionOptions" empty-label="k.A."
+              :lines="representation.advanceDirective.restrictions.includes('Andere') ? 'none' : 'full'"
               @update:model-value="representation.setRestrictions($event as TherapyRestriction[])" />
-            <IonItem v-if="representation.advanceDirective.restrictions.includes('Andere')" lines="none">
+            <IonItem v-if="representation.advanceDirective.restrictions.includes('Andere')" lines="full">
               <DodoInputText v-model="representation.advanceDirective.otherRestriction"
                 label="↳ Andere" placeholder="Therapiebeschränkung beschreiben" />
             </IonItem>
