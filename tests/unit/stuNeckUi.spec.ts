@@ -93,7 +93,7 @@ describe('Direct Hals/HWS findings', () => {
     await nextTick()
     expect(symptom().props('modelValue')).toBe(true)
     expect(store.doku.sampler.symptoms.trauma.spine.immoState.title).toBe('Immo-Ampel Rot')
-    expect(store.stuResult.regions.neck.summary).toContain('lokaler Druckschmerz (NRS ≥ 5)')
+    expect(store.stuResult.regions.neck.summary).toContain('Druckschmerz NRS ≥ 5')
     expect(store.generatedProtocol).toContain('ImmoAmpel Rot - starker Wirbelsäulenschmerz')
 
     symptom().vm.$emit('update:modelValue', false)
@@ -107,7 +107,7 @@ describe('Direct Hals/HWS findings', () => {
     toggle(neck, 'stu-neck-tenderness').vm.$emit('update:modelValue', false)
     await nextTick()
     expect(symptom().props('modelValue')).toBe(true)
-    expect(store.stuResult.regions.neck.text).toContain('kein lokaler Druckschmerz mit NRS ≥ 5')
+    expect(store.stuResult.regions.neck.text).not.toContain('kein lokaler Druckschmerz mit NRS ≥ 5')
   })
 
   test('combines emphysema with its locations and reports the shared finding only once', async () => {
@@ -137,7 +137,7 @@ describe('Direct Hals/HWS findings', () => {
     expect(store.doku.xaBcde.emphysema.matches(false)).toBe(true)
     expect(store.doku.stu.emphysemaLocations).toEqual([])
     expect(select.get('[aria-live="polite"]').text()).toBe('Nein')
-    expect(store.generatedProtocol).toContain('kein Hautemphysem')
+    expect(store.generatedProtocol).not.toContain('kein Hautemphysem')
   })
 
   test.each([

@@ -115,7 +115,7 @@ describe('Direct Abdomen findings', () => {
     expect(store.doku.textAreaBlocks.bauchschmerz.details.onset).toBe('')
     expect(store.doku.xabcdE.abdominal.value.guarding).toBe('leichte')
     expect(store.doku.xabcdE.abdominal.value.peristalsis).toBe('hochgestellt')
-    expect(store.stuResult.regions.abdomen.text).toContain('leichte Abwehrspannung; Darmgeräusche hochgestellt; kein spontaner Bauchschmerz')
+    expect(store.stuResult.regions.abdomen.text).toContain('leichte Abwehrspannung; Darmgeräusche hochgestellt')
     expect(store.generatedProtocol).not.toContain('plötzlicher Beginn')
     pain.vm.$emit('update:modelValue', true)
     await nextTick()

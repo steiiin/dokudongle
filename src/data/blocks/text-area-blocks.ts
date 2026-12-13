@@ -1,4 +1,4 @@
-import { injurySourceIds, limbKeys, renderInjuredLimb } from '@/data/blocks/injuries'
+import { injurySourceIds, limbKeys, renderInjuredLimb, renderIntactLimbDms } from '@/data/blocks/injuries'
 import type { UnwrapRef } from 'vue'
 import type { KopfschmerzBlockSourceState } from '@/types/blocks/kopfschmerz'
 import { createKopfschmerzBlockState, KopfschmerzTextAreaBlock } from '@/data/blocks/kopfschmerz'
@@ -117,11 +117,18 @@ export const TEXT_AREA_BLOCK_SOURCES: readonly TextAreaBlockSource[] = [
     id: injurySourceIds[key], fields: [],
     isAvailable: (protocol: BlockSourceProtocol) => protocol.flavors.trauma && protocol.sampler.symptoms.trauma.limbs[key].isInjured,
     resolveState: (protocol: BlockSourceProtocol) => ({
-      values: { INJURY: renderInjuredLimb(key, protocol.sampler.symptoms.trauma.limbs[key]) },
+      values: {
+        INJURY: renderInjuredLimb(key, protocol.sampler.symptoms.trauma.limbs[key]),
+        INTACT_DMS: renderIntactLimbDms(key, protocol.sampler.symptoms.trauma.limbs[key]),
+      },
       active: protocol.textAreaBlocks[injurySourceIds[key]].active,
     }),
-    outputs: [new TextAreaBlock(`${injurySourceIds[key]}.findings`, injurySourceIds[key], 'stu.limbs',
-      '<INJURY>', [{ key: 'INJURY' }], false, 'warning')],
+    outputs: [
+      new TextAreaBlock(`${injurySourceIds[key]}.findings`, injurySourceIds[key], 'stu.limbs',
+        '<INJURY>', [{ key: 'INJURY' }], false, 'warning'),
+      new TextAreaBlock(`${injurySourceIds[key]}.dmsIntact`, injurySourceIds[key], 'sampler.symptoms.additionalSymptoms',
+        '<INTACT_DMS>', [{ key: 'INTACT_DMS' }], false, 'warning'),
+    ],
   })),
 ]
 

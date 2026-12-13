@@ -76,7 +76,7 @@ describe('Direct Rücken/Wirbelsäule findings', () => {
     await nextTick()
     expect(stu.regions.back).toBe('examined')
     expect(stu.backLevels[key]).toEqual(['LWS'])
-    expect(store.stuResult.regions.back.summary).toContain('(LWS)')
+    expect(store.stuResult.regions.back.summary).toContain('LWS')
 
     toggle(wrapper, key).vm.$emit('update:modelValue', false)
     await nextTick()
@@ -92,7 +92,7 @@ describe('Direct Rücken/Wirbelsäule findings', () => {
     await nextTick()
     expect(stu.regions.back).toBe('examined')
     expect(stu.backLevels[key]).toEqual([])
-    expect(store.stuResult.regions.back.summary).toContain('Höhe nicht näher bezeichnet')
+    expect(store.stuResult.regions.back.summary).not.toContain('Höhe nicht näher bezeichnet')
   })
 
   test('keeps pressure pain coupling one-way and does not clear the symptom on toggle-off', async () => {
@@ -107,7 +107,7 @@ describe('Direct Rücken/Wirbelsäule findings', () => {
     pain.vm.$emit('update:modelValue', false)
     await nextTick()
     expect(spine.needPainTreatment).toBe(true)
-    expect(store.stuResult.regions.back.text).toContain('kein lokaler Druckschmerz mit NRS ≥ 5')
+    expect(store.stuResult.regions.back.text).not.toContain('kein lokaler Druckschmerz mit NRS ≥ 5')
     pain.vm.$emit('update:modelValue', true)
     spine.needPainTreatment = false
     await nextTick()

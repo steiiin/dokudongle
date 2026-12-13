@@ -92,7 +92,7 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
     const status = stu.regions[region]
     if (region !== 'limbs' && status !== 'examined') {
       const text = status === 'unexamined' ? 'nicht untersucht' : 'nicht beurteilbar'
-      regions[region] = { positive: false, text, summary: text }
+      regions[region] = { positive: false, text: '', summary: text }
       continue
     }
     const parts: string[] = []
@@ -100,12 +100,12 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
     let positive = false
     let incomplete = false
     const add = (text: string, abnormal = false) => {
-      if (text) parts.push(text)
+      if (abnormal && text) parts.push(text)
       if (abnormal && text) abnormalParts.push(text)
       positive ||= abnormal
     }
-    const bool = (value: AssessedValue<boolean>, yes: string, no: string) => {
-      if (value.assessed) add(value.value ? yes : no, value.value)
+    const bool = (value: AssessedValue<boolean>, yes: string) => {
+      if (value.assessed) add(yes, value.value)
       else incomplete = true
     }
     for (const injury of stu.injuries.filter(value => value.region === region)) {
@@ -116,92 +116,91 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
         if (!value.assessed) { incomplete = true; continue }
         const { left, right } = value.value
         if (label === 'Nase' && left === right) {
-          add(left === 'none' ? 'Nase frei' : left === 'bloody' ? 'blutiger Ausfluss Nase' : 'Liquoraustritt Nase', left !== 'none')
-        } else if (left === 'none' && right === 'none') add('Ohren frei')
-        else for (const side of ['left', 'right'] as const) {
+          add(left === 'bloody' ? 'blutiger Ausfluss Nase' : 'Liquoraustritt Nase', left !== 'none')
+        } else for (const side of ['left', 'right'] as const) {
           const discharge = value.value[side]
-          add(`${label} ${side === 'left' ? 'li.' : 're.'}: ${discharge === 'none' ? 'frei' : discharge === 'bloody' ? 'blutiger Ausfluss' : 'Liquoraustritt'}`, discharge !== 'none')
+          add(`${label} ${side === 'left' ? 'li.' : 're.'}: ${discharge === 'bloody' ? 'blutiger Ausfluss' : 'Liquoraustritt'}`, discharge !== 'none')
         }
       }
       const orbital = stu.head.periorbital
       if (orbital.assessed) {
         const { left, right } = orbital.value
-        add(left && right ? 'Brillenhämatom' : left ? 'Monokelhämatom li.' : right ? 'Monokelhämatom re.' : 'kein periorbitales Hämatom', left || right)
+        add(left && right ? 'Brillenhämatom' : left ? 'Monokelhämatom li.' : 'Monokelhämatom re.', left || right)
       } else incomplete = true
       // These controls stay visible; an untouched negative does not imply a missing examination.
-      if (stu.head.skullDeformity.assessed) bool(stu.head.skullDeformity, 'Schädeldeformität/Stufenbildung', 'keine Schädeldeformität/Stufenbildung')
+      if (stu.head.skullDeformity.assessed) bool(stu.head.skullDeformity, 'Schädeldeformität/Stufenbildung')
     }
     if (region === 'neck') {
-      bool(stu.neck.tenderness, 'lokaler Druckschmerz (NRS ≥ 5)', 'kein lokaler Druckschmerz mit NRS ≥ 5')
-      bool(stu.neck.deformity, 'Deformität/Stufenbildung', 'keine Deformität/Stufenbildung')
-      bool(protocol.xaBcde.jugularVenousDistension, 'Halsvenenstauung', 'keine Halsvenenstauung')
-      bool(protocol.xAbcde.trachealDeviation, 'Trachealverschiebung', 'keine Trachealverschiebung')
+      bool(stu.neck.tenderness, 'Druckschmerz NRS ≥ 5')
+      bool(stu.neck.deformity, 'Deformität/Stufenbildung')
+      bool(protocol.xaBcde.jugularVenousDistension, 'Halsvenenstauung')
+      bool(protocol.xAbcde.trachealDeviation, 'Trachealverschiebung')
     }
     // One emphysema finding; report it once, even when both sites are selected.
     const activeSites = stu.emphysemaLocations.filter(site => stu.regions[site] === 'examined')
     const emphysemaRegion = activeSites.includes('neck') ? 'neck' : activeSites.includes('thorax') ? 'thorax' : stu.emphysemaLocations.length ? null : 'neck'
     if (region === emphysemaRegion) {
       const sites = activeSites.map(site => site === 'neck' ? 'Hals' : 'Thorax').join('/')
-      bool(protocol.xaBcde.emphysema, `Hautemphysem (${sites || 'Lokalisation nicht näher bezeichnet'})`, 'kein Hautemphysem')
+      bool(protocol.xaBcde.emphysema, `Hautemphysem${sites ? ` (${sites})` : ''}`)
     }
     if (region === 'thorax') {
-      bool(stu.thorax.penetrating, 'penetrierende Verletzung', 'keine penetrierende Verletzung')
-      if (stu.thorax.penetrating.matches(true)) bool(stu.thorax.suckingWound, 'luftsaugende Thoraxwunde', 'keine luftsaugende Thoraxwunde')
-      bool(stu.thorax.asymmetric, 'asymmetrische Thoraxexkursion', 'symmetrische Thoraxexkursion')
-      bool(stu.thorax.tenderness, 'Druckdolenz', 'keine Druckdolenz')
-      bool(stu.thorax.crepitation, 'Krepitation', 'keine Krepitation')
-      add(trauma.thorax.hasUnstableChestWall ? 'Thoraxwandinstabilität' : 'Thoraxwand in zwei Ebenen stabil', trauma.thorax.hasUnstableChestWall)
+      bool(stu.thorax.penetrating, 'penetrierende Verletzung')
+      if (stu.thorax.penetrating.matches(true)) bool(stu.thorax.suckingWound, 'luftsaugende Thoraxwunde')
+      bool(stu.thorax.asymmetric, 'asymmetrische Thoraxexkursion')
+      bool(stu.thorax.tenderness, 'Druckdolenz')
+      bool(stu.thorax.crepitation, 'Krepitation')
+      add('Thoraxwandinstabilität', trauma.thorax.hasUnstableChestWall)
     }
     if (region === 'abdomen') {
-      bool(stu.abdomen.penetrating, 'penetrierende Verletzung', 'keine penetrierende Verletzung')
-      bool(stu.abdomen.distended, 'aufgetrieben', 'nicht aufgetrieben')
+      bool(stu.abdomen.penetrating, 'penetrierende Verletzung')
+      bool(stu.abdomen.distended, 'aufgetrieben')
       if (protocol.xabcdE.abdominal.assessed) {
         const abdomen = protocol.xabcdE.abdominal.value
-        add(abdomen.guarding ? `${abdomen.guarding === 'leichte' ? 'leichte ' : ''}Abwehrspannung` : 'weich', !!abdomen.guarding)
-        add(abdomen.peristalsis ? `Darmgeräusche ${abdomen.peristalsis}` : 'Peristaltik unauffällig', !!abdomen.peristalsis)
+        add(abdomen.guarding ? `${abdomen.guarding === 'leichte' ? 'leichte ' : ''}Abwehrspannung` : '', !!abdomen.guarding)
+        add(abdomen.peristalsis ? `Darmgeräusche ${abdomen.peristalsis}` : '', !!abdomen.peristalsis)
         if (assessmentActive(abdomen.assessment.pain, protocol)) {
           if (abdomen.pain !== 'keine') {
             const block = protocol.textAreaBlocks.bauchschmerz
             const details = block.active['bauchschmerz.symptoms'] !== false ? renderBauchschmerzText(block.details) : ''
             const severity = { '': '', minimal: 'minimal', leicht: 'leicht', mittel: 'mittel', stark: 'stark', maximal: 'maximal' }[block.details.severity]
-            add([details || 'Bauchschmerzen', severity ? `Schmerzstärke ${severity}` : ''].filter(Boolean).join('; '), true)
-          } else add('kein spontaner Bauchschmerz')
-        } else { add('Bauchschmerz nicht beurteilt'); incomplete = true }
+            add(`${details || 'Bauchschmerzen'}${severity ? ` (${severity})` : ''}`, true)
+          }
+        } else incomplete = true
       } else incomplete = true
     }
     if (region === 'pelvis') {
       const pelvis = trauma.pelvis
       const injury = pelvis.hasObviousInjuries || stu.injuries.some(value => value.region === 'pelvis')
-      add(injury ? 'sichtbare Verletzung' : 'keine sichtbare Verletzung', injury)
-      add(pelvis.spontaneousPain ? 'Spontanschmerz' : 'kein Spontanschmerz', pelvis.spontaneousPain)
-      add(pelvis.pressurePain ? 'Druckschmerz' : 'kein Druckschmerz', pelvis.pressurePain)
-      add(pelvis.hasHemodynamicInstability ? 'Schock' : 'kein Schock', pelvis.hasHemodynamicInstability)
-      add(pelvis.hasHighEnergyMechanism ? 'passende Kinematik' : 'keine passende Kinematik')
+      add('sichtbare Verletzung', injury)
+      add('Spontanschmerz', pelvis.spontaneousPain)
+      add('Druckschmerz', pelvis.pressurePain)
+      add('Schock', pelvis.hasHemodynamicInstability)
+      // Kinematics is context, not an independent positive examination finding.
+      if (pelvis.hasHighEnergyMechanism) parts.push('passende Kinematik')
       const positiveSkips = pelvis.hasHemodynamicInstability && (pelvis.hasHighEnergyMechanism || injury || pelvis.spontaneousPain || pelvis.pressurePain)
       // Keep the derived score in the protocol; the card summarizes its underlying findings.
-      parts.push(`S-KIPS ${positiveSkips ? 'positiv' : 'negativ'}`)
+      if (positiveSkips) parts.push('S-KIPS positiv')
       positive ||= positiveSkips
     }
     if (region === 'limbs') {
       for (const key of limbKeys) add(renderInjuredLimb(key, trauma.limbs[key]), trauma.limbs[key].isInjured)
-      if (!parts.length) add('Keine Verletzung dokumentiert')
     }
     if (region === 'back') {
-      for (const [key, label, negative] of [
-        ['tenderness', 'lokaler Druckschmerz (NRS ≥ 5)', 'kein lokaler Druckschmerz mit NRS ≥ 5'],
-        ['injury', 'sichtbare Verletzung', 'keine sichtbare Verletzung'],
-        ['stepOff', 'Deformität/Stufenbildung', 'keine Deformität/Stufenbildung'],
-        ['guarding', 'Muskelhartspann', 'kein Muskelhartspann'],
+      for (const [key, label] of [
+        ['tenderness', 'Druckschmerz NRS ≥ 5'],
+        ['injury', 'sichtbare Verletzung'],
+        ['stepOff', 'Deformität/Stufenbildung'],
+        ['guarding', 'Muskelhartspann'],
       ] as const) {
         const levels = stuBackLevels.filter(level => stu.backLevels[key].includes(level)).join(', ')
         if (key === 'injury' && stu.injuries.some(injury => injury.region === 'back')) {
-          if (levels) add(`Verletzungshöhe: ${levels}`)
-        } else bool(stu.back[key], `${label} (${levels || 'Höhe nicht näher bezeichnet'})`, negative)
+          if (levels) add(`Verletzungshöhe: ${levels}`, true)
+        } else bool(stu.back[key], `${label}${levels ? ` ${levels}` : ''}`)
       }
     }
     const summary = abnormalParts.join('; ')
     regions[region] = {
-      positive, text: parts.join('; ') || 'nicht untersucht',
+      positive, text: positive ? parts.join('; ') : '',
       summary: summary ? summary.length > 110 ? `${summary.slice(0, 107)}…` : summary : incomplete ? 'Teilweise untersucht / nicht beurteilbar' : 'Unauffällig',
     }
   }
@@ -213,10 +212,15 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
     hasPositiveFindings: Object.values(regions).some(region => region.positive) || additional.length > 0,
     regions,
     text: [
-      ...Object.entries(stuRegions).map(([key, label]) => `${label}: ${regions[key as StuRegion].text}.`),
-      additional.length ? `Weitere Verletzungen: ${additional.join('; ')}.` : '',
+      ...Object.entries(stuRegions).filter(([key]) => regions[key as StuRegion].positive)
+        .map(([key, label]) => finishStuLine(`${key === 'back' ? 'Rücken/WS' : label}: ${regions[key as StuRegion].text}`)),
+      additional.length ? finishStuLine(`Weitere Verletzungen: ${additional.join('; ')}`) : '',
     ].filter(Boolean).join('\n'),
   }
+}
+
+function finishStuLine(text: string): string {
+  return /[.!?]$/.test(text) ? text : `${text}.`
 }
 
 function injuryText(injury: StuInjury): string {

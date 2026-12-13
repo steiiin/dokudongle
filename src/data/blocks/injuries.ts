@@ -46,30 +46,26 @@ export function hasSegment(location: InjuryLocation): boolean {
   return ['Oberarm', 'Unterarm', 'Oberschenkel', 'Unterschenkel'].includes(location)
 }
 
-function joinFindings(values: string[]): string {
-  return values.length > 1 ? `${values.slice(0, -1).join(', ')} und ${values.at(-1)}` : values[0] || ''
+function shortLimbLabel(key: LimbKey): string {
+  return `${key.startsWith('arm') ? 'Arm' : 'Bein'} ${key.endsWith('Left') ? 'li.' : 're.'}`
 }
 
 export function renderLimbInjury(key: LimbKey, injury: LimbInjury): string {
-  const left = key.endsWith('Left')
   const location = injury.location
-  const feminine = ['Schulter', 'Hand', 'Hüfte'].includes(location)
-  const neuter = ['Handgelenk', 'Knie', 'Sprunggelenk'].includes(location)
-  const side = `${left ? 'Link' : 'Recht'}${feminine ? 'e' : neuter ? 'es' : 'er'}`
-  const place = location ? `${side} ${location}` : `${limbLabels[key]} (Lokalisation noch unklar)`
+  const place = location ? `${location} ${key.endsWith('Left') ? 'li.' : 're.'}` : shortLimbLabel(key)
   const precision = [
     hasSegment(location) ? injury.segment : '',
     (location === 'Hand' && (handParts as readonly string[]).includes(injury.part)) || (location === 'Fuß' && (footParts as readonly string[]).includes(injury.part)) ? injury.part : '',
     location === 'Hand' && injury.part === 'Finger' ? injury.finger : '',
     injury.locationNote.trim(),
   ].filter(Boolean).join(', ')
-  const findings = joinFindings([...injuryFindings, ...additionalInjuryFindings].filter(value => injury.findings.includes(value)))
+  const findings = [...injuryFindings, ...additionalInjuryFindings].filter(value => injury.findings.includes(value)).join(', ')
   const details = [
     injury.findings.includes('Wunde') ? [...injury.woundTypes, injury.woundOther.trim(), injury.woundNote.trim()].filter(Boolean).join(', ') : '',
     injury.findings.includes('Fehlstellung') ? injury.deformity.join(', ') : '',
     injury.suspicions.join(', '), injury.note.trim(),
   ].filter(Boolean)
-  return [`${place}${precision ? ` ${precision}` : ''}${findings ? ` mit ${findings}` : ''}`, ...details].join('; ')
+  return [`${place}${precision ? ` ${precision}` : ''}${findings ? `: ${findings}` : ''}`, ...details].join('; ')
 }
 
 export type LimbDmsState = '' | 'iO' | 'gestoert' | 'unassessed' | 'unassessable'
@@ -90,5 +86,13 @@ export function renderLimbDms(dms: InjuryLimb['dms']): string {
 export function renderInjuredLimb(key: LimbKey, limb: InjuryLimb): string {
   if (!limb.isInjured) return ''
   const injuries = limb.injuries.map(injury => renderLimbInjury(key, injury))
-  return [...(injuries.length ? injuries : [`${limbLabels[key]}: Verletzung`]), renderLimbDms(limb.dms)].join('. ')
+  return [
+    ...(injuries.length ? injuries : [`${shortLimbLabel(key)}: Verletzung`]),
+    limb.dms.state === 'gestoert' ? `${shortLimbLabel(key)}: ${renderLimbDms(limb.dms)}` : '',
+  ].filter(Boolean).join('; ')
+}
+
+/** Normal pDMS belongs to symptoms; abnormal pDMS stays with the STU findings. */
+export function renderIntactLimbDms(key: LimbKey, limb: InjuryLimb): string {
+  return limb.isInjured && limb.dms.state === 'iO' ? `${shortLimbLabel(key)}: ${renderLimbDms(limb.dms)}` : ''
 }
