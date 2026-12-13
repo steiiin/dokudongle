@@ -4,12 +4,12 @@
       <template v-if="useStackedLayout">
         <IonLabel>
           <h2>{{ label }}</h2>
-          <p>{{ stateText }}</p>
+          <p class="dd-item-modal__value">{{ stateText }}</p>
         </IonLabel>
       </template>
       <template v-else>
         <IonLabel>{{ label }}</IonLabel>
-        <IonNote slot="end">{{ stateText }}</IonNote>
+        <IonNote slot="end" class="dd-item-modal__value">{{ stateText }}</IonNote>
       </template>
     </IonItem>
   </slot>
@@ -83,7 +83,6 @@ const closeModal = () => {
 <style scoped>
 
   ion-label p {
-    font-size: 0.8em;
     line-height: 1;
   }
 

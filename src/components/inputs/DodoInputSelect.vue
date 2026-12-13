@@ -212,15 +212,6 @@ watch(
     color: var(--dd-label-color, inherit);
   }
 
-  ion-select.dd-input-select::part(text),
-  ion-select.dd-input-select::part(placeholder) {
-    font-size: .8125rem;
-    font-weight: 500;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    font-kerning: none;
-  }
-
 </style>
 <style scoped>
 
