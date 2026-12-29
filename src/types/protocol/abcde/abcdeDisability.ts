@@ -202,6 +202,9 @@ export class DisabilityNeuro {
   public assessment = assessmentDefaults('followInstructions', 'msMeningism', 'fingerNose', 'sensitivity', 'paraesthesia', 'dysarthria', 'aphasia')
 
   isExamined(field: keyof typeof this.assessment): boolean {
+    // Ein normaler Nackenbefund erfordert eine ausdrücklich aktivierte Untersuchung.
+    if (field === 'msMeningism' && this.assessment[field] === 'auto'
+      && (this.msMeningism === 'kein' || this.msMeningism === '')) return false
     return assessmentActive(this.assessment[field], useDokuStore().doku)
   }
 

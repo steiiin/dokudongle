@@ -256,8 +256,11 @@
           ]">
         </DodoInputSelectLR>
 
-        <DodoExaminationItem id="msMeningism" label="Nackensteife" show-line="inset"
-          :removable="store.context.isNonVerbal"
+        <DodoInputToggle lines="full" v-model="store.doku.xabcDe.neuro.value.msTremor">
+          Tremor/Myoklonien?
+        </DodoInputToggle>
+
+        <DodoExaminationItem id="msMeningism" label="Nackensteife"
           :assessed="store.doku.xabcDe.neuro.value.isExamined('msMeningism')"
           @update:assessed="store.doku.xabcDe.neuro.value.assessment.msMeningism = $event ? 'active' : 'inactive'"
           @select="resetNeuroField('msMeningism')" @remove="resetNeuroField('msMeningism')"
@@ -265,17 +268,12 @@
           <DodoInputSelect ref="msMeningismSelect" v-model="store.doku.xabcDe.neuro.value.msMeningism" @update:model-value="store.doku.xabcDe.neuro.value.assessment.msMeningism = 'active'"
             label="Nackensteife" lines="none"
             :options="[
-              { value: '', label: 'Nicht Anwendbar' },
               { value: 'kein', label: 'Nein' },
               { value: 'leichter', label: 'Leicht' },
               { value: 'ausgeprägter', label: 'Ausgeprägt' },
             ]">
           </DodoInputSelect>
         </DodoExaminationItem>
-
-        <DodoInputToggle lines="none" v-model="store.doku.xabcDe.neuro.value.msTremor">
-          Tremor/Myoklonien?
-        </DodoInputToggle>
 
         <IonItemDivider>
           <IonLabel>Koordination</IonLabel>

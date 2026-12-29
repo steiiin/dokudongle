@@ -147,7 +147,7 @@ describe('DisabilityNeuro text', () => {
   test('omits normal defaults and keeps the normal state', () => {
     const neuro = new DisabilityNeuro()
     expect(neuro.text).toBe('')
-    expect(neuro.symptomsText).toBe('keine Nackensteife')
+    expect(neuro.symptomsText).toBe('')
     expect(neuro.state).toBe('normal')
     expect(neuro.hasAbnormalities).toBe(false)
     expect(neuro.summaryText).toBe('keine Paresen/Parästhesien')
@@ -314,6 +314,7 @@ describe('DisabilityNeuro neck stiffness', () => {
     ['', '', ''],
   ] as const)('separates summary, preview and symptoms for %j', (value, positive, negative) => {
     const neuro = new DisabilityNeuro()
+    neuro.assessment.msMeningism = 'active'
     neuro.msMeningism = value
     expect(neuro.summaryText).toBe(positive || 'keine Paresen/Parästhesien')
     expect(neuro.text).toBe(positive)

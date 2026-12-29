@@ -35,6 +35,31 @@ for (const mode of ['md', 'ios']) {
   describe(`optional positive booleans in ${mode}`, () => {
     beforeEach(() => cy.viewport(320, 900))
 
+    it('opens the optional neck stiffness popover and removes the negative finding for verbal patients', () => {
+      cy.visit(`/tests/e2e/fixtures/examination.html?disability&mode=${mode}`)
+      row('neuro').find('.activate-examination').click()
+      row('msMeningism').should('have.class', 'examination-inactive')
+      cy.get('#report').should('not.contain.text', 'Nackensteife').and('not.contain.text', 'Neuro:')
+      row('msMeningism').find('.activate-examination').click()
+      cy.get('ion-popover:visible').should('have.length', 1).and('contain.text', 'Nein')
+        .and('not.contain.text', 'Nicht Anwendbar').and('contain.text', 'Leicht').and('contain.text', 'Ausgeprägt')
+      cy.get('ion-alert:visible').should('not.exist')
+      pressKey('Escape')
+      cy.get('ion-popover:visible').should('not.exist')
+      row('msMeningism').should('have.attr', 'data-assessed', 'true')
+      cy.get('#report').should('contain.text', 'Neuro: keine Nackensteife')
+      row('msMeningism').find('.remove-examination').click()
+      row('msMeningism').find('.activate-examination').click()
+      cy.get('ion-popover:visible').contains('ion-item', 'Nein').click()
+      closeModal()
+      cy.get('#report').should('contain.text', 'Neuro: keine Nackensteife')
+      row('neuro').find('.examination-control > ion-item').click()
+      row('msMeningism').find('.remove-examination').click()
+      row('msMeningism').should('have.class', 'examination-inactive')
+      closeModal()
+      cy.get('#report').should('not.contain.text', 'Nackensteife').and('not.contain.text', 'Neuro:')
+    })
+
     it('activates hypoxia with Enter and Space and returns focus when switched off', () => {
       cy.visit(`/tests/e2e/fixtures/examination.html?mode=${mode}`)
       for (const key of ['Enter', ' '] as const) {

@@ -50,6 +50,7 @@ describe('Neuro protocol placement', () => {
     const symptoms = store.doku.sampler.symptoms.additionalSymptoms
     symptoms.setText('Weitere Beschwerden\nEigener Text')
     d.neuro.value.msMeningism = value
+    d.neuro.value.assessment.msMeningism = 'active'
     expect(store.generatedProtocol).not.toMatch(/Nackensteife|Neuro:/)
     d.neuro.assessed = true
 
@@ -109,7 +110,7 @@ describe('Neuro protocol placement', () => {
     const symptoms = store.doku.sampler.symptoms.additionalSymptoms
     symptoms.setText('Weitere Beschwerden\nEigener Text')
 
-    const details = 'Absinken Arm li; nur Restbewegungen Bein re; keine Nackensteife; '
+    const details = 'Absinken Arm li; nur Restbewegungen Bein re; '
       + 'Tremor/Myoklonien; verwaschene Artikulation; schwere Aphasie'
     const protocol = store.generatedProtocol
     const dLine = protocol.split('\n').find(line => line.startsWith('D:'))!
@@ -143,7 +144,7 @@ describe('Neuro protocol placement', () => {
     d.neuro.value = new DisabilityNeuro()
     d.neuro.assessed = true
     expect(d.generateText()).toContain('keine Paresen/Parästhesien')
-    expect(store.generatedProtocol).toContain('Neuro: keine Nackensteife')
+    expect(store.generatedProtocol).not.toMatch(/Nackensteife|Neuro:/)
   })
 
   test.each([
@@ -160,7 +161,7 @@ describe('Neuro protocol placement', () => {
       expect(d.generateText()).not.toContain(detail)
       expect(store.generatedProtocol).toContain(`Neuro: ${d.neuro.value.symptomsText}`)
       expect(d.neuro.value.symptomsText).toContain(detail)
-      expect(d.neuro.value.symptomsText).toContain('keine Nackensteife')
+      expect(d.neuro.value.symptomsText).not.toContain('Nackensteife')
     },
   )
 

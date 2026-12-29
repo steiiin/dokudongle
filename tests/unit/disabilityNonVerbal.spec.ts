@@ -62,6 +62,46 @@ function seedNeuro() {
 }
 
 describe('individual nonverbal assessments', () => {
+  test.each([false, true])('makes neck stiffness optional and removable with nonverbal=%s', async nonverbal => {
+    const store = useDokuStore()
+    store.doku.flavors.non_verbal = nonverbal
+    const wrapper = mount(AbcdeDisabilityCard, { global })
+    await wrapper.get('[data-examination="neuro"] .activate-examination').trigger('click')
+    const neuro = store.doku.xabcDe.neuro.value
+    const row = () => wrapper.get('[data-examination="msMeningism"]')
+    expect(row().classes()).toContain('examination-inactive')
+    expect(store.generatedProtocol).not.toMatch(/Nackensteife|Neuro:/)
+
+    await row().get('.activate-examination').trigger('click')
+    const select = row().getComponent(DodoInputSelect)
+    const element = select.get('ion-select-stub').element as HTMLElement & { open: ReturnType<typeof vi.fn> }
+    expect(element.open).toHaveBeenCalledOnce()
+    expect(neuro.assessment.msMeningism).toBe('active')
+    expect(store.generatedProtocol).toContain('Neuro: keine Nackensteife')
+    select.vm.$emit('ionDismiss')
+    await nextTick()
+    expect(neuro.isExamined('msMeningism')).toBe(true)
+
+    select.vm.$emit('update:modelValue', 'leichter')
+    await nextTick()
+    expect(store.generatedProtocol).toContain('leichte Nackensteife')
+    expect(store.generatedProtocol).not.toContain('Neuro:')
+    await row().get('.remove-examination').trigger('click')
+    expect(neuro.msMeningism).toBe('kein')
+    expect(neuro.assessment.msMeningism).toBe('inactive')
+    expect(store.generatedProtocol).not.toMatch(/Nackensteife|Neuro:/)
+    store.setFlavor('non_verbal', !nonverbal)
+    await nextTick()
+    expect(row().classes()).toContain('examination-inactive')
+
+    await row().get('.activate-examination').trigger('click')
+    expect(store.generatedProtocol).toContain('Neuro: keine Nackensteife')
+    await wrapper.get('[data-examination="neuro"] > .remove-examination').trigger('click')
+    await wrapper.get('[data-examination="neuro"] .activate-examination').trigger('click')
+    expect(row().classes()).toContain('examination-inactive')
+    expect(store.generatedProtocol).not.toMatch(/Nackensteife|Neuro:/)
+  })
+
   test('offers gaze deviation with custom text and independent coordination sides', async () => {
     const store = useDokuStore()
     store.doku.xabcDe.neuro.assessed = true
@@ -291,6 +331,38 @@ describe('individual nonverbal assessments', () => {
 })
 
 describe('assessment persistence', () => {
+  test.each(['auto', 'active', 'inactive'] as const)('round-trips neck stiffness intent %s and its output', async intent => {
+    for (const nonverbal of [false, true]) {
+      for (const finding of ['', 'kein', 'leichter', 'ausgeprägter'] as const) {
+        setActivePinia(createPinia())
+        const store = useDokuStore()
+        store.doku.flavors.non_verbal = nonverbal
+        store.doku.xabcDe.neuro.assessed = true
+        store.doku.xabcDe.neuro.value.msMeningism = finding
+        store.doku.xabcDe.neuro.value.assessment.msMeningism = intent
+        await store.persistToStorage()
+        vi.mocked(loadDokuState).mockResolvedValueOnce(vi.mocked(saveDokuState).mock.lastCall![0])
+        setActivePinia(createPinia())
+        const restored = useDokuStore()
+        await restored.hydrateFromStorage()
+        const neuro = restored.doku.xabcDe.neuro.value
+        const positive = finding === 'leichter' || finding === 'ausgeprägter'
+        const examined = intent === 'active' || (intent === 'auto' && positive && !nonverbal)
+        expect(neuro.msMeningism).toBe(finding)
+        expect(neuro.assessment.msMeningism).toBe(intent)
+        expect(neuro.isExamined('msMeningism')).toBe(examined)
+        if (examined && finding) {
+          const text = finding === 'kein' ? 'Neuro: keine Nackensteife'
+            : finding === 'leichter' ? 'leichte Nackensteife' : 'ausgeprägte Nackensteife'
+          expect(restored.generatedProtocol).toContain(text)
+          expect(restored.generatedProtocol.match(/Nackensteife/g)).toHaveLength(1)
+        } else {
+          expect(restored.generatedProtocol).not.toMatch(/Nackensteife|Neuro:/)
+        }
+      }
+    }
+  })
+
   test.each(['auto', 'active', 'inactive'] as const)('round-trips coordination intent %s and gaze free text', async intent => {
     const store = useDokuStore()
     store.doku.flavors.non_verbal = true
