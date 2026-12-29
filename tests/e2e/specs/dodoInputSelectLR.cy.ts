@@ -29,6 +29,29 @@ const expectRightIconAligned = () => {
     })
 }
 
+const expectOpposingEdges = (group: JQuery<HTMLElement>) => {
+  const bounds = group[0].getBoundingClientRect()
+  const buttons = group.find('ion-button')
+  expect(buttons[0].getBoundingClientRect().left).to.be.closeTo(bounds.left, 1)
+  expect(buttons[1].getBoundingClientRect().right).to.be.closeTo(bounds.right, 1)
+  const leftLabel = buttons[0].querySelector('.dd-input-select-lr__button-label')!
+  expect(leftLabel.getBoundingClientRect().left).to.be.closeTo(bounds.left, 1)
+  expect(getComputedStyle(leftLabel).textAlign).to.equal('left')
+  expect(getComputedStyle(buttons[1].querySelector('.dd-input-select-lr__button-label')!).textAlign)
+    .to.equal('right')
+}
+
+const expectLabelAboveControls = (row: JQuery<HTMLElement>) => {
+  const bounds = row[0].getBoundingClientRect()
+  const label = row.find('.dd-input-select-lr__label')[0].getBoundingClientRect()
+  const group = row.find('.dd-input-select-lr__buttons')
+  const controls = group[0].getBoundingClientRect()
+  expect(controls.top).to.be.at.least(label.bottom)
+  expect(controls.left).to.be.closeTo(bounds.left, 1)
+  expect(controls.right).to.be.closeTo(bounds.right, 1)
+  expectOpposingEdges(group)
+}
+
 const expectRowFits = (row: JQuery<HTMLElement>) => {
   expect(row[0].scrollWidth).to.be.at.most(row[0].clientWidth)
   const bounds = row[0].getBoundingClientRect()
@@ -126,7 +149,37 @@ describe('Paired motor assessment selectors', () => {
       // Stress the rendered layout without changing the persisted assessment.
       cy.get('@arms').find('.dd-input-select-lr__button-label').eq(0).invoke('text', 'Li: Frei')
       cy.get('@arms').find('.dd-input-select-lr__button-label').eq(1).invoke('text', 'Re: Frei')
+      if (width === 320) {
+        cy.get('@arms').should(expectLabelAboveControls)
+        cy.get('@arms').find('ion-button').then(buttons => {
+          expect(buttons[0].getBoundingClientRect().top).to.equal(buttons[1].getBoundingClientRect().top)
+        })
+      } else {
+        // Change the available container width without changing the viewport.
+        cy.get('@arms').then(row => {
+          const label = row.find('.dd-input-select-lr__label')[0]
+          const group = row.find('.dd-input-select-lr__buttons')[0]
+          const buttonsWidth = Array.from(group.querySelectorAll('ion-button'))
+            .reduce((total, button) => total + button.getBoundingClientRect().width, 0)
+          const threshold = parseFloat(getComputedStyle(label).flexBasis)
+            + parseFloat(getComputedStyle(row[0]).columnGap)
+            + buttonsWidth + parseFloat(getComputedStyle(group).columnGap)
+          const expectInline = () => {
+            const labelBounds = label.getBoundingClientRect()
+            const controls = group.getBoundingClientRect()
+            expect(controls.left).to.be.at.least(labelBounds.right)
+            expect(controls.top).to.be.lessThan(labelBounds.bottom)
+          }
+
+          cy.wrap(row).invoke('css', 'width', `${threshold + 1}px`).should(expectInline)
+          cy.wrap(row).invoke('css', 'width', `${threshold - 1}px`).should(() => expectLabelAboveControls(row))
+          cy.wrap(row).invoke('css', 'width', `${threshold + 1}px`).should(expectInline)
+          cy.wrap(row).invoke('css', 'width', '')
+        })
+      }
       cy.get('@arms').find('.dd-input-select-lr__buttons').then(group => {
+        // Isolate wrapping inside the controls group from its outer flex growth.
+        group[0].style.flex = '0 1 auto'
         group[0].style.width = '100%'
         const buttons = Array.from(group[0].querySelectorAll('ion-button'))
         const gap = parseFloat(group[0].ownerDocument.defaultView!.getComputedStyle(group[0]).columnGap)
@@ -141,15 +194,18 @@ describe('Paired motor assessment selectors', () => {
 
         cy.wrap(group).invoke('css', 'width', `${combinedWidth + 1}px`).should(() => {
           expect(buttons[1].getBoundingClientRect().top).to.equal(buttons[0].getBoundingClientRect().top)
+          expectOpposingEdges(group)
           expectSingleLines()
         })
         expectRightIconAligned()
         cy.wrap(group).invoke('css', 'width', `${combinedWidth - 1}px`).should(() => {
           expect(buttons[1].getBoundingClientRect().top).to.be.at.least(buttons[0].getBoundingClientRect().bottom)
+          expectOpposingEdges(group)
           expectSingleLines()
         })
         expectRightIconAligned()
         cy.wrap(group).invoke('css', 'width', '')
+        cy.wrap(group).invoke('css', 'flex', '')
       })
 
       cy.get('@arms').find('.dd-input-select-lr__button-label').eq(0)
@@ -157,6 +213,7 @@ describe('Paired motor assessment selectors', () => {
       cy.get('@arms').find('.dd-input-select-lr__button-label').eq(1)
         .invoke('text', `Re: ${'UnunterbrochenerText'.repeat(12)}`)
       cy.get('@arms').should(expectRowFits)
+      cy.get('@arms').should(expectLabelAboveControls)
       expectRightIconAligned()
       cy.get('@arms').find('.dd-input-select-lr__button-label').each(label => {
         const range = label[0].ownerDocument.createRange()

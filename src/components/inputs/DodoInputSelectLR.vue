@@ -138,7 +138,8 @@ const onDismiss = () => {
 }
 
 .dd-input-select-lr__label {
-  flex: 1 1 12rem;
+  /* Keep spare inline space with the label until the controls wrap. */
+  flex: 999 1 12rem;
   min-width: 0;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -151,8 +152,9 @@ const onDismiss = () => {
 
 .dd-input-select-lr__buttons {
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 0 .25rem;
   min-width: 0;
   max-width: 100%;
@@ -168,8 +170,15 @@ const onDismiss = () => {
   height: auto;
 }
 
+.dd-input-select-lr__buttons ion-button:first-child {
+  --padding-start: 0;
+  text-align: left;
+}
+
 .dd-input-select-lr__buttons ion-button:last-child {
+  margin-inline-start: auto;
   --padding-end: 0;
+  text-align: right;
 }
 
 .dd-input-select-lr__button-label {
