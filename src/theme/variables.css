@@ -109,3 +109,8 @@ ion-label p.dd-item-modal__value {
   text-transform: uppercase;
   font-kerning: none;
 }
+
+ion-input .native-wrapper .native-input,
+ion-input .native-wrapper .native-input::placeholder {
+  text-transform: none;
+}
