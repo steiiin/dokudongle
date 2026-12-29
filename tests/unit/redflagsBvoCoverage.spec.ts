@@ -100,7 +100,7 @@ describe('BvO catalog coverage', () => {
     },
     {
       id: 'schleudertrauma-bvo',
-      urgent: ['starken Nacken-/Rückenschmerzen', 'Gefühls- oder Bewegungsstörungen', 'Unsicherheit beim Stehen oder Gehen'],
+      urgent: ['starken Nacken-/Rückenschmerzen', 'Gefühls- oder Bewegungsstörungen', 'neuer deutlicher Stand-/Gangunsicherheit'],
       followUp: ['leichten Nackenschmerzen', 'leichten Kopfschmerzen'],
       specialist: 'Unfallchirurgen',
     },
@@ -144,12 +144,12 @@ describe('BvO catalog coverage', () => {
   })
 
   test.each([
-    ['blutdruckentgleisung-bvo', 'blutdruckentgleisung-bvo-hyperton', 'Arterielle Hypertonie', 'Orthostatische Hypotonie'],
-    ['blutdruckentgleisung-bvo', 'blutdruckentgleisung-bvo-hypoton', 'Orthostatische Hypotonie', 'Arterielle Hypertonie'],
-    ['schwindel-bvo', 'schwindel-bvo-drehschwindel', 'Benigner paroxysmaler Lagerungsschwindel', 'Medikamentenbedingter Schwindel'],
-    ['schwindel-bvo', 'schwindel-bvo-schwankschwindel', 'Medikamentenbedingter Schwindel', 'Benigner paroxysmaler Lagerungsschwindel'],
-    ['gastrobeschwerden-bvo', 'gastrobeschwerden-bvo-durchfall', 'Akute Gastroenteritis', 'Meteorismus'],
-    ['gastrobeschwerden-bvo', 'gastrobeschwerden-bvo-meteorismus', 'Meteorismus', 'Akute Gastroenteritis'],
+    ['blutdruckentgleisung-bvo', 'blutdruckentgleisung-bvo-hyperton', 'Hypertonie', 'Hypotonie'],
+    ['blutdruckentgleisung-bvo', 'blutdruckentgleisung-bvo-hypoton', 'Hypotonie', 'Hypertonie'],
+    ['schwindel-bvo', 'schwindel-bvo-drehschwindel', 'Drehschwindel', 'Schwankschwindel'],
+    ['schwindel-bvo', 'schwindel-bvo-schwankschwindel', 'Schwankschwindel', 'Drehschwindel'],
+    ['gastrobeschwerden-bvo', 'gastrobeschwerden-bvo-durchfall', 'Durchfall', 'Meteorismus'],
+    ['gastrobeschwerden-bvo', 'gastrobeschwerden-bvo-meteorismus', 'Meteorismus', 'Aufklärung bzgl. Durchfall'],
   ])('does not include sibling explanations in %s / %s', (scenarioId, childId, included, excluded) => {
     const flags = new TreatmentRedflags()
     flags.noTransportType = 'BvO'
@@ -159,7 +159,7 @@ describe('BvO catalog coverage', () => {
     expect(text).not.toContain(excluded)
   })
 
-  test('preserves Brechdurchfall content and reuses it without changing the generated text', () => {
+  test('shares Durchfall warnings and risks while keeping scenario-level diagnoses', () => {
     const previous = resolve('gastroenteritis-bvo')
     expect(content(previous)).toEqual({
       majorSignalIds: [
@@ -167,18 +167,18 @@ describe('BvO catalog coverage', () => {
         'stoffwechsel__fehlende_trinkfaehigkeit', 'kreislauf__neue_probleme', 'neuro__neue_verwirrtheit',
       ],
       minorSignalIds: ['abdomen__anhaltender_durchfall', 'infekt__anhaltendes_fieber'],
-      diagnoses: ['Akute Gastroenteritis', 'Flüssigkeitsmangel', 'Elektrolytstörung'],
+      diagnoses: ['Brechdurchfall'],
       consequences: ['zunehmender Austrocknung, Elektrolytstörungen oder Kreislaufproblemen'],
     })
     const current = resolve('gastrobeschwerden-bvo', 'selected', ['gastrobeschwerden-bvo-durchfall'])
-    expect(content(current)).toEqual(content(previous))
+    expect(content(current)).toEqual({ ...content(previous), diagnoses: ['Durchfall'] })
     const flags = new TreatmentRedflags()
     flags.noTransportType = 'BvO'
     flags.scenarioSelections = [previous.selection]
     const originalText = flags.getRedflagBlock()
-    expect(originalText).toContain('Akute Gastroenteritis')
+    expect(originalText).toContain('Aufklärung bzgl. Brechdurchfall.')
     flags.scenarioSelections = [current.selection]
-    expect(flags.getRedflagBlock()).toBe(originalText)
+    expect(flags.getRedflagBlock()).toBe(originalText.replace('Aufklärung bzgl. Brechdurchfall.', 'Aufklärung bzgl. Durchfall.'))
   })
 
   test('finds vehicle aliases on the traffic accident scenario without subscenarios', () => {

@@ -22,7 +22,7 @@ beforeEach(() => {
 describe('RedFlags persistence compatibility', () => {
   test.each([
     'legacy', 'new', 'mixed', 'all', 'subset', 'parent-only', 'legacy-all',
-    'bvo-parent-only', 'bvo-all', 'bvo-subset', 'brechdurchfall',
+    'bvo-parent-only', 'bvo-all', 'bvo-subset', 'brechdurchfall', 'edited-signal', 'broader-signal',
   ] as const)('round-trips %s selections through active, history and temporary protocols', async mode => {
     const protocol = resetProtocol()
     const flags = protocol.redflags
@@ -60,6 +60,16 @@ describe('RedFlags persistence compatibility', () => {
       ]
     } else if (mode === 'brechdurchfall') {
       flags.scenarioSelections = [{ scenarioId: 'gastroenteritis-bvo', subscenarioIds: [] }]
+    } else if (mode === 'edited-signal') {
+      flags.scenarioSelections = [{ scenarioId: 'schleudertrauma-bvo', subscenarioMode: 'selected', subscenarioIds: [] }]
+      flags.removedMajorSignalIds = ['neuro__neue_stand_gangunsicherheit']
+      expect(flags.getResolvedContent().majorSignals.map(signal => signal.id)).not.toContain('neuro__neue_stand_gangunsicherheit')
+    } else if (mode === 'broader-signal') {
+      flags.noTransportType = 'Verweigerung'
+      flags.scenarioSelections = [{ scenarioId: 'akute-verwirrtheit-delir-verweigerung', subscenarioMode: 'selected', subscenarioIds: ['gedaechtnisstoerung-amnesie-verweigerung'] }]
+      // A previously hidden, narrower symptom must not hide a new general vision warning.
+      flags.removedMajorSignalIds = ['sehstoerung__ploetzlicher_sehverlust', 'sehstoerung__rasche_sehverschlechterung']
+      expect(flags.getResolvedContent().majorSignals.map(signal => signal.id)).toContain('sehstoerungen')
     }
     const expected = flags.getRedflagBlock()
     const raw = copy(protocol)
@@ -79,12 +89,12 @@ describe('RedFlags persistence compatibility', () => {
     const store = useDokuStore()
     await store.hydrateFromStorage()
     expect(store.doku.redflags).toBeInstanceOf(TreatmentRedflags)
-    expect(store.doku.redflags.lastNoTransportType).toBe('BvO')
+    expect(store.doku.redflags.lastNoTransportType).toBe(flags.noTransportType)
     expect(store.doku.redflags.getRedflagBlock()).toBe(expected)
     expect(store.doku.redflags.choosenScenarios).toEqual(raw.redflags.choosenScenarios)
     expect(store.protocolHistory).toHaveLength(2)
     for (const entry of store.protocolHistory) {
-      expect(entry.doku.redflags.lastNoTransportType).toBe('BvO')
+      expect(entry.doku.redflags.lastNoTransportType).toBe(flags.noTransportType)
       expect(entry.doku.redflags.getRedflagBlock()).toBe(expected)
       expect(entry.doku.redflags.scenarioSelections).toEqual(flags.scenarioSelections)
     }
