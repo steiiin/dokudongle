@@ -14,7 +14,7 @@
       ]" />
 
     <template v-if="vision.visionLoss !== 'beide'">
-      <DodoInputSelectChips :model-value="vision.symptoms" label="Sehbeschwerden"
+      <DodoInputSelectChips proofreading :model-value="vision.symptoms" label="Sehbeschwerden"
         @update:model-value="vision.setSymptoms($event as string[])"
         :options="visionSymptoms" empty-label="Keine" allow-custom custom-mode="append"
         custom-option-label="Sonstige" custom-label="Sonstige" />
@@ -33,7 +33,7 @@
           v-model:assessed="vision.shadowDescription.assessed"
           @activate="visionShadowInput?.setFocus()" @remove="vision.resetShadowDescription()">
           <IonItem lines="none">
-            <DodoInputText ref="visionShadowInput" v-model="vision.shadowDescription.value"
+            <DodoInputText proofreading ref="visionShadowInput" v-model="vision.shadowDescription.value"
               label="Schatten / Vorhang" placeholder="z.B. Lage" />
           </IonItem>
         </DodoExaminationItem>
@@ -41,7 +41,7 @@
           v-model="vision.doubleImages" label="Doppelbilder pro Auge"
           :options="['nur Rechts', 'nur Links', 'Beide Einzeln', 'Beide Geöffnet', 'Unklar']" />
         <IonItem v-if="vision.symptoms.includes('Fehlender Bildbereich')">
-          <DodoInputText v-model="vision.missingAreaDescription" label="Fehlender Bildbereich"
+          <DodoInputText proofreading v-model="vision.missingAreaDescription" label="Fehlender Bildbereich"
             placeholder="Genauere Beschreibung" />
         </IonItem>
       </template>

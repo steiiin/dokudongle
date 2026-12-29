@@ -17,7 +17,7 @@
               @update:model-value="setRestrictions($event as TherapyRestriction[])"
               @ionDismiss="focusOtherRestriction" />
             <IonItem v-if="representation.advanceDirective.restrictions.includes('Andere')" lines="full">
-              <DodoInputText ref="otherRestrictionInput" v-model="representation.advanceDirective.otherRestriction"
+              <DodoInputText proofreading ref="otherRestrictionInput" v-model="representation.advanceDirective.otherRestriction"
                 label="↳ Andere" placeholder="Therapiebeschränkung beschreiben" />
             </IonItem>
           </template>

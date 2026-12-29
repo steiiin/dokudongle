@@ -12,7 +12,7 @@
       </div>
     </IonItem>
     <IonItem v-if="details.substances.other.enabled">
-      <DodoInputText v-model="details.otherName" label="Sonstige Substanz" placeholder="Substanzbezeichnung" />
+      <DodoInputText proofreading v-model="details.otherName" label="Sonstige Substanz" placeholder="Substanzbezeichnung" />
     </IonItem>
 
     <template v-for="substance in selectedSubstances" :key="substance.value">
@@ -22,7 +22,7 @@
       <DodoInputSelect :model-value="details.substances[substance.value].basis" label="Grundlage"
         :options="intoxicationBasisOptions"
         @update:model-value="store.setIntoxicationBasis(substance.value, $event)" />
-      <DodoInputSelectChips v-if="details.substances[substance.value].basis === 'suspected'"
+      <DodoInputSelectChips proofreading v-if="details.substances[substance.value].basis === 'suspected'"
         :model-value="details.substances[substance.value].reasons"
         @update:model-value="details.substances[substance.value].reasons = $event.map(String)"
         label="Verdachtshinweise" empty-label="Keine Angabe"
@@ -35,7 +35,7 @@
     </template>
 
     <IonItem v-if="store.doku.xabcDe.intoxication.value">
-      <DodoInputText v-model="store.doku.xabcDe.intoxication.value" label="Bisherige Angabe" />
+      <DodoInputText proofreading v-model="store.doku.xabcDe.intoxication.value" label="Bisherige Angabe" />
     </IonItem>
   </DodoItemModal>
 </template>

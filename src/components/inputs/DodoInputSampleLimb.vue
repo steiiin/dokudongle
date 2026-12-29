@@ -39,7 +39,7 @@
           </ion-item>
 
           <ion-item lines="none" v-if="model.dms.state === 'gestoert'">
-            <DodoInputText ref="inputRef"
+            <DodoInputText proofreading ref="inputRef"
               v-model="model.dms.deficit"
               label="Beschreibung" placeholder="z.B. Taubheit">
             </DodoInputText>

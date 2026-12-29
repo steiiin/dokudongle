@@ -65,7 +65,7 @@
         :value="frequencyValue" @ionInput="dispatch({ type: 'frequency', value: $event.detail.value })" />
     </template>
     <!-- <IonItem lines="none">
-      <DodoInputText :model-value="modelValue.notes" label="Ergänzung" placeholder="Optionaler EKG-Freitext"
+      <DodoInputText proofreading :model-value="modelValue.notes" label="Ergänzung" placeholder="Optionaler EKG-Freitext"
         @update:model-value="dispatch({ type: 'notes', value: $event })" />
     </IonItem> -->
   </div>

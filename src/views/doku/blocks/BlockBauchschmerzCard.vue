@@ -67,7 +67,7 @@
         { value: 'schleichender Beginn', label: 'Schleichend' }
       ]">
     </DodoInputSelect>
-    <DodoInputSelect label="Wann" v-model="details.onspan"
+    <DodoInputSelect proofreading label="Wann" v-model="details.onspan"
       empty-label="Keine Angabe"
       :options="[
         'seit Stunden', 'seit Tagen', 'seit Wochen', 'seit Gestern',

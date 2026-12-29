@@ -40,31 +40,31 @@
             <ion-label>Beschreibung</ion-label>
           </ion-item-divider>
 
-          <DodoInputQuick
+          <DodoInputQuick proofreading
             v-model="localOnset" label="Beginn" :icon="playOutline"
             placeholder="seit gestern">
           </DodoInputQuick>
-          <DodoInputQuick
+          <DodoInputQuick proofreading
             v-model="localProvocation" label="Verschlechterung" :icon="trendingDownOutline"
             placeholder="schlimmer bei Bewegung">
           </DodoInputQuick>
-          <DodoInputQuick
+          <DodoInputQuick proofreading
             v-model="localPalliation" label="Verbesserung" :icon="trendingUpOutline"
             placeholder="besser bei Ruhe">
           </DodoInputQuick>
-          <DodoInputQuick
+          <DodoInputQuick proofreading
             v-model="localQuality" label="Qualität / Art" :icon="pulseOutline"
             placeholder="stechend">
           </DodoInputQuick>
-          <DodoInputQuick
+          <DodoInputQuick proofreading
             v-model="localRadiation" label="Region / Radiation" :icon="bodyOutline"
             placeholder="Brust, Ausstrahlung li. Arm">
           </DodoInputQuick>
-          <DodoInputQuick
+          <DodoInputQuick proofreading
             v-model="localSeverity" label="Schweregrad" :icon="speedometerOutline"
             placeholder="VRS leicht">
           </DodoInputQuick>
-          <DodoInputQuick
+          <DodoInputQuick proofreading
             v-model="localTime" label="Verlauf" lines="none" :icon="timeOutline"
             placeholder="zunehmend seit 2h">
           </DodoInputQuick>

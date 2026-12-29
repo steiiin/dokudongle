@@ -18,7 +18,7 @@
   <IonItem v-if="isCustomMode" :lines="lines">
     <DodoInputText ref="customInput" :model-value="customText"
       :label="'↳ ' + (customLabel ?? 'Andere')" :placeholder="customPlaceholder"
-      :label-color="labelColor" :ime-dictionary="imeDictionary" :assist-context-id="assistContextId"
+      :label-color="labelColor" :ime-dictionary="imeDictionary" :proofreading="proofreading" :assist-context-id="assistContextId"
       :suggestion-symbols="suggestionSymbols"
       @update:model-value="updateCustomText" @leaved-empty="leaveEmpty" />
   </IonItem>
@@ -95,11 +95,13 @@ const props = withDefaults(defineProps<{
   customOptionLabel?: string
   customLabel?: string
   customPlaceholder?: string
+  proofreading?: boolean
   imeDictionary?: ImeDictionary
   assistContextId?: string
   suggestionSymbols?: readonly string[]
   lines?: 'full' | 'inset' | 'none'
 }>(), {
+  proofreading: undefined,
   emptyLabel: 'Keiner',
   requireSelection: false,
   closeOnSelectValues: () => [],

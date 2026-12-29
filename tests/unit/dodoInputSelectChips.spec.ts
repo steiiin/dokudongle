@@ -8,7 +8,7 @@ import type { OptionInput, SelectValue } from '@/components/inputs/DodoInputSele
 
 const focus = vi.fn()
 const TextStub = defineComponent({
-  props: ['modelValue', 'label', 'placeholder', 'labelColor', 'imeDictionary', 'assistContextId', 'suggestionSymbols'],
+  props: ['modelValue', 'label', 'placeholder', 'labelColor', 'imeDictionary', 'proofreading', 'assistContextId', 'suggestionSymbols'],
   emits: ['update:modelValue', 'leaved-empty'],
   setup(_, { expose }) { expose({ setFocus: focus }) },
   template: '<input />',
@@ -23,6 +23,7 @@ const mountSelect = (props: {
   emptyLabel?: string
   requireSelection?: boolean
   closeOnSelectValues?: readonly SelectValue[]
+  proofreading?: boolean
 } = {}) => {
   const wrapper = shallowMount(DodoInputSelectChips, {
     props: {
@@ -51,6 +52,13 @@ const edit = async (wrapper: Wrapper, value: string) => {
 }
 
 describe('DodoInputSelectChips', () => {
+  test.each([true, false, undefined])('forwards proofreading=%s to custom text', async proofreading => {
+    const wrapper = mountSelect({ modelValue: ['custom'], allowCustom: true, proofreading })
+    await nextTick()
+    expect(wrapper.getComponent(DodoInputText).props('proofreading')).toBe(proofreading)
+    wrapper.unmount()
+  })
+
   test('closes only when adding a configured value and emits dismiss after restoring focus', async () => {
     const wrapper = mountSelect({ modelValue: ['a'], closeOnSelectValues: ['b'] })
     await wrapper.get('.dd-input-select-chips').trigger('click')

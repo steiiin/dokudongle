@@ -27,7 +27,7 @@
           empty-label="Keine Angabe" :options="draft.location === 'Hand' ? handParts : footParts" />
         <DodoInputSelect v-if="draft.location === 'Hand' && draft.part === 'Finger'" v-model="draft.finger"
           label="Finger" empty-label="Keine Angabe" :options="['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger']" />
-        <IonItem><DodoInputText v-model="draft.locationNote" label="Weitere Ortsangabe" placeholder="z. B. innen/außen, genaue Wundlage" /></IonItem>
+        <IonItem><DodoInputText proofreading v-model="draft.locationNote" label="Weitere Ortsangabe" placeholder="z. B. innen/außen, genaue Wundlage" /></IonItem>
       </details>
 
       <IonItemDivider><IonLabel>Was ist auffällig?</IonLabel></IonItemDivider>
@@ -40,8 +40,8 @@
           <DodoToggleChip v-for="type in woundTypes" :key="type" :model-value="draft.woundTypes.includes(type)"
             @update:model-value="toggle('woundTypes', type, $event)">{{ type }}</DodoToggleChip>
         </div></IonItem>
-        <IonItem><DodoInputText v-model="draft.woundOther" label="Andere Wundart" /></IonItem>
-        <IonItem><DodoInputText v-model="draft.woundNote" label="Größe / Fremdkörper / Verschmutzung" /></IonItem>
+        <IonItem><DodoInputText proofreading v-model="draft.woundOther" label="Andere Wundart" /></IonItem>
+        <IonItem><DodoInputText proofreading v-model="draft.woundNote" label="Größe / Fremdkörper / Verschmutzung" /></IonItem>
         <DodoInputTextArea v-model="store.doku.Xabcde.description" title="Kritische Blutung"
           trigger-label="Kritische Blutung dokumentieren" assist-context-id="abcde.bleeding"
           :blocks="store.textAreaBlocks.filter(block => block.target === 'Xabcde.description')"
@@ -58,7 +58,7 @@
             :model-value="draft.findings.includes(finding)" @update:model-value="toggleFinding(finding, $event)">{{ finding }}</DodoToggleChip>
           <p>Krepitation nur als bereits festgestellten Befund dokumentieren – nicht testen.</p>
         </div></IonItem>
-        <IonItem><DodoInputText v-model="draft.note" label="Sonstiger Befund" /></IonItem>
+        <IonItem><DodoInputText proofreading v-model="draft.note" label="Sonstiger Befund" /></IonItem>
       </details>
       <IonItemDivider><IonLabel>Optionale Einschätzung</IonLabel></IonItemDivider>
       <IonItem lines="none"><div class="injury-chips">

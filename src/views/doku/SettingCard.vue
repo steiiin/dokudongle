@@ -47,7 +47,7 @@
         :assessed="store.doku.setting.forcedEntryBy.trim() !== ''"
         @select="store.doku.setting.forcedEntryBy = 'Feuerwehr'"
         @activate="forcedEntrySelect?.open()" @remove="store.doku.setting.forcedEntryBy = ''">
-        <DodoInputSelect ref="forcedEntrySelect" label="Türöffnung" v-model="store.doku.setting.forcedEntryBy" lines="none"
+        <DodoInputSelect proofreading ref="forcedEntrySelect" label="Türöffnung" v-model="store.doku.setting.forcedEntryBy" lines="none"
           :options="['Feuerwehr', 'Polizei', 'Rettungsdienst', 'Pflegedienst']"
           allow-custom custom-label="Durch wen?" custom-placeholder="z.B. Schlüsseldienst" />
       </DodoExaminationItem>
