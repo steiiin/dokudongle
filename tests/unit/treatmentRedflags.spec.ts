@@ -30,7 +30,7 @@ describe('RedFlags text generation', () => {
     value.noTransportType = 'BvO'
     value.scenarioSelections = [{ scenarioId: 'synkope-bvo', subscenarioIds: ['synkope-bvo-orthostatisch'] }]
     let text = value.getRedflagBlock()
-    expect(text).toContain('Aufklärung bzgl. Reflexsynkope; Orthostatische Hypotonie; Herzrhythmusstörung; Dehydratation; Medikamentös bedingte Hypotonie.')
+    expect(text).toContain('Aufklärung bzgl. Synkope; Orthostatische Synkope.')
     expect(text).not.toContain('Vasovagale Synkope')
     const content = value.getResolvedContent()
     for (const signal of [...content.majorSignals, ...content.minorSignals]) expect(text).toContain(signal.text)
@@ -47,17 +47,17 @@ describe('RedFlags text generation', () => {
     value.noTransportType = 'BvO'
     value.scenarioSelections = [{ scenarioId: 'synkope-bvo', subscenarioMode: 'all', subscenarioIds: [] }]
     const all = value.getRedflagBlock()
-    expect(all).toContain('Dehydratation; Medikamentös bedingte Hypotonie; Vasovagale Synkope')
+    expect(all).toContain('Orthostatische Synkope; Vasovagale Synkope')
     const parentSignals = value.getResolvedContent().majorSignals
     value.scenarioSelections = [{ scenarioId: 'synkope-bvo', subscenarioMode: 'selected', subscenarioIds: [] }]
-    expect(value.getRedflagBlock()).toContain('Aufklärung bzgl. Reflexsynkope; Orthostatische Hypotonie; Herzrhythmusstörung.')
-    expect(value.getRedflagBlock()).not.toContain('Dehydratation')
+    expect(value.getRedflagBlock()).toContain('Aufklärung bzgl. Synkope.')
+    expect(value.getRedflagBlock()).not.toContain('Orthostatische Synkope')
     expect(value.getRedflagBlock()).not.toContain('Vasovagale Synkope')
     expect(value.getResolvedContent().minorSignals.map(signal => signal.id)).toEqual(['neuro__leichter_wiederkehrender_schwindel'])
     expect(value.getResolvedContent().majorSignals).toEqual(parentSignals)
     for (const signal of parentSignals) expect(value.getRedflagBlock()).toContain(signal.text)
     value.scenarioSelections = [{ scenarioId: 'synkope-bvo', subscenarioMode: 'selected', subscenarioIds: ['synkope-bvo-orthostatisch'] }]
-    expect(value.getRedflagBlock()).toContain('Dehydratation; Medikamentös bedingte Hypotonie')
+    expect(value.getRedflagBlock()).toContain('Orthostatische Synkope')
     expect(value.getRedflagBlock()).not.toContain('Vasovagale Synkope')
     value.scenarioSelections = [{ scenarioId: 'synkope-bvo', subscenarioMode: 'all', subscenarioIds: [] }]
     expect(value.getRedflagBlock()).toBe(all)
@@ -90,7 +90,7 @@ describe('RedFlags text generation', () => {
     value.noTransportType = 'Verweigerung'
     value.choosenScenarios = [{ ...legacy, consequences: '' }]
     value.scenarioSelections = [{ scenarioId: 'synkope-verweigerung', subscenarioIds: [] }]
-    expect(value.getResolvedContent().diagnoses.slice(0, 4)).toEqual(['First diagnosis', 'Herzrhythmusstörung', 'Shared diagnosis', 'Strukturelle Herzerkrankung'])
+    expect(value.getResolvedContent().diagnoses).toEqual(['First diagnosis', 'Ungeklärte Synkope', 'Shared diagnosis'])
     expect(value.getResolvedContent().consequences).toHaveLength(1)
     expect(value.getRedflagBlock()).not.toContain('wie ,')
     value.choosenScenarios = []
@@ -107,7 +107,7 @@ describe('RedFlags text generation', () => {
     const original = JSON.stringify(value.scenarioSelections)
     expect(value.getResolvedContent().majorSignals).toEqual([])
     expect(value.getRedflagBlock()).toContain('[RedFlags-Auswahl prüfen: Unbekanntes Unterszenario: unknown-child]')
-    expect(value.getRedflagBlock()).not.toContain('Dehydratation')
+    expect(value.getRedflagBlock()).not.toContain('Orthostatische Synkope')
     expect(JSON.stringify(value.scenarioSelections)).toBe(original)
   })
 })

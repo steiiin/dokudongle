@@ -27,14 +27,14 @@ for (const mode of ['md', 'ios']) {
       cy.get('ion-modal:visible').contains('ion-item', 'Orthostatische Synkope').click()
       cy.get('ion-modal:visible').should('not.exist')
       cy.get('ion-popover.redflag-subscenario-popover:visible').should('not.exist')
-      cy.get('#report').should('contain.text', 'Dehydratation')
+      cy.get('#report').should('contain.text', 'Orthostatische Synkope')
 
       flavor('Behandlung am Ort').click()
       cy.contains('ion-card-title', 'Aufklärung (').should('not.exist')
-      cy.get('#report').should('not.contain.text', 'Dehydratation')
+      cy.get('#report').should('not.contain.text', 'Orthostatische Synkope')
       flavor('Behandlung am Ort').click()
       explanation().find('.scenario-chip').should('contain.text', 'Synkope')
-      cy.get('#report').should('contain.text', 'Dehydratation')
+      cy.get('#report').should('contain.text', 'Orthostatische Synkope')
 
       flavor('Behandlung am Ort').click()
       flavor('Verweigerung').focus().trigger('keydown', { key: 'Enter' })
@@ -44,7 +44,7 @@ for (const mode of ['md', 'ios']) {
         expect(title.text().replaceAll('\u00ad', '')).to.equal('Aufklärung (Transportverweigerung)')
       })
       explanation().find('.scenario-chip').should('not.exist')
-      cy.get('#report').should('not.contain.text', 'Dehydratation')
+      cy.get('#report').should('not.contain.text', 'Orthostatische Synkope')
         .and('contain.text', 'Transport nicht gewünscht.')
       flavor('Verweigerung').blur()
       explanation().find('ion-card-title').should(title => {

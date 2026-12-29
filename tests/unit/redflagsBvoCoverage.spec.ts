@@ -41,6 +41,7 @@ describe('BvO catalog coverage', () => {
     ['schwindel-bvo', 'neuro'], ['gastrobeschwerden-bvo', 'gastro'], ['interkostalneuralgie-bvo', 'neuro'],
     ['hyperventilation-panikattacke-bvo', 'psych'], ['gastritis-bvo', 'gastro'],
     ['verkehrsunfall-ohne-beschwerden-bvo', 'trauma'],
+    ['harnwegsinfekt-bvo', 'uro'], ['schleudertrauma-bvo', 'trauma'],
   ])('offers %s only for BvO in the intended category', (id, category) => {
     expect(DATA_Scenarios.find(entry => entry.id === id)).toMatchObject({ application: 'BvO', category })
   })
@@ -81,8 +82,46 @@ describe('BvO catalog coverage', () => {
   test.each([
     ['Gastritis', 'gastritis-bvo'], ['Intercostalneuralgie', 'interkostalneuralgie-bvo'],
     ['Durchfall', 'gastrobeschwerden-bvo-durchfall'], ['Bus', 'verkehrsunfall-ohne-beschwerden-bvo'],
+    ['Harnwegsinfekt', 'harnwegsinfekt-bvo'], ['Harnwegsinfektion', 'harnwegsinfekt-bvo'],
+    ['HWI', 'harnwegsinfekt-bvo'], ['Blasenentzündung', 'harnwegsinfekt-bvo'],
+    ['Zystitis', 'harnwegsinfekt-bvo'], ['Cystitis', 'harnwegsinfekt-bvo'],
+    ['Schleudertrauma', 'schleudertrauma-bvo'], ['HWS-Distorsion', 'schleudertrauma-bvo'],
+    ['HWS Distorsion', 'schleudertrauma-bvo'], ['Whiplash', 'schleudertrauma-bvo'],
   ])('ranks the intended result first for %s', (query, expectedId) => {
     expect(searchRedflagEntries(searchEntries, query)[0]?.id).toBe(expectedId)
+  })
+
+  test.each([
+    {
+      id: 'harnwegsinfekt-bvo',
+      urgent: ['Fieber/Schüttelfrost', 'Schmerzen seitlich am Rücken', 'Harndrang ohne Blasenentleerung'],
+      followUp: ['Brennen oder Schmerzen beim Wasserlassen', 'häufigem Harndrang'],
+      specialist: 'Urologen',
+    },
+    {
+      id: 'schleudertrauma-bvo',
+      urgent: ['starken Nacken-/Rückenschmerzen', 'Gefühls- oder Bewegungsstörungen', 'neuer deutlicher Stand-/Gangunsicherheit'],
+      followUp: ['leichten Nackenschmerzen', 'leichten Kopfschmerzen'],
+      specialist: 'Unfallchirurgen',
+    },
+  ])('separates urgent symptoms from follow-up advice in the BvO text for $id', ({ id, urgent, followUp, specialist }) => {
+    const flags = new TreatmentRedflags()
+    flags.noTransportType = 'BvO'
+    flags.scenarioSelections = [{ scenarioId: id, subscenarioMode: 'selected', subscenarioIds: [] }]
+    const text = flags.getRedflagBlock()
+    const urgentLine = text.split('\n').find(line => line.includes('erneut Notruf/Vorstellung NFA'))!
+    const followUpLine = text.split('\n').find(line => line.includes('Rücksprache'))!
+    expect(urgentLine).toBeDefined()
+    expect(followUpLine).toContain(`Hausarzt/${specialist}`)
+    for (const symptom of urgent) {
+      expect(urgentLine).toContain(symptom)
+      expect(followUpLine).not.toContain(symptom)
+    }
+    for (const symptom of followUp) {
+      expect(followUpLine).toContain(symptom)
+      expect(urgentLine).not.toContain(symptom)
+    }
+    expect(text).not.toContain('Transport nicht gewünscht')
   })
 
   test.each(groups)('supports all, parent-only and direct child selection for $id', ({ id, children }) => {
@@ -105,12 +144,12 @@ describe('BvO catalog coverage', () => {
   })
 
   test.each([
-    ['blutdruckentgleisung-bvo', 'blutdruckentgleisung-bvo-hyperton', 'Arterielle Hypertonie', 'Orthostatische Hypotonie'],
-    ['blutdruckentgleisung-bvo', 'blutdruckentgleisung-bvo-hypoton', 'Orthostatische Hypotonie', 'Arterielle Hypertonie'],
-    ['schwindel-bvo', 'schwindel-bvo-drehschwindel', 'Benigner paroxysmaler Lagerungsschwindel', 'Medikamentenbedingter Schwindel'],
-    ['schwindel-bvo', 'schwindel-bvo-schwankschwindel', 'Medikamentenbedingter Schwindel', 'Benigner paroxysmaler Lagerungsschwindel'],
-    ['gastrobeschwerden-bvo', 'gastrobeschwerden-bvo-durchfall', 'Akute Gastroenteritis', 'Meteorismus'],
-    ['gastrobeschwerden-bvo', 'gastrobeschwerden-bvo-meteorismus', 'Meteorismus', 'Akute Gastroenteritis'],
+    ['blutdruckentgleisung-bvo', 'blutdruckentgleisung-bvo-hyperton', 'Hypertonie', 'Hypotonie'],
+    ['blutdruckentgleisung-bvo', 'blutdruckentgleisung-bvo-hypoton', 'Hypotonie', 'Hypertonie'],
+    ['schwindel-bvo', 'schwindel-bvo-drehschwindel', 'Drehschwindel', 'Schwankschwindel'],
+    ['schwindel-bvo', 'schwindel-bvo-schwankschwindel', 'Schwankschwindel', 'Drehschwindel'],
+    ['gastrobeschwerden-bvo', 'gastrobeschwerden-bvo-durchfall', 'Durchfall', 'Meteorismus'],
+    ['gastrobeschwerden-bvo', 'gastrobeschwerden-bvo-meteorismus', 'Meteorismus', 'Aufklärung bzgl. Durchfall'],
   ])('does not include sibling explanations in %s / %s', (scenarioId, childId, included, excluded) => {
     const flags = new TreatmentRedflags()
     flags.noTransportType = 'BvO'
@@ -120,7 +159,7 @@ describe('BvO catalog coverage', () => {
     expect(text).not.toContain(excluded)
   })
 
-  test('preserves Brechdurchfall content and reuses it without changing the generated text', () => {
+  test('shares Durchfall warnings and risks while keeping scenario-level diagnoses', () => {
     const previous = resolve('gastroenteritis-bvo')
     expect(content(previous)).toEqual({
       majorSignalIds: [
@@ -128,18 +167,18 @@ describe('BvO catalog coverage', () => {
         'stoffwechsel__fehlende_trinkfaehigkeit', 'kreislauf__neue_probleme', 'neuro__neue_verwirrtheit',
       ],
       minorSignalIds: ['abdomen__anhaltender_durchfall', 'infekt__anhaltendes_fieber'],
-      diagnoses: ['Akute Gastroenteritis', 'Flüssigkeitsmangel', 'Elektrolytstörung'],
+      diagnoses: ['Brechdurchfall'],
       consequences: ['zunehmender Austrocknung, Elektrolytstörungen oder Kreislaufproblemen'],
     })
     const current = resolve('gastrobeschwerden-bvo', 'selected', ['gastrobeschwerden-bvo-durchfall'])
-    expect(content(current)).toEqual(content(previous))
+    expect(content(current)).toEqual({ ...content(previous), diagnoses: ['Durchfall'] })
     const flags = new TreatmentRedflags()
     flags.noTransportType = 'BvO'
     flags.scenarioSelections = [previous.selection]
     const originalText = flags.getRedflagBlock()
-    expect(originalText).toContain('Akute Gastroenteritis')
+    expect(originalText).toContain('Aufklärung bzgl. Brechdurchfall.')
     flags.scenarioSelections = [current.selection]
-    expect(flags.getRedflagBlock()).toBe(originalText)
+    expect(flags.getRedflagBlock()).toBe(originalText.replace('Aufklärung bzgl. Brechdurchfall.', 'Aufklärung bzgl. Durchfall.'))
   })
 
   test('finds vehicle aliases on the traffic accident scenario without subscenarios', () => {

@@ -156,8 +156,8 @@ describe('RedFlag scenario category filter', () => {
 
 describe('RedFlag search results', () => {
   test.each([
-    ['Gastritis', 'Gastritis'], ['Intercostalneuralgie', 'Interkostalneuralgie'],
-    ['Viraler Infekt', 'Fieberhafter Infekt'], ['Bus', 'Verkehrsunfall ohne aktuelle Beschwerden'],
+    ['Gastritis', 'Magenschleimhautentzündung'], ['Intercostalneuralgie', 'Interkostalneuralgie'],
+    ['Viraler Infekt', 'Fieberhafter Infekt'], ['Bus', 'Verkehrsunfall ohne Beschwerden'],
   ])('finds the BvO scenario for %s before unrelated matches', async (query, expected) => {
     const wrapper = mountInput()
     await open(wrapper)
@@ -182,8 +182,8 @@ describe('RedFlag search results', () => {
     expect(model.scenarioSelections).toEqual([{
       scenarioId: 'schwindel-bvo', subscenarioMode: 'selected', subscenarioIds: ['schwindel-bvo-drehschwindel'],
     }])
-    expect(model.getRedflagBlock()).toContain('Benigner paroxysmaler Lagerungsschwindel')
-    expect(model.getRedflagBlock()).not.toContain('Medikamentenbedingter Schwindel')
+    expect(model.getRedflagBlock()).toContain('Drehschwindel')
+    expect(model.getRedflagBlock()).not.toContain('Schwankschwindel')
   })
 
   test.each(['synkope', 'synkpoe'])('ranks Synkope first for %s and excludes reflux', async query => {

@@ -25,7 +25,7 @@ export type {
 } from '../types/redflags.js'
 
 // ---------------------------------------------------------------------------
-// Zentrale Warnzeichen
+// Warnzeichen
 // ---------------------------------------------------------------------------
 
 export const DATA_Signals: readonly RedflagSignal[] = [
@@ -139,7 +139,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'augen__wiederkehrende_einblutung',
-    text: 'wiederholten Einblutungen ins Augenweiß',
+    text: 'wiederholten Blutungen ins Augenweiß',
   },
   {
     id: 'becken__zunehmende_schmerzen',
@@ -247,7 +247,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'gyn__anhaltende_brustverhaertung',
-    text: 'anhaltender Verhärtung der Brust',
+    text: 'anhaltender Brustverhärtung',
   },
   {
     id: 'gyn__anhaltende_stillbeschwerden',
@@ -455,7 +455,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'hno__speichel_nicht_schluckbar',
-    text: 'Unfähigkeit zum Schlucken von Speichel',
+    text: 'nicht schluckbarem Speichel',
   },
   {
     id: 'hno__wiederholtes_verschlucken',
@@ -515,7 +515,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'kreislauf__neue_probleme',
-    text: 'starkem Schwindel, auffälliger Blässe oder kaltem Schweiß',
+    text: 'starkem Schwindel/auffälliger Blässe oder kaltem Schweiß',
   },
   {
     id: 'muskeln__anhaltende_leichte_schmerzen',
@@ -531,7 +531,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'neuro__anhaltende_neugedaechtnisstoerung',
-    text: 'anhaltender Unfähigkeit, Neues zu behalten',
+    text: 'anhaltender Unfähigkeit zum Merken neuer Informationen',
   },
   {
     id: 'neuro__blasen_darmkontrollverlust',
@@ -655,7 +655,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'psych__anhaltende_alltagsbeeintraechtigung',
-    text: 'anhaltenden Problemen der Alltagsbewältigung',
+    text: 'anhaltenden Schwierigkeiten im Alltag',
   },
   {
     id: 'psych__anhaltende_niedergeschlagenheit',
@@ -915,7 +915,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'uro__eingeklemmte_vorhaut',
-    text: 'schmerzhaft hinter der Eichel festsitzender Vorhaut',
+    text: 'schmerzhaft eingeklemmter Vorhaut hinter der Eichel',
   },
   {
     id: 'uro__flankenschmerzen',
@@ -1017,11 +1017,11 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   // Konkrete ODER-Gruppen; bestehende Signal-IDs bleiben für gespeicherte Auswahlen erhalten.
   {
     id: 'drainage__funktionsstoerung',
-    text: 'Abfluss-/Sogstörung, Leckage oder verrutschtem Schlauch',
+    text: 'Abfluss-/Sogstörung oder Leckage/verrutschtem Drainageschlauch',
   },
   {
     id: 'extremitaet__durchblutungszeichen',
-    text: 'einem auffällig blassen, blauen oder kalten Arm/Bein',
+    text: 'einem auffällig blassen/blauen oder kalten Arm/Bein',
   },
   {
     id: 'extremitaet__sensomotorikstoerung',
@@ -1041,15 +1041,15 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'neuro__bewusstseinsstoerung',
-    text: 'zunehmender Schläfrigkeit, Verwirrtheit oder Bewusstlosigkeit',
+    text: 'zunehmender Schläfrigkeit oder Verwirrtheit/Bewusstlosigkeit',
   },
   {
     id: 'neuro__blasen_darmstoerung',
-    text: 'neu erschwertem Wasserlassen oder Verlust der Blasen-/Darmkontrolle',
+    text: 'neu erschwertem Wasserlassen oder Blasen-/Darmkontrollverlust',
   },
   {
     id: 'neuro__fokale_ausfaelle',
-    text: 'einseitiger Schwäche, Sprach- oder Sehstörungen',
+    text: 'einseitiger Schwäche oder Sprach-/Sehstörungen',
   },
   {
     id: 'paediatrie__fieber_ab_38',
@@ -1065,7 +1065,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'sehstoerung__netzhautwarnzeichen',
-    text: 'Lichtblitzen, neuen schwarzen Punkten oder Schatten im Blickfeld',
+    text: 'Lichtblitzen/neuen schwarzen Punkten oder Schatten im Blickfeld',
   },
   {
     id: 'sehstoerung__sehverschlechterung_verlust',
@@ -1101,7 +1101,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'kopf__klare_fluessigkeit_nase_ohr',
-    text: 'klarer wässriger Flüssigkeit aus Nase oder Ohr',
+    text: 'klarer wässriger Flüssigkeit aus Nase/Ohr',
   },
   {
     id: 'paediatrie__auffaelliges_verhalten_nach_kopfstoss',
@@ -1113,7 +1113,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'thorax__tiefe_atmung_schmerzbedingt_kaum_moeglich',
-    text: 'kaum möglichem tiefem Einatmen wegen der Schmerzen',
+    text: 'schmerzbedingt kaum möglichem tiefem Einatmen',
   },
   {
     id: 'thorax__fieber_auswurf',
@@ -1129,7 +1129,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'blutung__starkes_nasenbluten',
-    text: 'starkem Nasenbluten trotz anhaltenden Drucks auf die Nasenflügel',
+    text: 'starkem Nasenbluten trotz anhaltenden Nasenflügeldrucks',
   },
   {
     id: 'blutung__starker_blutfluss_rachen',
@@ -1141,11 +1141,11 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'hno__schwellung_nasenscheidewand',
-    text: 'rötlich-violetter Vorwölbung im Inneren der Nase',
+    text: 'rötlich-violetter Vorwölbung in der Nase',
   },
   {
     id: 'hno__bleibende_schiefstellung_nase',
-    text: 'bleibender Schiefstellung der Nase nach Abschwellen',
+    text: 'bleibender Nasenschiefstellung nach Abschwellen',
   },
   {
     id: 'haut__blasse_taube_brandwunde',
@@ -1161,7 +1161,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'stoffwechsel__wiederkehrende_unterzuckerungszeichen',
-    text: 'wiederkehrenden leichten Unterzuckerungen mit vollständiger Erholung nach Zuckeraufnahme',
+    text: 'wiederkehrender leichter Unterzuckerung mit vollständiger Erholung nach Zucker',
   },
   {
     id: 'uro__harndrang_ohne_entleerung',
@@ -1169,11 +1169,11 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'ruecken__anhaltender_kreuzschmerz',
-    text: 'anhaltenden Schmerzen im unteren Rücken',
+    text: 'anhaltenden Kreuzschmerzen',
   },
   {
     id: 'neuro__neue_beinlaehmung',
-    text: 'neuer Schwäche oder Lähmung eines oder beider Beine',
+    text: 'neuer Beinschwäche/-lähmung',
   },
   {
     id: 'pulmo__sprechen_kaum_moeglich',
@@ -1181,7 +1181,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'pulmo__atemnot_trotz_bedarfsspray',
-    text: 'anhaltender Atemnot trotz des verordneten Notfallsprays',
+    text: 'anhaltender Atemnot trotz verordnetem Notfallspray',
   },
   {
     id: 'pulmo__naechtliche_asthmabeschwerden',
@@ -1193,31 +1193,31 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'extremitaet__starke_rasch_zunehmende_schmerzen',
-    text: 'starken und rasch zunehmenden Schmerzen an der verletzten Stelle',
+    text: 'starken und rasch zunehmenden Verletzungsschmerzen',
   },
   {
     id: 'extremitaet__neue_taubheit',
-    text: 'neu auftretendem deutlichem Gefühlsverlust unterhalb der Verletzung',
+    text: 'neuem deutlichem Gefühlsverlust unterhalb der Verletzung',
   },
   {
     id: 'extremitaet__fehlstellung',
-    text: 'sichtbarer Fehlstellung im verletzten Bereich',
+    text: 'sichtbarer Fehlstellung an der Verletzung',
   },
   {
     id: 'hand__kalte_blasse_finger',
-    text: 'auffallend blassen, blauen oder kalten Fingern',
+    text: 'auffällig blassen/blauen oder kalten Fingern',
   },
   {
     id: 'fuss__kalte_blasse_zehen',
-    text: 'auffallend blassen, blauen oder kalten Zehen',
+    text: 'auffällig blassen/blauen oder kalten Zehen',
   },
   {
     id: 'schulter__anhaltende_schwaeche_beim_heben',
-    text: 'anhaltender Schwäche beim Anheben des Arms',
+    text: 'anhaltender Schwäche beim Armheben',
   },
   {
     id: 'ellenbogen__anhaltende_streckhemmung',
-    text: 'anhaltenden Schwierigkeiten beim Strecken des Ellenbogens',
+    text: 'anhaltenden Problemen beim Strecken des Ellenbogens',
   },
   {
     id: 'hand__anhaltender_daumenseitiger_handgelenkschmerz',
@@ -1225,7 +1225,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'hand__anhaltende_greifbeschwerden',
-    text: 'anhaltenden Schwierigkeiten beim Greifen',
+    text: 'anhaltenden Greifschwierigkeiten',
   },
   {
     id: 'sprunggelenk__wiederkehrendes_wegknicken',
@@ -1233,11 +1233,11 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'fuss__anhaltender_abrollschmerz',
-    text: 'anhaltenden Schmerzen beim Abrollen des Fußes',
+    text: 'anhaltenden Fußschmerzen beim Abrollen',
   },
   {
     id: 'trauma__anhaltende_schwellung',
-    text: 'anhaltender Schwellung an der verletzten Stelle',
+    text: 'anhaltender Verletzungsschwellung',
   },
   {
     id: 'huefte__starke_hueft_leistenschmerzen',
@@ -1245,7 +1245,7 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'abdomen__ploetzliche_starke_schmerzen',
-    text: 'plötzlich einsetzenden starken Bauchschmerzen',
+    text: 'plötzlichen starken Bauchschmerzen',
   },
   {
     id: 'abdomen__wiederkehrende_blaehungen',
@@ -1253,11 +1253,11 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'thorax__neuer_anhaltender_druck',
-    text: 'neu auftretendem anhaltendem Druck oder Engegefühl in der Brust',
+    text: 'neuem anhaltendem Druck/Engegefühl in der Brust',
   },
   {
     id: 'thorax__wiederkehrende_leichte_bewegungsschmerzen',
-    text: 'wiederkehrenden leichten bewegungsabhängigen Schmerzen zwischen den Rippen',
+    text: 'wiederkehrenden leichten bewegungsabhängigen Zwischenrippenschmerzen',
   },
   {
     id: 'hno__ploetzlich_nachlassendes_hoervermoegen',
@@ -1265,12 +1265,31 @@ export const DATA_Signals: readonly RedflagSignal[] = [
   },
   {
     id: 'neuro__neue_stand_gangunsicherheit',
-    text: 'neu auftretender deutlicher Unsicherheit beim Stehen oder Gehen',
+    text: 'neuer deutlicher Stand-/Gangunsicherheit',
+  },
+  {
+    id: 'uro__neue_flankenschmerzen',
+    text: 'neuen Schmerzen seitlich am Rücken unter den Rippen',
+  },
+  {
+    id: 'uro__anhaltendes_brennen_beim_wasserlassen',
+    text: 'anhaltendem Brennen oder Schmerzen beim Wasserlassen',
+  },
+  {
+    id: 'uro__anhaltender_haeufiger_harndrang',
+    text: 'anhaltend häufigem Harndrang mit kleinen Urinmengen',
+  },
+  {
+    id: 'ruecken__anhaltende_leichte_nackenschmerzen',
+    text: 'anhaltenden leichten Nackenschmerzen',
+  },
+  {
+    // Eigenständiger Sehhinweis, wenn Schwäche/Sprachstörungen bereits vom Hauptszenario kommen.
+    id: 'sehstoerungen',
+    text: 'Sehstörungen',
   },
 ]
 
-// Die gemeinsamen Warnzeichen bleiben in der bisherigen Brechdurchfall-Reihenfolge.
-// Dadurch liefert auch Gastrobeschwerden + Durchfall exakt dieselben aufgelösten Inhalte.
 const GASTRO_COMMON_MAJOR_SIGNAL_IDS: RedflagContent['majorSignalIds'] = [
   'abdomen__starker_durchfall_mit_blut',
   'abdomen__blutiges_erbrechen',
@@ -1283,15 +1302,12 @@ const GASTRO_COMMON_MAJOR_SIGNAL_IDS: RedflagContent['majorSignalIds'] = [
 const DURCHFALL_CONTENT: RedflagContent = {
   majorSignalIds: [],
   minorSignalIds: ['abdomen__anhaltender_durchfall', 'infekt__anhaltendes_fieber'],
-  diagnoses: ['Akute Gastroenteritis', 'Flüssigkeitsmangel', 'Elektrolytstörung'],
+  diagnoses: ['Durchfall'],
   consequences: ['zunehmender Austrocknung, Elektrolytstörungen oder Kreislaufproblemen'],
 }
 
 // ---------------------------------------------------------------------------
-// Pflegeliste: Hauptszenario, danach seine Unterszenarien.
-// name_alt enthält kommagetrennte Suchbegriffe.
-// Die Auswahl eines Bausteins setzt die fallbezogene rettungsdienstliche Beurteilung voraus.
-// Die exportierten DATA_Scenarios und DATA_Subscenarios stehen am Dateiende.
+// Liste mit Szenarios
 // ---------------------------------------------------------------------------
 
 const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
@@ -1303,7 +1319,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'abdominaltrauma-verweigerung',
     name: 'Bauchverletzung',
-    name_alt: 'Abdominaltrauma, Bauchtrauma, stumpfes Bauchtrauma, Schlag auf den Bauch, Gurtmarke am Bauch',
+    name_alt: 'Abdominaltrauma, Bauchtrauma, stumpfes Bauchtrauma, Schlag auf den Bauch, Gurtmarke am Bauch, Bauchkontusion',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -1312,8 +1328,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit', 'neuro__neue_verwirrtheit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Innere Organverletzung', 'Darmverletzung', 'Innere Blutung'],
-    consequences: ['unentdeckten Organ-/Darmverletzungen, inneren Blutungen, Bauchfellentzündung, Kreislaufversagen, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Bauchverletzung'],
+    consequences: ['inneren Blutungen, Bauchfellentzündung, bleibenden Organschäden oder dem Tod'],
   },
 
   {
@@ -1321,20 +1337,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'abdominaltrauma-verweigerung',
     name: 'Flankenverletzung',
     name_alt: 'Flankentrauma, Flankenprellung, Nierenprellung, Nierentrauma, Schlag in die Nierengegend',
-    majorSignalIds: [
-      'uro__neue_haematurie',
-      'uro__starke_flankenschmerzen',
-      'abdomen__zunehmende_schmerzen',
-      'kreislauf__neue_probleme',
-      'neuro__neue_bewusstlosigkeit',
-    ],
+    majorSignalIds: ['uro__starke_flankenschmerzen'],
     minorSignalIds: [],
-    diagnoses: [
-      'Nierenkontusion',
-      'Nierenlazeration',
-      'Retroperitoneale Blutung',
-    ],
-    consequences: ['einer übersehenen Nierenverletzung, inneren Blutung oder bleibenden Nierenschädigung'],
+    diagnoses: ['Flankenverletzung'],
+    consequences: ['inneren Blutungen oder bleibenden Nierenschäden'],
   },
 
   // -------------------------------------------------------------------------
@@ -1357,10 +1363,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: ['trauma__druckschmerz_an_prellstelle'],
-    diagnoses: [
-      'Bauchwandhämatom',
-      'Innere Organverletzung',
-    ],
+    diagnoses: ['Bauchwandprellung'],
     consequences: ['einer verzögert bemerkten Organverletzung oder inneren Blutung'],
   },
 
@@ -1371,7 +1374,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'gelenksentzuendung-verweigerung',
     name: 'Akute Gelenkentzündung',
-    name_alt: 'Arthritis, Gelenksentzündung, heißes Gelenk, geschwollenes Gelenk',
+    name_alt: 'Arthritis, Gelenksentzündung, heißes Gelenk, geschwollenes Gelenk, Gelenkentzündung',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -1383,8 +1386,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot',
     ],
     minorSignalIds: [],
-    diagnoses: ['Septische Arthritis', 'Gichtanfall', 'Sepsis'],
-    consequences: ['einer unerkannten Gelenkinfektion, dauerhaften Gelenkschäden, Funktionsverlust, Sepsis, Organversagen oder dem Tod'],
+    diagnoses: ['Arthritis'],
+    consequences: ['Gelenkzerstörung, bleibendem Funktionsverlust, Blutvergiftung oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1407,8 +1410,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'psych__belastende_wiedererinnerungen',
     ],
     minorSpecialist: 'Psychiater',
-    diagnoses: ['Akute Belastungsreaktion', 'Anpassungsstörung'],
-    consequences: ['fortbestehenden Belastungsbeschwerden, zunehmenden Alltagsbeeinträchtigungen oder einer übersehenen psychischen Krise mit Selbstgefährdung'],
+    diagnoses: ['Belastungsreaktion'],
+    consequences: ['anhaltenden Belastungsbeschwerden, Alltagsbeeinträchtigungen oder Selbstgefährdung'],
   },
 
   // -------------------------------------------------------------------------
@@ -1426,8 +1429,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'psych__suizidgedanken', 'neuro__neue_verwirrtheit', 'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Psychose', 'Delir', 'Intoxikation'],
-    consequences: ['schweren Selbst-/Fremdverletzungen, übersehenen Vergiftungen/körperlichen Erkrankungen, bleibenden Schäden oder dem Tod'],
+    diagnoses: ['Erregungszustand'],
+    consequences: ['Selbst-/Fremdverletzungen, bleibenden Schäden oder dem Tod bei übersehener Vergiftung oder Erkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -1437,7 +1440,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'extremitaetenischaemie-verweigerung',
     name: 'Akute Extremitätenischämie',
-    name_alt: 'Arterieller Verschluss, Extremitätenischämie, akuter Beinarterienverschluss, akuter Armarterienverschluss',
+    name_alt: 'Arterieller Verschluss, Extremitätenischämie, akuter Beinarterienverschluss, akuter Armarterienverschluss, Akute Durchblutungsstörung, kaltes Bein, kalter Arm',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -1447,8 +1450,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'extremitaet__pulsverlust',
     ],
     minorSignalIds: [],
-    diagnoses: ['Akuter arterieller Gefäßverschluss'],
-    consequences: ['einem unentdeckten Gefäßverschluss, Nerven-/Muskelschäden, absterbendem Gewebe, einer Amputation oder dem Tod'],
+    diagnoses: ['Akute Extremitätenischämie'],
+    consequences: ['Nerven-/Muskelschäden, Gewebeverlust, einer Amputation oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1458,7 +1461,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'oligurie-anurie-verweigerung',
     name: 'Verminderte Urinausscheidung',
-    name_alt: 'Oligurie, Anurie, kaum Urin, fehlende Urinproduktion',
+    name_alt: 'Oligurie, Anurie, kaum Urin, fehlende Urinproduktion, wenig Urin, kein Urin',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -1468,8 +1471,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
     minorSignalIds: [],
     minorSpecialist: 'Urologen',
-    diagnoses: ['Akutes Nierenversagen', 'Harnverhalt', 'Elektrolytstörung'],
-    consequences: ['akutem Nierenversagen, lebensbedrohlichen Herzrhythmusstörungen, einem Lungenödem, bleibenden Nierenschäden, Dialysepflichtigkeit oder dem Tod'],
+    diagnoses: ['Verminderte Urinausscheidung'],
+    consequences: ['Nierenversagen, Herzrhythmusstörungen, Atemnot, dauerhafter Dialysepflicht oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1490,11 +1493,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_beinlaehmung',
     ],
     minorSignalIds: [],
-    diagnoses: [
-      'Akuter Harnverhalt',
-      'Abflussbehinderung',
-      'Neurogene Blasenentleerungsstörung',
-    ],
+    diagnoses: ['Harnverhalt'],
     consequences: ['einer Blasenüberdehnung, einem Harnstau oder einer bleibenden Nierenschädigung'],
   },
 
@@ -1514,8 +1513,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_krampfanfaelle', 'neuro__neue_bewusstlosigkeit', 'infekt__fieber_schuettelfrost',
     ],
     minorSignalIds: [],
-    diagnoses: ['Akute Psychose', 'Delir', 'Intoxikation'],
-    consequences: ['schweren Selbst-/Fremdverletzungen, übersehenen körperlichen Erkrankungen, fehlender Selbstversorgung, bleibenden Schäden oder dem Tod'],
+    diagnoses: ['Akute Psychose'],
+    consequences: ['Selbst-/Fremdverletzungen, fehlender Selbstversorgung oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1525,7 +1524,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'akute-sehstoerung-verweigerung',
     name: 'Akute Sehstörung',
-    name_alt: 'Plötzliche Sehverschlechterung, Visusverlust, Sehausfall, verschwommenes Sehen',
+    name_alt: 'Plötzliche Sehverschlechterung, Visusverlust, Sehausfall, verschwommenes Sehen, Sehstörung, Sehverschlechterung',
     application: 'Verweigerung',
     category: 'augen',
     majorSignalIds: [
@@ -1540,8 +1539,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_verwirrtheit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Schlaganfall', 'Retinaler Gefäßverschluss', 'Netzhautablösung'],
-    consequences: ['bleibendem Sehverlust bis zur Erblindung, dauerhaften neurologischen Ausfällen oder dem Tod bei übersehener Gefäßerkrankung'],
+    diagnoses: ['Akute Sehstörung'],
+    consequences: ['Erblindung, bleibenden neurologischen Schäden oder dem Tod bei übersehener Gefäßerkrankung'],
   },
 
   {
@@ -1549,29 +1548,21 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'akute-sehstoerung-verweigerung',
     name: 'Doppelbilder',
     name_alt: 'Diplopie, Doppeltsehen, doppeltes Sehen, Doppelbildwahrnehmung',
-    majorSignalIds: [
-      'sehstoerung__neue_doppelbilder', 'augen__neue_pupillendifferenz', 'augen__neue_ptosis',
-      'neuro__ploetzliche_starke_kopfschmerzen', 'augen__starke_augenschmerzen', 'neuro__neue_sprachstoerung',
-      'neuro__neue_einseitige_schwaeche', 'neuro__neue_gangunsicherheit',
-      'sehstoerung__ploetzlicher_sehverlust',
-    ],
+    majorSignalIds: ['augen__neue_pupillendifferenz', 'augen__neue_ptosis'],
     minorSignalIds: [],
-    diagnoses: ['Schlaganfall', 'Hirnnervenlähmung', 'Hirnaneurysma'],
-    consequences: ['einem übersehenen Schlaganfall/Hirnaneurysma, bleibenden Seh-/Hirnschäden oder dem Tod'],
+    diagnoses: ['Doppelbilder'],
+    consequences: ['bleibenden Seh-/Hirnschäden oder dem Tod bei übersehener Gefäßerkrankung'],
   },
 
   {
     id: 'lichtblitze-russregen-gesichtsfeldschatten-verweigerung',
     parentId: 'akute-sehstoerung-verweigerung',
-    name: 'Lichtblitze oder Gesichtsfeldschatten',
-    name_alt: 'Rußregen, Netzhautablösung, Vorhangsehen, Schatten im Blickfeld, Blitze im Auge',
-    majorSignalIds: [
-      'sehstoerung__netzhautwarnzeichen',
-      'sehstoerung__sehverschlechterung_verlust',
-    ],
+    name: 'Lichtblitze oder Schatten im Blickfeld',
+    name_alt: 'Rußregen, Netzhautablösung, Vorhangsehen, Schatten im Blickfeld, Blitze im Auge, Photopsien, Gesichtsfeldausfall, Lichtblitze oder Gesichtsfeldschatten',
+    majorSignalIds: [],
     minorSignalIds: [],
-    diagnoses: ['Netzhautriss', 'Netzhautablösung', 'Glaskörperblutung'],
-    consequences: ['fortschreitender Netzhautablösung, dauerhaften Gesichtsfeldausfällen oder bleibendem Sehverlust bis zur Erblindung'],
+    diagnoses: ['Lichtblitze oder Schatten im Blickfeld'],
+    consequences: ['dauerhaften Gesichtsfeldausfällen oder Erblindung bei fortschreitender Netzhautablösung'],
   },
 
   // -------------------------------------------------------------------------
@@ -1590,8 +1581,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme', 'infekt__fieber_schuettelfrost',
     ],
     minorSignalIds: [],
-    diagnoses: ['Stomaischämie', 'Darmverschluss', 'Peritonitis'],
-    consequences: ['absterbendem Darmgewebe, einem Darmverschluss, einer Bauchfellentzündung, Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Stomakomplikation'],
+    consequences: ['absterbendem Darmgewebe, Bauchfellentzündung, Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1614,8 +1605,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot',
     ],
     minorSignalIds: [],
-    diagnoses: ['Akute Suizidalität', 'Intoxikation', 'Depressive Episode'],
-    consequences: ['erneuten Suizidhandlungen, unbemerkten Verletzungen/Vergiftungen, bleibenden Gesundheitsschäden oder dem Tod'],
+    diagnoses: ['Suizidalität'],
+    consequences: ['erneuten Suizidhandlungen, bleibenden Schäden durch Verletzungen/Vergiftungen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1625,7 +1616,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'akute-verwirrtheit-delir-verweigerung',
     name: 'Akute Verwirrtheit',
-    name_alt: 'Delir, Verwirrtheitszustand, Desorientierung, Verwirrung',
+    name_alt: 'Delir, Verwirrtheitszustand, Desorientierung, Verwirrung, Bewusstseinsstörung',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -1640,8 +1631,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot',
     ],
     minorSignalIds: [],
-    diagnoses: ['Delir', 'Schlaganfall', 'Sepsis'],
-    consequences: ['übersehenen Schlaganfällen, schweren Infektionen, Stoffwechselentgleisungen, Krampfanfällen, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Akute Verwirrtheit'],
+    consequences: ['Krampfanfällen, bleibenden Hirnschäden oder dem Tod bei übersehener Erkrankung'],
   },
 
   {
@@ -1652,17 +1643,12 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     majorSignalIds: [
       'neuro__erneute_gedaechtnisluecken',
       'neuro__anhaltende_neugedaechtnisstoerung',
-      'neuro__neue_verwirrtheit',
-      'neuro__neue_bewusstlosigkeit',
-      'neuro__fokale_ausfaelle',
-      'neuro__neue_krampfanfaelle',
-      'neuro__ploetzliche_starke_kopfschmerzen',
+      'sehstoerungen',
       'neuro__neue_gangunsicherheit',
-      'infekt__fieber_schuettelfrost',
     ],
     minorSignalIds: [],
-    diagnoses: ['Schlaganfall', 'Epileptischer Anfall', 'Transiente globale Amnesie'],
-    consequences: ['übersehenen Schlaganfällen, epileptischen Anfällen, Gehirnentzündungen, bleibenden Gedächtnisstörungen oder dem Tod'],
+    diagnoses: ['Akute Gedächtnisstörung'],
+    consequences: ['bleibenden Gedächtnis-/Hirnschäden oder dem Tod bei übersehener Hirnerkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -1672,7 +1658,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'schlaganfall-tia-verweigerung',
     name: 'Schlaganfall oder TIA',
-    name_alt: 'Apoplex, Hirninfarkt, Hirnschlag, transitorische ischämische Attacke, vorübergehende Lähmung, Sprachstörung',
+    name_alt: 'Apoplex, Hirninfarkt, Hirnschlag, transitorische ischämische Attacke, vorübergehende Lähmung, Sprachstörung, TIA, Stroke',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -1682,12 +1668,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__bewusstseinsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: [
-      'Ischämischer Schlaganfall',
-      'Transitorische ischämische Attacke',
-      'Hirnblutung',
-    ],
-    consequences: ['einem übersehenen oder erneuten Schlaganfall, bleibenden Lähmungen, Sprachverlust oder dem Tod'],
+    diagnoses: ['Schlaganfall', 'TIA'],
+    consequences: ['einem erneuten Schlaganfall, bleibenden Lähmungen, Sprachverlust oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1705,8 +1687,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'abdomen__anhaltendes_erbrechen', 'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Hodentorsion', 'Nebenhodenentzündung', 'Eingeklemmter Leistenbruch'],
-    consequences: ['einer unentdeckten Hodentorsion, bleibenden Hodenschäden, dem Verlust des Hodens oder eingeschränkter Fruchtbarkeit'],
+    diagnoses: ['Akuter Hodenschmerz'],
+    consequences: ['bleibenden Hodenschäden, Hodenverlust oder eingeschränkter Fruchtbarkeit'],
   },
 
   // -------------------------------------------------------------------------
@@ -1732,8 +1714,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_nackensteifigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Subarachnoidalblutung', 'Arterielle Dissektion', 'Hirnvenenthrombose'],
-    consequences: ['einer unerkannten Hirnblutung/Gefäßerkrankung, erneuten Blutungen, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Donnerschlagkopfschmerz'],
+    consequences: ['Hirnblutungen, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1755,8 +1737,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__bewusstseinsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Lungenödem', 'Akute Herzinsuffizienz', 'Akutes Koronarsyndrom'],
-    consequences: ['zunehmender Flüssigkeitsansammlung in der Lunge, schwerem Sauerstoffmangel, Atem-/Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Lungenödem'],
+    consequences: ['schwerem Sauerstoffmangel, Atem-/Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1766,7 +1748,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'alkoholentzug-warnzeichen-verweigerung',
     name: 'Alkoholentzug',
-    name_alt: 'Alkoholentzugssyndrom, Alkoholentzugsdelir, Entzugskrampf nach Alkohol, Entzugszittern',
+    name_alt: 'Alkoholentzugssyndrom, Alkoholentzugsdelir, Entzugskrampf nach Alkohol, Entzugszittern, Entzug, Delirium tremens',
     application: 'Verweigerung',
     category: 'intox',
     majorSignalIds: [
@@ -1775,29 +1757,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'infekt__fieber_schuettelfrost',
     ],
     minorSignalIds: [],
-    diagnoses: ['Alkoholentzugssyndrom', 'Entzugsdelir', 'Entzugskrampfanfall'],
+    diagnoses: ['Alkoholentzug'],
     consequences: ['Krampfanfällen, einem Entzugsdelir, lebensbedrohlichen Herzrhythmusstörungen, Hirnschäden oder dem Tod'],
-  },
-
-  // -------------------------------------------------------------------------
-  // Allergische Bindehautentzündung [BvO]
-  // -------------------------------------------------------------------------
-
-  {
-    id: 'allergische-konjunktivitis-bekannt-bvo',
-    name: 'Allergische Bindehautentzündung',
-    name_alt: 'Allergische Konjunktivitis, Augenallergie, Heuschnupfen am Auge, allergisches Augenjucken',
-    application: 'BvO',
-    category: 'augen',
-    majorSignalIds: [
-      'augen__starke_augenschmerzen', 'sehstoerung__rasche_sehverschlechterung', 'augen__lichtscheu',
-    ],
-    minorSignalIds: [
-      'augen__juckreiz_traenenfluss',
-      'augen__eitriges_sekret',
-    ],
-    diagnoses: ['Allergische Konjunktivitis', 'Keratitis', 'Uveitis'],
-    consequences: ['einer übersehenen Hornhautentzündung, anhaltenden Beschwerden oder bleibender Sehverschlechterung'],
   },
 
   // -------------------------------------------------------------------------
@@ -1807,7 +1768,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'allergische-reaktion-leicht-bvo',
     name: 'Allergische Hautreaktion',
-    name_alt: 'Allergische Reaktion, Nesselsucht, Urtikaria, allergischer Ausschlag',
+    name_alt: 'Allergische Reaktion, Nesselsucht, Urtikaria, allergischer Ausschlag, Quaddeln',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -1817,8 +1778,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'haut__anhaltender_juckreiz', 'haut__wiederkehrender_ausschlag',
     ],
-    diagnoses: ['Allergische Reaktion', 'Anaphylaxie'],
-    consequences: ['einer fortschreitenden allergischen Reaktion mit Atemwegsverengung oder Kreislaufversagen'],
+    diagnoses: ['Allergische Hautreaktion'],
+    consequences: ['fortschreitender Atemwegsverengung oder lebensbedrohlichem Kreislaufversagen'],
   },
 
   {
@@ -1826,16 +1787,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'allergische-reaktion-leicht-bvo',
     name: 'Insektenstich',
     name_alt: 'Wespenstich, Bienenstich, Mückenstich, lokale Stichreaktion',
-    majorSignalIds: [
-      'hno__zunge_rachenschwellung', 'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
-      'neuro__neue_bewusstlosigkeit',
-    ],
-    minorSignalIds: [
-      'haut__lokale_entzuendungszeichen',
-      'haut__anhaltender_juckreiz',
-    ],
-    diagnoses: ['Lokale Stichreaktion', 'Anaphylaxie', 'Hautinfektion'],
-    consequences: ['einer übersehenen allergischen Allgemeinreaktion, Atemwegsverengung oder fortschreitenden Hautinfektion'],
+    majorSignalIds: [],
+    minorSignalIds: ['haut__lokale_entzuendungszeichen'],
+    diagnoses: ['Insektenstich'],
+    consequences: ['Atemwegsverengung, Kreislaufversagen oder fortschreitender Hautinfektion'],
   },
 
   // -------------------------------------------------------------------------
@@ -1856,10 +1811,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: [
-      'Anaphylaxie',
-      'Biphasische Anaphylaxie',
-    ],
+    diagnoses: ['Anaphylaxie'],
     consequences: ['erneuter Atemwegsschwellung, Atemstillstand, Kreislaufversagen oder dem Tod'],
   },
 
@@ -1870,7 +1822,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'invaginationsverdacht-verweigerung',
     name: 'Darmeinstülpung beim Kind',
-    name_alt: 'Invagination, Intussuszeption, anfallsartige Bauchschmerzen beim Kind, kolikartige Schreiattacken',
+    name_alt: 'Invagination, Intussuszeption, anfallsartige Bauchschmerzen beim Kind, kolikartige Schreiattacken, Darmeinstülpung',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -1879,8 +1831,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'abdomen__zunehmende_schmerzen', 'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Invagination', 'Darmverschluss', 'Darmischämie'],
-    consequences: ['einem Darmverschluss, dem Absterben von Darmabschnitten, einem Darmdurchbruch, Bauchfellentzündung, Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Invagination'],
+    consequences: ['absterbendem Darmgewebe, Darmdurchbruch, Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1890,7 +1842,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'angiooedem-zunge-rachen-verweigerung',
     name: 'Angioödem im Mund oder Rachen',
-    name_alt: 'Quincke-Ödem, Zungenschwellung, Rachenschwellung, Mundbodenschwellung',
+    name_alt: 'Quincke-Ödem, Zungenschwellung, Rachenschwellung, Mundbodenschwellung, Angioödem, Lippenschwellung',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -1898,8 +1850,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot', 'pulmo__zyanose', 'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Angioödem', 'Anaphylaxie'],
-    consequences: ['fortschreitender Atemwegsverlegung, Erstickung, bleibenden Hirnschäden durch Sauerstoffmangel oder dem Tod'],
+    diagnoses: ['Angioödem im Mund oder Rachen'],
+    consequences: ['Atemwegsverschluss, Erstickung, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1919,18 +1871,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'gelenk__anhaltende_leichte_schmerzen', 'gelenk__wiederkehrende_steifigkeit',
     ],
-    diagnoses: ['Arthrose', 'Gelenkinfektion', 'Kristallarthritis'],
-    consequences: ['einer übersehenen Gelenkinfektion, fortschreitenden Gelenkschäden oder bleibender Bewegungseinschränkung'],
+    diagnoses: ['Arthroseschmerz'],
+    consequences: ['Gelenkschäden oder bleibender Bewegungseinschränkung bei übersehener Gelenkinfektion'],
   },
 
   // -------------------------------------------------------------------------
-  // Aspiration von Nahrung oder Erbrochenem [Verweigerung]
+  // Nahrung oder Erbrochenes eingeatmet [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'aspiration-erbrochenes-nahrung-atembeschwerden-verweigerung',
-    name: 'Aspiration von Nahrung oder Erbrochenem',
-    name_alt: 'Nahrungsaspiration, Erbrochenes eingeatmet, Essen in die Luftröhre bekommen, Speiseaspiration',
+    name: 'Nahrung oder Erbrochenes eingeatmet',
+    name_alt: 'Nahrungsaspiration, Erbrochenes eingeatmet, Essen in die Luftröhre bekommen, Speiseaspiration, Aspiration, Verschlucken, Aspiration von Nahrung oder Erbrochenem',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -1938,8 +1890,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'infekt__fieber_schuettelfrost', 'neuro__zunehmende_schlaefrigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Aspirationspneumonitis', 'Aspirationspneumonie', 'Atemwegsverlegung'],
-    consequences: ['verzögerter Lungenschädigung, Lungenentzündung, Atemversagen, bleibenden Hirnschäden durch Sauerstoffmangel oder dem Tod'],
+    diagnoses: ['Aspiration von Nahrung oder Erbrochenem'],
+    consequences: ['Lungenschädigung, Lungenentzündung, Atemversagen, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1961,8 +1913,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__bewusstseinsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Lungenembolie', 'Akute Herzinsuffizienz', 'Asthma-/COPD-Exazerbation'],
-    consequences: ['unerkannter Herz-/Lungenerkrankung, schwerem Sauerstoffmangel, Atem-/Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Atemnot'],
+    consequences: ['schwerem Sauerstoffmangel, Atem-/Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -1982,10 +1934,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__bewusstseinsstoerung',
     ],
     minorSignalIds: ['pulmo__naechtliche_asthmabeschwerden'],
-    diagnoses: [
-      'Akuter Asthmaanfall',
-      'Status asthmaticus',
-    ],
+    diagnoses: ['Asthmaanfall'],
     consequences: ['fortschreitender Atemnot, Erschöpfung der Atemmuskulatur, Atemstillstand oder dem Tod'],
   },
 
@@ -1996,7 +1945,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'augenveraetzung-verweigerung',
     name: 'Augenverätzung',
-    name_alt: 'Chemische Augenverletzung, Lauge im Auge, Säure im Auge, Reinigungsmittel im Auge',
+    name_alt: 'Chemische Augenverletzung, Lauge im Auge, Säure im Auge, Reinigungsmittel im Auge, Augendusche, Chemikalien im Auge',
     application: 'Verweigerung',
     category: 'augen',
     majorSignalIds: [
@@ -2005,8 +1954,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'augen__lichtscheu',
     ],
     minorSignalIds: [],
-    diagnoses: ['Hornhautverätzung', 'Bindehautverätzung', 'Sekundärglaukom'],
-    consequences: ['fortschreitenden Hornhautschäden, Vernarbungen, Infektionen oder bleibendem Sehverlust bis zur Erblindung'],
+    diagnoses: ['Augenverätzung'],
+    consequences: ['Hornhautschäden, Vernarbungen, Infektionen oder bleibendem Sehverlust'],
   },
 
   // -------------------------------------------------------------------------
@@ -2016,7 +1965,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'heimbeatmung-ausfall-verweigerung',
     name: 'Ausfall der Heimbeatmung',
-    name_alt: 'Beatmungsgerät ausgefallen, Heimrespirator defekt, Beatmungsausfall, Gerätestörung bei Heimbeatmung',
+    name_alt: 'Beatmungsgerät ausgefallen, Heimrespirator defekt, Beatmungsausfall, Gerätestörung bei Heimbeatmung, Heimbeatmung, Respiratorausfall',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -2027,8 +1976,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__bewusstseinsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Akute Ateminsuffizienz', 'Hyperkapnie', 'Hypoxie'],
-    consequences: ['Sauerstoffmangel, gefährlicher Kohlendioxidanreicherung, Bewusstlosigkeit, Atemstillstand, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Ausfall der Heimbeatmung'],
+    consequences: ['Sauerstoffmangel, Kohlendioxidanreicherung, Atemstillstand, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2038,7 +1987,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'avulsion-bleibender-zahn-verweigerung',
     name: 'Ausgeschlagener bleibender Zahn',
-    name_alt: 'Zahnavulsion, Zahn ausgeschlagen, Zahnverlust nach Unfall, Zahn vollständig herausgeschlagen',
+    name_alt: 'Zahnavulsion, Zahn ausgeschlagen, Zahnverlust nach Unfall, Zahn vollständig herausgeschlagen, Zahntrauma, Zahn ausgeschlagen bleibend',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -2046,8 +1995,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Zahnavulsion', 'Alveolarfortsatzfraktur'],
-    consequences: ['einem dauerhaften Zahnverlust, Knochenschwund sowie bleibenden Kau-/Sprechbeeinträchtigungen'],
+    diagnoses: ['Ausgeschlagener bleibender Zahn'],
+    consequences: ['dauerhaftem Zahnverlust, Knochenschwund oder bleibenden Kau-/Sprechstörungen'],
   },
 
   // -------------------------------------------------------------------------
@@ -2057,7 +2006,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'balanitis-lokal-bvo',
     name: 'Eichelentzündung',
-    name_alt: 'Balanitis, entzündete Eichel, gerötete Eichel, Entzündung der Eichel',
+    name_alt: 'Balanitis, entzündete Eichel, gerötete Eichel, Entzündung der Eichel, Balanoposthitis',
     application: 'BvO',
     category: 'uro',
     majorSignalIds: [
@@ -2067,8 +2016,30 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'uro__eichelreizung', 'uro__eichelsekret',
     ],
-    diagnoses: ['Balanoposthitis', 'Paraphimose', 'Harnverhalt'],
-    consequences: ['einer fortschreitenden Entzündung, Vorhautverengung, Einklemmung der Vorhaut oder Harnverhalt'],
+    diagnoses: ['Balanitis'],
+    consequences: ['fortschreitender Entzündung, Vorhauteinklemmung oder Harnverhalt'],
+  },
+
+
+  // -------------------------------------------------------------------------
+  // Bindehautentzündung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'konjunktivitis-bekannt-bvo',
+    name: 'Bindehautentzündung',
+    name_alt: 'Allergische Konjunktivitis, Augenallergie, Heuschnupfen am Auge, Konjunktivitis, Bindehautentzündung, verklebte Augen',
+    application: 'BvO',
+    category: 'augen',
+    majorSignalIds: [
+      'augen__starke_augenschmerzen', 'sehstoerung__rasche_sehverschlechterung', 'augen__lichtscheu',
+    ],
+    minorSignalIds: [
+      'augen__juckreiz_traenenfluss',
+      'augen__eitriges_sekret',
+    ],
+    diagnoses: ['Konjunktivitis'],
+    consequences: ['anhaltenden Beschwerden oder Sehschäden bei übersehener Hornhautentzündung'],
   },
 
   // -------------------------------------------------------------------------
@@ -2078,7 +2049,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'bauchschmerzen-leicht-bvo',
     name: 'Bauchschmerzen',
-    name_alt: 'Bauchweh, Abdominalschmerz, Bauchkrämpfe, Schmerzen im Bauch',
+    name_alt: 'Bauchweh, Abdominalschmerz, Bauchkrämpfe, Schmerzen im Bauch, Abdominalschmerzen',
     application: 'BvO',
     category: 'gastro',
     majorSignalIds: [
@@ -2090,8 +2061,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'abdomen__leichte_wiederkehrende_schmerzen',
       'abdomen__anhaltender_durchfall',
     ],
-    diagnoses: ['Appendizitis', 'Darmverschluss', 'Gastrointestinale Blutung'],
-    consequences: ['einer übersehenen Bauchorganentzündung, einem Darmverschluss, inneren Blutungen oder bleibenden Organschäden'],
+    diagnoses: ['Bauchschmerzen'],
+    consequences: ['Darmverschluss, inneren Blutungen oder Organschäden bei übersehener Baucherkrankung'],
   },
 
   {
@@ -2099,32 +2070,29 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'bauchschmerzen-leicht-bvo',
     name: 'Verstopfung',
     name_alt: 'Obstipation, Stuhlverstopfung, harter Stuhl, seltener Stuhlgang',
-    majorSignalIds: [
-      'abdomen__zunehmende_schmerzen', 'abdomen__windverhalt_mit_blaehung', 'abdomen__anhaltendes_erbrechen',
-      'abdomen__blut_im_stuhl', 'infekt__fieber_schuettelfrost',
-    ],
-    minorSignalIds: [
-      'abdomen__anhaltende_verstopfung', 'abdomen__leichte_wiederkehrende_schmerzen',
-    ],
-    diagnoses: ['Obstipation', 'Kotstau', 'Darmverschluss'],
-    consequences: ['einem übersehenen Darmverschluss, einer Darmschädigung oder einem Darmdurchbruch'],
+    majorSignalIds: ['abdomen__windverhalt_mit_blaehung'],
+    minorSignalIds: ['abdomen__anhaltende_verstopfung'],
+    diagnoses: ['Verstopfung'],
+    consequences: ['Darmschäden oder Darmdurchbruch bei übersehenem Darmverschluss'],
   },
 
   {
     id: 'refluxbeschwerden-bekannt-bvo',
     parentId: 'bauchschmerzen-leicht-bvo',
-    name: 'Refluxbeschwerden',
-    name_alt: 'Sodbrennen, saures Aufstoßen, gastroösophagealer Reflux, Refluxkrankheit',
+    name: 'Sodbrennen',
+    name_alt: 'Sodbrennen, saures Aufstoßen, gastroösophagealer Reflux, Refluxkrankheit, Refluxbeschwerden',
     majorSignalIds: [
-      'thorax__schmerzen_druck', 'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
-      'abdomen__blutiges_erbrechen', 'abdomen__teerstuhl', 'hno__speichel_nicht_schluckbar',
+      'thorax__schmerzen_druck',
+      'pulmo__neue_luftnot',
+      'abdomen__teerstuhl',
+      'hno__speichel_nicht_schluckbar',
     ],
     minorSignalIds: [
       'abdomen__wiederkehrendes_sodbrennen', 'hno__anhaltende_schluckbeschwerden',
       'stoffwechsel__ungewollter_gewichtsverlust',
     ],
-    diagnoses: ['Refluxösophagitis', 'Akutes Koronarsyndrom', 'Blutendes Magen-/Zwölffingerdarmgeschwür'],
-    consequences: ['einer übersehenen Herzerkrankung, einer Speiseröhrenverengung oder Blutung'],
+    diagnoses: ['Refluxbeschwerden'],
+    consequences: ['Speiseröhrenverengung, Blutung oder Folgen einer übersehenen Herzerkrankung'],
   },
 
   {
@@ -2132,30 +2100,22 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'bauchschmerzen-leicht-bvo',
     name: 'Reizdarmbeschwerden',
     name_alt: 'Reizdarmsyndrom, RDS, Reizdarmschub, Colon irritabile',
-    majorSignalIds: [
-      'abdomen__zunehmende_schmerzen', 'abdomen__blut_im_stuhl', 'abdomen__anhaltendes_erbrechen',
-      'abdomen__windverhalt_mit_blaehung', 'infekt__fieber_schuettelfrost',
-    ],
-    minorSignalIds: [
-      'abdomen__anhaltender_durchfall',
-      'abdomen__anhaltende_verstopfung',
-      'abdomen__naechtliche_beschwerden',
-      'stoffwechsel__ungewollter_gewichtsverlust',
-    ],
-    diagnoses: ['Reizdarmsyndrom', 'Chronisch-entzündliche Darmerkrankung', 'Kolorektales Karzinom'],
-    consequences: ['einer übersehenen entzündlichen Darmerkrankung oder verzögerten Diagnose eines Darmtumors'],
+    majorSignalIds: ['abdomen__windverhalt_mit_blaehung'],
+    minorSignalIds: ['abdomen__anhaltende_verstopfung', 'abdomen__naechtliche_beschwerden', 'stoffwechsel__ungewollter_gewichtsverlust'],
+    diagnoses: ['Reizdarmbeschwerden'],
+    consequences: ['Darmschäden bei übersehener Entzündung oder verzögerter Erkennung eines Darmtumors'],
   },
 
   // -------------------------------------------------------------------------
-  // Gastrobeschwerden [BvO]
+  // Magen-Darm-Beschwerden [BvO]
   // Fachliche Orientierung, abgerufen am 03.12.2026:
   // https://www.nhs.uk/symptoms/bloating/
   // -------------------------------------------------------------------------
 
   {
     id: 'gastrobeschwerden-bvo',
-    name: 'Gastrobeschwerden',
-    name_alt: 'Magen-Darm-Beschwerden, gastrointestinale Beschwerden, Verdauungsbeschwerden',
+    name: 'Magen-Darm-Beschwerden',
+    name_alt: 'Magen-Darm-Beschwerden, gastrointestinale Beschwerden, Verdauungsbeschwerden, Gastrobeschwerden',
     application: 'BvO',
     category: 'gastro',
     majorSignalIds: GASTRO_COMMON_MAJOR_SIGNAL_IDS,
@@ -2175,8 +2135,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'gastrobeschwerden-bvo-meteorismus',
     parentId: 'gastrobeschwerden-bvo',
-    name: 'Meteorismus',
-    name_alt: 'Blähungen, Blähbauch, aufgeblähter Bauch, Flatulenz',
+    name: 'Blähungen',
+    name_alt: 'Blähungen, Blähbauch, aufgeblähter Bauch, Flatulenz, Meteorismus',
     majorSignalIds: [
       'abdomen__ploetzliche_starke_schmerzen', 'abdomen__windverhalt_mit_blaehung',
       'abdomen__anhaltendes_erbrechen',
@@ -2184,7 +2144,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'abdomen__wiederkehrende_blaehungen', 'stoffwechsel__ungewollter_gewichtsverlust',
     ],
-    diagnoses: ['Meteorismus', 'Nahrungsmittelunverträglichkeit', 'Darmverschluss'],
+    diagnoses: ['Meteorismus'],
     consequences: ['anhaltenden Verdauungsbeschwerden oder einem übersehenen Darmverschluss'],
   },
 
@@ -2195,15 +2155,16 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'gastroenteritis-bvo',
     name: 'Brechdurchfall',
-    name_alt: 'Gastroenteritis, Magen-Darm-Infekt, Durchfall, Diarrhö, Erbrechen, Magen-Darm-Grippe',
+    name_alt: 'Gastroenteritis, Magen-Darm-Infekt, Durchfall, Diarrhö, Erbrechen, Magen-Darm-Grippe, Diarrhoe',
     application: 'BvO',
     category: 'gastro',
     ...DURCHFALL_CONTENT,
+    diagnoses: ['Brechdurchfall'],
     majorSignalIds: GASTRO_COMMON_MAJOR_SIGNAL_IDS,
   },
 
   // -------------------------------------------------------------------------
-  // Gastritis [BvO]
+  // Magenschleimhautentzündung [BvO]
   // Fachliche Orientierung, abgerufen am 03.12.2026:
   // https://www.nhs.uk/conditions/gastritis/
   // https://www.nhs.uk/symptoms/chest-pain/
@@ -2211,8 +2172,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
 
   {
     id: 'gastritis-bvo',
-    name: 'Gastritis',
-    name_alt: 'Magenschleimhautentzündung, Magenentzündung, Magenschmerzen, Oberbauchbeschwerden',
+    name: 'Magenschleimhautentzündung',
+    name_alt: 'Magenschleimhautentzündung, Magenentzündung, Magenschmerzen, Oberbauchbeschwerden, Gastritis',
     application: 'BvO',
     category: 'gastro',
     majorSignalIds: [
@@ -2225,7 +2186,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'abdomen__leichte_wiederkehrende_schmerzen', 'stoffwechsel__wiederkehrende_uebelkeit',
       'stoffwechsel__ungewollter_gewichtsverlust', 'hno__anhaltende_schluckbeschwerden',
     ],
-    diagnoses: ['Gastritis', 'Magen- oder Zwölffingerdarmgeschwür', 'Obere gastrointestinale Blutung', 'Akutes Koronarsyndrom'],
+    diagnoses: ['Gastritis'],
     consequences: ['einer übersehenen Blutung, einem Magendurchbruch oder einer verzögert erkannten Herzerkrankung'],
   },
 
@@ -2245,52 +2206,41 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Darmischämie', 'Hohlorganperforation', 'Darmverschluss'],
-    consequences: ['einer unentdeckten Organentzündung/Durchblutungsstörung, einem Darmdurchbruch, inneren Blutungen, Organversagen oder dem Tod'],
+    diagnoses: ['Starke Bauchschmerzen'],
+    consequences: ['Darmdurchbruch, inneren Blutungen, Organversagen oder dem Tod'],
   },
 
   {
     id: 'pankreatitis-verdacht-verweigerung',
     parentId: 'bauchschmerzen-schwer-verweigerung',
     name: 'Akute Pankreatitis',
-    name_alt: 'Bauchspeicheldrüsenentzündung, Pankreasentzündung, Entzündung der Bauchspeicheldrüse',
-    majorSignalIds: [
-      'abdomen__zunehmende_schmerzen', 'abdomen__hart_geblaeht', 'abdomen__anhaltendes_erbrechen',
-      'infekt__fieber_schuettelfrost', 'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
-      'neuro__neue_verwirrtheit', 'uro__anhaltende_oligurie_anurie',
-    ],
+    name_alt: 'Bauchspeicheldrüsenentzündung, Pankreasentzündung, Entzündung der Bauchspeicheldrüse, Pankreatitis',
+    majorSignalIds: ['pulmo__neue_luftnot', 'neuro__neue_verwirrtheit', 'uro__anhaltende_oligurie_anurie'],
     minorSignalIds: [],
-    diagnoses: ['Akute Pankreatitis', 'Cholangitis', 'Perforiertes Magengeschwür'],
-    consequences: ['einem Absterben von Bauchspeicheldrüsengewebe, schweren Infektionen, Organversagen oder dem Tod'],
+    diagnoses: ['Akute Pankreatitis'],
+    consequences: ['Gewebeverlust, schweren Infektionen, Organversagen oder dem Tod'],
   },
 
   {
     id: 'appendizitis-verdacht-verweigerung',
     parentId: 'bauchschmerzen-schwer-verweigerung',
-    name: 'Appendizitis',
-    name_alt: 'Blinddarmentzündung, Wurmfortsatzentzündung, rechte Unterbauchschmerzen',
-    majorSignalIds: [
-      'abdomen__zunehmende_schmerzen', 'abdomen__hart_geblaeht', 'abdomen__anhaltendes_erbrechen',
-      'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme', 'neuro__neue_verwirrtheit',
-    ],
+    name: 'Blinddarmentzündung',
+    name_alt: 'Blinddarmentzündung, Wurmfortsatzentzündung, rechte Unterbauchschmerzen, Appendizitis',
+    majorSignalIds: ['neuro__neue_verwirrtheit'],
     minorSignalIds: [],
-    diagnoses: ['Appendizitis', 'Appendixperforation', 'Peritonitis'],
-    consequences: ['einem Blinddarmdurchbruch, Bauchfellentzündung, Blutvergiftung, Organversagen oder dem Tod'],
+    diagnoses: ['Appendizitis'],
+    consequences: ['Blinddarmdurchbruch, Bauchfellentzündung, Blutvergiftung oder dem Tod'],
   },
 
   {
     id: 'cholezystitis-cholangitis-verdacht-verweigerung',
     parentId: 'bauchschmerzen-schwer-verweigerung',
     name: 'Gallenblasen- oder Gallengangentzündung',
-    name_alt: 'Cholezystitis, Cholangitis, Gallenblasenentzündung, Gallengangsentzündung',
-    majorSignalIds: [
-      'abdomen__zunehmende_schmerzen', 'infekt__fieber_schuettelfrost', 'stoffwechsel__gelbfaerbung',
-      'abdomen__anhaltendes_erbrechen', 'abdomen__hart_geblaeht', 'kreislauf__neue_probleme',
-      'neuro__neue_verwirrtheit',
-    ],
+    name_alt: 'Cholezystitis, Cholangitis, Gallenblasenentzündung, Gallengangsentzündung, Gallengangentzündung',
+    majorSignalIds: ['stoffwechsel__gelbfaerbung', 'neuro__neue_verwirrtheit'],
     minorSignalIds: [],
-    diagnoses: ['Akute Cholezystitis', 'Cholangitis', 'Choledocholithiasis'],
-    consequences: ['einem Gallenwegsverschluss, Gallenblasendurchbruch, einer Blutvergiftung, Organversagen oder dem Tod'],
+    diagnoses: ['Cholezystitis/Cholangitis'],
+    consequences: ['Gallenblasendurchbruch, Blutvergiftung, Organversagen oder dem Tod'],
   },
 
   {
@@ -2298,14 +2248,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'bauchschmerzen-schwer-verweigerung',
     name: 'Darmverschluss',
     name_alt: 'Ileus, Darmobstruktion, Darmpassagestörung, Darmblockade',
-    majorSignalIds: [
-      'abdomen__zunehmende_schmerzen', 'abdomen__windverhalt_mit_blaehung', 'abdomen__anhaltendes_erbrechen',
-      'abdomen__blut_im_stuhl', 'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme',
-      'neuro__neue_verwirrtheit',
-    ],
+    majorSignalIds: ['abdomen__windverhalt_mit_blaehung', 'neuro__neue_verwirrtheit'],
     minorSignalIds: [],
-    diagnoses: ['Darmverschluss', 'Darmischämie', 'Darmperforation'],
-    consequences: ['einem Absterben von Darmgewebe, Darmdurchbruch, Bauchfellentzündung, Organversagen oder dem Tod'],
+    diagnoses: ['Darmverschluss'],
+    consequences: ['absterbendem Darmgewebe, Darmdurchbruch, Organversagen oder dem Tod'],
   },
 
   {
@@ -2313,14 +2259,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'bauchschmerzen-schwer-verweigerung',
     name: 'Eingeklemmter Bauchwandbruch',
     name_alt: 'Inkarzerierte Hernie, eingeklemmter Leistenbruch, eingeklemmter Nabelbruch, Brucheinklemmung',
-    majorSignalIds: [
-      'abdomen__schmerzhafte_bruchvorwoelbung', 'abdomen__zunehmende_schmerzen',
-      'abdomen__anhaltendes_erbrechen', 'abdomen__windverhalt_mit_blaehung', 'haut__dunkle_verfaerbung',
-      'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme',
-    ],
+    majorSignalIds: ['abdomen__schmerzhafte_bruchvorwoelbung', 'abdomen__windverhalt_mit_blaehung', 'haut__dunkle_verfaerbung'],
     minorSignalIds: [],
-    diagnoses: ['Inkarzerierte Hernie', 'Strangulationsileus', 'Darmischämie'],
-    consequences: ['einem Absterben eingeklemmten Darmgewebes, Darmdurchbruch, Bauchfellentzündung, Blutvergiftung oder dem Tod'],
+    diagnoses: ['Eingeklemmter Bauchwandbruch'],
+    consequences: ['absterbendem Darmgewebe, Darmdurchbruch, Blutvergiftung oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2339,8 +2281,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'extremitaet__sensibilitaetsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Beckenfraktur', 'Retroperitoneale Blutung', 'Harnwegsverletzung'],
-    consequences: ['unerkannten inneren Blutungen, Blasen-/Harnröhrenverletzungen, bleibenden Funktionsschäden, Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Beckenverletzung'],
+    consequences: ['inneren Blutungen, Harnwegsschäden, Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2350,7 +2292,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'elektrolytstoerung-bedrohlich-verdacht-verweigerung',
     name: 'Elektrolytstörung',
-    name_alt: 'Elektrolytentgleisung, Kaliumstörung, Natriumstörung, Störung des Salzhaushalts',
+    name_alt: 'Elektrolytentgleisung, Kaliumstörung, Natriumstörung, Störung des Salzhaushalts, Elektrolyte',
     application: 'Verweigerung',
     category: 'stoffwechsel',
     majorSignalIds: [
@@ -2359,8 +2301,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Hyperkaliämie', 'Hypokaliämie', 'Hyponatriämie'],
-    consequences: ['lebensbedrohlichen Herzrhythmusstörungen, Krampfanfällen, Atem-/Kreislaufstillstand, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Elektrolytstörung'],
+    consequences: ['Herzrhythmusstörungen, Krampfanfällen, Atem-/Kreislaufstillstand oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2388,29 +2330,29 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'blutdruckentgleisung-bvo-hyperton',
     parentId: 'blutdruckentgleisung-bvo',
-    name: 'Hypertone Blutdruckentgleisung',
-    name_alt: 'Hypertonie, Bluthochdruck, erhöhter Blutdruck, hoher Blutdruck, hypertensive Entgleisung',
+    name: 'Hoher Blutdruck',
+    name_alt: 'Hypertonie, Bluthochdruck, erhöhter Blutdruck, hoher Blutdruck, hypertensive Entgleisung, Hypertone Blutdruckentgleisung',
     majorSignalIds: [
       'neuro__neue_einseitige_schwaeche', 'neuro__neue_sprachstoerung',
       'sehstoerung__rasche_sehverschlechterung', 'neuro__neue_krampfanfaelle',
       'neuro__ploetzliche_starke_kopfschmerzen',
     ],
     minorSignalIds: ['neuro__anhaltende_leichte_kopfschmerzen'],
-    diagnoses: ['Arterielle Hypertonie', 'Hypertensiver Notfall'],
-    consequences: ['einer übersehenen akuten Schädigung von Herz, Gehirn oder Nieren'],
+    diagnoses: ['Hypertonie'],
+    consequences: ['bleibenden Schäden an Herz, Gehirn oder Nieren'],
   },
 
   {
     id: 'blutdruckentgleisung-bvo-hypoton',
     parentId: 'blutdruckentgleisung-bvo',
-    name: 'Hypotone Blutdruckentgleisung',
-    name_alt: 'Hypotonie, niedriger Blutdruck, Blutdruckabfall, orthostatische Hypotonie',
+    name: 'Niedriger Blutdruck',
+    name_alt: 'Hypotonie, niedriger Blutdruck, Blutdruckabfall, orthostatische Hypotonie, Hypotone Blutdruckentgleisung',
     majorSignalIds: [
       'kreislauf__neue_probleme', 'kreislauf__anhaltendes_herzrasen', 'abdomen__teerstuhl',
     ],
     minorSignalIds: ['neuro__leichter_lageschwindel'],
-    diagnoses: ['Orthostatische Hypotonie', 'Flüssigkeitsmangel', 'Medikamentös bedingte Hypotonie', 'Blutverlust'],
-    consequences: ['erneuten Blutdruckabfällen, Sturzverletzungen oder übersehenem Flüssigkeitsmangel/Blutverlust'],
+    diagnoses: ['Hypotonie'],
+    consequences: ['erneuten Blutdruckabfällen, Sturzverletzungen oder Folgen übersehenen Blutverlusts'],
   },
 
   // -------------------------------------------------------------------------
@@ -2420,7 +2362,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'blitzunfall-verweigerung',
     name: 'Blitzunfall',
-    name_alt: 'Blitzschlag, Blitzverletzung, Blitzeinschlag, vom Blitz getroffen',
+    name_alt: 'Blitzschlag, Blitzverletzung, Blitzeinschlag, vom Blitz getroffen, Blitz getroffen',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -2435,18 +2377,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'hno__anhaltendes_ohrgeraeusch',
     ],
-    diagnoses: ['Herzrhythmusstörung', 'Blitzbedingte Nervenverletzung', 'Trommelfell-/Innenohrschädigung'],
-    consequences: ['unerkannten Herzrhythmusstörungen, Atemstillstand, bleibenden Nerven-/Hörschäden oder dem Tod'],
+    diagnoses: ['Blitzunfall'],
+    consequences: ['Herzrhythmusstörungen, Atemstillstand, bleibenden Nerven-/Hörschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
-  // Speisebolus in der Speiseröhre [Verweigerung]
+  // Essen steckt in der Speiseröhre [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'bolusobstruktion-speiseroehre-verweigerung',
-    name: 'Speisebolus in der Speiseröhre',
-    name_alt: 'Ösophagusbolus, Bolusobstruktion, Speisebolusimpaktion, Essen steckt fest',
+    name: 'Essen steckt in der Speiseröhre',
+    name_alt: 'Ösophagusbolus, Bolusobstruktion, Speisebolusimpaktion, Essen steckt fest, Schluckblockade, Speiseröhrenfremdkörper, Speisebolus in der Speiseröhre',
     application: 'Verweigerung',
     category: 'gastro',
     majorSignalIds: [
@@ -2454,8 +2396,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'abdomen__blutiges_erbrechen', 'infekt__fieber_schuettelfrost',
     ],
     minorSignalIds: [],
-    diagnoses: ['Speisebolusimpaktion', 'Speiseröhrenverengung', 'Ösophagusperforation'],
-    consequences: ['einem Verschlucken mit Atemwegsverlegung, Speiseröhrendurchbruch, schweren Brustkorbinfektionen oder dem Tod'],
+    diagnoses: ['Speisebolusimpaktion'],
+    consequences: ['Atemwegsverschluss, Speiseröhrendurchbruch, schweren Infektionen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2473,8 +2415,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'paediatrie__schlaff_teilnahmslos', 'paediatrie__trinkschwaeche', 'paediatrie__wenige_nasse_windeln',
     ],
     minorSignalIds: [],
-    diagnoses: ['Bronchiolitis', 'Pneumonie', 'Respiratorische Insuffizienz'],
-    consequences: ['zunehmendem Sauerstoffmangel, Atemstillstand, Austrocknung, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Bronchiolitis'],
+    consequences: ['Sauerstoffmangel, Atemstillstand, Austrocknung, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2492,8 +2434,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Hautverätzung', 'Tiefe Gewebsnekrose', 'Systemische Giftwirkung'],
-    consequences: ['fortschreitender Gewebezerstörung, bleibenden Narben-/Funktionsschäden oder einer lebensbedrohlichen Giftwirkung'],
+    diagnoses: ['Hautverätzung'],
+    consequences: ['Gewebezerstörung, bleibenden Narben-/Funktionsschäden oder lebensbedrohlicher Giftwirkung'],
   },
 
   // -------------------------------------------------------------------------
@@ -2516,11 +2458,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__lokale_verschlechterung',
       'wunde__infektsekret',
     ],
-    diagnoses: [
-      'Oberflächliche Verbrennung',
-      'Tiefere thermische Verletzung',
-      'Wundinfektion',
-    ],
+    diagnoses: ['Oberflächliche Verbrennung'],
     consequences: ['einer unterschätzten Verbrennungstiefe, Wundinfektion oder Narbenbildung'],
   },
 
@@ -2531,7 +2469,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'chronische-beinoedeme-unveraendert-bvo',
     name: 'Chronische Beinödeme',
-    name_alt: 'Beinschwellung, Wasser in den Beinen, geschwollene Beine, Unterschenkelödeme',
+    name_alt: 'Beinschwellung, Wasser in den Beinen, geschwollene Beine, Unterschenkelödeme, Beinödem',
     application: 'BvO',
     category: 'kreislauf',
     majorSignalIds: [
@@ -2541,8 +2479,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'extremitaet__langsame_beidseitige_beinoedeme', 'haut__naessende_offene_stellen',
     ],
-    diagnoses: ['Chronische venöse Insuffizienz', 'Herzinsuffizienz', 'Tiefe Venenthrombose'],
-    consequences: ['zunehmenden Hautschäden, übersehener Herzschwäche oder einer Thrombose mit Lungenembolie'],
+    diagnoses: ['Chronische Beinödeme'],
+    consequences: ['Hautschäden, fortschreitender Herzschwäche oder einer Lungenembolie bei übersehener Thrombose'],
   },
 
   // -------------------------------------------------------------------------
@@ -2565,8 +2503,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'neuro__wiederkehrende_typische_kopfschmerzen',
     ],
-    diagnoses: ['Clusterkopfschmerz', 'Glaukomanfall', 'Subarachnoidalblutung'],
-    consequences: ['zunehmenden Schmerzattacken, Schlafstörungen oder verzögerter Erkennung einer anderen Kopfschmerzursache'],
+    diagnoses: ['Clusterkopfschmerz'],
+    consequences: ['anhaltenden Schmerzattacken, Schlafstörungen oder Folgen einer übersehenen Kopfschmerzursache'],
   },
 
   // -------------------------------------------------------------------------
@@ -2587,8 +2525,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'psych__anhaltende_niedergeschlagenheit',
       'psych__anhaltende_schlafstoerungen',
     ],
-    diagnoses: ['Depressive Episode', 'Anpassungsstörung', 'Suizidale Krise'],
-    consequences: ['zunehmender Depression, schwerer Selbstvernachlässigung, Selbstverletzungen oder einem Suizid'],
+    diagnoses: ['Depressive Beschwerden'],
+    consequences: ['zunehmender Depression, Selbstvernachlässigung, Selbstverletzungen oder einem Suizid'],
   },
 
   // -------------------------------------------------------------------------
@@ -2598,7 +2536,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'dialyseshuntblutung-verweigerung',
     name: 'Blutung am Dialyseshunt',
-    name_alt: 'Shuntblutung, Fistelblutung, Dialysefistel blutet, Blutung am Dialysezugang',
+    name_alt: 'Shuntblutung, Fistelblutung, Dialysefistel blutet, Blutung am Dialysezugang, AV-Fistel, Dialyseshunt',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -2606,8 +2544,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Dialyseshuntblutung', 'Shuntaneurysma', 'Hämorrhagischer Schock'],
-    consequences: ['erneuter massiver Blutung, lebensbedrohlichem Blutverlust, Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Blutung am Dialyseshunt'],
+    consequences: ['erneuter massiver Blutung, Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2617,7 +2555,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'gastrostomie-peg-sonde-disloziert-verweigerung',
     name: 'Verrutschte PEG-Sonde',
-    name_alt: 'PEG herausgerutscht, dislozierte Gastrostomiesonde, Ernährungssonde herausgefallen, PEG-Dislokation',
+    name_alt: 'PEG herausgerutscht, dislozierte Gastrostomiesonde, Ernährungssonde herausgefallen, PEG-Dislokation, PEG, Gastrostomiesonde',
     application: 'Verweigerung',
     category: 'gastro',
     majorSignalIds: [
@@ -2625,8 +2563,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__starke_anhaltende_blutung', 'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Sondendislokation', 'Peritonitis', 'Verschluss des Gastrostomiekanals'],
-    consequences: ['einem Verschluss des Sondenkanals, Austritt von Sondennahrung in die Bauchhöhle, Bauchfellentzündung, Blutvergiftung oder dem Tod'],
+    diagnoses: ['Verrutschte PEG-Sonde'],
+    consequences: ['Sondenkanalverschluss, Bauchfellentzündung durch austretende Nahrung, Blutvergiftung oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2646,18 +2584,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'gyn__wiederkehrende_regelschmerzen', 'gyn__zwischenblutungen',
     ],
-    diagnoses: ['Dysmenorrhoe', 'Endometriose', 'Adnexitis'],
-    consequences: ['einer übersehenen Unterleibserkrankung, chronischen Schmerzen oder Einschränkungen der Fruchtbarkeit'],
+    diagnoses: ['Regelschmerzen'],
+    consequences: ['chronischen Schmerzen oder eingeschränkter Fruchtbarkeit bei übersehener Unterleibserkrankung'],
   },
 
   // -------------------------------------------------------------------------
-  // Epiglottitis [Verweigerung]
+  // Kehldeckelentzündung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'epiglottitis-verdacht-verweigerung',
-    name: 'Epiglottitis',
-    name_alt: 'Kehldeckelentzündung, akute Supraglottitis, entzündeter Kehldeckel',
+    name: 'Kehldeckelentzündung',
+    name_alt: 'Kehldeckelentzündung, akute Supraglottitis, entzündeter Kehldeckel, Epiglottitis',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -2665,8 +2603,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__zyanose', 'neuro__zunehmende_schlaefrigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Epiglottitis', 'Kehlkopfentzündung', 'Tiefer Halsabszess'],
-    consequences: ['einem vollständigen Atemwegsverschluss, Erstickung, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Epiglottitis'],
+    consequences: ['Atemwegsverschluss, Erstickung, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2687,8 +2625,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__bewusstseinsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Erfrierung', 'Gewebsnekrose', 'Unterkühlung'],
-    consequences: ['fortschreitendem Gewebeverlust, bleibenden Nerven-/Durchblutungsschäden, Infektionen oder einer Amputation'],
+    diagnoses: ['Erfrierung'],
+    consequences: ['Gewebeverlust, bleibenden Nerven-/Durchblutungsschäden, Infektionen oder einer Amputation'],
   },
 
   // -------------------------------------------------------------------------
@@ -2709,8 +2647,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__bewusstseinsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Aspirationsbedingte Lungenschädigung', 'Lungenödem', 'Hypoxische Hirnschädigung'],
-    consequences: ['fortschreitender Lungenschädigung, Sauerstoffmangel, Atemversagen, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Ertrinkungsunfall'],
+    consequences: ['Lungenschädigung, Atemversagen, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2729,18 +2667,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot',
     ],
     minorSignalIds: [],
-    diagnoses: ['Erysipel/Zellulitis', 'Sepsis', 'Nekrotisierende Weichteilinfektion'],
-    consequences: ['einer fortschreitenden Gewebeinfektion, Gewebeverlust, Blutvergiftung mit Organversagen oder dem Tod'],
+    diagnoses: ['Erysipel/Zellulitis'],
+    consequences: ['Gewebeverlust, Blutvergiftung, Organversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
-  // Extrauteringravidität [Verweigerung]
+  // Ektope Schwangerschaft [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'extrauteringraviditaet-verdacht-verweigerung',
-    name: 'Extrauteringravidität',
-    name_alt: 'Eileiterschwangerschaft, ektope Schwangerschaft, EUG, Schwangerschaft außerhalb der Gebärmutter',
+    name: 'Ektope Schwangerschaft',
+    name_alt: 'Eileiterschwangerschaft, ektope Schwangerschaft, EUG, Schwangerschaft außerhalb der Gebärmutter, Extrauterine Schwangerschaft, Extrauteringravidität',
     application: 'Verweigerung',
     category: 'gyn',
     majorSignalIds: [
@@ -2749,8 +2687,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Extrauteringravidität', 'Rupturierte Ovarialzyste', 'Fehlgeburt'],
-    consequences: ['einem Eileiterriss, inneren Blutungen, Kreislaufversagen, dem Verlust des Eileiters oder dem Tod'],
+    diagnoses: ['Ektope Schwangerschaft'],
+    consequences: ['inneren Blutungen, Kreislaufversagen, Verlust des Eileiters oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -2772,25 +2710,19 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Fraktur/Luxation', 'Gefäß-/Nervenverletzung', 'Kompartmentsyndrom'],
-    consequences: ['unerkannten Gefäß-/Nervenverletzungen, Muskelnekrosen, bleibendem Funktionsverlust, einer Amputation oder lebensbedrohlichem Blutverlust'],
+    diagnoses: ['Schwere Extremitätenverletzung'],
+    consequences: ['Gefäß-/Nervenschäden, Funktionsverlust, einer Amputation oder lebensbedrohlichem Blutverlust'],
   },
 
   {
     id: 'kompartmentsyndrom-verdacht-verweigerung',
     parentId: 'extremitaetenverletzung-schwer-verweigerung',
     name: 'Kompartmentsyndrom',
-    name_alt: 'Logensyndrom, Muskellogensyndrom, akutes Kompartmentsyndrom, Druckanstieg in der Muskelloge',
-    majorSignalIds: [
-      'extremitaet__sensomotorikstoerung',
-      'extremitaet__zunehmende_schmerzen',
-      'extremitaet__starke_dehnungsschmerzen',
-      'extremitaet__gespannte_schwellung',
-      'extremitaet__durchblutungszeichen',
-    ],
+    name_alt: 'Logensyndrom, Muskellogensyndrom, akutes Kompartmentsyndrom, Druckanstieg in der Muskelloge, Kompartmentsyndrom',
+    majorSignalIds: ['extremitaet__starke_dehnungsschmerzen'],
     minorSignalIds: [],
-    diagnoses: ['Kompartmentsyndrom', 'Muskelnekrose', 'Akute Extremitätenischämie'],
-    consequences: ['bleibenden Nerven-/Muskelschäden, Gewebeverlust, einer Amputation, Nierenversagen oder dem Tod'],
+    diagnoses: ['Kompartmentsyndrom'],
+    consequences: ['Nerven-/Muskelschäden, Amputation, Nierenversagen oder dem Tod'],
   },
 
   {
@@ -2798,14 +2730,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'extremitaetenverletzung-schwer-verweigerung',
     name: 'Amputationsverletzung',
     name_alt: 'Traumatische Amputation, Teilamputation, abgetrennter Finger, abgetrenntes Körperteil',
-    majorSignalIds: [
-      'wunde__starke_anhaltende_blutung', 'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit',
-      'extremitaet__zunehmende_schmerzen', 'extremitaet__blaesse_blaufarbung',
-      'extremitaet__sensibilitaetsstoerung',
-    ],
+    majorSignalIds: ['neuro__neue_bewusstlosigkeit'],
     minorSignalIds: [],
-    diagnoses: ['Amputationsverletzung', 'Gefäßverletzung', 'Hämorrhagischer Schock'],
-    consequences: ['lebensbedrohlichem Blutverlust, Verlust der Wiederannähbarkeit, dauerhafter Behinderung, schweren Infektionen oder dem Tod'],
+    diagnoses: ['Amputationsverletzung'],
+    consequences: ['Blutverlust, Verlust der Wiederannähbarkeit, bleibender Behinderung oder dem Tod'],
   },
 
   {
@@ -2813,39 +2741,21 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'extremitaetenverletzung-schwer-verweigerung',
     name: 'Hüftverletzung',
     name_alt: 'Hüfttrauma, Hüftsturz, Sturz auf die Hüfte, Schenkelhalsfraktur, Hüftfraktur, proximale Femurfraktur',
-    majorSignalIds: [
-      'huefte__starke_hueft_leistenschmerzen',
-      'extremitaet__belastungsunfaehigkeit',
-      'kreislauf__neue_probleme',
-      'extremitaet__neue_taubheit',
-    ],
+    majorSignalIds: ['huefte__starke_hueft_leistenschmerzen', 'extremitaet__belastungsunfaehigkeit'],
     minorSignalIds: [],
-    diagnoses: [
-      'Schenkelhalsfraktur',
-      'Pertrochantäre Femurfraktur',
-      'Hüftluxation',
-    ],
-    consequences: ['einem übersehenen Hüftbruch, einer Verschiebung der Bruchstücke, Blutverlust oder dauerhaft eingeschränkter Gehfähigkeit'],
+    diagnoses: ['Hüftverletzung'],
+    consequences: ['Blutverlust, verschobenen Bruchstücken oder dauerhaft eingeschränkter Gehfähigkeit'],
   },
 
   {
     id: 'gelenkluxation-verweigerung',
     parentId: 'extremitaetenverletzung-schwer-verweigerung',
-    name: 'Gelenkluxation',
-    name_alt: 'Ausrenkung, Verrenkung, Gelenk ausgekugelt, Schulterluxation, Ellenbogenluxation, Patellaluxation, Schulter ausgekugelt',
-    majorSignalIds: [
-      'extremitaet__fehlstellung',
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-      'extremitaet__durchblutungszeichen',
-      'extremitaet__neue_taubheit',
-    ],
+    name: 'Ausgerenktes Gelenk',
+    name_alt: 'Ausrenkung, Verrenkung, Gelenk ausgekugelt, Schulterluxation, Ellenbogenluxation, Patellaluxation, Schulter ausgekugelt, Luxation, Gelenkluxation',
+    majorSignalIds: ['extremitaet__fehlstellung'],
     minorSignalIds: [],
-    diagnoses: [
-      'Gelenkluxation',
-      'Luxationsfraktur',
-      'Gefäß- oder Nervenverletzung',
-    ],
-    consequences: ['einer Begleitfraktur, Gefäß- oder Nervenschäden, bleibender Instabilität oder Funktionsverlust'],
+    diagnoses: ['Gelenkluxation'],
+    consequences: ['Gefäß-/Nervenschäden, bleibender Instabilität oder Funktionsverlust'],
   },
 
   // -------------------------------------------------------------------------
@@ -2855,7 +2765,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Stumpfe Extremitätenverletzung',
-    name_alt: 'Extremitätentrauma, Extremitätenverletzung, Armverletzung, Beinverletzung, Prellung, Verstauchung, Kontusion, Distorsion, Sportverletzung',
+    name_alt: 'Extremitätentrauma, Extremitätenverletzung, Armverletzung, Beinverletzung, Prellung, Verstauchung, Kontusion, Distorsion, Sportverletzung, Armtrauma, Beintrauma',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -2869,11 +2779,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'trauma__anhaltende_schwellung',
     ],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Prellung',
-      'Bandverletzung',
-      'Fraktur',
-    ],
+    diagnoses: ['Stumpfe Extremitätenverletzung'],
     consequences: ['einem übersehenen Bruch, einer Bandverletzung oder anhaltender Bewegungseinschränkung'],
   },
 
@@ -2881,171 +2787,87 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     id: 'schulterverletzung-bvo',
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Schulterverletzung',
-    name_alt: 'Schulterprellung, Schultertrauma, Schulterkontusion, Sturz auf die Schulter, Schultereckgelenk, AC-Gelenk',
-    majorSignalIds: [
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-      'extremitaet__fehlstellung',
-      'hand__kalte_blasse_finger',
-      'extremitaet__neue_taubheit',
-    ],
-    minorSignalIds: [
-      'gelenk__anhaltende_leichte_schmerzen',
-      'schulter__anhaltende_schwaeche_beim_heben',
-    ],
+    name_alt: 'Schulterprellung, Schultertrauma, Schulterkontusion, Sturz auf die Schulter, Schultereckgelenk, AC-Gelenk, Schulterverletzung, Schulterzerrung',
+    majorSignalIds: ['hand__kalte_blasse_finger'],
+    minorSignalIds: ['schulter__anhaltende_schwaeche_beim_heben'],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Schulterprellung',
-      'Verletzung des Schultereckgelenks',
-      'Fraktur',
-      'Rotatorenmanschettenverletzung',
-    ],
-    consequences: ['einem übersehenen Bruch, einer Sehnenverletzung oder bleibender Schwäche beim Heben des Arms'],
+    diagnoses: ['Schulterverletzung'],
+    consequences: ['bleibender Armschwäche bei übersehenem Bruch oder Sehnenverletzung'],
   },
 
   {
     id: 'ellenbogen-unterarmverletzung-bvo',
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Ellenbogen- und Unterarmverletzung',
-    name_alt: 'Ellenbogenprellung, Ellbogenprellung, Unterarmprellung, Ellenbogentrauma, Unterarmverletzung, Sturz auf den Ellenbogen',
-    majorSignalIds: [
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-      'hand__kalte_blasse_finger',
-      'extremitaet__neue_taubheit',
-      'extremitaet__fehlstellung',
-    ],
-    minorSignalIds: [
-      'ellenbogen__anhaltende_streckhemmung',
-      'trauma__anhaltende_leichte_schmerzen',
-    ],
+    name_alt: 'Ellenbogenprellung, Ellbogenprellung, Unterarmprellung, Ellenbogentrauma, Unterarmverletzung, Sturz auf den Ellenbogen, Ellbogenverletzung, Unterarmtrauma',
+    majorSignalIds: ['hand__kalte_blasse_finger'],
+    minorSignalIds: ['ellenbogen__anhaltende_streckhemmung'],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Ellenbogenprellung',
-      'Radiuskopffraktur',
-      'Unterarmfraktur',
-    ],
-    consequences: ['einem übersehenen Bruch oder anhaltenden Einschränkungen beim Strecken und Drehen des Arms'],
+    diagnoses: ['Ellenbogen- und Unterarmverletzung'],
+    consequences: ['bleibender Bewegungseinschränkung des Arms bei übersehenem Bruch'],
   },
 
   {
     id: 'hand-handgelenkverletzung-bvo',
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Hand- und Handgelenkverletzung',
-    name_alt: 'Handprellung, Handgelenksprellung, Handgelenksdistorsion, Handgelenk verstaucht, Sturz auf die Hand, Mittelhandprellung, Handwurzelverletzung',
-    majorSignalIds: [
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-      'hand__kalte_blasse_finger',
-      'extremitaet__neue_taubheit',
-      'extremitaet__fehlstellung',
-    ],
+    name_alt: 'Handprellung, Handgelenksprellung, Handgelenksdistorsion, Handgelenk verstaucht, Sturz auf die Hand, Mittelhandprellung, Handwurzelverletzung, Handgelenkverletzung, Handgelenktrauma',
+    majorSignalIds: ['hand__kalte_blasse_finger'],
     minorSignalIds: [
       'hand__anhaltender_daumenseitiger_handgelenkschmerz',
       'hand__anhaltende_greifbeschwerden',
     ],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Handprellung',
-      'Distale Radiusfraktur',
-      'Kahnbeinfraktur',
-      'Mittelhandfraktur',
-    ],
-    consequences: ['einem übersehenen Handwurzel- oder Speichenbruch, gestörter Knochenheilung oder dauerhaft eingeschränkter Greifkraft'],
+    diagnoses: ['Hand- und Handgelenkverletzung'],
+    consequences: ['gestörter Knochenheilung oder bleibendem Greifkraftverlust bei übersehenem Bruch'],
   },
 
   {
     id: 'finger-daumenverletzung-bvo',
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Finger- und Daumenverletzung',
-    name_alt: 'Fingerprellung, Fingerquetschung, Finger eingeklemmt, Finger gestaucht, Fingerdistorsion, Daumen verstaucht, Daumenprellung',
-    majorSignalIds: [
-      'hand__kalte_blasse_finger',
-      'extremitaet__neue_taubheit',
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-    ],
-    minorSignalIds: [
-      'hand__anhaltende_greifbeschwerden',
-      'trauma__anhaltende_schwellung',
-    ],
+    name_alt: 'Fingerprellung, Fingerquetschung, Finger eingeklemmt, Finger gestaucht, Fingerdistorsion, Daumen verstaucht, Daumenprellung, Daumenverletzung, Fingerverletzung',
+    majorSignalIds: ['hand__kalte_blasse_finger'],
+    minorSignalIds: ['hand__anhaltende_greifbeschwerden'],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Fingerfraktur',
-      'Seitenbandverletzung',
-      'Sehnenverletzung',
-    ],
-    consequences: ['einem übersehenen Bruch, einer Band- oder Sehnenverletzung oder dauerhaft eingeschränkter Greiffunktion'],
+    diagnoses: ['Finger- und Daumenverletzung'],
+    consequences: ['bleibendem Greifverlust bei übersehenem Bruch, Band- oder Sehnenverletzung'],
   },
 
   {
     id: 'knieverletzung-bvo',
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Knieverletzung',
-    name_alt: 'Knieprellung, Knieverdrehung, Kniedistorsion, Knie verdreht, Knietrauma, Kniescheibenprellung',
-    majorSignalIds: [
-      'extremitaet__fehlstellung',
-      'fuss__kalte_blasse_zehen',
-      'extremitaet__neue_taubheit',
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-    ],
-    minorSignalIds: [
-      'gelenk__anhaltende_leichte_schmerzen',
-      'trauma__anhaltende_schwellung',
-    ],
+    name_alt: 'Knieprellung, Knieverdrehung, Kniedistorsion, Knie verdreht, Knietrauma, Kniescheibenprellung, Knietorsion',
+    majorSignalIds: ['fuss__kalte_blasse_zehen'],
+    minorSignalIds: [],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Knieprellung',
-      'Meniskusverletzung',
-      'Bandverletzung',
-      'Patellafraktur',
-    ],
-    consequences: ['einem übersehenen Bruch, einer Meniskus- oder Bandverletzung oder bleibender Instabilität'],
+    diagnoses: ['Knieverletzung'],
+    consequences: ['bleibender Instabilität bei übersehenem Bruch, Meniskus- oder Bandschaden'],
   },
 
   {
     id: 'sprunggelenkverletzung-bvo',
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Sprunggelenkverletzung',
-    name_alt: 'Sprunggelenksdistorsion, Knöchelverstauchung, Sprunggelenk verstaucht, Fuß umgeknickt, Umknicktrauma, OSG-Distorsion, Supinationstrauma, Außenbandverletzung',
-    majorSignalIds: [
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-      'extremitaet__fehlstellung',
-      'fuss__kalte_blasse_zehen',
-      'extremitaet__neue_taubheit',
-    ],
-    minorSignalIds: [
-      'sprunggelenk__wiederkehrendes_wegknicken',
-      'gelenk__anhaltende_leichte_schmerzen',
-      'trauma__anhaltende_schwellung',
-    ],
+    name_alt: 'Sprunggelenksdistorsion, Knöchelverstauchung, Sprunggelenk verstaucht, Fuß umgeknickt, Umknicktrauma, OSG-Distorsion, Supinationstrauma, Außenbandverletzung, Knöchelverletzung, Sprunggelenktrauma',
+    majorSignalIds: ['fuss__kalte_blasse_zehen'],
+    minorSignalIds: ['sprunggelenk__wiederkehrendes_wegknicken'],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Sprunggelenkdistorsion',
-      'Außenbandverletzung',
-      'Knöchelfraktur',
-    ],
-    consequences: ['einem übersehenen Knöchelbruch, einer Bandverletzung oder anhaltender Instabilität des Sprunggelenks'],
+    diagnoses: ['Sprunggelenkverletzung'],
+    consequences: ['anhaltender Instabilität bei übersehenem Knöchelbruch oder Bandschaden'],
   },
 
   {
     id: 'fuss-mittelfussverletzung-bvo',
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Fußverletzung',
-    name_alt: 'Fußprellung, Mittelfußprellung, Mittelfußverletzung, Fußrückenprellung, Vorfußprellung, Fußwurzeltrauma, Fußquetschung',
-    majorSignalIds: [
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-      'extremitaet__fehlstellung',
-      'fuss__kalte_blasse_zehen',
-      'extremitaet__neue_taubheit',
-    ],
-    minorSignalIds: [
-      'fuss__anhaltender_abrollschmerz',
-      'trauma__anhaltende_schwellung',
-    ],
+    name_alt: 'Fußprellung, Mittelfußprellung, Mittelfußverletzung, Fußrückenprellung, Vorfußprellung, Fußwurzeltrauma, Fußquetschung, Fußtrauma',
+    majorSignalIds: ['fuss__kalte_blasse_zehen'],
+    minorSignalIds: ['fuss__anhaltender_abrollschmerz'],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Fußprellung',
-      'Mittelfußfraktur',
-      'Lisfranc-Verletzung',
-    ],
-    consequences: ['einem übersehenen Bruch, einer instabilen Mittelfußverletzung oder bleibenden Beschwerden beim Gehen'],
+    diagnoses: ['Fußverletzung'],
+    consequences: ['bleibenden Gehbeschwerden bei übersehenem Bruch oder instabiler Mittelfußverletzung'],
   },
 
   {
@@ -3053,22 +2875,11 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Zehenverletzung',
     name_alt: 'Zehenprellung, Zehe gestoßen, Zeh angestoßen, Zehenquetschung, Großzehenverletzung, Kleinzehenverletzung',
-    majorSignalIds: [
-      'fuss__kalte_blasse_zehen',
-      'extremitaet__neue_taubheit',
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-    ],
-    minorSignalIds: [
-      'fuss__anhaltender_abrollschmerz',
-      'trauma__anhaltende_schwellung',
-    ],
+    majorSignalIds: ['fuss__kalte_blasse_zehen'],
+    minorSignalIds: ['fuss__anhaltender_abrollschmerz'],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Zehenprellung',
-      'Zehenfraktur',
-      'Zehenluxation',
-    ],
-    consequences: ['einem übersehenen Zehenbruch, einer Fehlstellung oder anhaltenden Beschwerden beim Abrollen'],
+    diagnoses: ['Zehenverletzung'],
+    consequences: ['Fehlstellung oder anhaltenden Gehbeschwerden bei übersehenem Zehenbruch'],
   },
 
   {
@@ -3076,22 +2887,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Muskelprellung',
     name_alt: 'Muskelkontusion, Oberschenkelprellung, Unterschenkelprellung, Wadenprellung, Oberarmprellung, Pferdekuss, Eisbein',
-    majorSignalIds: [
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-      'extremitaet__gespannte_schwellung',
-      'extremitaet__neue_taubheit',
-      'extremitaet__durchblutungszeichen',
-    ],
-    minorSignalIds: [
-      'muskeln__anhaltende_leichte_schmerzen',
-      'trauma__anhaltende_schwellung',
-    ],
+    majorSignalIds: ['extremitaet__gespannte_schwellung'],
+    minorSignalIds: [],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Muskelkontusion',
-      'Intramuskuläres Hämatom',
-      'Kompartmentsyndrom',
-    ],
+    diagnoses: ['Muskelprellung'],
     consequences: ['einem größeren Bluterguss, Druckschäden im Muskel oder anhaltendem Kraftverlust'],
   },
 
@@ -3099,23 +2898,12 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     id: 'muskelzerrung-bvo',
     parentId: 'stumpfe-extremitaetenverletzung-bvo',
     name: 'Muskelzerrung',
-    name_alt: 'Zerrung, Sportzerrung, Wadenzerrung, Oberschenkelzerrung, Adduktorenzerrung, Muskelüberdehnung',
-    majorSignalIds: [
-      'extremitaet__starke_rasch_zunehmende_schmerzen',
-      'extremitaet__gespannte_schwellung',
-      'extremitaet__neue_taubheit',
-    ],
-    minorSignalIds: [
-      'muskeln__anhaltende_leichte_schmerzen',
-      'trauma__anhaltende_schwellung',
-    ],
+    name_alt: 'Zerrung, Sportzerrung, Wadenzerrung, Oberschenkelzerrung, Adduktorenzerrung, Muskelüberdehnung, Muskelzerrung',
+    majorSignalIds: ['extremitaet__gespannte_schwellung'],
+    minorSignalIds: [],
     minorSpecialist: 'Unfallchirurgen',
-    diagnoses: [
-      'Muskelzerrung',
-      'Muskelfaserriss',
-      'Muskelhämatom',
-    ],
-    consequences: ['einem übersehenen Muskelriss, einem größeren Bluterguss oder anhaltendem Kraftverlust'],
+    diagnoses: ['Muskelzerrung'],
+    consequences: ['Blutergüssen oder anhaltendem Kraftverlust bei übersehenem Muskelriss'],
   },
 
   // -------------------------------------------------------------------------
@@ -3125,7 +2913,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'fieber-saeugling-unter-drei-monaten-verweigerung',
     name: 'Fieber beim Säugling unter 3 Monaten',
-    name_alt: 'Fieber beim jungen Säugling, Neugeborenenfieber, Säuglingsfieber, fieberndes Baby',
+    name_alt: 'Fieber beim jungen Säugling, Neugeborenenfieber, Säuglingsfieber, fieberndes Baby, Fieber unter drei Monaten',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -3139,8 +2927,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_krampfanfaelle',
     ],
     minorSignalIds: [],
-    diagnoses: ['Schwere bakterielle Infektion', 'Sepsis', 'Meningitis'],
-    consequences: ['einer übersehenen schweren Infektion, Blutvergiftung, Hirnhautentzündung, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Fieber beim Säugling unter 3 Monaten'],
+    consequences: ['Blutvergiftung, Hirnhautentzündung, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -3150,7 +2938,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'fieber-infekt-sepsis-verweigerung',
     name: 'Infekt mit Sepsisverdacht',
-    name_alt: 'Sepsis, Blutvergiftung, schwere Infektion, septisches Krankheitsbild',
+    name_alt: 'Sepsis, Blutvergiftung, schwere Infektion, septisches Krankheitsbild, Sepsisverdacht',
     application: 'Verweigerung',
     category: 'infekt',
     majorSignalIds: [
@@ -3162,26 +2950,19 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'haut__nicht_wegdrueckbare_flecken',
     ],
     minorSignalIds: [],
-    diagnoses: ['Sepsis', 'Pneumonie', 'Pyelonephritis'],
-    consequences: ['fortschreitender Infektion, septischem Schock, Organversagen, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Sepsisverdacht'],
+    consequences: ['septischem Schock, Organversagen, bleibenden Organschäden oder dem Tod'],
   },
 
   {
     id: 'fieber-neutropenie-immunsuppression-verweigerung',
     parentId: 'fieber-infekt-sepsis-verweigerung',
-    name: 'Fieber bei Immunsuppression',
-    name_alt: 'Febrile Neutropenie, neutropenisches Fieber, Fieber unter Chemotherapie, Fieber bei Abwehrschwäche',
-    majorSignalIds: [
-      'infekt__fieber_schuettelfrost',
-      'neuro__zunehmende_muskelschwaeche',
-      'neuro__bewusstseinsstoerung',
-      'pulmo__neue_luftnot',
-      'kreislauf__neue_probleme',
-      'uro__anhaltende_oligurie_anurie',
-    ],
+    name: 'Fieber bei Abwehrschwäche',
+    name_alt: 'Febrile Neutropenie, neutropenisches Fieber, Fieber unter Chemotherapie, Fieber bei Abwehrschwäche, Immunsuppression, Immundefekt, Fieber bei Immunsuppression',
+    majorSignalIds: ['neuro__zunehmende_muskelschwaeche'],
     minorSignalIds: [],
-    diagnoses: ['Neutropenische Sepsis', 'Pneumonie', 'Blutstrominfektion'],
-    consequences: ['rasch fortschreitender Infektion, septischem Schock, Multiorganversagen oder dem Tod'],
+    diagnoses: ['Fieber bei Immunsuppression'],
+    consequences: ['rasch fortschreitender Infektion, Organversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -3205,8 +2986,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'infekt__anhaltendes_fieber',
     ],
-    diagnoses: ['Viraler Infekt', 'Pneumonie', 'Harnwegsinfekt'],
-    consequences: ['übersehener bakterieller Infektion, zunehmendem Flüssigkeitsmangel oder einer Ausbreitung der Infektion'],
+    diagnoses: ['Fieberhafter Infekt'],
+    consequences: ['Flüssigkeitsmangel oder Ausbreitung einer übersehenen bakteriellen Infektion'],
   },
 
   {
@@ -3214,15 +2995,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'fieberhafter-infekt-leicht-bvo',
     name: 'Akute Bronchitis',
     name_alt: 'Bronchialinfekt, Bronchialkatarrh, Bronchienentzündung, Husten bei Infekt',
-    majorSignalIds: [
-      'pulmo__neue_luftnot', 'thorax__schmerzen_druck', 'pulmo__relevante_haemoptyse',
-      'neuro__zunehmende_schlaefrigkeit', 'kreislauf__neue_probleme',
-    ],
-    minorSignalIds: [
-      'pulmo__anhaltender_husten', 'infekt__anhaltendes_fieber', 'pulmo__blutspuren_im_auswurf',
-    ],
-    diagnoses: ['Akute Bronchitis', 'Pneumonie'],
-    consequences: ['übersehener Lungenentzündung, zunehmenden Atembeschwerden oder verzögerter Behandlung einer anderen Lungenerkrankung'],
+    majorSignalIds: ['thorax__schmerzen_druck', 'pulmo__relevante_haemoptyse', 'neuro__zunehmende_schlaefrigkeit'],
+    minorSignalIds: ['pulmo__anhaltender_husten', 'pulmo__blutspuren_im_auswurf'],
+    diagnoses: ['Akute Bronchitis'],
+    consequences: ['zunehmenden Atembeschwerden oder Folgen einer übersehenen Lungenentzündung'],
   },
 
   {
@@ -3231,14 +3007,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     name: 'Halsschmerzen',
     name_alt: 'Rachenschmerzen, Halsweh, Pharyngitis, Rachenentzündung',
     majorSignalIds: [
-      'pulmo__neue_luftnot', 'pulmo__stridor', 'hno__speichel_nicht_schluckbar', 'hno__zunge_rachenschwellung',
-      'hno__kieferklemme', 'hno__kloessige_stimme',
+      'pulmo__stridor',
+      'hno__speichel_nicht_schluckbar',
+      'hno__zunge_rachenschwellung',
+      'hno__kieferklemme',
+      'hno__kloessige_stimme',
     ],
-    minorSignalIds: [
-      'hno__anhaltende_halsschmerzen', 'infekt__anhaltendes_fieber',
-    ],
-    diagnoses: ['Tonsillitis', 'Peritonsillarabszess', 'Epiglottitis'],
-    consequences: ['fortschreitender Halsinfektion, Abszessbildung, Schluckunfähigkeit oder einer Verlegung der Atemwege'],
+    minorSignalIds: ['hno__anhaltende_halsschmerzen'],
+    diagnoses: ['Halsschmerzen'],
+    consequences: ['Abszessbildung, Schluckunfähigkeit oder Atemwegsverschluss'],
   },
 
   // -------------------------------------------------------------------------
@@ -3248,7 +3025,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'fremdkoerperaspiration-verdacht-verweigerung',
     name: 'Fremdkörperaspiration',
-    name_alt: 'Fremdkörper eingeatmet, Atemwegsfremdkörper, Fremdkörper in der Luftröhre, Aspiration eines Fremdkörpers',
+    name_alt: 'Fremdkörper eingeatmet, Atemwegsfremdkörper, Fremdkörper in der Luftröhre, Aspiration eines Fremdkörpers, Verschlucken',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -3256,18 +3033,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__atempausen', 'infekt__fieber_schuettelfrost',
     ],
     minorSignalIds: [],
-    diagnoses: ['Atemwegsfremdkörper', 'Atemwegsverlegung', 'Aspirationspneumonie'],
-    consequences: ['verzögerter Atemwegsverlegung, Lungenentzündung, Erstickung, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Fremdkörperaspiration'],
+    consequences: ['Atemwegsverschluss, Lungenentzündung, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
-  // Galliges Erbrechen beim Kind [Verweigerung]
+  // Grünes Erbrechen beim Kind [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'galliges-erbrechen-kind-verweigerung',
-    name: 'Galliges Erbrechen beim Kind',
-    name_alt: 'Grünes Erbrechen, galliges Spucken, grünliches Erbrochenes, gallefarbenes Erbrechen',
+    name: 'Grünes Erbrechen beim Kind',
+    name_alt: 'Grünes Erbrechen, galliges Spucken, grünliches Erbrochenes, gallefarbenes Erbrechen, Biliöses Erbrechen, Galliges Erbrechen beim Kind',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -3276,8 +3053,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Darmverschluss', 'Volvulus', 'Invagination'],
-    consequences: ['einem Darmverschluss, dem Absterben von Darm, Darmdurchbruch, Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Galliges Erbrechen beim Kind'],
+    consequences: ['absterbendem Darmgewebe, Darmdurchbruch, Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -3297,18 +3074,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'pulmo__anhaltender_husten', 'haut__zunehmende_lokale_roetung', 'stoffwechsel__wiederkehrende_uebelkeit',
     ],
-    diagnoses: ['Schleimhautreizung', 'Reizgaswirkung', 'Aspirationspneumonitis'],
-    consequences: ['verzögerten Atemwegsbeschwerden, Schleimhautschäden oder einer übersehenen Aspiration'],
+    diagnoses: ['Kontakt mit Haushaltschemikalien'],
+    consequences: ['verzögerten Atemwegsbeschwerden, Schleimhautschäden oder Lungenschädigung durch Aspiration'],
   },
 
   // -------------------------------------------------------------------------
-  // Halskompression [Verweigerung]
+  // Würgen oder Druck am Hals [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'halskompression-strangulation-verweigerung',
-    name: 'Halskompression',
-    name_alt: 'Strangulation, Würgen am Hals, Drosselung, Druck auf den Hals',
+    name: 'Würgen oder Druck am Hals',
+    name_alt: 'Strangulation, Würgen am Hals, Drosselung, Druck auf den Hals, Gewalt am Hals, Halskompression',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -3317,8 +3094,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_einseitige_schwaeche', 'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Kehlkopf-/Atemwegsverletzung', 'Halsgefäßdissektion', 'Hypoxische Hirnschädigung'],
-    consequences: ['einem verzögerten Atemwegsverschluss, Gefäßverletzungen, Schlaganfall, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Halskompression'],
+    consequences: ['verzögertem Atemwegsverschluss, Schlaganfall, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -3336,18 +3113,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Lungenembolie', 'Pneumonie', 'Bronchialkarzinom'],
-    consequences: ['zunehmender Lungenblutung, Verlegung der Atemwege durch Blut, Atem-/Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Bluthusten'],
+    consequences: ['Lungenblutung, Atemwegsverschluss, Atem-/Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
-  // Hämorrhoidalbeschwerden [BvO]
+  // Hämorrhoidenbeschwerden [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'haemorrhoidalbeschwerden-ohne-relevante-blutung-bvo',
-    name: 'Hämorrhoidalbeschwerden',
-    name_alt: 'Hämorrhoiden, Hämorrhoidalleiden, Hämorriden, juckende Hämorrhoiden',
+    name: 'Hämorrhoidenbeschwerden',
+    name_alt: 'Hämorrhoiden, Hämorrhoidalleiden, Hämorriden, juckende Hämorrhoiden, Hämorrhoidalbeschwerden',
     application: 'BvO',
     category: 'gastro',
     majorSignalIds: [
@@ -3357,18 +3134,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'abdomen__geringe_wiederkehrende_blutspuren',
     ],
-    diagnoses: ['Hämorrhoidalleiden', 'Analfissur', 'Perianalabszess'],
-    consequences: ['einer übersehenen Blutungsquelle, Blutarmut oder einem unentdeckten Abszess'],
+    diagnoses: ['Hämorrhoidalleiden'],
+    consequences: ['Blutarmut oder Ausbreitung eines übersehenen Abszesses'],
   },
 
   // -------------------------------------------------------------------------
-  // Schlauch- oder Beutelproblem am Harnkatheter [BvO]
+  // Problem mit Katheterschlauch oder Urinbeutel [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'harnkatheter-aeusseres-versorgungsproblem-behoben-bvo',
-    name: 'Schlauch- oder Beutelproblem am Harnkatheter',
-    name_alt: 'Blasenkatheter abgeknickt, Katheterbeutel, DK-Schlauch, Urinbeutel',
+    name: 'Problem mit Katheterschlauch oder Urinbeutel',
+    name_alt: 'Blasenkatheter abgeknickt, Katheterbeutel, DK-Schlauch, Urinbeutel, Harnkatheter, Dauerkatheter, Katheterschlauch, Schlauch- oder Beutelproblem am Harnkatheter',
     application: 'BvO',
     category: 'uro',
     majorSignalIds: [
@@ -3387,24 +3164,44 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'haut__zunehmende_lokale_roetung',
     ],
     minorSpecialist: 'Urologen',
-    diagnoses: [
-      'Mechanische Störung der Katheterableitung',
-      'Harnverhalt',
-      'Katheterassoziierte Harnwegsinfektion',
-    ],
-    consequences: [
-      'erneutem Harnverhalt, schmerzhafter Blasenüberdehnung oder einer aufsteigenden Harnwegsinfektion',
-    ],
+    diagnoses: ['Mechanische Störung der Katheterableitung'],
+    consequences: ['erneutem Harnverhalt, Blasenüberdehnung oder aufsteigender Harnwegsinfektion'],
   },
 
   // -------------------------------------------------------------------------
-  // Harnkatheterkomplikation [Verweigerung]
+  // Harnwegsinfekt [BvO]
+  // Fachliche Orientierung, abgerufen am 29.12.2026:
+  // https://www.gesundheitsinformation.de/akute-blasenentzuendung.html
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'harnwegsinfekt-bvo',
+    name: 'Harnwegsinfekt',
+    name_alt: 'HWI, Harnwegsinfektion, Blasenentzündung, Zystitis, Cystitis, Dysurie, Brennen beim Wasserlassen',
+    application: 'BvO',
+    category: 'uro',
+    majorSignalIds: [
+      'infekt__fieber_schuettelfrost', 'uro__neue_flankenschmerzen', 'abdomen__anhaltendes_erbrechen',
+      'uro__harndrang_ohne_entleerung', 'uro__gerinnsel_im_urin', 'neuro__neue_verwirrtheit',
+      'kreislauf__neue_probleme',
+    ],
+    minorSignalIds: [
+      'uro__anhaltendes_brennen_beim_wasserlassen', 'uro__anhaltender_haeufiger_harndrang',
+      'uro__geringe_blutspuren_urin',
+    ],
+    minorSpecialist: 'Urologen',
+    diagnoses: ['Harnwegsinfekt'],
+    consequences: [],
+  },
+
+  // -------------------------------------------------------------------------
+  // Komplikation am Harnkatheter [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'harnkatheterkomplikation-verweigerung',
-    name: 'Harnkatheterkomplikation',
-    name_alt: 'Blasenkatheter verstopft, Katheterleckage, DK disloziert, Katheter fördert nicht, Dauerkatheterproblem',
+    name: 'Komplikation am Harnkatheter',
+    name_alt: 'Blasenkatheter verstopft, Katheterleckage, DK disloziert, Katheter fördert nicht, Dauerkatheterproblem, Harnkatheter, DK, Dauerkatheter, Harnkatheterkomplikation',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -3418,11 +3215,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: [
-      'Katheterobstruktion mit Harnverhalt',
-      'Katheterbedingte Harnwegsverletzung',
-      'Katheterassoziierte Harnwegsinfektion',
-    ],
+    diagnoses: ['Komplikation am Harnkatheter'],
     consequences: [
       'einem Harnstau, Blasen-/Nierenschäden, anhaltenden Blutungen oder einer Blutvergiftung',
     ],
@@ -3431,28 +3224,12 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'suprapubischer-katheter-disloziert-verweigerung',
     parentId: 'harnkatheterkomplikation-verweigerung',
-    name: 'Verrutschter suprapubischer Katheter',
-    name_alt: 'SPK herausgerutscht, Bauchdeckenkatheter herausgefallen, SPK-Dislokation, suprapubischer Blasenkatheter verrutscht',
-    majorSignalIds: [
-      'katheter__herausgerutscht',
-      'katheter__verminderter_fehlender_urinabfluss',
-      'uro__starke_blasen_flankenschmerzen',
-      'abdomen__zunehmende_schmerzen',
-      'uro__gerinnsel_im_urin',
-      'wunde__starke_anhaltende_blutung',
-      'infekt__fieber_schuettelfrost',
-      'neuro__neue_verwirrtheit',
-      'kreislauf__neue_probleme',
-    ],
+    name: 'Verrutschter Bauchdeckenkatheter',
+    name_alt: 'SPK herausgerutscht, Bauchdeckenkatheter herausgefallen, SPK-Dislokation, suprapubischer Blasenkatheter verrutscht, SPK, Suprapubischer Katheter, Verrutschter suprapubischer Katheter',
+    majorSignalIds: ['abdomen__zunehmende_schmerzen'],
     minorSignalIds: [],
-    diagnoses: [
-      'Dislokation des suprapubischen Katheters',
-      'Verschluss des suprapubischen Katheterkanals',
-      'Harnverhalt',
-    ],
-    consequences: [
-      'einem Verschluss des Katheterkanals, notwendiger Neuanlage oder einem Harnstau mit Blasen-/Nierenschäden',
-    ],
+    diagnoses: ['Dislokation des suprapubischen Katheters'],
+    consequences: ['Katheterkanalverschluss, notwendiger Neuanlage oder Blasen-/Nierenschäden'],
   },
 
   // -------------------------------------------------------------------------
@@ -3473,8 +3250,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'haut__anhaltende_brennende_schmerzen', 'haut__eitriges_sekret',
     ],
-    diagnoses: ['Herpes zoster', 'Zoster ophthalmicus/oticus', 'Postzosterneuralgie'],
-    consequences: ['anhaltenden Nervenschmerzen, bleibenden Seh-/Hörschäden oder einer Ausbreitung der Infektion'],
+    diagnoses: ['Herpes zoster'],
+    consequences: ['anhaltenden Nervenschmerzen, bleibenden Seh-/Hörschäden oder Infektionsausbreitung'],
   },
 
   // -------------------------------------------------------------------------
@@ -3484,7 +3261,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'hitzeerkrankung-neurologische-auffaelligkeiten-verweigerung',
     name: 'Hitzschlag',
-    name_alt: 'Hitzeerkrankung, Überhitzung mit Verwirrtheit, Hitzschlagverdacht, belastungsbedingter Hitzschlag',
+    name_alt: 'Hitzeerkrankung, Überhitzung mit Verwirrtheit, Hitzschlagverdacht, belastungsbedingter Hitzschlag, Hyperthermie',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -3496,8 +3273,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'uro__anhaltende_oligurie_anurie',
     ],
     minorSignalIds: [],
-    diagnoses: ['Hitzschlag', 'Rhabdomyolyse', 'Akutes Nierenversagen'],
-    consequences: ['bleibenden Hirnschäden, Muskelzerfall, Nieren-/Leberversagen, Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Hitzschlag'],
+    consequences: ['Hirnschäden, Muskelzerfall, Organversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -3521,8 +3298,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'stoffwechsel__wiederkehrende_uebelkeit',
     ],
-    diagnoses: ['Hitzeerschöpfung', 'Hitzschlag', 'Flüssigkeits-/Elektrolytstörung'],
-    consequences: ['erneuter Überwärmung, Austrocknung, Kreislaufkollaps oder einer übersehenen schweren Hitzeerkrankung'],
+    diagnoses: ['Hitzeerschöpfung'],
+    consequences: ['erneuter Überwärmung, Austrocknung oder Kreislaufversagen'],
   },
 
   // -------------------------------------------------------------------------
@@ -3546,12 +3323,12 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'neuro__muskelkraempfe',
     ],
-    diagnoses: ['Hitzekrämpfe', 'Elektrolytstörung', 'Rhabdomyolyse'],
+    diagnoses: ['Hitzekrämpfe'],
     consequences: ['anhaltenden Elektrolytstörungen, Muskelzerfall, Nierenschäden oder Kreislaufkollaps'],
   },
 
   // -------------------------------------------------------------------------
-  // Hyperventilation / Panikattacke [BvO]
+  // Hyperventilation/Panikattacke [BvO]
   // Fachliche Orientierung, abgerufen am 03.12.2026:
   // https://www.nhs.uk/mental-health/conditions/panic-disorder/
   // https://medlineplus.gov/ency/article/003071.htm
@@ -3559,8 +3336,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
 
   {
     id: 'hyperventilation-panikattacke-bvo',
-    name: 'Hyperventilation / Panikattacke',
-    name_alt: 'Hyperventilationssyndrom, Panik, Angstanfall, Angstattacke, psychogene Hyperventilation',
+    name: 'Hyperventilation/Panikattacke',
+    name_alt: 'Hyperventilationssyndrom, Panik, Angstanfall, Angstattacke, psychogene Hyperventilation, Hyperventilation / Panikattacke',
     application: 'BvO',
     category: 'psych',
     majorSignalIds: [
@@ -3570,18 +3347,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'psych__wiederkehrende_angstzustaende', 'psych__anhaltende_alltagsbeeintraechtigung',
     ],
-    diagnoses: ['Panikattacke', 'Hyperventilationssyndrom', 'Herzrhythmusstörung', 'Lungenembolie'],
+    diagnoses: ['Hyperventilation', 'Panikattacke'],
     consequences: ['wiederkehrenden Beschwerden oder einer übersehenen Herz- oder Lungenerkrankung'],
   },
 
   // -------------------------------------------------------------------------
-  // Hyperglykämie [Verweigerung]
+  // Überzuckerung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'hyperglykaemie-schwer-verweigerung',
-    name: 'Hyperglykämie',
-    name_alt: 'Überzuckerung, hoher Blutzucker, hyperglykämische Entgleisung, entgleister Diabetes',
+    name: 'Überzuckerung',
+    name_alt: 'Überzuckerung, hoher Blutzucker, hyperglykämische Entgleisung, entgleister Diabetes, Hyperglykämie',
     application: 'Verweigerung',
     category: 'stoffwechsel',
     majorSignalIds: [
@@ -3594,8 +3371,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Diabetische Ketoazidose', 'Hyperosmolares hyperglykämisches Syndrom', 'Elektrolytstörung'],
-    consequences: ['schwerer Austrocknung, Übersäuerung, Elektrolytstörungen, Bewusstlosigkeit, Organversagen oder dem Tod'],
+    diagnoses: ['Hyperglykämie'],
+    consequences: ['Austrocknung, Übersäuerung, Bewusstlosigkeit, Organversagen oder dem Tod'],
   },
 
   {
@@ -3603,17 +3380,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'hyperglykaemie-schwer-verweigerung',
     name: 'Diabetische Ketoazidose',
     name_alt: 'DKA, ketoazidotische Entgleisung, diabetische Übersäuerung, Ketoazidose bei Diabetes',
-    majorSignalIds: [
-      'abdomen__anhaltendes_erbrechen',
-      'abdomen__zunehmende_schmerzen',
-      'stoffwechsel__tiefe_schnelle_atmung',
-      'stoffwechsel__fruchtiger_atem',
-      'neuro__bewusstseinsstoerung',
-      'kreislauf__neue_probleme',
-    ],
+    majorSignalIds: ['stoffwechsel__fruchtiger_atem'],
     minorSignalIds: [],
-    diagnoses: ['Diabetische Ketoazidose', 'Elektrolytstörung'],
-    consequences: ['fortschreitender Übersäuerung, schweren Elektrolytstörungen, Herzrhythmusstörungen, Bewusstlosigkeit, Organversagen oder dem Tod'],
+    diagnoses: ['Diabetische Ketoazidose'],
+    consequences: ['Übersäuerung, Herzrhythmusstörungen, Bewusstlosigkeit, Organversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -3632,21 +3402,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_krampfanfaelle',
     ],
     minorSignalIds: ['stoffwechsel__wiederkehrende_unterzuckerungszeichen'],
-    diagnoses: [
-      'Hypoglykämie bei Diabetes',
-      'Medikamentenbedingte Hypoglykämie',
-    ],
+    diagnoses: ['Hypoglykämie'],
     consequences: ['einer erneuten Unterzuckerung mit Bewusstseinsverlust oder Krampfanfall'],
   },
 
   // -------------------------------------------------------------------------
-  // Anhaltende oder erneute Unterzuckerung [Verweigerung]
+  // Anhaltende/erneute Unterzuckerung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'hypoglykaemie-verweigerung',
-    name: 'Anhaltende oder erneute Unterzuckerung',
-    name_alt: 'Hypoglykämie, Unterzuckerung, niedriger Blutzucker, rezidivierende Hypoglykämie',
+    name: 'Anhaltende/erneute Unterzuckerung',
+    name_alt: 'Hypoglykämie, Unterzuckerung, niedriger Blutzucker, rezidivierende Hypoglykämie, Anhaltende oder erneute Unterzuckerung',
     application: 'Verweigerung',
     category: 'stoffwechsel',
     majorSignalIds: [
@@ -3655,11 +3422,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_krampfanfaelle',
     ],
     minorSignalIds: [],
-    diagnoses: [
-      'Rezidivierende Hypoglykämie',
-      'Medikamentenbedingte Hypoglykämie',
-    ],
-    consequences: ['einer erneuten schweren Unterzuckerung, Krampfanfällen, Bewusstlosigkeit oder bleibenden Hirnschäden'],
+    diagnoses: ['Anhaltende/erneute Hypoglykämie'],
+    consequences: ['erneuter Unterzuckerung, Krampfanfällen, Bewusstlosigkeit oder bleibenden Hirnschäden'],
   },
 
   // -------------------------------------------------------------------------
@@ -3669,7 +3433,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'icd-schockabgabe-risikomerkmale-verweigerung',
     name: 'ICD-Schockabgabe',
-    name_alt: 'Defibrillatorschock, ICD hat ausgelöst, implantierter Defibrillator, ICD-Schock',
+    name_alt: 'Defibrillatorschock, ICD hat ausgelöst, implantierter Defibrillator, ICD-Schock, AICD',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -3677,8 +3441,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot', 'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Ventrikuläre Tachykardie', 'ICD-Fehlfunktion', 'Akutes Koronarsyndrom'],
-    consequences: ['erneuten lebensbedrohlichen Herzrhythmusstörungen, wiederholten Schockabgaben, Kreislaufstillstand, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['ICD-Schockabgabe'],
+    consequences: ['erneuten Herzrhythmusstörungen, Schockabgaben, Kreislaufstillstand oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -3700,7 +3464,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'thorax__wiederkehrende_leichte_bewegungsschmerzen', 'haut__schmerzhafte_blaeschen',
     ],
-    diagnoses: ['Interkostalneuralgie', 'Herpes zoster', 'Akutes Koronarsyndrom', 'Lungenembolie'],
+    diagnoses: ['Interkostalneuralgie'],
     consequences: ['anhaltenden Nervenschmerzen oder einer übersehenen Herz- oder Lungenerkrankung'],
   },
 
@@ -3724,88 +3488,79 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Vergiftung', 'Atemdepression', 'Toxische Herzrhythmusstörung'],
-    consequences: ['verzögertem Atemstillstand, Herzrhythmusstörungen, Krampfanfällen, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Vergiftung'],
+    consequences: ['verzögertem Atemstillstand, Herzrhythmusstörungen, Krampfanfällen, Organschäden oder dem Tod'],
   },
 
   {
     id: 'giftpilzaufnahme-moeglich-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
     name: 'Pilzvergiftung',
-    name_alt: 'Giftpilz, Pilzintoxikation, Pilzverzehr, Pilzmahlzeit',
+    name_alt: 'Giftpilz, Pilzintoxikation, Pilzverzehr, Pilzmahlzeit, Pilze gegessen',
     majorSignalIds: [
-      'intox__uebelkeit_erbrechen', 'abdomen__durchfall', 'abdomen__zunehmende_schmerzen',
-      'stoffwechsel__gelbfaerbung', 'uro__anhaltende_oligurie_anurie', 'neuro__neue_verwirrtheit',
-      'kreislauf__neue_probleme',
+      'intox__uebelkeit_erbrechen',
+      'abdomen__durchfall',
+      'abdomen__zunehmende_schmerzen',
+      'stoffwechsel__gelbfaerbung',
+      'uro__anhaltende_oligurie_anurie',
     ],
     minorSignalIds: [],
-    diagnoses: ['Pilzvergiftung', 'Akutes Leberversagen', 'Akutes Nierenversagen'],
-    consequences: ['verzögertem Leber- oder Nierenversagen, Gerinnungsstörungen, Transplantationspflichtigkeit oder dem Tod'],
+    diagnoses: ['Pilzvergiftung'],
+    consequences: ['verzögertem Leber-/Nierenversagen, Gerinnungsstörungen, Transplantationspflicht oder dem Tod'],
   },
 
   {
     id: 'opioidintoxikation-nach-antagonisierung-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
     name: 'Opioidvergiftung nach Naloxon',
-    name_alt: 'Opioidintoxikation, Opiatüberdosierung, Naloxongabe, Opioidantagonisierung',
-    majorSignalIds: [
-      'neuro__bewusstseinsstoerung',
-      'pulmo__atemdepression',
-      'pulmo__zyanose',
-      'pulmo__neue_luftnot',
-    ],
+    name_alt: 'Opioidintoxikation, Opiatüberdosierung, Naloxongabe, Opioidantagonisierung, Naloxon, Heroinüberdosierung',
+    majorSignalIds: ['pulmo__zyanose'],
     minorSignalIds: [],
-    diagnoses: ['Erneute Opioidintoxikation', 'Atemdepression', 'Aspirationspneumonie'],
-    consequences: ['erneuter Atemlähmung nach Abklingen des Gegenmittels, Sauerstoffmangel, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Opioidvergiftung nach Naloxon'],
+    consequences: ['erneuter Atemlähmung nach nachlassender Naloxonwirkung, Hirnschäden oder dem Tod'],
   },
 
   {
     id: 'paracetamolueberdosierung-verdacht-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
     name: 'Paracetamolüberdosierung',
-    name_alt: 'Paracetamolvergiftung, Paracetamolintoxikation, PCM-Überdosierung, Paracetamol zu viel eingenommen',
+    name_alt: 'Paracetamolvergiftung, Paracetamolintoxikation, PCM-Überdosierung, Paracetamol zu viel eingenommen, PCM',
     majorSignalIds: [
       'intox__uebelkeit_erbrechen',
       'abdomen__zunehmende_schmerzen',
       'stoffwechsel__gelbfaerbung',
-      'neuro__bewusstseinsstoerung',
       'blutung__nase_zahnfleisch',
       'uro__anhaltende_oligurie_anurie',
     ],
     minorSignalIds: [],
-    diagnoses: ['Paracetamolvergiftung', 'Akutes Leberversagen', 'Akutes Nierenversagen'],
-    consequences: ['verzögertem Leberversagen, Gerinnungsstörungen, Hirnschwellung, Transplantationspflichtigkeit oder dem Tod'],
+    diagnoses: ['Paracetamolüberdosierung'],
+    consequences: ['verzögertem Leberversagen, Hirnschwellung, Transplantationspflicht oder dem Tod'],
   },
 
   {
     id: 'sedativa-mischintoxikation-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
-    name: 'Sedativa- oder Mischintoxikation',
-    name_alt: 'Schlafmittelvergiftung, Beruhigungsmittel, Benzodiazepinintoxikation, Mischvergiftung',
-    majorSignalIds: [
-      'neuro__bewusstseinsstoerung',
-      'pulmo__atemdepression',
-      'pulmo__zyanose',
-      'neuro__neue_krampfanfaelle',
-      'kreislauf__neue_probleme',
-    ],
+    name: 'Schlafmittel- oder Mischvergiftung',
+    name_alt: 'Schlafmittelvergiftung, Beruhigungsmittel, Benzodiazepinintoxikation, Mischvergiftung, Sedativa, Benzodiazepine, Sedativa- oder Mischintoxikation',
+    majorSignalIds: ['pulmo__zyanose'],
     minorSignalIds: [],
-    diagnoses: ['Sedativavergiftung', 'Mischintoxikation', 'Aspirationspneumonie'],
-    consequences: ['verzögerter Atemlähmung, Erstickung an Erbrochenem, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Sedativa-/Mischintoxikation'],
+    consequences: ['verzögerter Atemlähmung, Ersticken an Erbrochenem, Hirnschäden oder dem Tod'],
   },
 
   {
     id: 'stimulanzienintoxikation-verweigerung',
     parentId: 'intoxikation-unklar-verweigerung',
     name: 'Stimulanzienvergiftung',
-    name_alt: 'Stimulanzienintoxikation, Amphetaminintoxikation, Kokainintoxikation, Sympathomimetika',
+    name_alt: 'Stimulanzienintoxikation, Amphetaminintoxikation, Kokainintoxikation, Sympathomimetika, Amphetamin, Kokain, MDMA',
     majorSignalIds: [
-      'thorax__schmerzen_druck', 'kreislauf__anhaltendes_herzrasen', 'umwelt__sehr_heisse_haut',
-      'psych__schwere_erregung', 'neuro__neue_verwirrtheit', 'neuro__neue_krampfanfaelle',
-      'neuro__blitzartiger_maximalkopfschmerz', 'neuro__neue_einseitige_schwaeche', 'kreislauf__neue_probleme',
+      'umwelt__sehr_heisse_haut',
+      'psych__schwere_erregung',
+      'neuro__blitzartiger_maximalkopfschmerz',
+      'neuro__neue_einseitige_schwaeche',
     ],
     minorSignalIds: [],
-    diagnoses: ['Sympathomimetisches Toxidrom', 'Akutes Koronarsyndrom', 'Hirnblutung'],
+    diagnoses: ['Stimulanzienvergiftung'],
     consequences: ['Herzinfarkt, Hirnblutung, gefährlicher Überhitzung, Organversagen oder dem Tod'],
   },
 
@@ -3815,13 +3570,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     name: 'Ätzmittel verschluckt',
     name_alt: 'Verätzung der Speiseröhre, Lauge verschluckt, Säure verschluckt, Ingestion von Ätzmitteln',
     majorSignalIds: [
-      'hno__speichel_nicht_schluckbar', 'hno__heiserkeit', 'pulmo__stridor', 'pulmo__neue_luftnot',
-      'thorax__schmerzen_druck', 'abdomen__zunehmende_schmerzen', 'abdomen__blutiges_erbrechen',
-      'kreislauf__neue_probleme',
+      'hno__speichel_nicht_schluckbar',
+      'hno__heiserkeit',
+      'pulmo__stridor',
+      'abdomen__zunehmende_schmerzen',
+      'abdomen__blutiges_erbrechen',
     ],
     minorSignalIds: [],
-    diagnoses: ['Speiseröhrenverätzung', 'Magenverätzung', 'Ösophagus-/Magenperforation'],
-    consequences: ['Atemwegsverlegung, Speiseröhren- oder Magendurchbruch, schweren Infektionen, bleibenden Verengungen oder dem Tod'],
+    diagnoses: ['Ätzmittel verschluckt'],
+    consequences: ['Atemwegsverschluss, Speiseröhren-/Magendurchbruch, bleibenden Verengungen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -3831,7 +3588,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'kind-belastungsverweigerung-bein-verweigerung',
     name: 'Kind tritt nicht auf',
-    name_alt: 'Belastungsverweigerung, Kind läuft nicht, Kind belastet Bein nicht, Gehverweigerung',
+    name_alt: 'Belastungsverweigerung, Kind läuft nicht, Kind belastet Bein nicht, Gehverweigerung, Hinken beim Kind, Hüftschnupfen',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -3839,8 +3596,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'gelenk__roetung_ueberwaermung', 'infekt__fieber_schuettelfrost', 'extremitaet__sensibilitaetsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Fraktur', 'Septische Arthritis', 'Osteomyelitis'],
-    consequences: ['einer übersehenen Fraktur, Knochen-/Gelenkinfektion, bleibenden Gelenkschäden oder einer Blutvergiftung'],
+    diagnoses: ['Belastungsverweigerung beim Kind'],
+    consequences: ['bleibenden Knochen-/Gelenkschäden oder Blutvergiftung bei übersehener Verletzung oder Infektion'],
   },
 
   // -------------------------------------------------------------------------
@@ -3860,18 +3617,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'haut__lokale_entzuendungszeichen',
     ],
-    diagnoses: ['Hautabszess', 'Zellulitis'],
-    consequences: ['einer Ausbreitung der Infektion, zunehmender Eiteransammlung, Gewebeschäden oder einer Blutvergiftung'],
+    diagnoses: ['Hautabszess'],
+    consequences: ['zunehmender Eiteransammlung, Gewebeschäden oder Blutvergiftung'],
   },
 
   // -------------------------------------------------------------------------
-  // Kohlenmonoxidexposition [Verweigerung]
+  // Kontakt mit Kohlenmonoxid [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'kohlenmonoxidexposition-ohne-brand-verweigerung',
-    name: 'Kohlenmonoxidexposition',
-    name_alt: 'CO-Vergiftung, Kohlenmonoxidvergiftung, CO-Intoxikation, Kohlenmonoxid eingeatmet',
+    name: 'Kontakt mit Kohlenmonoxid',
+    name_alt: 'CO-Vergiftung, Kohlenmonoxidvergiftung, CO-Intoxikation, Kohlenmonoxid eingeatmet, CO-Exposition, Kohlenmonoxidexposition',
     application: 'Verweigerung',
     category: 'intox',
     majorSignalIds: [
@@ -3884,7 +3641,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_krampfanfaelle',
     ],
     minorSignalIds: [],
-    diagnoses: ['Kohlenmonoxidvergiftung', 'Myokardschädigung', 'Verzögerte toxische Hirnschädigung'],
+    diagnoses: ['Kohlenmonoxidexposition'],
     consequences: ['Sauerstoffmangel, Herzschäden, verzögerten bleibenden Hirnschäden oder dem Tod'],
   },
 
@@ -3906,8 +3663,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'haut__zunehmende_lokale_roetung',
       'haut__naessende_offene_stellen',
     ],
-    diagnoses: ['Kontaktdermatitis', 'Allergische Reaktion', 'Hautinfektion'],
-    consequences: ['einer anhaltenden Hautentzündung, Hautschädigung oder zusätzlichen bakteriellen Infektion'],
+    diagnoses: ['Kontaktdermatitis'],
+    consequences: ['anhaltender Hautentzündung, Hautschäden oder zusätzlicher bakterieller Infektion'],
   },
 
   // -------------------------------------------------------------------------
@@ -3926,8 +3683,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot',
     ],
     minorSignalIds: [],
-    diagnoses: ['Epileptischer Anfall', 'Hirnblutung', 'Meningoenzephalitis'],
-    consequences: ['erneuten/anhaltenden Krampfanfällen, Verletzungen, Sauerstoffmangel, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Krampfanfall'],
+    consequences: ['anhaltenden Krampfanfällen, Verletzungen, Sauerstoffmangel, Hirnschäden oder dem Tod'],
   },
 
   {
@@ -3935,14 +3692,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'krampfanfall-neues-muster-erstmalig-verweigerung',
     name: 'Fieberkrampf',
     name_alt: 'Fieberanfall, febriler Krampfanfall, Fieberkonvulsion, Krampfanfall bei Fieber',
-    majorSignalIds: [
-      'neuro__neue_krampfanfaelle', 'neuro__fehlende_erholung_nach_anfall', 'pulmo__zyanose',
-      'pulmo__neue_luftnot', 'neuro__neue_nackensteifigkeit', 'haut__nicht_wegdrueckbare_flecken',
-      'neuro__neue_einseitige_schwaeche', 'paediatrie__trinkschwaeche',
-    ],
+    majorSignalIds: ['pulmo__zyanose', 'haut__nicht_wegdrueckbare_flecken', 'paediatrie__trinkschwaeche'],
     minorSignalIds: [],
-    diagnoses: ['Fieberkrampf', 'Meningitis', 'Enzephalitis'],
-    consequences: ['übersehener Hirnhaut-/Gehirnentzündung, anhaltenden Krampfanfällen, Sauerstoffmangel oder bleibenden Hirnschäden'],
+    diagnoses: ['Fieberkrampf'],
+    consequences: ['anhaltenden Krampfanfällen, Sauerstoffmangel oder Hirnschäden bei übersehener Hirnhaut-/Gehirnentzündung'],
   },
 
   // -------------------------------------------------------------------------
@@ -3966,7 +3719,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'stoffwechsel__durst_mundtrockenheit',
       'neuro__leichter_lageschwindel',
     ],
-    diagnoses: ['Dehydratation', 'Elektrolytstörung'],
+    diagnoses: ['Flüssigkeitsmangel'],
     consequences: ['erneutem Flüssigkeitsmangel, Stürzen, Elektrolytstörungen oder einer Nierenschädigung'],
   },
 
@@ -3977,7 +3730,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'liquorshunt-komplikation-verdacht-verweigerung',
     name: 'Liquorshuntstörung',
-    name_alt: 'Shuntkomplikation, Hydrozephalusshunt, VP-Shunt, Liquorableitung',
+    name_alt: 'Shuntkomplikation, Hydrozephalusshunt, VP-Shunt, Liquorableitung, VP-Shunt-Störung, Shuntverschluss',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -3986,8 +3739,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__zunehmende_schlaefrigkeit', 'sehstoerung__neue_doppelbilder', 'neuro__neue_gangunsicherheit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Liquorshuntverschluss', 'Shuntinfektion', 'Akuter Hydrozephalus'],
-    consequences: ['Hirndrucksteigerung, übersehener Shuntinfektion, bleibenden Hirnschäden, Bewusstlosigkeit oder dem Tod'],
+    diagnoses: ['Liquorshuntstörung'],
+    consequences: ['Hirndrucksteigerung, Infektionsausbreitung, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -4006,8 +3759,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'extremitaet__einseitige_schwellung_schmerz',
     ],
     minorSignalIds: [],
-    diagnoses: ['Lungenembolie', 'Akutes Koronarsyndrom', 'Pneumothorax'],
-    consequences: ['zunehmender Lungengefäßverlegung, akutem Rechtsherzversagen, Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Lungenembolie'],
+    consequences: ['Herzversagen, Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -4017,7 +3770,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'makrohaematurie-koagel-abflussstoerung-verweigerung',
     name: 'Blut im Urin',
-    name_alt: 'Makrohämaturie, Hämaturie, blutiger Urin, Blutgerinnsel im Urin',
+    name_alt: 'Makrohämaturie, Hämaturie, blutiger Urin, Blutgerinnsel im Urin, Haematurie',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -4025,8 +3778,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'uro__starke_flankenschmerzen', 'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Blasentamponade', 'Harnabflussstörung', 'Urothelkarzinom'],
-    consequences: ['einem Blasenverschluss durch Blutgerinnsel, Blutverlust, Nierenschäden oder lebensbedrohlichem Kreislaufversagen'],
+    diagnoses: ['Makrohämaturie'],
+    consequences: ['Harnverhalt durch Blutgerinnsel, Blutverlust, Nierenschäden oder Kreislaufversagen'],
   },
 
   // -------------------------------------------------------------------------
@@ -4048,8 +3801,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'psych__schlaflosigkeit_mit_ueberaktivitaet',
     ],
     minorSignalIds: [],
-    diagnoses: ['Manische Episode', 'Psychose', 'Intoxikation'],
-    consequences: ['zunehmendem Realitätsverlust, Selbst-/Fremdverletzungen, schwerer Selbstvernachlässigung, finanziellen/sozialen Schäden oder einem Suizid'],
+    diagnoses: ['Manische Episode'],
+    consequences: ['Selbst-/Fremdverletzungen, Selbstvernachlässigung, sozialen Schäden oder einem Suizid'],
   },
 
   // -------------------------------------------------------------------------
@@ -4059,7 +3812,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'medikamenteneinnahmefehler-niedrigrisiko-bvo',
     name: 'Medikamenteneinnahmefehler',
-    name_alt: 'Fehleinnahme, Medikamentenverwechslung, doppelte Einnahme, Dosierungsfehler',
+    name_alt: 'Fehleinnahme, Medikamentenverwechslung, doppelte Einnahme, Dosierungsfehler, Medikamentenfehler, Tabletten verwechselt',
     application: 'BvO',
     category: 'intox',
     majorSignalIds: [
@@ -4071,18 +3824,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Medikamentenüberdosierung', 'Arzneimittelwechselwirkung', 'Unerwünschte Arzneimittelwirkung'],
-    consequences: ['einer verzögerten Medikamentenwirkung, Kreislauf- oder Bewusstseinsstörungen sowie einer übersehenen Wechselwirkung'],
+    diagnoses: ['Medikamenteneinnahmefehler'],
+    consequences: ['verzögerten Kreislauf-/Bewusstseinsstörungen durch Medikamentenwirkung oder Wechselwirkungen'],
   },
 
   // -------------------------------------------------------------------------
-  // Meningitis oder Enzephalitis [Verweigerung]
+  // Hirnhaut- oder Gehirnentzündung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'meningitis-enzephalitis-verdacht-verweigerung',
-    name: 'Meningitis oder Enzephalitis',
-    name_alt: 'Hirnhautentzündung, Gehirnentzündung, Meningoenzephalitis, ZNS-Infektion',
+    name: 'Hirnhaut- oder Gehirnentzündung',
+    name_alt: 'Hirnhautentzündung, Gehirnentzündung, Meningoenzephalitis, ZNS-Infektion, Meningitis oder Enzephalitis',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -4094,8 +3847,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'haut__nicht_wegdrueckbare_flecken',
     ],
     minorSignalIds: [],
-    diagnoses: ['Bakterielle Meningitis', 'Enzephalitis', 'Meningokokkensepsis'],
-    consequences: ['bleibenden Hirn-/Hörschäden, Krampfanfällen, septischem Schock, Organversagen oder dem Tod'],
+    diagnoses: ['Meningitis/Enzephalitis'],
+    consequences: ['bleibenden Hirn-/Hörschäden, Krampfanfällen, Organversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -4120,8 +3873,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'neuro__wiederkehrende_typische_kopfschmerzen',
     ],
-    diagnoses: ['Migräne', 'Subarachnoidalblutung', 'Meningitis'],
-    consequences: ['anhaltenden Schmerzattacken, Austrocknung oder verzögerter Erkennung einer anderen Kopfschmerzursache'],
+    diagnoses: ['Migräne'],
+    consequences: ['anhaltenden Schmerzen, Austrocknung oder Folgen einer übersehenen Kopfschmerzursache'],
   },
 
   // -------------------------------------------------------------------------
@@ -4139,8 +3892,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'gyn__starke_vaginale_blutung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Nabelschnurvorfall', 'Nabelschnurkompression', 'Fetale Hypoxie'],
-    consequences: ['anhaltender Unterbrechung der kindlichen Sauerstoffversorgung, bleibenden Hirnschäden oder dem Tod des Kindes'],
+    diagnoses: ['Nabelschnurvorfall'],
+    consequences: ['kindlichem Sauerstoffmangel, bleibenden Hirnschäden oder dem Tod des Kindes'],
   },
 
   // -------------------------------------------------------------------------
@@ -4150,7 +3903,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'nachblutung-tonsillenoperation-verweigerung',
     name: 'Nachblutung nach Mandel-OP',
-    name_alt: 'Tonsillennachblutung, Tonsillektomieblutung, Nachblutung nach Tonsillotomie, Blutung nach Mandelentfernung',
+    name_alt: 'Tonsillennachblutung, Tonsillektomieblutung, Nachblutung nach Tonsillotomie, Blutung nach Mandelentfernung, Mandeloperation',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -4158,8 +3911,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot', 'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Posttonsillektomieblutung', 'Blutaspiration', 'Hämorrhagischer Schock'],
-    consequences: ['erneuten massiven Blutungen, Ersticken an Blut, Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Nachblutung nach Mandel-OP'],
+    consequences: ['massiven Blutungen, Ersticken an Blut, Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -4169,7 +3922,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'nasenverletzung-bvo',
     name: 'Nasenprellung',
-    name_alt: 'Nasenverletzung, Nasentrauma, Nasenbeinprellung, Stoß auf die Nase, geprellte Nase',
+    name_alt: 'Nasenverletzung, Nasentrauma, Nasenbeinprellung, Stoß auf die Nase, geprellte Nase, Nase geprellt',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -4183,12 +3936,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'trauma__druckschmerz_an_prellstelle',
     ],
     minorSpecialist: 'HNO-Arzt',
-    diagnoses: [
-      'Nasenbeinprellung',
-      'Nasenbeinfraktur',
-      'Septumhämatom',
-    ],
-    consequences: ['einem übersehenen Bluterguss an der Nasenscheidewand, Knorpelschäden oder einer bleibend behinderten Nasenatmung'],
+    diagnoses: ['Nasenprellung'],
+    consequences: ['Knorpelschäden durch übersehenen Bluterguss oder bleibend behinderter Nasenatmung'],
   },
 
   // -------------------------------------------------------------------------
@@ -4198,7 +3947,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'epistaxis-bvo',
     name: 'Nasenbluten',
-    name_alt: 'Epistaxis, Nasenblutung, Blut aus der Nase, blutende Nase',
+    name_alt: 'Epistaxis, Nasenblutung, Blut aus der Nase, blutende Nase, Epistaxis anterior',
     application: 'BvO',
     category: 'hno',
     majorSignalIds: [
@@ -4209,10 +3958,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
     minorSignalIds: ['blutung__wiederholtes_leichtes_nasenbluten'],
     minorSpecialist: 'HNO-Arzt',
-    diagnoses: [
-      'Anteriore Epistaxis',
-      'Blutgerinnungsstörung',
-    ],
+    diagnoses: ['Epistaxis'],
     consequences: ['einer erneuten Blutung oder einem größeren Blutverlust'],
   },
 
@@ -4223,7 +3969,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'epistaxis-verweigerung',
     name: 'Anhaltendes Nasenbluten',
-    name_alt: 'Epistaxis, Nasenblutung, hinteres Nasenbluten, Blut läuft in den Rachen',
+    name_alt: 'Epistaxis, Nasenblutung, hinteres Nasenbluten, Blut läuft in den Rachen, Epistaxis posterior',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -4234,21 +3980,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: [
-      'Posteriore Epistaxis',
-      'Blutgerinnungsstörung',
-    ],
+    diagnoses: ['Anhaltende Epistaxis'],
     consequences: ['erheblichem Blutverlust, Einatmen von Blut oder Kreislaufversagen'],
   },
 
   // -------------------------------------------------------------------------
-  // Nachblutung nach Zahnextraktion [BvO]
+  // Nachblutung nach Zahnziehen [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'nachblutung-zahnextraktion-gestillt-bvo',
-    name: 'Nachblutung nach Zahnextraktion',
-    name_alt: 'Zahnfachblutung, Alveolenblutung, Nachblutung nach Zahnziehen, Blutung nach Zahnentfernung',
+    name: 'Nachblutung nach Zahnziehen',
+    name_alt: 'Zahnfachblutung, Alveolenblutung, Nachblutung nach Zahnziehen, Blutung nach Zahnentfernung, Nachblutung nach Zahnextraktion',
     application: 'BvO',
     category: 'hno',
     majorSignalIds: [
@@ -4258,8 +4001,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'hno__geringe_blutspuren_speichel', 'hno__anhaltende_mundschmerzen',
     ],
-    diagnoses: ['Nachblutung', 'Wundheilungsstörung', 'Alveolitis'],
-    consequences: ['erneuter stärkerer Blutung, Kreislaufproblemen, Wundinfektion oder verzögerter Wundheilung'],
+    diagnoses: ['Nachblutung nach Zahnextraktion'],
+    consequences: ['erneuter Blutung, Kreislaufproblemen, Wundinfektion oder verzögerter Heilung'],
   },
 
   // -------------------------------------------------------------------------
@@ -4269,7 +4012,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'nebennierenkrise-verdacht-verweigerung',
     name: 'Nebennierenkrise',
-    name_alt: 'Addison-Krise, Nebennierenrindenkrise, akute Nebenniereninsuffizienz, adrenale Krise',
+    name_alt: 'Addison-Krise, Nebennierenrindenkrise, akute Nebenniereninsuffizienz, adrenale Krise, Addisonkrise',
     application: 'Verweigerung',
     category: 'stoffwechsel',
     majorSignalIds: [
@@ -4281,8 +4024,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_krampfanfaelle',
     ],
     minorSignalIds: [],
-    diagnoses: ['Nebennierenkrise', 'Hypoglykämie', 'Schwere Elektrolytstörung'],
-    consequences: ['Kreislaufschock, schwerer Unterzuckerung, lebensbedrohlichen Elektrolytstörungen, Bewusstlosigkeit oder dem Tod'],
+    diagnoses: ['Nebennierenkrise'],
+    consequences: ['Kreislaufschock, Unterzuckerung, Elektrolytstörungen, Bewusstlosigkeit oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -4292,7 +4035,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'nekrotisierende-weichteilinfektion-verdacht-verweigerung',
     name: 'Nekrotisierende Weichteilinfektion',
-    name_alt: 'Nekrotisierende Fasziitis, nekrotisierende Fasciitis, nekrotisierende Hautinfektion, nekrotisierende Weichteilentzündung',
+    name_alt: 'Nekrotisierende Fasziitis, nekrotisierende Fasciitis, nekrotisierende Hautinfektion, nekrotisierende Weichteilentzündung, Fasziitis',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -4301,8 +4044,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_verwirrtheit', 'infekt__fieber_schuettelfrost',
     ],
     minorSignalIds: [],
-    diagnoses: ['Nekrotisierende Fasziitis', 'Sepsis', 'Gewebsnekrose'],
-    consequences: ['rascher Gewebezerstörung, einer Amputation, Blutvergiftung, Multiorganversagen oder dem Tod'],
+    diagnoses: ['Nekrotisierende Weichteilinfektion'],
+    consequences: ['Gewebezerstörung, Amputation, Blutvergiftung, Organversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -4325,8 +4068,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'abdomen__anhaltendes_erbrechen',
     ],
     minorSignalIds: [],
-    diagnoses: ['Hirnblutung', 'Meningoenzephalitis', 'Intrakranielle Raumforderung'],
-    consequences: ['übersehener Hirnblutung/-entzündung, Hirndrucksteigerung, bleibenden neurologischen Schäden oder dem Tod'],
+    diagnoses: ['Neuartiger Kopfschmerz'],
+    consequences: ['Hirndrucksteigerung, bleibenden Hirnschäden oder dem Tod bei übersehener Hirnerkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -4336,7 +4079,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'neurodermitisschub-leicht-bvo',
     name: 'Neurodermitisschub',
-    name_alt: 'Atopisches Ekzem, atopische Dermatitis, Neurodermitis, Ekzemschub',
+    name_alt: 'Atopisches Ekzem, atopische Dermatitis, Neurodermitis, Ekzemschub, Neurodermitisschub',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -4348,8 +4091,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'haut__anhaltender_juckreiz', 'haut__naessende_offene_stellen', 'haut__eitriges_sekret',
     ],
-    diagnoses: ['Atopische Dermatitis', 'Bakterielle Hautinfektion', 'Eczema herpeticatum'],
-    consequences: ['einer ausgedehnten Hautentzündung, Wundinfektionen oder einer schweren Herpesinfektion der Haut'],
+    diagnoses: ['Atopische Dermatitis'],
+    consequences: ['ausgedehnter Hautentzündung, Wundinfektionen oder schwerer Herpesinfektion der Haut'],
   },
 
   // -------------------------------------------------------------------------
@@ -4368,8 +4111,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'augen__fremdkoerpergefuehl', 'augen__anhaltende_roetung', 'augen__eitriges_sekret',
     ],
-    diagnoses: ['Hornhauterosion', 'Verbliebener Fremdkörper', 'Keratitis'],
-    consequences: ['einem übersehenen Fremdkörper, Hornhautschäden, Infektionen oder bleibender Sehverschlechterung'],
+    diagnoses: ['Augenreizung'],
+    consequences: ['Hornhautschäden, Infektionen oder bleibender Sehverschlechterung bei übersehenem Fremdkörper'],
   },
 
   // -------------------------------------------------------------------------
@@ -4388,8 +4131,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Odontogener Abszess', 'Mundbodenphlegmone', 'Sepsis'],
-    consequences: ['einem Atemwegsverschluss, Ausbreitung der Infektion in Hals/Brustkorb, Blutvergiftung oder dem Tod'],
+    diagnoses: ['Zahnbedingte Gesichtsschwellung'],
+    consequences: ['Atemwegsverschluss, Infektionsausbreitung in den Brustkorb, Blutvergiftung oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -4399,7 +4142,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'offene-wunde-schwer-verweigerung',
     name: 'Tiefe oder stark blutende Wunde',
-    name_alt: 'Offene Verletzung, tiefe Schnittwunde, tiefe Risswunde, stark blutende Wunde',
+    name_alt: 'Offene Verletzung, tiefe Schnittwunde, tiefe Risswunde, stark blutende Wunde, Risswunde, Platzwunde',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -4412,8 +4155,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'haut__zunehmende_lokale_roetung', 'haut__eitriges_sekret',
     ],
-    diagnoses: ['Gefäßverletzung', 'Sehnen-/Nervenverletzung', 'Wundinfektion'],
-    consequences: ['starkem Blutverlust, bleibenden Sehnen-/Nervenschäden, Funktionsverlust oder einer schweren Wundinfektion'],
+    diagnoses: ['Tiefe oder stark blutende Wunde'],
+    consequences: ['Blutverlust, bleibenden Sehnen-/Nervenschäden, Funktionsverlust oder schwerer Wundinfektion'],
   },
 
   {
@@ -4421,34 +4164,21 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'offene-wunde-schwer-verweigerung',
     name: 'Tiefe Bissverletzung',
     name_alt: 'Bisswunde, Hundebiss, Katzenbiss, Menschenbiss',
-    majorSignalIds: [
-      'wunde__starke_anhaltende_blutung',
-      'extremitaet__sensomotorikstoerung',
-      'gelenk__zunehmende_schmerzen',
-      'haut__rasch_ausbreitende_roetung',
-      'infekt__fieber_schuettelfrost',
-    ],
-    minorSignalIds: [
-      'haut__zunehmende_lokale_roetung', 'haut__eitriges_sekret',
-    ],
-    diagnoses: ['Tiefe Wundinfektion', 'Sehnen-/Gelenkverletzung', 'Nerven-/Gefäßverletzung'],
-    consequences: ['tiefer Wundinfektion, Sehnen-/Gelenkschäden, bleibendem Funktionsverlust oder einer Blutvergiftung'],
+    majorSignalIds: ['gelenk__zunehmende_schmerzen', 'haut__rasch_ausbreitende_roetung'],
+    minorSignalIds: [],
+    diagnoses: ['Tiefe Bissverletzung'],
+    consequences: ['tiefer Wundinfektion, Sehnen-/Gelenkschäden, Funktionsverlust oder Blutvergiftung'],
   },
 
   {
     id: 'hochdruckinjektionsverletzung-verweigerung',
     parentId: 'offene-wunde-schwer-verweigerung',
     name: 'Hochdruckinjektionsverletzung',
-    name_alt: 'Hochdruckverletzung, Einspritzverletzung, Fettpressenverletzung, Farbinjektionsverletzung',
-    majorSignalIds: [
-      'extremitaet__zunehmende_schmerzen',
-      'extremitaet__gespannte_schwellung',
-      'extremitaet__sensomotorikstoerung',
-      'extremitaet__durchblutungszeichen',
-    ],
+    name_alt: 'Hochdruckverletzung, Einspritzverletzung, Fettpressenverletzung, Farbinjektionsverletzung, Hochdruckeinspritzung',
+    majorSignalIds: ['extremitaet__zunehmende_schmerzen', 'extremitaet__gespannte_schwellung', 'extremitaet__durchblutungszeichen'],
     minorSignalIds: [],
-    diagnoses: ['Hochdruckinjektionsverletzung', 'Kompartmentsyndrom', 'Gewebsnekrose'],
-    consequences: ['fortschreitender Gewebezerstörung, Durchblutungsstörungen, bleibendem Funktionsverlust oder einer Amputation'],
+    diagnoses: ['Hochdruckinjektionsverletzung'],
+    consequences: ['Gewebezerstörung, Durchblutungsstörungen, Funktionsverlust oder einer Amputation'],
   },
 
   // -------------------------------------------------------------------------
@@ -4475,11 +4205,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'infekt__fieber_schuettelfrost',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Wundinfektion',
-      'Übersehene Fremdkörperverletzung',
-      'Übersehene Sehnen-/Nervenverletzung',
-    ],
+    diagnoses: ['Oberflächliche Wunde'],
     consequences: [
       'einer Wundinfektion, verzögerter Heilung oder bleibenden Sehnen-/Nervenschäden',
     ],
@@ -4490,23 +4216,11 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'offene-wunde-oberflaechlich-bvo',
     name: 'Schürfwunde',
     name_alt: 'Abschürfung, Hautabschürfung, Schramme, Exkoriation, Straßenabschürfung',
-    majorSignalIds: [
-      'haut__rasch_ausbreitende_roetung',
-      'kreislauf__neue_probleme',
-      'neuro__neue_verwirrtheit',
-    ],
-    minorSignalIds: [
-      'wunde__lokale_verschlechterung',
-      'wunde__infektsekret',
-      'haut__verzoegerte_wundheilung',
-    ],
+    majorSignalIds: [],
+    minorSignalIds: ['wunde__uebelriechendes_sekret', 'haut__verzoegerte_wundheilung'],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Hautabschürfung',
-      'Wundinfektion',
-      'Verbliebener Fremdkörper',
-    ],
-    consequences: ['einer Wundinfektion oder verzögerten Heilung bei verbliebenen Schmutzpartikeln'],
+    diagnoses: ['Schürfwunde'],
+    consequences: ['Wundinfektion oder verzögerter Heilung bei verbliebenem Schmutz'],
   },
 
   {
@@ -4514,32 +4228,21 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'offene-wunde-oberflaechlich-bvo',
     name: 'Schnittwunde',
     name_alt: 'Schnittverletzung, Hautschnitt, Messerschnitt, Glasschnitt, geschnitten',
-    majorSignalIds: [
-      'wunde__starke_anhaltende_blutung',
-      'extremitaet__sensomotorikstoerung',
-      'haut__rasch_ausbreitende_roetung',
-    ],
-    minorSignalIds: [
-      'wunde__lokale_verschlechterung',
-      'wunde__infektsekret',
-    ],
+    majorSignalIds: [],
+    minorSignalIds: ['wunde__uebelriechendes_sekret'],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Schnittverletzung',
-      'Wundinfektion',
-      'Sehnen- oder Nervenverletzung',
-    ],
-    consequences: ['einer Nachblutung, Wundinfektion oder übersehenen Sehnen- oder Nervenverletzung'],
+    diagnoses: ['Schnittwunde'],
+    consequences: ['Nachblutung, Wundinfektion oder bleibenden Sehnen-/Nervenschäden'],
   },
 
   // -------------------------------------------------------------------------
-  // Postoperative Wundversorgung [BvO]
+  // Wundversorgung nach OP [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'postoperative-wundversorgung-nach-plan-bvo',
-    name: 'Postoperative Wundversorgung',
-    name_alt: 'OP-Wunde, Verbandwechsel nach OP, Operationswunde, postoperativer Verbandwechsel',
+    name: 'Wundversorgung nach OP',
+    name_alt: 'OP-Wunde, Verbandwechsel nach OP, Operationswunde, postoperativer Verbandwechsel, Postoperative Wunde, Postoperative Wundversorgung',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -4559,14 +4262,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'haut__eitriges_sekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Postoperative Wundinfektion',
-      'Serom/Hämatom',
-      'Wunddehiszenz',
-    ],
-    consequences: [
-      'einer Wundinfektion, verzögerter Heilung, einem Wundaufbruch oder einer erneuten Operation',
-    ],
+    diagnoses: ['Operationswunde'],
+    consequences: ['Wundinfektion, verzögerter Heilung, Wundaufbruch oder erneuter Operation'],
   },
 
   // -------------------------------------------------------------------------
@@ -4596,11 +4293,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__infektsekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Postoperative Wundinfektion',
-      'Serom/Hämatom',
-      'Wunddehiszenz',
-    ],
+    diagnoses: ['Wundheilungsstörung nach OP'],
     consequences: ['tiefer Wundinfektion, Wundaufbruch, Sepsis oder erneuter Operation'],
   },
 
@@ -4611,7 +4304,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'wundsekretion-nach-gelenkersatz-verweigerung',
     name: 'Nässende Wunde nach Gelenkersatz',
-    name_alt: 'Wundsekretion nach TEP, nässende Wunde nach Prothesenoperation, nässende TEP-Wunde, nässende Prothesenwunde',
+    name_alt: 'Wundsekretion nach TEP, nässende Wunde nach Prothesenoperation, nässende TEP-Wunde, nässende Prothesenwunde, Hüft-TEP, Knie-TEP, Gelenkprothese',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -4631,12 +4324,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__infektsekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Periprothetische Infektion',
-      'Serom/Hämatom',
-      'Wunddehiszenz',
-    ],
-    consequences: ['Protheseninfektion, Sepsis, bleibenden Gelenkschäden oder Operation bis zum Prothesenwechsel'],
+    diagnoses: ['Nässende Wunde nach Gelenkersatz'],
+    consequences: ['Protheseninfektion, Blutvergiftung, Gelenkschäden oder notwendigem Prothesenwechsel'],
   },
 
   // -------------------------------------------------------------------------
@@ -4646,7 +4335,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'chronische-wunde-stabil-bvo',
     name: 'Chronische Wunde',
-    name_alt: 'Ulcus cruris, offenes Bein, Druckgeschwür, chronisches Hautgeschwür',
+    name_alt: 'Ulcus cruris, offenes Bein, Druckgeschwür, chronisches Hautgeschwür, Dekubitus',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -4666,11 +4355,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__infektsekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Wundinfektion',
-      'Ischämische Wundverschlechterung',
-      'Osteomyelitis',
-    ],
+    diagnoses: ['Chronische Wunde'],
     consequences: [
       'einer Wundvergrößerung, einer tiefen Infektion oder bleibenden Gewebeschäden',
     ],
@@ -4703,11 +4388,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__infektsekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Infizierte chronische Wunde',
-      'Ischämische Gewebsnekrose',
-      'Osteomyelitis',
-    ],
+    diagnoses: ['Verschlechterte chronische Wunde'],
     consequences: ['tiefer Gewebe-/Knocheninfektion, Sepsis, bleibenden Gewebeschäden oder Amputation'],
   },
 
@@ -4718,7 +4399,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'ohrenschmerzen-ohne-warnzeichen-bvo',
     name: 'Ohrenschmerzen',
-    name_alt: 'Ohrweh, Otalgie, Schmerzen im Ohr, schmerzendes Ohr',
+    name_alt: 'Ohrweh, Otalgie, Schmerzen im Ohr, schmerzendes Ohr, Otitis, Mittelohrentzündung, Gehörgangsentzündung',
     application: 'BvO',
     category: 'hno',
     majorSignalIds: [
@@ -4728,18 +4409,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'hno__anhaltende_leichte_ohrenschmerzen', 'hno__ohrsekret',
     ],
-    diagnoses: ['Otitis externa/media', 'Mastoiditis', 'Innenohrbeteiligung'],
-    consequences: ['einer fortschreitenden Ohrenentzündung, Trommelfellschäden, bleibender Hörminderung oder einer Ausbreitung auf den Knochen'],
+    diagnoses: ['Ohrenschmerzen'],
+    consequences: ['Trommelfellschäden, bleibender Hörminderung oder Ausbreitung der Infektion auf den Knochen'],
   },
 
   // -------------------------------------------------------------------------
-  // Ovarialtorsion [Verweigerung]
+  // Eierstockverdrehung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'ovarialtorsion-verdacht-verweigerung',
-    name: 'Ovarialtorsion',
-    name_alt: 'Eierstockverdrehung, Adnextorsion, Eierstocktorsion, Stieldrehung des Eierstocks',
+    name: 'Eierstockverdrehung',
+    name_alt: 'Eierstockverdrehung, Adnextorsion, Eierstocktorsion, Stieldrehung des Eierstocks, Ovarialtorsion',
     application: 'Verweigerung',
     category: 'gyn',
     majorSignalIds: [
@@ -4747,8 +4428,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'infekt__fieber_schuettelfrost', 'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Ovarialtorsion', 'Rupturierte Ovarialzyste', 'Extrauteringravidität'],
-    consequences: ['einem Absterben des Eierstocks, bleibenden Organschäden oder eingeschränkter Fruchtbarkeit'],
+    diagnoses: ['Ovarialtorsion'],
+    consequences: ['Absterben des Eierstocks, bleibenden Organschäden oder eingeschränkter Fruchtbarkeit'],
   },
 
   // -------------------------------------------------------------------------
@@ -4758,7 +4439,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'palpitationen-herzrasen-schwer-verweigerung',
     name: 'Herzrasen oder Herzklopfen',
-    name_alt: 'Palpitationen, Tachykardie, Herzjagen, Herzstolpern',
+    name_alt: 'Palpitationen, Tachykardie, Herzjagen, Herzstolpern, Herzrasen, Herzklopfen',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -4766,36 +4447,29 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit', 'neuro__neue_verwirrtheit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Tachykarde Herzrhythmusstörung', 'Akutes Koronarsyndrom', 'Elektrolytstörung'],
-    consequences: ['anhaltenden Herzrhythmusstörungen, Herzversagen, Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Herzrasen oder Herzklopfen'],
+    consequences: ['Herzversagen, Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
   },
 
   {
     id: 'vorhofflimmern-neu-mit-beschwerden-verweigerung',
     parentId: 'palpitationen-herzrasen-schwer-verweigerung',
-    name: 'Neu aufgetretenes Vorhofflimmern',
-    name_alt: 'VHF, absolute Arrhythmie, Arrhythmia absoluta, Vorhofflimmerarrhythmie',
-    majorSignalIds: [
-      'kreislauf__anhaltendes_herzrasen',
-      'thorax__schmerzen_druck',
-      'pulmo__neue_luftnot',
-      'kreislauf__neue_probleme',
-      'neuro__neue_bewusstlosigkeit',
-      'neuro__fokale_ausfaelle',
-    ],
+    name: 'Neues Vorhofflimmern',
+    name_alt: 'VHF, absolute Arrhythmie, Arrhythmia absoluta, Vorhofflimmerarrhythmie, Vorhofflimmern, Neu aufgetretenes Vorhofflimmern',
+    majorSignalIds: ['neuro__fokale_ausfaelle'],
     minorSignalIds: [],
-    diagnoses: ['Vorhofflimmern', 'Akute Herzinsuffizienz', 'Schlaganfall'],
-    consequences: ['Blutgerinnseln mit Schlaganfall/Organinfarkten, zunehmender Herzschwäche, bleibenden Schäden oder dem Tod'],
+    diagnoses: ['Neu aufgetretenes Vorhofflimmern'],
+    consequences: ['Schlaganfall, Organinfarkten, Herzschwäche, bleibenden Schäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
-  // Paraphimose [Verweigerung]
+  // Eingeklemmte Vorhaut [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'paraphimose-verweigerung',
-    name: 'Paraphimose',
-    name_alt: 'Spanischer Kragen, eingeklemmte Vorhaut, Vorhauteinklemmung, feststeckende Vorhaut',
+    name: 'Eingeklemmte Vorhaut',
+    name_alt: 'Spanischer Kragen, eingeklemmte Vorhaut, Vorhauteinklemmung, feststeckende Vorhaut, Paraphimose',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -4806,18 +4480,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'uro__anhaltende_oligurie_anurie',
     ],
     minorSignalIds: [],
-    diagnoses: ['Paraphimose', 'Eichelischämie'],
-    consequences: ['einer Durchblutungsstörung mit Absterben von Eichelgewebe, Harnverhalt oder bleibenden Funktionsschäden'],
+    diagnoses: ['Paraphimose'],
+    consequences: ['Absterben von Eichelgewebe, Harnverhalt oder bleibenden Funktionsschäden'],
   },
 
   // -------------------------------------------------------------------------
-  // Penetrierende Augenverletzung [Verweigerung]
+  // Offene Augapfelverletzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'penetrierende-augenverletzung-verdacht-verweigerung',
-    name: 'Penetrierende Augenverletzung',
-    name_alt: 'Augapfelverletzung, offene Bulbusverletzung, Fremdkörper im Augapfel, perforierende Augenverletzung',
+    name: 'Offene Augapfelverletzung',
+    name_alt: 'Augapfelverletzung, offene Bulbusverletzung, Fremdkörper im Augapfel, perforierende Augenverletzung, Bulbusperforation, Penetrierende Augenverletzung',
     application: 'Verweigerung',
     category: 'augen',
     majorSignalIds: [
@@ -4827,8 +4501,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'augen__lichtscheu',
     ],
     minorSignalIds: [],
-    diagnoses: ['Offene Bulbusverletzung', 'Intraokularer Fremdkörper', 'Endophthalmitis'],
-    consequences: ['einer unentdeckten Augeneröffnung, schweren Augeninfektion, Erblindung oder dem Verlust des Auges'],
+    diagnoses: ['Offene Bulbusverletzung'],
+    consequences: ['schwerer Augeninfektion, Erblindung oder Verlust des Auges'],
   },
 
   // -------------------------------------------------------------------------
@@ -4847,8 +4521,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Innere Organ-/Gefäßverletzung', 'Pneumothorax/Hämatothorax', 'Darmperforation'],
-    consequences: ['unerkannten Organ-/Gefäßverletzungen, inneren Blutungen, Atem-/Kreislaufversagen, Bauchfellentzündung oder dem Tod'],
+    diagnoses: ['Penetrierende Rumpfverletzung'],
+    consequences: ['inneren Blutungen, Bauchfellentzündung, Atem-/Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -4858,7 +4532,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'peritonealdialyse-peritonitis-verdacht-verweigerung',
     name: 'Peritonitis bei Peritonealdialyse',
-    name_alt: 'PD-Peritonitis, Bauchfellentzündung bei Bauchfelldialyse, CAPD-Peritonitis, trübes Dialysat',
+    name_alt: 'PD-Peritonitis, Bauchfellentzündung bei Bauchfelldialyse, CAPD-Peritonitis, trübes Dialysat, Bauchfelldialyse',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -4867,18 +4541,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_verwirrtheit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Dialyseassoziierte Peritonitis', 'Katheterinfektion', 'Sepsis'],
-    consequences: ['einer fortschreitenden Bauchfellentzündung, Blutvergiftung, dem Verlust der Peritonealdialysefähigkeit oder dem Tod'],
+    diagnoses: ['Dialyseassoziierte Peritonitis'],
+    consequences: ['Blutvergiftung, Verlust der Bauchfelldialysefähigkeit oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
-  // Peritonsillar- oder tiefer Halsabszess [Verweigerung]
+  // Mandel- oder tiefer Halsabszess [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'peritonsillar-tiefer-halsabszess-verdacht-verweigerung',
-    name: 'Peritonsillar- oder tiefer Halsabszess',
-    name_alt: 'Peritonsillarabszess, Halsabszess, Mandelabszess, Parapharyngealabszess',
+    name: 'Mandel- oder tiefer Halsabszess',
+    name_alt: 'Peritonsillarabszess, Halsabszess, Mandelabszess, Parapharyngealabszess, Retropharyngealabszess, Peritonsillar- oder tiefer Halsabszess',
     application: 'Verweigerung',
     category: 'hno',
     majorSignalIds: [
@@ -4887,8 +4561,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'infekt__fieber_schuettelfrost',
     ],
     minorSignalIds: [],
-    diagnoses: ['Peritonsillarabszess', 'Tiefer Halsabszess', 'Sepsis'],
-    consequences: ['einem Atemwegsverschluss, Ausbreitung der Infektion in den Brustkorb, Blutvergiftung oder dem Tod'],
+    diagnoses: ['Peritonsillarabszess/tiefer Halsabszess'],
+    consequences: ['Atemwegsverschluss, Infektionsausbreitung in den Brustkorb, Blutvergiftung oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -4906,8 +4580,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_sprachstoerung', 'neuro__neue_einseitige_schwaeche', 'sehstoerung__neue_doppelbilder',
     ],
     minorSignalIds: [],
-    diagnoses: ['Hörsturz', 'Innenohrerkrankung', 'Schlaganfall'],
-    consequences: ['bleibendem Hörverlust, anhaltenden Ohrgeräuschen oder neurologischen Schäden bei übersehenem Schlaganfall'],
+    diagnoses: ['Plötzlicher Hörverlust'],
+    consequences: ['bleibendem Hörverlust, Ohrgeräuschen oder Hirnschäden bei übersehenem Schlaganfall'],
   },
 
   // -------------------------------------------------------------------------
@@ -4925,30 +4599,30 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit', 'pulmo__neue_luftnot',
     ],
     minorSignalIds: [],
-    diagnoses: ['Postoperative Blutung', 'Hämatom', 'Hämorrhagischer Schock'],
-    consequences: ['fortschreitendem Blutverlust, Druckschäden durch Blutergüsse, erneuter Operationspflichtigkeit, Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Nachblutung nach OP'],
+    consequences: ['Blutverlust, Druckschäden, erneuter Operation, Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
-  // Priapismus [Verweigerung]
+  // Schmerzhafte Dauererektion [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'priapismus-ischaemieverdacht-verweigerung',
-    name: 'Priapismus',
-    name_alt: 'Schmerzhafte Dauererektion, anhaltende Erektion, prolongierte Erektion, ischämischer Priapismus',
+    name: 'Schmerzhafte Dauererektion',
+    name_alt: 'Schmerzhafte Dauererektion, anhaltende Erektion, prolongierte Erektion, ischämischer Priapismus, Priapismus',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
       'uro__anhaltende_schmerzhafte_erektion', 'uro__anhaltende_oligurie_anurie',
     ],
     minorSignalIds: [],
-    diagnoses: ['Ischämischer Priapismus'],
+    diagnoses: ['Priapismus'],
     consequences: ['bleibenden Schwellkörperschäden, dauerhafter Erektionsstörung oder Gewebeverlust'],
   },
 
   // -------------------------------------------------------------------------
-  // Präsynkope / diffuse Kreislaufbeschwerden [BvO]
+  // Kreislaufbeschwerden [BvO]
   // Fachliche Orientierung, abgerufen am 03.12.2026:
   // https://www.nhs.uk/symptoms/fainting/
   // https://www.nhs.uk/conditions/low-blood-pressure-hypotension/
@@ -4956,8 +4630,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
 
   {
     id: 'praesynkope-kreislaufbeschwerden-bvo',
-    name: 'Präsynkope / diffuse Kreislaufbeschwerden',
-    name_alt: 'Beinahe-Synkope, Beinahe-Ohnmacht, Kreislaufprobleme, Kreislaufschwäche, präsynkopale Beschwerden',
+    name: 'Kreislaufbeschwerden',
+    name_alt: 'Beinahe-Synkope, Beinahe-Ohnmacht, Kreislaufprobleme, Kreislaufschwäche, präsynkopale Beschwerden, Präsynkope, diffuse Kreislaufbeschwerden, Präsynkope / diffuse Kreislaufbeschwerden',
     application: 'BvO',
     category: 'kreislauf',
     majorSignalIds: [
@@ -4967,8 +4641,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme',
     ],
     minorSignalIds: ['neuro__leichter_wiederkehrender_schwindel'],
-    diagnoses: ['Orthostatische Kreislaufstörung', 'Vasovagale Reaktion', 'Herzrhythmusstörung', 'Flüssigkeitsmangel'],
-    consequences: ['einer Ohnmacht mit Sturzverletzung oder einer übersehenen behandlungsbedürftigen Kreislaufursache'],
+    diagnoses: ['Präsynkope/Kreislaufbeschwerden'],
+    consequences: ['Ohnmacht, Sturzverletzungen oder Folgen einer übersehenen Kreislauferkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -4978,7 +4652,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'pseudokrupp-leicht-ohne-ruhestridor-bvo',
     name: 'Pseudokrupp',
-    name_alt: 'Kruppanfall, stenosierende Laryngitis, Krupphusten, bellender Husten',
+    name_alt: 'Kruppanfall, stenosierende Laryngitis, Krupphusten, bellender Husten, Pseudocroup',
     application: 'BvO',
     category: 'paediatrie',
     majorSignalIds: [
@@ -4988,8 +4662,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'paediatrie__wiederkehrender_bellender_husten',
     ],
-    diagnoses: ['Pseudokrupp', 'Epiglottitis', 'Fremdkörperaspiration'],
-    consequences: ['einer zunehmenden Atemwegsverengung, Sauerstoffmangel oder einer übersehenen schweren Atemwegserkrankung'],
+    diagnoses: ['Pseudokrupp'],
+    consequences: ['zunehmender Atemwegsverengung oder Sauerstoffmangel bei übersehener schwerer Atemwegserkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -5007,8 +4681,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'paediatrie__schlaff_teilnahmslos', 'pulmo__atempausen', 'hno__speichel_nicht_schluckbar',
     ],
     minorSignalIds: [],
-    diagnoses: ['Schwerer Pseudokrupp', 'Epiglottitis', 'Bakterielle Tracheitis'],
-    consequences: ['zunehmendem Atemwegsverschluss, Sauerstoffmangel, Atemstillstand, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Pseudokrupp mit Ruhestridor'],
+    consequences: ['Atemwegsverschluss, Atemstillstand, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5018,7 +4692,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'pyelonephritis-kompliziert-verdacht-verweigerung',
     name: 'Nierenbeckenentzündung',
-    name_alt: 'Pyelonephritis, Nierenbeckeninfektion, oberer Harnwegsinfekt, fieberhafter Harnwegsinfekt',
+    name_alt: 'Pyelonephritis, Nierenbeckeninfektion, oberer Harnwegsinfekt, fieberhafter Harnwegsinfekt, Niereninfektion',
     application: 'Verweigerung',
     category: 'uro',
     majorSignalIds: [
@@ -5027,8 +4701,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_verwirrtheit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Pyelonephritis', 'Infizierte Harnabflussstörung', 'Urosepsis'],
-    consequences: ['einer Blutvergiftung, Nierenabszessen, bleibenden Nierenschäden, Organversagen oder dem Tod'],
+    diagnoses: ['Pyelonephritis'],
+    consequences: ['Blutvergiftung, Nierenabszessen, bleibenden Nierenschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5051,7 +4725,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'extremitaet__gespannte_schwellung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Crush-Syndrom/Rhabdomyolyse', 'Kompartmentsyndrom', 'Akutes Nierenversagen'],
+    diagnoses: ['Ausgedehnte Muskelquetschung'],
     consequences: ['Muskelzerfall, lebensbedrohlichen Kaliumstörungen, Nierenversagen, einer Amputation oder dem Tod'],
   },
 
@@ -5071,8 +4745,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Guillain-Barré-Syndrom', 'Myasthene Krise', 'Elektrolytstörung'],
-    consequences: ['fortschreitenden Lähmungen, Verschlucken mit Lungenschädigung, Atemstillstand, bleibenden Nervenschäden oder dem Tod'],
+    diagnoses: ['Rasch zunehmende Muskelschwäche'],
+    consequences: ['Lähmungen, Lungenschädigung durch Verschlucken, Atemstillstand oder bleibenden Nervenschäden'],
   },
 
   // -------------------------------------------------------------------------
@@ -5093,8 +4767,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'stoffwechsel__wiederkehrende_uebelkeit',
     ],
-    diagnoses: ['Kinetose', 'Vestibuläre Störung', 'Schlaganfall im hinteren Stromgebiet'],
-    consequences: ['einem übersehenen Schlaganfall, Flüssigkeitsmangel oder bleibenden Gleichgewichtsstörungen'],
+    diagnoses: ['Kinetose'],
+    consequences: ['Flüssigkeitsmangel oder bleibenden Gleichgewichtsstörungen bei übersehener neurologischer Erkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -5114,8 +4788,31 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'psych__anhaltende_schlafstoerungen',
     ],
-    diagnoses: ['Insomnie', 'Depressive Episode', 'Manische Episode'],
-    consequences: ['anhaltender Erschöpfung, Konzentrationsstörungen, Unfallgefahr oder verzögerter Erkennung einer psychischen Erkrankung'],
+    diagnoses: ['Insomnie'],
+    consequences: ['Erschöpfung, Konzentrationsstörungen, Unfällen oder Folgen einer übersehenen psychischen Erkrankung'],
+  },
+
+  // -------------------------------------------------------------------------
+  // Schleudertrauma [BvO]
+  // Fachliche Orientierung, abgerufen am 29.12.2026:
+  // https://www.nhs.uk/conditions/whiplash/
+  // https://www.pah.nhs.uk/resources/whiplash/
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'schleudertrauma-bvo',
+    name: 'Schleudertrauma',
+    name_alt: 'HWS-Distorsion, HWS Distorsion, Halswirbelsäulendistorsion, Beschleunigungstrauma, Whiplash',
+    application: 'BvO',
+    category: 'trauma',
+    majorSignalIds: [
+      'ruecken__starke_schmerzen', 'extremitaet__sensomotorikstoerung', 'neuro__neue_stand_gangunsicherheit',
+      'neuro__blasen_darmstoerung', 'kopf__starke_zunehmende_schmerzen', 'neuro__bewusstseinsstoerung',
+    ],
+    minorSignalIds: ['ruecken__anhaltende_leichte_nackenschmerzen', 'neuro__anhaltende_leichte_kopfschmerzen'],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: ['HWS-Distorsion'],
+    consequences: [],
   },
 
   // -------------------------------------------------------------------------
@@ -5125,7 +4822,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'schmerzhaft-geroetetes-auge-verweigerung',
     name: 'Schmerzhaft gerötetes Auge',
-    name_alt: 'Rotes Auge, Augenschmerz, schmerzhaftes rotes Auge, Augenrötung mit Schmerzen',
+    name_alt: 'Rotes Auge, Augenschmerz, schmerzhaftes rotes Auge, Augenrötung mit Schmerzen, Glaukomanfall, akutes Glaukom',
     application: 'Verweigerung',
     category: 'augen',
     majorSignalIds: [
@@ -5136,8 +4833,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'abdomen__anhaltendes_erbrechen',
     ],
     minorSignalIds: [],
-    diagnoses: ['Glaukomanfall', 'Keratitis', 'Uveitis'],
-    consequences: ['einem übersehenen Glaukomanfall, Hornhaut- oder Sehnervschäden, bleibendem Sehverlust oder Erblindung'],
+    diagnoses: ['Schmerzhaft gerötetes Auge'],
+    consequences: ['Hornhaut-/Sehnervschäden, bleibendem Sehverlust oder Erblindung'],
   },
 
   // -------------------------------------------------------------------------
@@ -5147,7 +4844,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'schrittmacherstoerung-mit-beschwerden-verweigerung',
     name: 'Herzschrittmacherstörung',
-    name_alt: 'Schrittmacherfehlfunktion, Schrittmacherdefekt, HSM-Störung, Schrittmacherausfall',
+    name_alt: 'Schrittmacherfehlfunktion, Schrittmacherdefekt, HSM-Störung, Schrittmacherausfall, Herzschrittmacher',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -5155,8 +4852,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme', 'thorax__schmerzen_druck', 'pulmo__neue_luftnot', 'neuro__neue_verwirrtheit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Schrittmacherfehlfunktion', 'Hochgradiger AV-Block'],
-    consequences: ['erneuten Ohnmachten, Sturzverletzungen, unzureichender Organversorgung, Herzstillstand oder dem Tod'],
+    diagnoses: ['Herzschrittmacherstörung'],
+    consequences: ['Ohnmachten, Sturzverletzungen, Herzstillstand oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5178,8 +4875,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'stoffwechsel__wiederkehrende_uebelkeit',
       'stoffwechsel__ungewollter_gewichtsverlust',
     ],
-    diagnoses: ['Hyperemesis gravidarum', 'Extrauteringravidität', 'Gastroenteritis'],
-    consequences: ['zunehmendem Flüssigkeitsmangel, Elektrolytstörungen oder einer übersehenen Schwangerschaftskomplikation'],
+    diagnoses: ['Schwangerschaftsübelkeit'],
+    consequences: ['Flüssigkeitsmangel, Elektrolytstörungen oder Folgen einer übersehenen Schwangerschaftskomplikation'],
   },
 
   // -------------------------------------------------------------------------
@@ -5202,7 +4899,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'hno__ploetzlich_nachlassendes_hoervermoegen',
     ],
     minorSignalIds: ['neuro__leichter_wiederkehrender_schwindel'],
-    diagnoses: ['Schlaganfall'],
+    diagnoses: ['Schwindel'],
     consequences: ['Sturzverletzungen oder einer übersehenen neurologischen Erkrankung'],
   },
 
@@ -5210,10 +4907,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     id: 'schwindel-bvo-diffus',
     parentId: 'schwindel-bvo',
     name: 'Diffuser Schwindel',
-    name_alt: 'Unspezifischer Schwindel, ungerichteter Schwindel, Benommenheitsschwindel',
+    name_alt: 'Unspezifischer Schwindel, ungerichteter Schwindel, Benommenheitsschwindel, Benommenheit',
     majorSignalIds: ['thorax__schmerzen_druck', 'pulmo__neue_luftnot', 'kreislauf__anhaltendes_herzrasen'],
     minorSignalIds: [],
-    diagnoses: ['Orthostatische Kreislaufstörung', 'Flüssigkeitsmangel', 'Herzrhythmusstörung'],
+    diagnoses: ['Diffuser Schwindel'],
     consequences: ['einer übersehenen Kreislaufstörung oder Herzrhythmusstörung'],
   },
 
@@ -5221,10 +4918,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     id: 'schwindel-bvo-drehschwindel',
     parentId: 'schwindel-bvo',
     name: 'Drehschwindel',
-    name_alt: 'Drehgefühl, Karussellschwindel, rotatorischer Schwindel',
+    name_alt: 'Drehgefühl, Karussellschwindel, rotatorischer Schwindel, Vertigo',
     majorSignalIds: ['abdomen__anhaltendes_erbrechen', 'stoffwechsel__fehlende_trinkfaehigkeit'],
     minorSignalIds: ['hno__anhaltendes_ohrgeraeusch'],
-    diagnoses: ['Benigner paroxysmaler Lagerungsschwindel', 'Vestibularisneuritis', 'Morbus Menière'],
+    diagnoses: ['Drehschwindel'],
     consequences: ['anhaltenden Gleichgewichtsbeschwerden oder Flüssigkeitsmangel durch Erbrechen'],
   },
 
@@ -5235,7 +4932,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     name_alt: 'Schwankgefühl, schwankender Boden, Schwindel wie auf einem Schiff',
     majorSignalIds: [],
     minorSignalIds: [],
-    diagnoses: ['Vestibuläre Funktionsstörung', 'Medikamentenbedingter Schwindel'],
+    diagnoses: ['Schwankschwindel'],
     consequences: ['anhaltenden Gleichgewichtsstörungen mit erhöhtem Sturzrisiko'],
   },
 
@@ -5258,8 +4955,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__anhaltendes_herzrasen',
     ],
     minorSignalIds: [],
-    diagnoses: ['Exsikkose', 'Akutes Nierenversagen', 'Elektrolytstörung'],
-    consequences: ['Kreislaufversagen, akutem Nierenversagen, lebensbedrohlichen Elektrolytstörungen, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Schwere Austrocknung'],
+    consequences: ['Kreislaufversagen, Nierenversagen, Elektrolytstörungen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5282,8 +4979,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'neuro__anhaltende_leichte_kopfschmerzen',
     ],
-    diagnoses: ['Spannungskopfschmerz', 'Subarachnoidalblutung', 'Meningitis'],
-    consequences: ['anhaltenden Schmerzen, Alltagsbeeinträchtigung oder verzögerter Erkennung einer anderen Kopfschmerzursache'],
+    diagnoses: ['Spannungskopfschmerz'],
+    consequences: ['anhaltenden Schmerzen, Alltagsbeeinträchtigungen oder Folgen einer übersehenen Kopfschmerzursache'],
   },
 
   // -------------------------------------------------------------------------
@@ -5304,8 +5001,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__bewusstseinsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Pneumothorax', 'Spannungspneumothorax', 'Lungenembolie'],
-    consequences: ['zunehmendem Lungenkollaps, Spannungspneumothorax, Atem-/Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Spontanpneumothorax'],
+    consequences: ['zunehmendem Lungenkollaps, Atem-/Kreislaufstillstand oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5315,7 +5012,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'stillassoziierte-brustbeschwerden-mastitis-leicht-bvo',
     name: 'Brustbeschwerden beim Stillen',
-    name_alt: 'Milchstau, Mastitis puerperalis, Brustentzündung in der Stillzeit, Stillbeschwerden',
+    name_alt: 'Milchstau, Mastitis puerperalis, Brustentzündung in der Stillzeit, Stillbeschwerden, Mastitis',
     application: 'BvO',
     category: 'gyn',
     majorSignalIds: [
@@ -5325,18 +5022,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'gyn__anhaltende_stillbeschwerden', 'gyn__anhaltende_brustverhaertung',
     ],
-    diagnoses: ['Milchstau', 'Mastitis', 'Mammaabszess'],
-    consequences: ['einer fortschreitenden Brustentzündung, Abszessbildung oder Ausbreitung der Infektion'],
+    diagnoses: ['Brustbeschwerden beim Stillen'],
+    consequences: ['Brustentzündung, Abszessbildung oder Ausbreitung der Infektion'],
   },
 
   // -------------------------------------------------------------------------
-  // Problem mit der Stomaversorgung [BvO]
+  // Stomaversorgungsproblem [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'stomaversorgungsproblem-ohne-funktionsstoerung-bvo',
-    name: 'Problem mit der Stomaversorgung',
-    name_alt: 'Undichter Stomabeutel, Stomaplatte gelöst, undichte Stomaversorgung, Beutelleckage',
+    name: 'Stomaversorgungsproblem',
+    name_alt: 'Undichter Stomabeutel, Stomaplatte gelöst, undichte Stomaversorgung, Beutelleckage, Stomabeutel, Stomaplatte, Problem mit der Stomaversorgung',
     application: 'BvO',
     category: 'gastro',
     majorSignalIds: [
@@ -5346,7 +5043,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'stoma__hautreizung', 'stoma__verminderte_ausscheidung', 'stoma__vermehrte_duennfluessige_ausscheidung',
     ],
-    diagnoses: ['Peristomale Dermatitis', 'Stomastenose', 'Darmverschluss'],
+    diagnoses: ['Stomaversorgungsproblem'],
     consequences: ['Hautschäden, Flüssigkeitsmangel oder einem übersehenen Darmverschluss'],
   },
 
@@ -5366,8 +5063,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'uro__dunkelbrauner_urin',
     ],
     minorSignalIds: [],
-    diagnoses: ['Herzrhythmusstörung', 'Tiefe elektrische Gewebeschädigung', 'Rhabdomyolyse'],
-    consequences: ['lebensbedrohlichen Herzrhythmusstörungen, verborgenen Gewebeschäden, Nierenversagen, bleibenden Nervenschäden oder dem Tod'],
+    diagnoses: ['Stromunfall'],
+    consequences: ['Herzrhythmusstörungen, Gewebeschäden, Nierenversagen, bleibenden Nervenschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5387,8 +5084,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'trauma__anhaltende_leichte_schmerzen',
     ],
-    diagnoses: ['Verdeckte Fraktur', 'Weichteilverletzung'],
-    consequences: ['einer übersehenen Verletzung, zunehmenden Schmerzen, Folgestürzen oder bleibender Bewegungseinschränkung'],
+    diagnoses: ['Stolpersturz'],
+    consequences: ['zunehmenden Schmerzen, Folgestürzen oder Bewegungseinschränkungen bei übersehener Verletzung'],
   },
 
   // -------------------------------------------------------------------------
@@ -5398,7 +5095,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'kopfprellung-bvo',
     name: 'Kopfprellung',
-    name_alt: 'Schädelprellung, Schädeltrauma, Kopfverletzung, Kopfstoß, Stoß am Kopf, Beule am Kopf, Sturz auf den Kopf',
+    name_alt: 'Schädelprellung, Schädeltrauma, Kopfverletzung, Kopfstoß, Stoß am Kopf, Beule am Kopf, Sturz auf den Kopf, Kopf angeschlagen',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -5413,11 +5110,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__leichte_konzentrationsprobleme',
       'trauma__druckschmerz_an_prellstelle',
     ],
-    diagnoses: [
-      'Schädelprellung',
-      'Gehirnerschütterung',
-      'Intrakranielle Blutung',
-    ],
+    diagnoses: ['Kopfprellung'],
     consequences: ['einer übersehenen Gehirnerschütterung oder einer verzögert bemerkten Hirnblutung'],
   },
 
@@ -5426,26 +5119,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'kopfprellung-bvo',
     name: 'Kopfprellung beim Kind',
     name_alt: 'Kopfstoß beim Kind, Beule am Kinderkopf, Kind auf den Kopf gefallen, Schädelprellung beim Kleinkind',
-    majorSignalIds: [
-      'kopf__starke_zunehmende_schmerzen',
-      'kopf__erbrechen_nach_stoss',
-      'neuro__bewusstseinsstoerung',
-      'neuro__neue_krampfanfaelle',
-      'neuro__fokale_ausfaelle',
-      'kopf__klare_fluessigkeit_nase_ohr',
-      'paediatrie__auffaelliges_verhalten_nach_kopfstoss',
-      'neuro__neue_gangunsicherheit',
-    ],
-    minorSignalIds: [
-      'trauma__druckschmerz_an_prellstelle',
-      'neuro__leichte_konzentrationsprobleme',
-    ],
+    majorSignalIds: ['paediatrie__auffaelliges_verhalten_nach_kopfstoss', 'neuro__neue_gangunsicherheit'],
+    minorSignalIds: [],
     minorSpecialist: 'Kinderarzt',
-    diagnoses: [
-      'Schädelprellung',
-      'Gehirnerschütterung',
-      'Intrakranielle Blutung',
-    ],
+    diagnoses: ['Kopfprellung beim Kind'],
     consequences: ['einer übersehenen Gehirnerschütterung oder Hirnblutung'],
   },
 
@@ -5453,27 +5130,15 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     id: 'kopfplatzwunde-bvo',
     parentId: 'kopfprellung-bvo',
     name: 'Kopfplatzwunde',
-    name_alt: 'Platzwunde am Kopf, Kopfhautwunde, Rissquetschwunde am Kopf, KoPlaWu, Stirnplatzwunde',
-    majorSignalIds: [
-      'wunde__starke_anhaltende_blutung',
-      'kopf__starke_zunehmende_schmerzen',
-      'kopf__erbrechen_nach_stoss',
-      'neuro__bewusstseinsstoerung',
-      'neuro__neue_krampfanfaelle',
-      'neuro__fokale_ausfaelle',
-      'kopf__klare_fluessigkeit_nase_ohr',
-    ],
+    name_alt: 'Platzwunde am Kopf, Kopfhautwunde, Rissquetschwunde am Kopf, KoPlaWu, Stirnplatzwunde, Kopfplatzwunde, Kopfhautplatzwunde',
+    majorSignalIds: ['wunde__starke_anhaltende_blutung'],
     minorSignalIds: [
       'wunde__lokale_verschlechterung',
       'wunde__infektsekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Kopfhautverletzung',
-      'Gehirnerschütterung',
-      'Intrakranielle Blutung',
-    ],
-    consequences: ['einer Nachblutung, Wundinfektion oder übersehenen Schädel-Hirn-Verletzung'],
+    diagnoses: ['Kopfplatzwunde'],
+    consequences: ['Nachblutung, Wundinfektion oder Folgen einer übersehenen Schädel-Hirn-Verletzung'],
   },
 
   // -------------------------------------------------------------------------
@@ -5496,11 +5161,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_gangunsicherheit',
     ],
     minorSignalIds: [],
-    diagnoses: [
-      'Gehirnerschütterung',
-      'Schädelfraktur',
-      'Intrakranielle Blutung',
-    ],
+    diagnoses: ['Schädel-Hirn-Trauma'],
     consequences: ['einer übersehenen Hirnblutung, bleibenden Hirnschäden oder dem Tod'],
   },
 
@@ -5511,7 +5172,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'subkonjunktivale-blutung-atraumatisch-bvo',
     name: 'Bindehautblutung',
-    name_alt: 'Hyposphagma, subkonjunktivale Blutung, geplatztes Äderchen im Auge, Einblutung ins Augenweiß',
+    name_alt: 'Hyposphagma, subkonjunktivale Blutung, geplatztes Äderchen im Auge, Einblutung ins Augenweiß, Bindehauteinblutung',
     application: 'BvO',
     category: 'augen',
     majorSignalIds: [
@@ -5520,8 +5181,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'augen__wiederkehrende_einblutung', 'blutung__wiederkehrende_haut_schleimhautblutungen',
     ],
-    diagnoses: ['Hyposphagma', 'Gerinnungsstörung', 'Arterielle Hypertonie'],
-    consequences: ['einer übersehenen Gerinnungsstörung oder Blutdruckerkrankung mit wiederkehrenden Blutungen'],
+    diagnoses: ['Hyposphagma'],
+    consequences: ['wiederkehrenden Blutungen bei übersehener Gerinnungsstörung oder Blutdruckerkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -5531,7 +5192,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'symptomatische-bradykardie-verweigerung',
     name: 'Symptomatische Bradykardie',
-    name_alt: 'Bradykardie, langsamer Puls, Bradyarrhythmie, langsamer Herzschlag',
+    name_alt: 'Bradykardie, langsamer Puls, Bradyarrhythmie, langsamer Herzschlag, Symptomatische Bradyarrhythmie',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -5540,8 +5201,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_verwirrtheit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Bradykarde Herzrhythmusstörung', 'Akutes Koronarsyndrom', 'Elektrolytstörung'],
-    consequences: ['erneuten Ohnmachten, Sturzverletzungen, unzureichender Hirn-/Herzdurchblutung, Herzstillstand oder dem Tod'],
+    diagnoses: ['Symptomatische Bradykardie'],
+    consequences: ['Ohnmachten, Sturzverletzungen, Organschäden, Herzstillstand oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5551,7 +5212,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'synkope-verweigerung',
     name: 'Ungeklärte Synkope',
-    name_alt: 'Ohnmacht unklarer Ursache, Bewusstlosigkeit, plötzlicher Bewusstseinsverlust, erstmalige Synkope',
+    name_alt: 'Ohnmacht unklarer Ursache, Bewusstlosigkeit, plötzlicher Bewusstseinsverlust, erstmalige Synkope, Ungeklärte Synkope',
     application: 'Verweigerung',
     category: 'neuro',
     majorSignalIds: [
@@ -5560,8 +5221,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_krampfanfaelle', 'kreislauf__neue_probleme',
     ],
     minorSignalIds: [],
-    diagnoses: ['Herzrhythmusstörung', 'Strukturelle Herzerkrankung', 'Lungenembolie'],
-    consequences: ['erneuten Ohnmachten mit Sturzverletzungen, übersehener Herzerkrankung, Kreislaufstillstand, bleibenden Schäden oder dem Tod'],
+    diagnoses: ['Ungeklärte Synkope'],
+    consequences: ['erneuten Ohnmachten, Sturzverletzungen, Kreislaufstillstand oder dem Tod bei übersehener Herzerkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -5571,7 +5232,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'synkope-bvo',
     name: 'Synkope',
-    name_alt: 'Ohnmacht, Kreislaufkollaps, kurzzeitiger Bewusstseinsverlust, ohnmächtig geworden',
+    name_alt: 'Ohnmacht, Kreislaufkollaps, kurzzeitiger Bewusstseinsverlust, ohnmächtig geworden, Synkope',
     application: 'BvO',
     category: 'neuro',
     majorSignalIds: [
@@ -5582,8 +5243,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'neuro__leichter_wiederkehrender_schwindel',
     ],
-    diagnoses: ['Reflexsynkope', 'Orthostatische Hypotonie', 'Herzrhythmusstörung'],
-    consequences: ['erneuten Ohnmachten mit Sturzverletzungen oder einer übersehenen behandlungsbedürftigen Herzrhythmusstörung'],
+    diagnoses: ['Synkope'],
+    consequences: ['erneuten Ohnmachten, Sturzverletzungen oder Folgen einer übersehenen Herzrhythmusstörung'],
   },
 
   {
@@ -5591,16 +5252,12 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'synkope-bvo',
     name: 'Orthostatische Synkope',
     name_alt: 'Orthostatischer Kollaps, Ohnmacht beim Aufstehen, orthostatische Ohnmacht, Kreislaufkollaps beim Aufstehen',
-    majorSignalIds: [
-      'neuro__neue_bewusstlosigkeit', 'thorax__schmerzen_druck', 'pulmo__neue_luftnot',
-      'kreislauf__anhaltendes_herzrasen', 'neuro__neue_einseitige_schwaeche', 'neuro__neue_sprachstoerung',
-      'kreislauf__neue_probleme',
-    ],
+    majorSignalIds: [],
     minorSignalIds: [
       'neuro__leichter_lageschwindel',
     ],
-    diagnoses: ['Orthostatische Hypotonie', 'Dehydratation', 'Medikamentös bedingte Hypotonie'],
-    consequences: ['erneuten Blutdruckabfällen, Sturzverletzungen oder übersehenem Flüssigkeitsmangel/Blutverlust'],
+    diagnoses: ['Orthostatische Synkope'],
+    consequences: ['erneuten Blutdruckabfällen, Sturzverletzungen oder Folgen übersehenen Flüssigkeitsmangels/Blutverlusts'],
   },
 
   {
@@ -5608,16 +5265,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'synkope-bvo',
     name: 'Vasovagale Synkope',
     name_alt: 'Reflexsynkope, vasovagaler Kollaps, reflektorische Ohnmacht, vasovagale Ohnmacht',
-    majorSignalIds: [
-      'neuro__neue_bewusstlosigkeit', 'thorax__schmerzen_druck', 'pulmo__neue_luftnot',
-      'kreislauf__anhaltendes_herzrasen', 'neuro__neue_einseitige_schwaeche', 'neuro__neue_sprachstoerung',
-      'kreislauf__neue_probleme',
-    ],
-    minorSignalIds: [
-      'neuro__leichter_wiederkehrender_schwindel',
-    ],
-    diagnoses: ['Vasovagale Synkope', 'Herzrhythmusstörung'],
-    consequences: ['erneuten Ohnmachten, Sturzverletzungen oder verzögerter Erkennung einer anderen Kreislaufursache'],
+    majorSignalIds: [],
+    minorSignalIds: [],
+    diagnoses: ['Vasovagale Synkope'],
+    consequences: ['erneuten Ohnmachten, Sturzverletzungen oder Folgen einer übersehenen Kreislauferkrankung'],
   },
 
   // -------------------------------------------------------------------------
@@ -5627,7 +5278,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'tauchunfall-dekompressionsverdacht-verweigerung',
     name: 'Tauchunfall',
-    name_alt: 'Dekompressionsunfall, Dekompressionskrankheit, Taucherkrankheit, Caissonkrankheit',
+    name_alt: 'Dekompressionsunfall, Dekompressionskrankheit, Taucherkrankheit, Caissonkrankheit, DCS, Dekompressionserkrankung',
     application: 'Verweigerung',
     category: 'umwelt',
     majorSignalIds: [
@@ -5636,8 +5287,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'thorax__schmerzen_druck', 'haut__marmorierung', 'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: ['Dekompressionskrankheit', 'Arterielle Gasembolie', 'Lungenbarotrauma'],
-    consequences: ['bleibenden Nerven-/Rückenmarksschäden, Lähmungen, Atem-/Kreislaufversagen oder dem Tod'],
+    diagnoses: ['Tauchunfall'],
+    consequences: ['bleibenden Nervenschäden, Lähmungen, Atem-/Kreislaufversagen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5647,7 +5298,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'thoraxschmerz-nicht-traumatisch-schwer-verweigerung',
     name: 'Brustschmerz ohne Trauma',
-    name_alt: 'Thoraxschmerz, Brustkorbschmerz, Brustenge, Brustdruck',
+    name_alt: 'Thoraxschmerz, Brustkorbschmerz, Brustenge, Brustdruck, Brustschmerzen',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -5655,23 +5306,24 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit', 'kreislauf__anhaltendes_herzrasen', 'neuro__neue_einseitige_schwaeche',
     ],
     minorSignalIds: [],
-    diagnoses: ['Akutes Koronarsyndrom', 'Akutes Aortensyndrom', 'Lungenembolie'],
-    consequences: ['übersehenem Herzinfarkt/Gefäßeinriss, Herzrhythmusstörungen, Kreislaufstillstand, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Brustschmerz ohne Trauma'],
+    consequences: ['Herz-/Gefäßschäden, Herzrhythmusstörungen, Kreislaufstillstand oder dem Tod'],
   },
 
   {
     id: 'aortensyndrom-verdacht-verweigerung',
     parentId: 'thoraxschmerz-nicht-traumatisch-schwer-verweigerung',
     name: 'Akutes Aortensyndrom',
-    name_alt: 'Aortendissektion, Aorteneinriss, intramurales Aortenhämatom, AAS',
+    name_alt: 'Aortendissektion, Aorteneinriss, intramurales Aortenhämatom, AAS, Hauptschlagader',
     majorSignalIds: [
-      'thorax__schmerzen_druck', 'ruecken__starke_schmerzen', 'abdomen__zunehmende_schmerzen',
-      'neuro__neue_einseitige_schwaeche', 'neuro__neue_sprachstoerung', 'extremitaet__kalte_extremitaet',
-      'kreislauf__neue_probleme', 'neuro__neue_bewusstlosigkeit',
+      'ruecken__starke_schmerzen',
+      'abdomen__zunehmende_schmerzen',
+      'neuro__neue_sprachstoerung',
+      'extremitaet__kalte_extremitaet',
     ],
     minorSignalIds: [],
-    diagnoses: ['Aortendissektion', 'Aortenruptur', 'Akutes Koronarsyndrom'],
-    consequences: ['einem Riss der Hauptschlagader, innerem Verbluten, Schlaganfall, Organversagen oder dem Tod'],
+    diagnoses: ['Akutes Aortensyndrom'],
+    consequences: ['innerem Verbluten, Schlaganfall, Organversagen oder dem Tod'],
   },
 
   {
@@ -5679,13 +5331,10 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'thoraxschmerz-nicht-traumatisch-schwer-verweigerung',
     name: 'Akutes Koronarsyndrom',
     name_alt: 'ACS, Herzinfarkt, Myokardinfarkt, instabile Angina pectoris',
-    majorSignalIds: [
-      'thorax__schmerzen_druck', 'pulmo__neue_luftnot', 'kreislauf__neue_probleme',
-      'kreislauf__anhaltendes_herzrasen', 'neuro__neue_bewusstlosigkeit', 'intox__uebelkeit_erbrechen',
-    ],
+    majorSignalIds: ['intox__uebelkeit_erbrechen'],
     minorSignalIds: [],
-    diagnoses: ['Myokardinfarkt', 'Instabile Angina pectoris', 'Herzrhythmusstörung'],
-    consequences: ['fortschreitendem Herzmuskelschaden, lebensbedrohlichen Herzrhythmusstörungen, Herzversagen, Kreislaufstillstand oder dem Tod'],
+    diagnoses: ['Akutes Koronarsyndrom'],
+    consequences: ['Herzmuskelschäden, Herzrhythmusstörungen, Herzversagen, Kreislaufstillstand oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5710,22 +5359,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'trauma__druckschmerz_an_prellstelle',
       'thorax__fieber_auswurf',
     ],
-    diagnoses: [
-      'Brustwandprellung',
-      'Rippenfraktur',
-      'Pneumothorax',
-    ],
-    consequences: ['einer unbemerkten Rippenfraktur, einem Lungenkollaps oder einer Lungenentzündung bei schmerzbedingter Schonatmung'],
+    diagnoses: ['Brustkorbprellung'],
+    consequences: ['Lungenkollaps, Lungenentzündung oder Folgen eines übersehenen Rippenbruchs'],
   },
 
   // -------------------------------------------------------------------------
-  // Thoraxverletzung [Verweigerung]
+  // Brustkorbverletzung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'thoraxtrauma-verweigerung',
-    name: 'Thoraxverletzung',
-    name_alt: 'Thoraxtrauma, Brustkorbverletzung, Rippenverletzung, Rippenbruch, Rippenfraktur, Brustbeinverletzung, Sternumfraktur',
+    name: 'Brustkorbverletzung',
+    name_alt: 'Thoraxtrauma, Brustkorbverletzung, Rippenverletzung, Rippenbruch, Rippenfraktur, Brustbeinverletzung, Sternumfraktur, Thoraxverletzung',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -5737,13 +5382,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit',
     ],
     minorSignalIds: [],
-    diagnoses: [
-      'Rippenfraktur',
-      'Pneumothorax',
-      'Hämatothorax',
-      'Lungenkontusion',
-    ],
-    consequences: ['einer unbemerkten Lungenverletzung, einer Blutung im Brustkorb, Atem- oder Kreislaufversagen'],
+    diagnoses: ['Thoraxverletzung'],
+    consequences: ['Lungenverletzung, Blutung im Brustkorb oder Atem-/Kreislaufversagen'],
   },
 
   // -------------------------------------------------------------------------
@@ -5753,7 +5393,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'tiefe-venenthrombose-verdacht-verweigerung',
     name: 'Tiefe Venenthrombose',
-    name_alt: 'TVT, Phlebothrombose, tiefe Beinvenenthrombose, Beinvenengerinnsel',
+    name_alt: 'TVT, Phlebothrombose, tiefe Beinvenenthrombose, Beinvenengerinnsel, Thrombose',
     application: 'Verweigerung',
     category: 'kreislauf',
     majorSignalIds: [
@@ -5765,8 +5405,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'extremitaet__durchblutungszeichen',
     ],
     minorSignalIds: [],
-    diagnoses: ['Tiefe Venenthrombose', 'Lungenembolie'],
-    consequences: ['Lungenembolie, bleibender Beinschwellung/Hautschädigung, schwerer Durchblutungsstörung des Beins oder dem Tod'],
+    diagnoses: ['Tiefe Venenthrombose'],
+    consequences: ['Lungenembolie, bleibender Beinschwellung, Hautschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5776,7 +5416,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'trachealkanuelenkomplikation-verweigerung',
     name: 'Trachealkanülenproblem',
-    name_alt: 'Trachealkanülenkomplikation, verstopfte Trachealkanüle, Kanülendislokation, Tracheostomablutung',
+    name_alt: 'Trachealkanülenkomplikation, verstopfte Trachealkanüle, Kanülendislokation, Tracheostomablutung, Tracheostoma, Trachealkanüle',
     application: 'Verweigerung',
     category: 'atmung',
     majorSignalIds: [
@@ -5788,8 +5428,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__bewusstseinsstoerung',
     ],
     minorSignalIds: [],
-    diagnoses: ['Trachealkanülenverlegung', 'Trachealkanülendislokation', 'Tracheale Blutung'],
-    consequences: ['Atemwegsverschluss, Erstickung, massiver Blutung, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Trachealkanülenproblem'],
+    consequences: ['Atemwegsverschluss, massiver Blutung, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5810,8 +5450,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'neuro__wiederkehrende_gesichtsschmerzen',
     ],
-    diagnoses: ['Trigeminusneuralgie', 'Herpes zoster', 'Pulpitis'],
-    consequences: ['anhaltenden Schmerzen, Flüssigkeitsmangel oder verzögerter Erkennung einer anderen Ursache der Gesichtsschmerzen'],
+    diagnoses: ['Trigeminusneuralgie'],
+    consequences: ['anhaltenden Schmerzen, Flüssigkeitsmangel oder Folgen einer übersehenen Gesichtsschmerzursache'],
   },
 
   // -------------------------------------------------------------------------
@@ -5821,7 +5461,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'trinkschwaeche-junger-saeugling-verweigerung',
     name: 'Trinkschwäche beim Säugling',
-    name_alt: 'Trinkverweigerung, trinkschwaches Baby, Säugling trinkt schlecht, verminderte Trinkmenge',
+    name_alt: 'Trinkverweigerung, trinkschwaches Baby, Säugling trinkt schlecht, verminderte Trinkmenge, Baby trinkt nicht',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -5830,8 +5470,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__atempausen', 'abdomen__gruenes_erbrechen',
     ],
     minorSignalIds: [],
-    diagnoses: ['Schwere Infektion/Sepsis', 'Dehydratation', 'Hypoglykämie'],
-    consequences: ['schwerer Austrocknung, Unterzuckerung, einer übersehenen Infektion, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Trinkschwäche beim Säugling'],
+    consequences: ['Austrocknung, Unterzuckerung, bleibenden Hirnschäden oder dem Tod bei übersehener Infektion'],
   },
 
   // -------------------------------------------------------------------------
@@ -5855,8 +5495,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'muskeln__anhaltende_leichte_schmerzen',
     ],
-    diagnoses: ['Muskelüberlastung', 'Muskelverletzung', 'Rhabdomyolyse'],
-    consequences: ['einer übersehenen Muskelverletzung, anhaltender Funktionseinschränkung oder Nierenschäden bei Muskelzerfall'],
+    diagnoses: ['Muskelschmerz nach Belastung'],
+    consequences: ['anhaltendem Funktionsverlust oder Nierenschäden bei übersehener Muskelverletzung'],
   },
 
   // -------------------------------------------------------------------------
@@ -5866,7 +5506,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'apnoe-zyanoseereignis-saeugling-verweigerung',
     name: 'Atempause oder Zyanose beim Säugling',
-    name_alt: 'Apnoe beim Säugling, Baby läuft blau an, Säuglingsapnoe, Atempause beim Baby',
+    name_alt: 'Apnoe beim Säugling, Baby läuft blau an, Säuglingsapnoe, Atempause beim Baby, BRUE, ALTE, Blaufärbung beim Säugling',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -5874,8 +5514,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__zunehmende_schlaefrigkeit', 'neuro__neue_krampfanfaelle', 'paediatrie__trinkschwaeche',
     ],
     minorSignalIds: [],
-    diagnoses: ['Apnoe unklarer Ursache', 'Schwere Infektion', 'Krampfanfall'],
-    consequences: ['erneuten Atemstillständen, Sauerstoffmangel, bleibenden Hirnschäden oder dem Tod'],
+    diagnoses: ['Atempause/Zyanose beim Säugling'],
+    consequences: ['erneutem Atemstillstand, Sauerstoffmangel, bleibenden Hirnschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -5895,18 +5535,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'temperatur__nachlassendes_kaeltezittern',
     ],
     minorSignalIds: [],
-    diagnoses: ['Unterkühlung', 'Herzrhythmusstörung', 'Hypoglykämie'],
-    consequences: ['weiterer Auskühlung, lebensbedrohlichen Herzrhythmusstörungen, Atem-/Kreislaufstillstand oder dem Tod'],
+    diagnoses: ['Unterkühlung'],
+    consequences: ['Herzrhythmusstörungen, Atem-/Kreislaufstillstand oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
-  // Starke vaginale Blutung [Verweigerung]
+  // Starke Scheidenblutung [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'vaginale-blutung-schwer-verweigerung',
-    name: 'Starke vaginale Blutung',
-    name_alt: 'Starke Scheidenblutung, vaginale Hämorrhagie, gynäkologische Blutung, Blutabgang vaginal',
+    name: 'Starke Scheidenblutung',
+    name_alt: 'Starke Scheidenblutung, vaginale Hämorrhagie, gynäkologische Blutung, Blutabgang vaginal, Starke vaginale Blutung',
     application: 'Verweigerung',
     category: 'gyn',
     majorSignalIds: [
@@ -5914,8 +5554,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_bewusstlosigkeit', 'pulmo__neue_luftnot',
     ],
     minorSignalIds: [],
-    diagnoses: ['Akute uterine Blutung', 'Fehlgeburt', 'Extrauteringravidität'],
-    consequences: ['starkem Blutverlust, Kreislaufversagen, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Starke vaginale Blutung'],
+    consequences: ['Blutverlust, Kreislaufversagen, bleibenden Organschäden oder dem Tod'],
   },
 
   {
@@ -5923,17 +5563,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     parentId: 'vaginale-blutung-schwer-verweigerung',
     name: 'Blutung nach der Geburt',
     name_alt: 'Postpartale Blutung, postpartale Hämorrhagie, PPH, Nachgeburtsblutung',
-    majorSignalIds: [
-      'gyn__starke_vaginale_blutung', 'gyn__grosse_blutklumpen_wochenfluss', 'kreislauf__neue_probleme',
-      'neuro__neue_bewusstlosigkeit', 'pulmo__neue_luftnot', 'infekt__fieber_schuettelfrost',
-    ],
+    majorSignalIds: ['gyn__grosse_blutklumpen_wochenfluss', 'infekt__fieber_schuettelfrost'],
     minorSignalIds: [],
-    diagnoses: ['Uterusatonie', 'Plazentaretention', 'Geburtsverletzung'],
-    consequences: ['massivem Blutverlust, Gerinnungsstörungen, Organversagen, notwendiger Gebärmutterentfernung oder dem Tod'],
+    diagnoses: ['Blutung nach der Geburt'],
+    consequences: ['Blutverlust, Organversagen, notwendiger Gebärmutterentfernung oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
-  // Verkehrsunfall ohne aktuelle Beschwerden [BvO]
+  // Verkehrsunfall ohne Beschwerden [BvO]
   // Fachliche Orientierung zu verzögerten Beschwerden, abgerufen am 03.12.2026:
   // https://www.nhs.uk/conditions/head-injury-and-concussion/
   // https://www.nhs.uk/conditions/whiplash/
@@ -5941,12 +5578,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
 
   {
     id: 'verkehrsunfall-ohne-beschwerden-bvo',
-    name: 'Verkehrsunfall ohne aktuelle Beschwerden',
-    name_alt: 'Verkehrsunfall, VU, beschwerdefreier Verkehrsunfall, Unfall ohne Beschwerden, '
-      + 'PKW-Unfall, PKW, Autounfall, Verkehrsunfall mit PKW, Auffahrunfall, '
-      + 'Fahrradunfall, Fahrrad, Fahrradsturz, Radunfall, Radfahrer, E-Bike-Unfall, Pedelec-Unfall, '
-      + 'Motorradunfall, Motorrad, Motorradsturz, Motorradfahrer, Kraftradunfall, '
-      + 'Busunfall, Bus, Omnibusunfall, Linienbusunfall, Reisebusunfall, Sturz im Bus',
+    name: 'Verkehrsunfall ohne Beschwerden',
+    name_alt: 'Verkehrsunfall, VU, beschwerdefreier Verkehrsunfall, Unfall ohne Beschwerden, PKW-Unfall, PKW, Autounfall, Verkehrsunfall mit PKW, Auffahrunfall, Fahrradunfall, Fahrrad, Fahrradsturz, Radunfall, Radfahrer, E-Bike-Unfall, Pedelec-Unfall, Motorradunfall, Motorrad, Motorradsturz, Motorradfahrer, Kraftradunfall, Busunfall, Bus, Omnibusunfall, Linienbusunfall, Reisebusunfall, Sturz im Bus, Verkehrsunfall ohne aktuelle Beschwerden',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -5957,18 +5590,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'kreislauf__neue_probleme', 'extremitaet__belastungsunfaehigkeit',
     ],
     minorSignalIds: ['trauma__anhaltende_leichte_schmerzen', 'trauma__anhaltende_schwellung'],
-    diagnoses: ['Verdeckte Verletzung', 'Innere Blutung'],
+    diagnoses: ['Verkehrsunfall ohne Beschwerden'],
     consequences: ['einer verzögert erkannten Verletzung oder inneren Blutung'],
   },
 
   // -------------------------------------------------------------------------
-  // Druck durch einen Verband [BvO]
+  // Verbanddruck [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'verbanddruck-vollstaendig-behoben-bvo',
-    name: 'Druck durch einen Verband',
-    name_alt: 'Druckverband zu eng, einschnürender Verband, Verbanddruck, Verband drückt',
+    name: 'Verbanddruck',
+    name_alt: 'Druckverband zu eng, einschnürender Verband, Verbanddruck, Verband drückt, Druck durch einen Verband',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -5980,8 +5613,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'verband__wiederkehrendes_druckgefuehl',
     ],
-    diagnoses: ['Druckbedingte Nervenkompression', 'Durchblutungsstörung', 'Kompartmentsyndrom'],
-    consequences: ['erneuten Druckschäden, Durchblutungsstörungen oder bleibenden Nerven-/Muskelschäden'],
+    diagnoses: ['Verbanddruck'],
+    consequences: ['Druckschäden, Durchblutungsstörungen oder bleibenden Nerven-/Muskelschäden'],
   },
 
   // -------------------------------------------------------------------------
@@ -6000,8 +5633,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'gyn__sichtbare_nabelschnur', 'gyn__starke_anhaltende_unterbauchschmerzen',
     ],
     minorSignalIds: [],
-    diagnoses: ['Vorzeitiger Blasensprung', 'Chorioamnionitis', 'Nabelschnurvorfall'],
-    consequences: ['aufsteigenden Infektionen, Nabelschnurkompression, kindlichem Sauerstoffmangel, bleibenden Schäden oder dem Tod des Kindes'],
+    diagnoses: ['Vorzeitiger Blasensprung'],
+    consequences: ['Infektionen, kindlichem Sauerstoffmangel, bleibenden Schäden oder dem Tod des Kindes'],
   },
 
   // -------------------------------------------------------------------------
@@ -6011,7 +5644,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'hochrisikofremdkoerper-verschluckt-verweigerung',
     name: 'Gefährlicher Fremdkörper verschluckt',
-    name_alt: 'Fremdkörperingestion, Knopfzelle verschluckt, Magnete verschluckt, spitzen Gegenstand verschluckt',
+    name_alt: 'Fremdkörperingestion, Knopfzelle verschluckt, Magnete verschluckt, spitzen Gegenstand verschluckt, Batterie verschluckt, Fremdkörper verschluckt',
     application: 'Verweigerung',
     category: 'paediatrie',
     majorSignalIds: [
@@ -6020,8 +5653,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'infekt__fieber_schuettelfrost',
     ],
     minorSignalIds: [],
-    diagnoses: ['Fremdkörperimpaktion', 'Speiseröhren-/Darmverletzung', 'Verätzung durch Knopfzelle'],
-    consequences: ['Speiseröhren-/Darmdurchbruch, lebensbedrohlichen Blutungen, Fistelbildung, schweren Infektionen oder dem Tod'],
+    diagnoses: ['Gefährlicher Fremdkörper verschluckt'],
+    consequences: ['Speiseröhren-/Darmdurchbruch, Blutungen, Fisteln, schweren Infektionen oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -6040,8 +5673,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'gyn__starke_anhaltende_unterbauchschmerzen',
     ],
     minorSignalIds: [],
-    diagnoses: ['Vorzeitige Wehentätigkeit', 'Drohende Frühgeburt', 'Chorioamnionitis'],
-    consequences: ['einer Frühgeburt, kindlicher Atemnot, Infektionen, bleibenden Entwicklungsstörungen oder dem Tod des Kindes'],
+    diagnoses: ['Vorzeitige Wehen'],
+    consequences: ['Frühgeburt, kindlicher Atemnot, Infektionen, Entwicklungsstörungen oder dem Tod des Kindes'],
   },
 
   // -------------------------------------------------------------------------
@@ -6062,8 +5695,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot',
     ],
     minorSignalIds: [],
-    diagnoses: ['Wirbelsäulenfraktur', 'Rückenmarkverletzung', 'Cauda-equina-Syndrom'],
-    consequences: ['instabilen Wirbelsäulenverletzungen, bleibenden Lähmungen, Blasen-/Darmstörungen oder Atemversagen'],
+    diagnoses: ['Wirbelsäulenverletzung'],
+    consequences: ['bleibenden Lähmungen, Blasen-/Darmstörungen oder Atemversagen'],
   },
 
   // -------------------------------------------------------------------------
@@ -6082,12 +5715,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'neuro__neue_beinlaehmung',
     ],
     minorSignalIds: ['ruecken__anhaltender_kreuzschmerz'],
-    diagnoses: [
-      'Akuter Kreuzschmerz',
-      'Bandscheibenvorfall',
-      'Cauda-equina-Syndrom',
-    ],
-    consequences: ['einer übersehenen Nervenkompression mit Lähmungen oder bleibender Blasen- und Darmstörung'],
+    diagnoses: ['Kreuzschmerzen'],
+    consequences: ['Lähmungen oder bleibenden Blasen-/Darmstörungen bei übersehener Nervenkompression'],
   },
 
   // -------------------------------------------------------------------------
@@ -6106,8 +5735,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'pulmo__neue_luftnot',
     ],
     minorSignalIds: [],
-    diagnoses: ['Endometritis puerperalis', 'Plazentarest', 'Sepsis'],
-    consequences: ['einer Blutvergiftung, schweren Gebärmutterinfektion, bleibenden Organschäden oder dem Tod'],
+    diagnoses: ['Wochenbettinfektion'],
+    consequences: ['Blutvergiftung, bleibenden Organschäden oder dem Tod'],
   },
 
   // -------------------------------------------------------------------------
@@ -6117,7 +5746,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   {
     id: 'wunddrainage-aeusseres-problem-vollstaendig-behoben-bvo',
     name: 'Äußere Störung der Wunddrainage',
-    name_alt: 'Redon-Drainage, Redondrainage, Drainageschlauch, Sogverlust der Wunddrainage',
+    name_alt: 'Redon-Drainage, Redondrainage, Drainageschlauch, Sogverlust der Wunddrainage, Wunddrainage, Drainageproblem',
     application: 'BvO',
     category: 'trauma',
     majorSignalIds: [
@@ -6135,24 +5764,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__infektsekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Drainagefunktionsstörung',
-      'Postoperatives Serom',
-      'Wundinfektion',
-    ],
-    consequences: [
-      'erneuten Flüssigkeitsansammlungen, Wundinfektionen oder verzögerter Wundheilung',
-    ],
+    diagnoses: ['Äußere Drainagestörung'],
+    consequences: ['Flüssigkeitsansammlungen, Wundinfektionen oder verzögerter Wundheilung'],
   },
 
   // -------------------------------------------------------------------------
-  // Wunddrainagekomplikation [Verweigerung]
+  // Komplikation an der Wunddrainage [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'wunddrainage-komplikation-verweigerung',
-    name: 'Wunddrainagekomplikation',
-    name_alt: 'Redon-Komplikation, Drainagedislokation, undichte Wunddrainage, verstopfte Redondrainage',
+    name: 'Komplikation an der Wunddrainage',
+    name_alt: 'Redon-Komplikation, Drainagedislokation, undichte Wunddrainage, verstopfte Redondrainage, Wunddrainage, Redon, Wunddrainagekomplikation',
     application: 'Verweigerung',
     category: 'trauma',
     majorSignalIds: [
@@ -6170,24 +5793,18 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__infektsekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Postoperatives Serom',
-      'Postoperative Nachblutung',
-      'Wundinfektion',
-    ],
-    consequences: [
-      'Flüssigkeitsansammlungen, Abszessen, fortschreitendem Blutverlust oder erneuter Operationsbedürftigkeit',
-    ],
+    diagnoses: ['Wunddrainagekomplikation'],
+    consequences: ['Flüssigkeitsansammlungen, Abszessen, Blutverlust oder erneuter Operation'],
   },
 
   // -------------------------------------------------------------------------
-  // Technische Störung am VAC-Verband [BvO]
+  // Technische VAC-Störung [BvO]
   // -------------------------------------------------------------------------
 
   {
     id: 'unterdruck-wundtherapie-technisches-problem-vollstaendig-behoben-bvo',
-    name: 'Technische Störung am VAC-Verband',
-    name_alt: 'Unterdruck-Wundtherapie, Vakuumverband, NPWT, VAC-Alarm',
+    name: 'Technische VAC-Störung',
+    name_alt: 'Unterdruck-Wundtherapie, Vakuumverband, NPWT, VAC-Alarm, VAC, NPWT-Störung, VAC-Pumpe, Technische Störung am VAC-Verband',
     application: 'BvO',
     category: 'haut',
     majorSignalIds: [
@@ -6205,24 +5822,20 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__infektsekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Technische Störung der Unterdruck-Wundtherapie',
-      'Wundheilungsstörung',
-      'Wundinfektion',
-    ],
+    diagnoses: ['Technische VAC-Störung'],
     consequences: [
       'verzögerter Wundheilung, Hautschäden, Wundinfektionen oder zusätzlichen Eingriffen',
     ],
   },
 
   // -------------------------------------------------------------------------
-  // Komplikation am VAC-Verband [Verweigerung]
+  // VAC-Komplikation [Verweigerung]
   // -------------------------------------------------------------------------
 
   {
     id: 'unterdruck-wundtherapie-komplikation-verweigerung',
-    name: 'Komplikation am VAC-Verband',
-    name_alt: 'Unterdruck-Wundtherapie, Vakuumverband, NPWT-Störung, VAC-Pumpenausfall',
+    name: 'VAC-Komplikation',
+    name_alt: 'Unterdruck-Wundtherapie, Vakuumverband, NPWT-Störung, VAC-Pumpenausfall, VAC, NPWT, Komplikation am VAC-Verband',
     application: 'Verweigerung',
     category: 'haut',
     majorSignalIds: [
@@ -6240,14 +5853,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'wunde__infektsekret',
     ],
     minorSpecialist: 'Chirurgen',
-    diagnoses: [
-      'Wundinfektion',
-      'Wundblutung',
-      'Wundheilungsstörung',
-    ],
-    consequences: [
-      'fortschreitenden Wundinfektionen, Blutverlust, Gewebeschäden oder erneuter Operationsbedürftigkeit',
-    ],
+    diagnoses: ['VAC-Komplikation'],
+    consequences: ['Wundinfektionen, Blutverlust, Gewebeschäden oder erneuter Operation'],
   },
 
   // -------------------------------------------------------------------------
@@ -6267,8 +5874,8 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     minorSignalIds: [
       'hno__anhaltende_mundschmerzen',
     ],
-    diagnoses: ['Pulpitis', 'Apikale Entzündung', 'Odontogener Abszess'],
-    consequences: ['fortschreitender Zahnentzündung, Abszessbildung, Zahnverlust oder Ausbreitung der Infektion in den Kiefer-/Halsbereich'],
+    diagnoses: ['Zahnschmerzen'],
+    consequences: ['Abszessbildung, Zahnverlust oder Infektionsausbreitung in Kiefer/Hals'],
   },
 
   // -------------------------------------------------------------------------
@@ -6289,15 +5896,14 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
       'haut__sich_vergroessernde_roetung_nach_stich', 'infekt__grippeaehnliche_beschwerden',
       'gelenk__anhaltende_leichte_schmerzen',
     ],
-    diagnoses: ['Lyme-Borreliose', 'FSME'],
-    consequences: ['einer unerkannten Borreliose mit Gelenk-/Nervenschäden oder einer Hirnhaut-/Gehirnentzündung durch FSME'],
+    diagnoses: ['Zeckenstich'],
+    consequences: ['Gelenk-/Nervenschäden durch Borreliose oder Hirnhaut-/Gehirnentzündung durch FSME'],
   },
 
 ]
 
 // ---------------------------------------------------------------------------
-// Öffentliche Schnittstelle: flache Listen ohne Datenduplikation.
-// filter erhält die Reihenfolge und die Referenzen auf die Originalobjekte.
+// Öffentliche Schnittstelle
 // ---------------------------------------------------------------------------
 
 export const DATA_Scenarios: readonly RedflagScenario[] = SCENARIO_ENTRIES.filter(
@@ -6308,7 +5914,6 @@ export const DATA_Subscenarios: readonly RedflagSubscenario[] = SCENARIO_ENTRIES
   (entry): entry is RedflagSubscenario => 'parentId' in entry,
 )
 
-/** Ein gemeinsamer Einstiegspunkt, ohne die Listen zu duplizieren. */
 export const DATA_Redflags: RedflagCatalog = {
   signals: DATA_Signals,
   scenarios: DATA_Scenarios,
