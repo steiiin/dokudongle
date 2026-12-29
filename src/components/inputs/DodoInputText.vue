@@ -1,5 +1,5 @@
 <template>
-  <div class="dd-input-text-wrap" :class="{ 'has-proofreading': proofreadingEnabled }">
+  <div class="dd-input-text-wrap" :class="{ 'has-proofreading': hasProofreadingTools }">
   <IonInput class="dd-input-text"
     ref="inputRef"
     v-model="inputValue"
@@ -172,6 +172,11 @@ const proof = useProofreadingInput({
     void nextTick(() => { isApplyingAssistMutation.value = false })
   },
 })
+const hasProofreadingTools = computed(() => proof.active.value && proof.status.status !== 'loading'
+  && (proof.status.status === 'error' || proof.issues.value.length > 0))
+const textAssistLoading = computed(() => (imeOperational.value && !isTextAssistReady.value)
+  || (proof.active.value && proof.status.status === 'loading'))
+
 const checkInput = (before: TextInputSnapshot, event: InputEvent, allowAutomaticCorrection = true) => proof.changed({
   sessionId: assistSessionId, contextId: props.assistContextId ?? 'single-line', before,
   after: snapshotInput(), inputType: event.inputType || 'insertText', data: event.data,
@@ -321,9 +326,10 @@ const handleInput = (event: Event) => {
 }
 
 const handleFocus = () => {
-  if (!imeOperational.value) return
+  if (!imeOperational.value && !proofreadingEnabled.value) return
   lastInputSnapshot = snapshotInput()
-  suggestionScope?.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) })
+  suggestionScope?.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) }, textAssistLoading)
+  if (!imeOperational.value) return
   updateTextSuggestions([])
   void refreshTextSuggestions()
 }

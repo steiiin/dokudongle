@@ -502,6 +502,9 @@ const proof = useProofreadingInput({
   },
 })
 
+const textAssistLoading = computed(() => !isTextAssistReady.value
+  || (proof.active.value && proof.status.status === 'loading'))
+
 const applyAssistMutation = async (mutation: TextMutation) => {
   isApplyingAssistMutation.value = true
   draft.value = draft.value.slice(0, mutation.start) + mutation.replacement + draft.value.slice(mutation.end)
@@ -653,7 +656,7 @@ const handleInput = (event: Event) => {
 const handleFocus = async () => {
   lastInputSnapshot = snapshotTextarea()
   isEditing.value = true
-  suggestionScope.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) })
+  suggestionScope.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) }, textAssistLoading)
   const revision = assistRevision
 
   const updated = cloneModelValue()

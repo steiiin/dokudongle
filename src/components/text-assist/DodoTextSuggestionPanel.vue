@@ -1,6 +1,9 @@
 <template>
-  <div v-if="suggestions.length" class="dd-suggestion-panel"
-    role="listbox" aria-label="Textvorschläge">
+  <div v-if="suggestions.length || loading" class="dd-suggestion-panel"
+    role="listbox" aria-label="Textvorschläge" :aria-busy="loading">
+    <span v-if="loading" class="dd-suggestion-loading" role="status" aria-label="Textassist lädt">
+      <IonSpinner name="crescent" aria-hidden="true" />
+    </span>
     <button
       v-for="suggestion in suggestions"
       :key="suggestion.id"
@@ -18,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { IonRippleEffect } from '@ionic/vue'
+import { IonRippleEffect, IonSpinner } from '@ionic/vue'
 import { isMaterialMode } from '@/utils/ripple'
 import type { TextSuggestion } from '@/services/text-assist'
 
@@ -26,6 +29,7 @@ const rippleEnabled = isMaterialMode()
 
 defineProps<{
   suggestions: TextSuggestion[]
+  loading?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -51,6 +55,18 @@ const selectSuggestion = (suggestion: TextSuggestion) => emit('select', suggesti
 
 .dd-suggestion-panel::-webkit-scrollbar {
   display: none;
+}
+
+.dd-suggestion-loading {
+  display: flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.dd-suggestion-loading ion-spinner {
+  width: 20px;
+  height: 20px;
 }
 
 .dd-suggestion {
