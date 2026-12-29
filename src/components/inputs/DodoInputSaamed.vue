@@ -100,7 +100,7 @@
             {{ currentTask.contraOk ? 'Kontraindikationen ausgeschlossen?' : 'Relative Kontraindikationen' }}
           </DodoInputToggle>
           <IonItem v-if="currentTask.contraOk === false" lines="none">
-            <DodoInputText v-model="currentTask.contraText"
+            <DodoInputText proofreading v-model="currentTask.contraText"
               label="Warum trotzdem?" :placeholder="currentOption?.indication.contraReason ?? 'Begründung eingeben …'">
             </DodoInputText>
           </IonItem>

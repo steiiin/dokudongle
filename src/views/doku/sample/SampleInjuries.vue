@@ -43,7 +43,7 @@
       <IonContent>
         <IonList>
           <IonItem>
-            <DodoInputText ref="injuryInput" v-model="draft.description"
+            <DodoInputText proofreading ref="injuryInput" v-model="draft.description"
               label="Beschreibung" placeholder="z.B. Platzwunde Stirn" />
           </IonItem>
           <IonItem v-if="showHeadExamples" lines="none">

@@ -35,15 +35,22 @@
           [ 'Ehepartner', 'Lebenspartner' ],
           [ 'Nachbar', 'Kollege', 'Betreuuer' ]
         ]"
-        allow-custom custom-label="Wer?" custom-placeholder="z.B. Tochter & Nachbarin"
+        allow-custom custom-label="Wer?" custom-placeholder="z.B. Mama+Onkel"
+        :suggestion-symbols="['+']"
         :ime-dictionary="{ autocorrect:['capitalize'] }" empty-label="Keiner">
       </DodoInputSelectChips>
 
       <DodoInputToggleOptional id="isAlone" label="Lebt allein?" lines="full"
         v-model="store.doku.setting.isAlone" />
 
-      <DodoInputToggleOptional id="isForcedEntry" label="Türöffnung?" lines="full"
-        v-model="store.doku.setting.isForcedEntry" />
+      <DodoExaminationItem id="forcedEntryBy" label="Türöffnung" show-line="full"
+        :assessed="store.doku.setting.forcedEntryBy.trim() !== ''"
+        @select="store.doku.setting.forcedEntryBy = 'Feuerwehr'"
+        @activate="forcedEntrySelect?.open()" @remove="store.doku.setting.forcedEntryBy = ''">
+        <DodoInputSelect proofreading ref="forcedEntrySelect" label="Türöffnung" v-model="store.doku.setting.forcedEntryBy" lines="none"
+          :options="['Feuerwehr', 'Polizei', 'Rettungsdienst', 'Pflegedienst']"
+          allow-custom custom-label="Durch wen?" custom-placeholder="z.B. Schlüsseldienst" />
+      </DodoExaminationItem>
 
       <DodoInputToggleOptional id="isBgCase" label="BG-Fall" lines="full"
         v-model="store.doku.setting.isBgCase" />
@@ -54,10 +61,12 @@
 
 <script setup lang="ts">
 
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import DodoInputSelect from '@/components/inputs/DodoInputSelect.vue'
 
 import { useDokuStore } from '@/store/doku'
 const store = useDokuStore()
 const ctx = computed(() => store.context)
+const forcedEntrySelect = ref<InstanceType<typeof DodoInputSelect>>()
 
 </script>

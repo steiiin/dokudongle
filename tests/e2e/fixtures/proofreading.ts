@@ -2,6 +2,9 @@ import { createApp, defineComponent, h, ref } from 'vue'
 import { createPinia } from 'pinia'
 import { IonicVue, IonApp, IonContent, IonItem } from '@ionic/vue'
 import DodoInputText from '../../../src/components/inputs/DodoInputText.vue'
+import DodoInputTextOptional from '../../../src/components/inputs/DodoInputTextOptional.vue'
+import DodoInputSelectChips from '../../../src/components/inputs/DodoInputSelectChips.vue'
+import type { SelectValue } from '../../../src/components/inputs/DodoInputSelect.vue'
 import DodoInputTextArea from '../../../src/components/inputs/DodoInputTextArea.vue'
 import { EnhanceableText } from '../../../src/types/protocol/input'
 import { PROOFREADING_SETTINGS_KEY, useProofreadingSettingsStore } from '../../../src/store/proofreading-settings'
@@ -48,6 +51,8 @@ await settings.hydrate()
 createApp(defineComponent({
   setup() {
     const text = ref(controlledPopover ? 'Testfehler' : ''), notes = ref(new EnhanceableText(''))
+    const enabled = ref(false)
+    const selected = ref<SelectValue[]>(['Bekannt', text.value])
     const assistReady = ref(false)
     void textAssistService.initialize().then(() => { assistReady.value = true })
     return () => h(IonApp, {}, () => h(IonContent, {}, () => [
@@ -57,10 +62,23 @@ createApp(defineComponent({
         h('output', { id: 'engine-status' }, proofreadingManager.state.status),
         h('output', { id: 'assist-status' }, assistReady.value ? 'ready' : 'loading'),
         h('output', { id: 'mode' }, settings.mode),
-        h(IonItem, {}, () => h(DodoInputText, { label: 'Freitext', imeDictionary: {}, modelValue: text.value,
+        ...(params.get('field') === 'optional' ? [
+          h(DodoInputTextOptional, { toggleLabel: 'Sensibilität gestört?', toggle: enabled.value,
+            textLabel: 'Wie?', text: text.value, proofreading: true,
+            'onUpdate:toggle': (value: boolean) => { enabled.value = value },
+            'onUpdate:text': (value: string) => { text.value = value } }),
+          h('output', { id: 'field-value' }, text.value),
+          h('output', { id: 'field-active' }, String(enabled.value)),
+        ] : params.get('field') === 'chips' ? [
+          h(DodoInputSelectChips, { label: 'Sehbeschwerden', modelValue: selected.value, options: ['Bekannt'],
+            allowCustom: true, customMode: 'append', proofreading: true,
+            'onUpdate:modelValue': (value: SelectValue[]) => { selected.value = value } }),
+          h('output', { id: 'field-value' }, selected.value.join('|')),
+        ] : [h(IonItem, {}, () => h(DodoInputText, { label: 'Freitext', imeDictionary: {}, modelValue: text.value,
           'onUpdate:modelValue': (value: string) => { text.value = value } })),
         h(DodoInputTextArea, { title: 'Notizen', assistContextId: 'situation', modelValue: notes.value,
           'onUpdate:modelValue': (value: EnhanceableText) => { notes.value = value } }),
+        ]),
       ]),
     ]))
   },

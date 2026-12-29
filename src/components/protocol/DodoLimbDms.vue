@@ -2,7 +2,7 @@
   <DodoInputSelect :model-value="limb.dms.state" label="pDMS" :options="options" :lines="lines"
     @update:model-value="setState" @ionDismiss="focusDeficit" />
   <IonItem v-if="limb.dms.state === 'gestoert'">
-    <DodoInputText ref="deficitInput" v-model="limb.dms.deficit" label="pDMS-Störung" placeholder="z. B. Taubheit" />
+    <DodoInputText proofreading ref="deficitInput" v-model="limb.dms.deficit" label="pDMS-Störung" placeholder="z. B. Taubheit" />
   </IonItem>
 </template>
 

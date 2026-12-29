@@ -19,7 +19,7 @@
     <DodoInputToggle lines="full" v-model="details.mucus">
       Schleimbeimengungen
     </DodoInputToggle>
-    <DodoInputTextOptional lines="none"
+    <DodoInputTextOptional proofreading lines="none"
       toggle-label="Letzten Stuhlgang erfassen?" v-model:toggle="details.lastBowel.active"
       text-label="Wann?" text-placeholder="z.B. 2d" v-model:text="details.lastBowel.value">
     </DodoInputTextOptional>

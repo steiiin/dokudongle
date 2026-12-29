@@ -210,7 +210,7 @@
           </DodoInputSelect>
         </DodoExaminationItem>
 
-        <DodoInputSelect v-model="store.doku.xabcDe.neuro.value.gazeDeviation"
+        <DodoInputSelect proofreading v-model="store.doku.xabcDe.neuro.value.gazeDeviation"
           label="Blickdeviation" lines="full" allow-custom custom-label="Wie?" custom-placeholder="z.B. Herdblick"
           :options="[
             { value: '', label: 'Keine' },
@@ -304,7 +304,7 @@
           :assessed="store.doku.xabcDe.neuro.value.isExamined('sensitivity')"
           @update:assessed="store.doku.xabcDe.neuro.value.assessment.sensitivity = $event ? 'active' : 'inactive'"
           @select="store.doku.xabcDe.neuro.value.sensitivity.active = true" @remove="resetNeuroField('sensitivity')" @activate="sensitivityInput?.focus()">
-          <DodoInputTextOptional ref="sensitivityInput" lines="none"
+          <DodoInputTextOptional proofreading ref="sensitivityInput" lines="none"
             toggle-label="Sensibilität gestört?" v-model:toggle="store.doku.xabcDe.neuro.value.sensitivity.active" @update:toggle="store.doku.xabcDe.neuro.value.assessment.sensitivity = 'active'"
             text-label="Wie?" text-placeholder="z.B. Taubheit li. Arm" v-model:text="store.doku.xabcDe.neuro.value.sensitivity.value" @update:text="store.doku.xabcDe.neuro.value.assessment.sensitivity = 'active'">
           </DodoInputTextOptional>
@@ -314,7 +314,7 @@
           :assessed="store.doku.xabcDe.neuro.value.isExamined('paraesthesia')"
           @update:assessed="store.doku.xabcDe.neuro.value.assessment.paraesthesia = $event ? 'active' : 'inactive'"
           @select="store.doku.xabcDe.neuro.value.paraesthesia.active = true" @remove="resetNeuroField('paraesthesia')" @activate="paraesthesiaInput?.focus()">
-          <DodoInputTextOptional ref="paraesthesiaInput" lines="none"
+          <DodoInputTextOptional proofreading ref="paraesthesiaInput" lines="none"
             toggle-label="Parästhesien?" v-model:toggle="store.doku.xabcDe.neuro.value.paraesthesia.active" @update:toggle="store.doku.xabcDe.neuro.value.assessment.paraesthesia = 'active'"
             text-label="Wie?" text-placeholder="z.B. Kribbeln li. Arm" v-model:text="store.doku.xabcDe.neuro.value.paraesthesia.value" @update:text="store.doku.xabcDe.neuro.value.assessment.paraesthesia = 'active'">
           </DodoInputTextOptional>

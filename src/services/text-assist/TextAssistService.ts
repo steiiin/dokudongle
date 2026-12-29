@@ -342,6 +342,16 @@ export class TextAssistService {
     suggestion: TextSuggestion,
     mode: ImeMode = 'default',
   ): TextMutation | null {
+    if (suggestion.type === 'symbol') {
+      if (mode !== 'default' || snapshot.isComposing) return null
+      this.invalidateSession(sessionId, snapshot)
+      return {
+        start: snapshot.selectionStart,
+        end: snapshot.selectionEnd,
+        replacement: suggestion.replacement,
+        cursor: snapshot.selectionStart + suggestion.replacement.length,
+      }
+    }
     if (mode === 'default' && suggestion.id.startsWith('follow-up:')) {
       if (snapshot.isComposing) return null
       const current = this.followUpSuggestions(sessionId, snapshot).find(candidate => candidate.id === suggestion.id)
