@@ -38,4 +38,8 @@ const store = useDokuStore()
   --card-bg: var(--decent-primary)
 }
 
+ion-card-content ion-list {
+  padding: 0;
+}
+
 </style>

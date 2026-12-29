@@ -1,5 +1,5 @@
 <template>
-  <DodoContainerCard :title="ctx.isTrauma ? 'Situation & Unfallmechanik' : 'Situation'">
+  <DodoContainerCard :title="ctx.isTrauma ? 'Situation & Unfallmechanik' : 'Situation'" card-in-card>
 
 
     <BlockVerlegungCard v-if="store.doku.flavors.verlegung" />
