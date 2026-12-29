@@ -45,7 +45,8 @@ const props = withDefaults(defineProps<{
   imeDictionary?: ImeDictionary,
   imeMode?: ImeMode,
   assistContextId?: string,
-}>(), { proofreading: undefined })
+  suggestionSymbols?: readonly string[],
+}>(), { proofreading: undefined, suggestionSymbols: () => [] })
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void,
@@ -71,11 +72,12 @@ let assistInputsInFlight = 0
 let componentUnmounted = false
 let textAssistInitialization: Promise<void> | null = null
 
-const imeEnabled = computed(() => props.imeDictionary !== undefined || props.imeMode === 'locations')
+const imeEnabled = computed(() => props.imeDictionary !== undefined || props.imeMode === 'locations'
+  || props.suggestionSymbols.length > 0)
 const imeOperational = computed(() => imeEnabled.value && isTextAssistAvailable.value)
 const imeConfigurationSignature = computed(() => !imeEnabled.value
   ? null
-  : JSON.stringify([props.imeMode ?? 'default', props.imeDictionary]))
+  : JSON.stringify([props.imeMode ?? 'default', props.imeDictionary, props.suggestionSymbols]))
 
 const inputValue = computed({
   get: () => props.modelValue,
@@ -176,7 +178,19 @@ const checkInput = (before: TextInputSnapshot, event: InputEvent, allowAutomatic
 }, allowAutomaticCorrection)
 
 const updateTextSuggestions = (suggestions: TextSuggestion[]) => {
-  suggestionScope?.update(suggestionOwner, suggestions)
+  const snapshot = snapshotInput()
+  const symbols: TextSuggestion[] = imeOperational.value && !snapshot.isComposing && props.imeMode !== 'locations'
+    ? [...new Set(props.suggestionSymbols)].filter(Boolean).map(symbol => ({
+      id: `symbol:${symbol}`,
+      label: symbol,
+      replacement: symbol,
+      type: 'symbol',
+      score: 0,
+      start: snapshot.selectionStart,
+      end: snapshot.selectionEnd,
+    }))
+    : []
+  suggestionScope?.update(suggestionOwner, [...symbols, ...suggestions])
 }
 
 const applyAssistMutation = async (mutation: TextMutation, sourceText: string) => {
@@ -247,6 +261,7 @@ const refreshTextSuggestions = async () => {
 }
 
 const applyTextSuggestion = async (suggestion: TextSuggestion) => {
+  if (suggestion.type === 'symbol' && !props.suggestionSymbols.includes(suggestion.replacement)) return
   const snapshot = snapshotInput()
   const mutation = textAssistService.applySuggestion(
     assistSessionId,
@@ -257,6 +272,7 @@ const applyTextSuggestion = async (suggestion: TextSuggestion) => {
   )
   assistRevision += 1
   if (mutation) await applyAssistMutation(mutation, snapshot.text)
+  if (mutation && suggestion.type === 'symbol') nativeInput.value?.focus({ preventScroll: true })
   await refreshTextSuggestions()
 }
 
@@ -308,6 +324,7 @@ const handleFocus = () => {
   if (!imeOperational.value) return
   lastInputSnapshot = snapshotInput()
   suggestionScope?.activate(suggestionOwner, (suggestion) => { void applyTextSuggestion(suggestion) })
+  updateTextSuggestions([])
   void refreshTextSuggestions()
 }
 

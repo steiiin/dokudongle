@@ -8,7 +8,7 @@ import type { OptionInput, SelectValue } from '@/components/inputs/DodoInputSele
 
 const focus = vi.fn()
 const TextStub = defineComponent({
-  props: ['modelValue', 'label', 'placeholder', 'labelColor', 'imeDictionary', 'assistContextId'],
+  props: ['modelValue', 'label', 'placeholder', 'labelColor', 'imeDictionary', 'assistContextId', 'suggestionSymbols'],
   emits: ['update:modelValue', 'leaved-empty'],
   setup(_, { expose }) { expose({ setFocus: focus }) },
   template: '<input />',
@@ -281,7 +281,7 @@ describe('DodoInputSelectChips', () => {
   test('opens and focuses one custom input after dismissal and forwards input props', async () => {
     focus.mockClear()
     const wrapper = mountSelect({ modelValue: ['a'], allowCustom: true })
-    await wrapper.setProps({ customLabel: 'Details', customPlaceholder: 'Type here', labelColor: 'warning', assistContextId: 'example', lines: 'inset', description: 'Choose values' })
+    await wrapper.setProps({ customLabel: 'Details', customPlaceholder: 'Type here', labelColor: 'warning', assistContextId: 'example', suggestionSymbols: ['+'], lines: 'inset', description: 'Choose values' })
     await wrapper.get('.dd-input-select-chips').trigger('click')
     const customRow = wrapper.get('.dd-input-select-chips__custom')
     expect(customRow.element.tagName).toBe('BUTTON')
@@ -294,7 +294,7 @@ describe('DodoInputSelectChips', () => {
     expect(wrapper.find('.dd-input-select-chips__custom').exists()).toBe(false)
     expect(focus).not.toHaveBeenCalled()
     const input = wrapper.getComponent(DodoInputText)
-    expect(input.props()).toMatchObject({ modelValue: '', label: '↳ Details', placeholder: 'Type here', labelColor: 'warning', assistContextId: 'example' })
+    expect(input.props()).toMatchObject({ modelValue: '', label: '↳ Details', placeholder: 'Type here', labelColor: 'warning', assistContextId: 'example', suggestionSymbols: ['+'] })
     expect(wrapper.findAllComponents(IonItem).slice(0, 2).map(item => item.props('lines'))).toEqual(['none', 'inset'])
     wrapper.getComponent(IonModal).vm.$emit('didDismiss')
     await nextTick()

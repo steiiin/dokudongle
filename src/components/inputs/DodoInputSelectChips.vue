@@ -19,6 +19,7 @@
     <DodoInputText ref="customInput" :model-value="customText"
       :label="'↳ ' + (customLabel ?? 'Andere')" :placeholder="customPlaceholder"
       :label-color="labelColor" :ime-dictionary="imeDictionary" :assist-context-id="assistContextId"
+      :suggestion-symbols="suggestionSymbols"
       @update:model-value="updateCustomText" @leaved-empty="leaveEmpty" />
   </IonItem>
 
@@ -96,6 +97,7 @@ const props = withDefaults(defineProps<{
   customPlaceholder?: string
   imeDictionary?: ImeDictionary
   assistContextId?: string
+  suggestionSymbols?: readonly string[]
   lines?: 'full' | 'inset' | 'none'
 }>(), {
   emptyLabel: 'Keiner',

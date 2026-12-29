@@ -284,7 +284,7 @@ describe('setting nursing wording', () => {
     expect(setting.helpers).toEqual(['nursing'])
   })
 
-  test.each(['Pflegedienst', 'Pflegepersonal', 'Angehörige', 'Tochter & Nachbarin'])(
+  test.each(['Pflegedienst', 'Pflegepersonal', 'Angehörige', 'Tochter & Nachbarin', 'Mama+Onkel'])(
     'preserves literal helper text %j at any location', helpers => {
       const setting = new Setting()
       setting.helpers = [helpers]
@@ -313,6 +313,8 @@ describe('setting nursing wording', () => {
     const helpers = wrapper.getComponent(DodoInputSelectChips)
     const location = selects.find(select => select.props('label') === 'Einsatzort')!
     expect(helpers.props('options').flat()).toContainEqual({ value: 'nursing', label: 'Pflege' })
+    expect(helpers.props('suggestionSymbols')).toEqual(['+'])
+    expect(helpers.props('customPlaceholder')).toBe('z.B. Mama+Onkel')
 
     helpers.vm.$emit('update:modelValue', ['nursing'])
     for (const [value, expected] of [
@@ -326,6 +328,10 @@ describe('setting nursing wording', () => {
       expect(store.doku.setting.helpers).toEqual(['nursing'])
       expect(helpers.props('modelValue')).toEqual(['nursing'])
     }
+    helpers.vm.$emit('update:modelValue', ['Mama+Onkel'])
+    await wrapper.vm.$nextTick()
+    expect(store.doku.setting.helpers).toEqual(['Mama+Onkel'])
+    expect(store.doku.setting.generateText()).toContain('Mama+Onkel vor Ort.')
     wrapper.unmount()
   })
 })

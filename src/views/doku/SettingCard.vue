@@ -35,7 +35,8 @@
           [ 'Ehepartner', 'Lebenspartner' ],
           [ 'Nachbar', 'Kollege', 'Betreuuer' ]
         ]"
-        allow-custom custom-label="Wer?" custom-placeholder="z.B. Tochter & Nachbarin"
+        allow-custom custom-label="Wer?" custom-placeholder="z.B. Mama+Onkel"
+        :suggestion-symbols="['+']"
         :ime-dictionary="{ autocorrect:['capitalize'] }" empty-label="Keiner">
       </DodoInputSelectChips>
 

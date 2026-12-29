@@ -1,4 +1,4 @@
-export type TextSuggestionType = 'word' | 'phrase' | 'snippet'
+export type TextSuggestionType = 'word' | 'phrase' | 'snippet' | 'symbol'
 
 export interface TextMutation {
   start: number
@@ -111,7 +111,11 @@ export interface SnippetSuggestion extends BaseTextSuggestion {
   snippetId: string
 }
 
-export type TextSuggestion = WordSuggestion | PhraseSuggestion | SnippetSuggestion
+export interface SymbolSuggestion extends BaseTextSuggestion {
+  type: 'symbol'
+}
+
+export type TextSuggestion = WordSuggestion | PhraseSuggestion | SnippetSuggestion | SymbolSuggestion
 
 export interface WordStats {
   word: string
