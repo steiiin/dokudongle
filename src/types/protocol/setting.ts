@@ -1,12 +1,12 @@
 import { textIf } from "@/utils/filter"
-import { capitalizeBegin, concatDoku, suffix } from "@/utils/text"
+import { capitalizeBegin, concatDoku, prefix, suffix } from "@/utils/text"
 
 export class Setting {
 
   public mobility: string
   public location: string
   public helpers: string[]
-  public isForcedEntry: boolean
+  public forcedEntryBy: string
   public isBgCase: boolean
   public isAlone: boolean
 
@@ -17,7 +17,7 @@ export class Setting {
     this.mobility = ''
     this.location = ''
     this.helpers = []
-    this.isForcedEntry = false
+    this.forcedEntryBy = ''
     this.isBgCase = false
     this.isAlone = false
   }
@@ -28,7 +28,7 @@ export class Setting {
     return this.mobility == ''
       && this.location == ''
       && this.helpers.length == 0
-      && !this.isForcedEntry
+      && this.forcedEntryBy.trim() == ''
       && !this.isBgCase
       && !this.isAlone
   }
@@ -46,7 +46,7 @@ export class Setting {
         this.location,
         textIf('alleinlebend', this.isAlone),
         this.mobility,
-        textIf('Notfalltüröffnung', this.isForcedEntry),
+        prefix('Türöffnung durch', this.forcedEntryBy),
         textIf('BG-Fall', this.isBgCase),
         suffix(helpers, 'vor Ort'),
       ])

@@ -42,8 +42,10 @@
       <DodoInputToggleOptional id="isAlone" label="Lebt allein?" lines="full"
         v-model="store.doku.setting.isAlone" />
 
-      <DodoInputToggleOptional id="isForcedEntry" label="Türöffnung?" lines="full"
-        v-model="store.doku.setting.isForcedEntry" />
+      <DodoInputSelect label="Türöffnung" v-model="store.doku.setting.forcedEntryBy" lines="full"
+        empty-label="Keine Angabe"
+        :options="['Feuerwehr', 'Polizei', 'Rettungsdienst', 'Pflegedienst']"
+        allow-custom custom-label="Durch wen?" custom-placeholder="z.B. Schlüsseldienst" />
 
       <DodoInputToggleOptional id="isBgCase" label="BG-Fall" lines="full"
         v-model="store.doku.setting.isBgCase" />

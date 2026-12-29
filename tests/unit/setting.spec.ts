@@ -10,7 +10,7 @@ import DodoInputSelectChips from '@/components/inputs/DodoInputSelectChips.vue'
 import DodoInputToggle from '@/components/inputs/DodoInputToggle.vue'
 import DodoInputToggleOptional from '@/components/inputs/DodoInputToggleOptional.vue'
 import { useDokuStore } from '@/store/doku'
-import { loadDokuState, saveDokuState } from '@/store/persistence'
+import { loadDokuState, saveDokuState, type ProtocolHistoryEntry } from '@/store/persistence'
 import { Setting } from '@/types/protocol/setting'
 import SettingCard from '@/views/doku/SettingCard.vue'
 
@@ -63,10 +63,10 @@ describe('setting BG-Fall', () => {
   test('places BG-Fall after forced entry and respects scene visibility', () => {
     const store = useDokuStore()
     Object.assign(store.doku.setting, {
-      location: 'Werkhalle', isForcedEntry: true, isBgCase: true, helpers: ['Kollege'],
+      location: 'Werkhalle', forcedEntryBy: 'Feuerwehr', isBgCase: true, helpers: ['Kollege'],
     })
     expect(store.doku.setting.generateText().trim())
-      .toBe('Werkhalle; Notfalltüröffnung; BG-Fall; Kollege vor Ort.')
+      .toBe('Werkhalle; Türöffnung durch Feuerwehr; BG-Fall; Kollege vor Ort.')
     store.doku.flavors.verlegung = true
     expect(store.context.requireSceneDetails).toBe(false)
     expect(store.generatedProtocol).not.toContain('BG-Fall')
@@ -102,6 +102,88 @@ describe('setting BG-Fall', () => {
   })
 })
 
+describe('setting forced entry', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    vi.clearAllMocks()
+  })
+
+  test('selects an organization or custom text and clears the protocol text', async () => {
+    const store = useDokuStore()
+    const wrapper = shallowMount(SettingCard, {
+      global: { renderStubDefaultSlot: true },
+    })
+    const select = wrapper.findAllComponents(DodoInputSelect)
+      .find(select => select.props('label') === 'Türöffnung')!
+    expect(select.props()).toMatchObject({
+      modelValue: '',
+      options: ['Feuerwehr', 'Polizei', 'Rettungsdienst', 'Pflegedienst'],
+      emptyLabel: 'Keine Angabe',
+      allowCustom: true,
+      customLabel: 'Durch wen?',
+      customPlaceholder: 'z.B. Schlüsseldienst',
+    })
+    expect(store.doku.setting.isEmpty).toBe(true)
+    expect(store.doku.setting.generateText()).toBe('')
+
+    for (const value of ['Feuerwehr', 'Polizei', 'Rettungsdienst', 'Pflegedienst', '  Schlüsseldienst  ']) {
+      select.vm.$emit('update:modelValue', value)
+      await nextTick()
+      expect(select.props('modelValue')).toBe(value)
+      expect(store.doku.setting.isEmpty).toBe(false)
+      expect(store.doku.setting.generateText().trim()).toBe(`Türöffnung durch ${value.trim()}.`)
+      expect(store.generatedProtocol).toContain(`Türöffnung durch ${value.trim()}`)
+    }
+
+    for (const value of ['', ' \t ']) {
+      select.vm.$emit('update:modelValue', value)
+      await nextTick()
+      expect(store.doku.setting.isEmpty).toBe(true)
+      expect(store.doku.setting.generateText()).toBe('')
+      expect(store.generatedProtocol).not.toContain('Türöffnung')
+    }
+  })
+
+  test.each(['Feuerwehr', 'Schlüsseldienst'])('persists, restores, resets and recovers %s from history', async value => {
+    const store = useDokuStore()
+    store.doku.setting.forcedEntryBy = value
+    await store.persistToStorage()
+    const saved = vi.mocked(saveDokuState).mock.lastCall![0]
+    expect(saved.doku.setting.forcedEntryBy).toBe(value)
+    expect(saved.doku.setting).not.toHaveProperty('isForcedEntry')
+    vi.mocked(loadDokuState).mockResolvedValueOnce(saved)
+
+    setActivePinia(createPinia())
+    const restored = useDokuStore()
+    await restored.hydrateFromStorage()
+    expect(restored.doku.setting.forcedEntryBy).toBe(value)
+    expect(restored.doku.setting.generateText().trim()).toBe(`Türöffnung durch ${value}.`)
+    await restored.newProtocol()
+    expect(restored.doku.setting.forcedEntryBy).toBe('')
+    expect(restored.doku.setting.isEmpty).toBe(true)
+    expect(await restored.restoreProtocolFromHistory(restored.protocolHistory[0].id)).toBe(true)
+    expect(restored.doku.setting.forcedEntryBy).toBe(value)
+    expect(restored.doku.setting.generateText().trim()).toBe(`Türöffnung durch ${value}.`)
+  })
+
+  test.each([true, false, undefined])('discards legacy forced entry %s in active and archived protocols', async legacyValue => {
+    const doku = { setting: { location: 'Bahnhof', isForcedEntry: legacyValue } }
+    vi.mocked(loadDokuState).mockResolvedValueOnce({
+      schemaVersion: 1,
+      doku,
+      protocolHistory: [{ id: 'legacy', archivedAt: '2026-12-01T12:00:00Z', doku: doku as unknown as ProtocolHistoryEntry['doku'] }],
+    })
+    const store = useDokuStore()
+    await store.hydrateFromStorage()
+    expect(store.doku.setting.forcedEntryBy).toBe('')
+    expect(store.doku.setting.generateText().trim()).toBe('Bahnhof.')
+    expect(store.doku.setting).not.toHaveProperty('isForcedEntry')
+    expect(await store.restoreProtocolFromHistory('legacy')).toBe(true)
+    expect(store.doku.setting.forcedEntryBy).toBe('')
+    expect(store.doku.setting.generateText().trim()).toBe('Bahnhof.')
+  })
+})
+
 describe('setting optional toggles', () => {
   const global = {
     renderStubDefaultSlot: true,
@@ -113,7 +195,6 @@ describe('setting optional toggles', () => {
   }
   const flags = [
     ['isAlone', 'Lebt allein?', 'alleinlebend'],
-    ['isForcedEntry', 'Türöffnung?', 'Notfalltüröffnung'],
     ['isBgCase', 'BG-Fall', 'BG-Fall'],
   ] as const
 
@@ -155,7 +236,7 @@ describe('setting optional toggles', () => {
 
   test('groups mixed states in source order and preserves inputs and toggle instances', async () => {
     const store = useDokuStore()
-    store.doku.setting.isForcedEntry = true
+    store.doku.setting.isAlone = true
     const wrapper = mount(SettingCard, { global })
     const order = () => Array.from(wrapper.get('ion-list-stub').element.children)
       .map(el => el.getAttribute('data-examination') ?? el.getAttribute('label'))
@@ -164,20 +245,20 @@ describe('setting optional toggles', () => {
     const location = wrapper.findAllComponents(DodoInputSelect)
       .find(select => select.props('label') === 'Einsatzort')!
     location.vm.$emit('update:modelValue', 'Häuslichkeit')
-    expect(order()).toEqual(['Einsatzort', 'isForcedEntry', 'Mobilität', 'Vor Ort', 'isAlone', 'isBgCase'])
+    expect(order()).toEqual(['Einsatzort', 'Mobilität', 'Vor Ort', 'isAlone', 'Türöffnung', 'isBgCase'])
     expect(toggles().at(-1)!.props('lines')).toBe('none')
 
     store.doku.setting.isBgCase = true
     await nextTick()
-    expect(order()).toEqual(['Einsatzort', 'isForcedEntry', 'isBgCase', 'Mobilität', 'Vor Ort', 'isAlone'])
+    expect(order()).toEqual(['Einsatzort', 'Mobilität', 'Vor Ort', 'isAlone', 'Türöffnung', 'isBgCase'])
     expect(wrapper.get('[data-examination="isBgCase"]').getComponent(IonToggle).props('modelValue')).toBe(true)
-    expect(toggles().find(toggle => toggle.props('id') === 'isBgCase')!.props('lines')).toBe('full')
+    expect(toggles().find(toggle => toggle.props('id') === 'isAlone')!.props('lines')).toBe('full')
     expect(toggles().at(-1)!.props('lines')).toBe('none')
 
-    store.doku.setting.isForcedEntry = false
+    store.doku.setting.isAlone = false
     await nextTick()
-    expect(order()).toEqual(['Einsatzort', 'isBgCase', 'Mobilität', 'Vor Ort', 'isAlone', 'isForcedEntry'])
-    expect(wrapper.get('[data-examination="isForcedEntry"]').classes()).toContain('examination-inactive')
+    expect(order()).toEqual(['Einsatzort', 'Mobilität', 'Vor Ort', 'Türöffnung', 'isBgCase', 'isAlone'])
+    expect(wrapper.get('[data-examination="isAlone"]').classes()).toContain('examination-inactive')
     toggles().forEach(toggle => expect(toggle.vm.$).toBe(original.get(toggle.props('id'))))
     expect(wrapper.findAllComponents(DodoInputSelect).find(select => select.props('label') === 'Einsatzort')!.vm.$).toBe(location.vm.$)
     expect(location.props('modelValue')).toBe('Häuslichkeit')
