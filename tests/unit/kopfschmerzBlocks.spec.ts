@@ -78,6 +78,15 @@ describe('Kopfschmerz text rendering', () => {
     )
   })
 
+  test('renders the new qualities in stable order with wound-localized pain', () => {
+    const state = createKopfschmerzBlockState()
+    state.details.location = [WOUND_LOCATION]
+    state.details.quality = ['brennend']
+    expect(rendered.render(state)?.text).toBe('Kopfschmerzen: im Wundbereich; brennend.')
+    state.details.quality = ['brennend', 'bohrend', 'ziehend', 'stechend']
+    expect(rendered.render(state)?.text).toBe('Kopfschmerzen: im Wundbereich; stechend, ziehend, bohrend, brennend.')
+  })
+
   test.each(['minimal', 'leicht', 'mittel', 'stark', 'maximal'] as const)('renders severity %s and distinguishes it from unassessed', value => {
     const state = createKopfschmerzBlockState()
     state.details.severity = value
@@ -463,6 +472,76 @@ describe('wound-localized headache and SHT', () => {
     store.doku.sampler.symptoms.trauma.head.isInjured = true
     return store
   }
+
+  test.each(['abwählen', 'Stirn', 'Gesamter Kopf', 'Trauma deaktivieren'])(
+    'offers burning only for wound pain and clears it on %s while retaining other qualities', async change => {
+      const store = setup()
+      store.doku.ident.age.timespan = 35
+      store.doku.sampler.symptoms.trauma.head.isInjured = true
+      const form = shallowMount(BlockKopfschmerzCard, { global })
+      const chip = (label: string) => form.findAllComponents(DodoToggleChip).find(item => item.text() === label)
+      expect(chip('brennend')).toBeUndefined()
+      for (const quality of ['ziehend', 'bohrend']) {
+        expect(chip(quality)!.props('color')).toBe('primary')
+        chip(quality)!.vm.$emit('update:modelValue', true)
+      }
+      store.setFlavor('trauma', true)
+      await nextTick()
+      expect(chip('brennend')).toBeUndefined()
+      chip(WOUND_LOCATION)!.vm.$emit('update:modelValue', true)
+      await nextTick()
+      expect(chip('brennend')!.props('color')).toBe('warning')
+      const head = store.doku.sampler.symptoms.trauma.head
+      const previousState = head.headState.title
+      expect(previousState).toBe('SHT unwahrscheinlich')
+      chip('brennend')!.vm.$emit('update:modelValue', true)
+      await nextTick()
+      expect(head.headState.title).toBe(previousState)
+      head.wasInitiallyUnconscious = true
+      expect(head.hasSHTIndicators).toBe(true)
+      expect(store.textAreaBlocks[0].text).toContain('stechend, ziehend, bohrend, brennend')
+      chip('brennend')!.vm.$emit('update:modelValue', false)
+      expect(store.doku.textAreaBlocks.kopfschmerz.details.quality).not.toContain('brennend')
+      chip('brennend')!.vm.$emit('update:modelValue', true)
+
+      if (change === 'Trauma deaktivieren') store.setFlavor('trauma', false)
+      else if (change === 'abwählen') chip(WOUND_LOCATION)!.vm.$emit('update:modelValue', false)
+      else chip(change)!.vm.$emit('update:modelValue', true)
+      await nextTick()
+      expect(chip('brennend')).toBeUndefined()
+      expect(store.doku.textAreaBlocks.kopfschmerz.details.quality).toEqual(['stechend', 'ziehend', 'bohrend'])
+      expect(store.textAreaBlocks[0].text).not.toContain('brennend')
+    },
+  )
+
+  test.each([
+    { trauma: true, location: [WOUND_LOCATION], keepBurning: true },
+    { trauma: false, location: [WOUND_LOCATION], keepBurning: false },
+    { trauma: true, location: [], keepBurning: false },
+    { trauma: true, location: ['Stirn'], keepBurning: false },
+    { trauma: true, location: [WOUND_LOCATION, 'Stirn'], keepBurning: false },
+    { trauma: true, location: [WOUND_LOCATION, 'gesamter Kopf'], keepBurning: false },
+  ])('normalizes burning on load and history restore: $trauma / $location', async ({ trauma, location, keepBurning }) => {
+    const store = setupTrauma()
+    const qualities = ['stechend', 'ziehend', 'bohrend', 'brennend']
+    store.doku.flavors.trauma = trauma
+    store.doku.textAreaBlocks.kopfschmerz.details.location = location
+    store.doku.textAreaBlocks.kopfschmerz.details.quality = [...qualities]
+    await store.persistToStorage()
+    const saved = JSON.parse(JSON.stringify(vi.mocked(saveDokuState).mock.lastCall![0]))
+    vi.mocked(loadDokuState).mockResolvedValue(saved)
+    await store.hydrateFromStorage()
+    const expected = keepBurning ? qualities : qualities.filter(quality => quality !== 'brennend')
+    expect(store.doku.textAreaBlocks.kopfschmerz.details.quality).toEqual(expected)
+    await store.newProtocol()
+    const entry = store.protocolHistory[0]
+    // Also cover historical entries that still contain an unavailable quality.
+    entry.doku.textAreaBlocks.kopfschmerz.details.location = location
+    entry.doku.textAreaBlocks.kopfschmerz.details.quality = [...qualities]
+    expect(await store.restoreProtocolFromHistory(entry.id)).toBe(true)
+    expect(store.doku.textAreaBlocks.kopfschmerz.details.quality).toEqual(expected)
+    expect(store.textAreaBlocks[0].text.includes('brennend')).toBe(keepBurning)
+  })
 
   test('shows a yellow trauma-only chip, with exclusive selection and shared SHT state', async () => {
     const store = setup()

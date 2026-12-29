@@ -2,6 +2,35 @@ export {}
 
 for (const width of [375, 1024]) {
   describe(`wound-localized headache at ${width}px`, () => {
+    it('offers yellow burning wound pain and retains the regular qualities when changing location', () => {
+      cy.viewport(width, 900)
+      cy.visit('/tests/e2e/fixtures/examination.html?all&shortcuts&trauma')
+      cy.get('[data-block-source="kopfschmerz"]').scrollIntoView().click()
+      cy.contains('ion-modal:visible ion-chip', 'brennend').should('not.exist')
+      for (const quality of ['ziehend', 'bohrend']) {
+        cy.contains('ion-modal:visible ion-chip', quality).scrollIntoView()
+          .should('have.attr', 'color', 'primary').click()
+      }
+      cy.contains('ion-modal:visible ion-chip', 'Im Wundbereich').scrollIntoView().click()
+      cy.contains('ion-modal:visible ion-chip', 'brennend').scrollIntoView()
+        .should('have.attr', 'color', 'warning').click()
+      cy.get('#report').should('contain.text', 'im Wundbereich; ziehend, bohrend, brennend')
+      cy.contains('ion-modal:visible ion-chip', 'Stirn').scrollIntoView().click()
+      cy.contains('ion-modal:visible ion-chip', 'brennend').should('not.exist')
+      cy.get('#report').should('contain.text', 'ziehend, bohrend').and('not.contain.text', 'brennend')
+      cy.contains('ion-modal:visible ion-chip', 'Im Wundbereich').click()
+      cy.contains('ion-modal:visible ion-chip', 'brennend').should('have.class', 'DdToggleChip--inactive')
+
+      cy.visit('/tests/e2e/fixtures/examination.html?disability&shortcuts')
+      cy.get('[data-block-source="kopfschmerz"]').scrollIntoView().click()
+      cy.contains('ion-modal:visible ion-chip', 'brennend').should('not.exist')
+      for (const quality of ['ziehend', 'bohrend']) {
+        cy.contains('ion-modal:visible ion-chip', quality).scrollIntoView()
+          .should('have.attr', 'color', 'primary').click()
+      }
+      cy.get('#report').should('contain.text', 'Kopfschmerzen: ziehend, bohrend.')
+    })
+
     it('edits sides, course and severity with chips and selects', () => {
       cy.viewport(width, 900)
       cy.visit('/tests/e2e/fixtures/examination.html?disability&shortcuts')

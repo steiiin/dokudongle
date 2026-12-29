@@ -42,7 +42,8 @@
     <IonItemDivider><IonLabel>Charakter</IonLabel></IonItemDivider>
     <IonItem>
       <div class="chip-container">
-        <DodoToggleChip v-for="entry in qualityOptions" :key="entry" color="primary"
+        <DodoToggleChip v-for="entry in visibleQualities" :key="entry"
+          :color="entry === BURNING_QUALITY ? 'warning' : 'primary'"
           :model-value="details.quality.includes(entry)"
           @update:model-value="toggleSelection('quality', entry, $event)">{{ entry }}</DodoToggleChip>
       </div>
@@ -87,6 +88,7 @@ import { severityOptions } from '@/data/blocks/bauchschmerz'
 import type { KopfschmerzDetails } from '@/types/blocks/kopfschmerz'
 import {
   locationOptions, WOUND_LOCATION, qualityOptions, provocationOptions, progressionOptions, patternOptions, renderKopfschmerzText,
+  BURNING_QUALITY, canSelectBurningQuality, clearUnavailableKopfschmerzQuality,
 } from '@/data/blocks/kopfschmerz'
 
 const store = useDokuStore()
@@ -106,6 +108,8 @@ function toggleSelection(field: 'location' | 'quality' | 'provocation', label: s
 }
 
 const wholeHead = computed(() => details.value.location.includes('gesamter Kopf'))
+const visibleQualities = computed(() => qualityOptions.filter(quality =>
+  quality !== BURNING_QUALITY || canSelectBurningQuality(details.value, store.context.isTrauma)))
 const visibleLocations = computed(() => locationOptions.filter(location => !wholeHead.value || location === 'gesamter Kopf'))
 const visibleProgressions = computed(() => progressionOptions.filter(entry => !details.value.progression || entry.value === details.value.progression))
 const visiblePatterns = computed(() => patternOptions.filter(entry => !details.value.pattern || entry.value === details.value.pattern))
@@ -121,6 +125,7 @@ function toggleLocation(label: string, enabled: boolean) {
       ? [] : details.value.location.filter(value => value !== 'gesamter Kopf' && value !== WOUND_LOCATION)
   }
   toggleSelection('location', label, enabled)
+  clearUnavailableKopfschmerzQuality(details.value, store.context.isTrauma)
 }
 </script>
 

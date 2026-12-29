@@ -5,7 +5,8 @@ import { severityOptions } from '@/data/blocks/bauchschmerz'
 
 export const locationOptions = ['Stirn', 'Schläfe', 'Hinterkopf', 'hinter dem Auge', 'gesamter Kopf'] as const
 export const WOUND_LOCATION = 'Im Wundbereich'
-export const qualityOptions = ['drückend', 'pulsierend–pochend', 'stechend'] as const
+export const BURNING_QUALITY = 'brennend'
+export const qualityOptions = ['drückend', 'pulsierend–pochend', 'stechend', 'ziehend', 'bohrend', BURNING_QUALITY] as const
 export const provocationOptions = ['körperliche Belastung', 'Husten–Pressen', 'Lagewechsel'] as const
 export const progressionOptions = [
   { value: 'zunehmend', label: 'Zunehmend' },
@@ -16,6 +17,16 @@ export const patternOptions = [
   { value: 'anhaltend', label: 'Anhaltend' },
   { value: 'attackenartig', label: 'Attackenartig' },
 ] as const
+
+export function canSelectBurningQuality(details: KopfschmerzDetails, isTrauma: boolean): boolean {
+  return isTrauma && details.location.length === 1 && details.location[0] === WOUND_LOCATION
+}
+
+export function clearUnavailableKopfschmerzQuality(details: KopfschmerzDetails, isTrauma: boolean): void {
+  if (!canSelectBurningQuality(details, isTrauma)) {
+    details.quality = details.quality.filter(quality => quality !== BURNING_QUALITY)
+  }
+}
 
 /** Übernimmt auch die früher gespeicherte numerische NRS in die gemeinsame Schmerzskala. */
 export function normalizeKopfschmerzSeverity(input: unknown): KopfschmerzDetails['severity'] {

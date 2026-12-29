@@ -16,7 +16,7 @@ import { assembleOutputGroups, outputFromFragments, type GeneratedOutput, type O
 import { resetQuickies } from '@/data/quickies'
 import { discardReanimationSnapshot, setReanimation } from '@/store/reanimation'
 import { TEXT_AREA_BLOCK_SOURCES, createTextAreaBlockSourceState, resolveTextAreaBlocks } from '@/data/blocks/text-area-blocks'
-import { createKopfschmerzBlockState, normalizeKopfschmerzSeverity, WOUND_LOCATION } from '@/data/blocks/kopfschmerz'
+import { createKopfschmerzBlockState, normalizeKopfschmerzSeverity, clearUnavailableKopfschmerzQuality, WOUND_LOCATION } from '@/data/blocks/kopfschmerz'
 import { createSchwindelBlockState } from '@/data/blocks/schwindel'
 import { createSehenBlockState } from '@/data/blocks/sehen'
 import { createIntoxicationBlockState, createIntoxicationSubstanceDetails, intoxicationBasisOptions, renderIntoxicationSummary } from '@/data/blocks/intoxikation'
@@ -391,6 +391,7 @@ function hydrateProtocolUnchecked(input: unknown): Protocol | null {
     headacheDetails.location = ['gesamter Kopf']
     headacheDetails.side = ''
   }
+  clearUnavailableKopfschmerzQuality(headacheDetails, hydratedProtocol.flavors.trauma)
   restoreAssessmentIntents(hydratedProtocol, normalizedInput, resetProtocol())
 
   // Die frühere E-Auswahl in die gemeinsame Schmerzskala übernehmen. Danach ist
@@ -1218,6 +1219,7 @@ export const useDokuStore = defineStore('doku', {
         deactivateStu(this.doku)
         const details = this.doku.textAreaBlocks.kopfschmerz.details
         details.location = details.location.filter(location => location !== WOUND_LOCATION)
+        clearUnavailableKopfschmerzQuality(details, false)
       }
 
       if (enabled && (key === 'no_emergency_call' || key === 'verlegung' || key === 'einweisung')) {
