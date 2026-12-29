@@ -13,8 +13,9 @@
       :fullscreen="true"
       :class="{ 'dongle-connecting': store.isDongleConnecting }"
     >
-      <DodoPreviewEditor :document="store.previewDocument"
+      <DodoPreviewEditor :document="store.previewDocument" :mode="previewMode"
         :readonly="store.isProtocolChanging || store.connection.isTransmitting"
+        @composition-change="isComposing = $event"
         @edit="store.editPreview" @resolve="store.resolvePreviewDifference" />
       <IonFab slot="fixed" vertical="bottom" horizontal="end" v-if="hasntPlaceholders">
         <IonFabButton
@@ -28,6 +29,15 @@
         </IonFabButton>
       </IonFab>
     </IonContent>
+
+    <IonFooter>
+      <IonToolbar>
+        <IonSegment v-model="previewMode" :disabled="isComposing" aria-label="Vorschauansicht">
+          <IonSegmentButton value="edit"><IonLabel>Bearbeiten</IonLabel></IonSegmentButton>
+          <IonSegmentButton value="changes"><IonLabel>Änderungen</IonLabel></IonSegmentButton>
+        </IonSegment>
+      </IonToolbar>
+    </IonFooter>
 
     <DodoProtocolCheckModal
       :is-open="isCheckModalOpen"
@@ -54,6 +64,8 @@ import { getMainHeaderMode } from '@/utils/ionic-mode'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 const mainHeaderMode = getMainHeaderMode()
 const store = useDokuStore()
+const previewMode = ref<'edit' | 'changes'>('edit')
+const isComposing = ref(false)
 
 const localPreview = computed(() => store.effectiveProtocolText)
 const isCheckModalOpen = ref(false)

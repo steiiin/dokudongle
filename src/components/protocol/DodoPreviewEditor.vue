@@ -2,11 +2,17 @@
   <div class="preview-editor">
 
     <div class="editor-surface">
-      <textarea ref="textarea" :value="draft" aria-label="Protokolltext bearbeiten"
-        :readonly="readonly" spellcheck="false" autocorrect="off" autocapitalize="off"
-        @input="input" @compositionstart="composing = true" @compositionend="compositionEnd"
+      <textarea ref="textarea" :value="draft" :aria-label="mode === 'edit' ? 'Protokolltext bearbeiten' : 'Protokolltext mit Änderungen'"
+        :readonly="!editable" :spellcheck="editable && !proof.suppressNative.value"
+        :autocorrect="editable && !proof.suppressNative.value ? 'on' : 'off'"
+        :autocapitalize="editable && !proof.suppressNative.value ? 'sentences' : 'off'"
+        @beforeinput="beforeInput" @input="input" @compositionstart="compositionStart" @compositionend="compositionEnd"
+        @focus="selectionChanged" @click="selectionChanged" @select="selectionChanged" @keyup="selectionChanged"
         @scroll="syncMirror" />
-      <div ref="mirror" class="text-mirror"><template v-for="(part, index) in parts" :key="part.difference?.id ?? index"><span
+      <DodoProofreading v-if="editable" :input="textarea" :issues="proof.issues.value" :active="proof.active.value" :status="proof.status.status"
+        @replace="(issue, replacement) => proof.session.replace(issue, replacement)"
+        @ignore="issue => proof.session.ignore(issue)" @add-word="proof.addWord" @retry="proof.retry" />
+      <div v-if="mode === 'changes'" ref="mirror" class="text-mirror"><template v-for="(part, index) in parts" :key="part.difference?.id ?? index"><span
         v-if="part.difference" class="difference" :class="[part.difference.changeType, { deletion: !part.text }]"
         role="button" :tabindex="readonly ? -1 : 0" :aria-disabled="readonly"
         :aria-label="part.text ? `Textänderung auswählen: ${part.text}` : 'Gelöschten Text auswählen'"
@@ -47,19 +53,51 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import DodoProofreading from '@/components/inputs/DodoProofreading.vue'
+import { useProofreadingInput } from '@/services/proofreading/useProofreadingInput'
+import { snapshotBeforeInput } from '@/services/text-assist/input-events'
+import type { TextInputSnapshot } from '@/services/text-assist/types'
 import type { PreviewDifference, PreviewDocument } from '@/utils/preview-document'
 import { previewDifferences, textEdits } from '@/utils/preview-document'
 
-const props = defineProps<{ document: PreviewDocument; readonly?: boolean }>()
+const props = defineProps<{ document: PreviewDocument; mode: 'edit' | 'changes'; readonly?: boolean }>()
 const emit = defineEmits<{
   edit: [text: string]
   resolve: [id: string, choice: 'user' | 'generated']
+  'composition-change': [composing: boolean]
 }>()
-const textarea = ref<HTMLTextAreaElement>()
+const textarea = ref<HTMLTextAreaElement | null>(null)
 const mirror = ref<HTMLDivElement>()
 const draft = ref(props.document.text)
 const composing = ref(false)
+const editable = computed(() => props.mode === 'edit' && !props.readonly)
+const sessionId = `preview-${useId()}`
+let lastSnapshot: TextInputSnapshot | null = null
+let pendingBeforeInput: TextInputSnapshot | null = null
+let compositionBefore: TextInputSnapshot | null = null
+const snapshot = (): TextInputSnapshot => ({
+  text: textarea.value?.value ?? draft.value,
+  selectionStart: textarea.value?.selectionStart ?? draft.value.length,
+  selectionEnd: textarea.value?.selectionEnd ?? draft.value.length,
+  isComposing: composing.value,
+})
+const proof = useProofreadingInput({
+  id: sessionId, enabled: editable, input: textarea, text: draft, snapshot,
+  apply: value => {
+    if (!editable.value || composing.value) return
+    draft.value = value.text
+    if (textarea.value) {
+      const scrollTop = textarea.value.scrollTop
+      textarea.value.value = value.text
+      textarea.value.setSelectionRange(value.selectionStart, value.selectionEnd)
+      textarea.value.scrollTop = scrollTop
+    }
+    lastSnapshot = value
+    pendingBeforeInput = null
+    emit('edit', value.text)
+  },
+})
 const selectedId = ref<string | null>(null)
 const popoverEvent = ref<Event>()
 const differences = computed(() => previewDifferences(props.document))
@@ -78,7 +116,25 @@ const parts = computed(() => {
 })
 
 watch(() => props.document, () => { selectedId.value = null })
-watch(composing, () => { selectedId.value = null })
+watch(composing, value => {
+  selectedId.value = null
+  emit('composition-change', value)
+}, { flush: 'sync' })
+watch([() => props.mode, () => props.readonly], () => {
+  selectedId.value = null
+  pendingBeforeInput = null
+  if (!editable.value) {
+    if (composing.value) {
+      composing.value = false
+      compositionBefore = null
+      draft.value = props.document.text
+      if (textarea.value) textarea.value.value = draft.value
+    }
+    textarea.value?.blur()
+  }
+  lastSnapshot = snapshot()
+  void nextTick(syncMirror)
+}, { flush: 'sync' })
 
 function syncMirror() {
   if (!textarea.value || !mirror.value) return
@@ -109,32 +165,80 @@ watch(() => props.document.text, async text => {
     input.setSelectionRange(start, end)
     input.scrollTop = scrollTop
   }
+  lastSnapshot = snapshot()
+  pendingBeforeInput = null
   syncMirror()
 })
 
-function input(event: Event) {
-  selectedId.value = null
-  draft.value = (event.target as HTMLTextAreaElement).value
-  if (!composing.value) emit('edit', draft.value)
-  void nextTick(syncMirror)
+function selectionChanged() {
+  if (composing.value || pendingBeforeInput) return
+  lastSnapshot = snapshot()
+  proof.session.selectionChanged(lastSnapshot)
 }
 
-function compositionEnd(event: CompositionEvent) {
+function beforeInput(event: Event) {
+  const native = event as InputEvent
+  if (!editable.value || native.defaultPrevented) return
+  const current = snapshot()
+  const before = snapshotBeforeInput(current, lastSnapshot, native.inputType)
+  pendingBeforeInput = before
+  if (composing.value || native.isComposing || current.selectionStart !== current.selectionEnd) return
+  if (native.inputType === 'deleteContentBackward' && native.cancelable && proof.session.undo(true, before)) {
+    native.preventDefault()
+    pendingBeforeInput = null
+  }
+}
+
+function input(event: Event) {
+  if (!editable.value) return
+  selectedId.value = null
+  const native = event as InputEvent
+  const after = snapshot()
+  const before = pendingBeforeInput ?? lastSnapshot ?? { ...after, text: draft.value }
+  pendingBeforeInput = null
+  lastSnapshot = after
+  draft.value = after.text
+  if (composing.value || native.isComposing) return
+  if (proof.session.undoAfterDeletion(before, after, native.inputType)) return
+  emit('edit', draft.value)
+  if (before.text !== after.text) proof.changed({ sessionId, contextId: 'preview', before, after,
+    inputType: native.inputType || 'insertText', data: native.data ?? null })
+}
+
+function compositionStart() {
+  if (!editable.value) return
+  compositionBefore = snapshot()
+  pendingBeforeInput = null
+  composing.value = true
+}
+
+async function compositionEnd(event: CompositionEvent) {
+  if (!composing.value) return
   composing.value = false
-  input(event)
+  const before = compositionBefore
+  compositionBefore = null
+  if (!editable.value) return
+  const after = snapshot()
+  draft.value = after.text
+  lastSnapshot = after
+  pendingBeforeInput = null
+  emit('edit', draft.value)
+  await nextTick()
+  if (before && editable.value && !composing.value && snapshot().text === after.text) {
+    proof.changed({ sessionId, contextId: 'preview', before, after, inputType: 'insertCompositionText', data: event.data })
+  }
 }
 
 function openDifference(id: string, event: Event) {
-  if (props.readonly || composing.value) return
+  if (props.mode !== 'changes' || props.readonly || composing.value) return
   selectedId.value = id
   popoverEvent.value = event
 }
 
 function resolve(choice: 'user' | 'generated') {
-  if (!selectedId.value || props.readonly) return
+  if (!selectedId.value || props.mode !== 'changes' || props.readonly) return
   emit('resolve', selectedId.value, choice)
   selectedId.value = null
-  void nextTick(() => textarea.value?.focus({ preventScroll: true }))
 }
 
 let observer: ResizeObserver | undefined
@@ -150,8 +254,8 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <style scoped>
 .preview-editor { display: flex; flex-direction: column; height: 100%; }
-.conflict-summary { padding: 0.5rem 1rem; font-size: 0.85rem; color: var(--ion-color-warning); }
 .editor-surface { position: relative; flex: 1; min-height: 0; }
+.editor-surface :deep(.dd-proofreading-tools) { left: 1rem; right: auto; bottom: 1rem; max-width: calc(100% - 6rem); }
 textarea, .text-mirror {
   position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%;
   border: 0; margin: 0; padding: 1rem 1rem 6rem; font: inherit; line-height: 1.5;
