@@ -1,8 +1,8 @@
-import { nextTick } from 'vue'
+import { defineComponent, nextTick } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import { enableAutoUnmount, shallowMount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { createIntoxicationBlockState, intoxicationReasonRows, intoxicationSubstances, renderIntoxicationSummary, renderIntoxicationText } from '@/data/blocks/intoxikation'
+import { createIntoxicationBlockState, intoxicationSubstances, renderIntoxicationSummary, renderIntoxicationText } from '@/data/blocks/intoxikation'
 import type { IntoxicationSubstance, IntoxicationSubstanceDetails } from '@/types/blocks/intoxikation'
 import { useDokuStore } from '@/store/doku'
 import { loadDokuState, saveDokuState } from '@/store/persistence'
@@ -117,7 +117,7 @@ describe('intoxication blocks', () => {
     expect(details.substances.cannabis.reasons).toEqual([])
     store.setIntoxicationSubstance('alcohol', false)
     store.setIntoxicationSubstance('alcohol', true)
-    expect(details.substances.alcohol).toEqual({ enabled: true, basis: 'suspected', reasons: [], amount: '' })
+    expect(details.substances.alcohol).toEqual({ enabled: true, basis: 'suspected', reasons: [], amount: '', testResult: '' })
     store.setIntoxicationSubstance('other', true)
     details.otherName = 'GHB'
     store.setIntoxicationSubstance('other', false)
@@ -148,6 +148,8 @@ describe('intoxication blocks', () => {
     store.doku.textAreaBlocks.intoxikation.details.otherName = 'GHB'
     store.doku.textAreaBlocks.intoxikation.details.substances.cannabis.reasons.push('Eigener Hinweis')
     store.doku.xabcDe.intoxication.value = 'Alte Beobachtung'
+    store.setIntoxicationBasis('alcohol', 'positive')
+    store.doku.textAreaBlocks.intoxikation.details.substances.alcohol.testResult = '1,2 Promille'
     store.setTextAreaBlockActive(blockId, active)
     await store.persistToStorage()
     vi.mocked(loadDokuState).mockResolvedValue(plain(vi.mocked(saveDokuState).mock.lastCall![0]))
@@ -214,15 +216,16 @@ describe('intoxication blocks', () => {
     expect(bases.map(input => input.props('modelValue'))).toEqual(['suspected', 'suspected', 'suspected'])
     expect(bases[0].props('options')).toContainEqual({ value: 'positive', label: 'Test positiv' })
     expect(bases[1].props('options')).toContainEqual({ value: 'positive', label: 'Test positiv' })
-    const reasons = modal.findAllComponents(DodoInputSelectChips)
-    expect(reasons.map(input => input.props('options'))).toEqual([intoxicationReasonRows.alcohol, intoxicationReasonRows.cannabis, intoxicationReasonRows.other])
-    expect(reasons[0].props()).toMatchObject({ customMode: 'append', customOptionLabel: 'Sonstige', allowCustom: true })
-    reasons[0].vm.$emit('update:modelValue', ['Alkoholgeruch', 'Eigener Hinweis'])
-    expect(store.doku.textAreaBlocks.intoxikation.details.substances.alcohol.reasons).toEqual(['Alkoholgeruch', 'Eigener Hinweis'])
+    expect(modal.findAllComponents(DodoInputSelectChips)).toHaveLength(0)
+    const reasons = modal.findAllComponents(DodoInputText).filter(input => input.props('label') === 'Verdachtshinweise')
+    expect(reasons).toHaveLength(3)
+    expect(reasons[0].props('proofreading')).toBe(true)
+    reasons[0].vm.$emit('update:modelValue', 'Alkoholgeruch, Eigener Hinweis')
+    expect(store.doku.textAreaBlocks.intoxikation.details.substances.alcohol.reasons).toEqual(['Alkoholgeruch, Eigener Hinweis'])
     bases[0].vm.$emit('update:modelValue', 'confirmed')
     bases[1].vm.$emit('update:modelValue', 'positive')
     await nextTick()
-    expect(modal.findAllComponents(DodoInputSelectChips)).toHaveLength(1)
+    expect(modal.findAllComponents(DodoInputText).filter(input => input.props('label') === 'Verdachtshinweise')).toHaveLength(1)
     const inputs = modal.findAllComponents(DodoInputText)
     inputs.find(input => input.props('label') === 'Menge')!.vm.$emit('update:modelValue', '3 Bier')
     inputs.find(input => input.props('label') === 'Sonstige Substanz')!.vm.$emit('update:modelValue', 'GHB')
@@ -235,6 +238,132 @@ describe('intoxication blocks', () => {
     await nextTick()
     expect(pler.findComponent(BlockIntoxikationCard).exists()).toBe(false)
     expect(store.doku.textAreaBlocks.intoxikation).toEqual(createIntoxicationBlockState())
+  })
+})
+
+describe('intoxication free text and test results', () => {
+  test('shows legacy reasons as editable text and clears blank input', async () => {
+    const store = setup()
+    const modal = shallowMount(BlockIntoxikationCard, { global: { renderStubDefaultSlot: true } })
+    const input = modal.findAllComponents(DodoInputText).find(input => input.props('label') === 'Verdachtshinweise')!
+    expect(input.props('modelValue')).toBe('Gerötete Augen, Fremdanamnestischer Hinweis')
+    input.vm.$emit('update:modelValue', 'Freier Hinweis, mit Komma')
+    expect(store.doku.textAreaBlocks.intoxikation.details.substances.cannabis.reasons).toEqual(['Freier Hinweis, mit Komma'])
+    expect(store.generatedProtocol).toContain('Freier Hinweis, mit Komma')
+    input.vm.$emit('update:modelValue', '  ')
+    expect(store.doku.textAreaBlocks.intoxikation.details.substances.cannabis.reasons).toEqual([])
+  })
+
+  test('restores older saved details without a test result', async () => {
+    const store = setup()
+    const saved = plain(store.doku)
+    for (const substance of Object.values(saved.textAreaBlocks.intoxikation.details.substances)) {
+      Reflect.deleteProperty(substance, 'testResult')
+    }
+    vi.mocked(loadDokuState).mockResolvedValue({ schemaVersion: 1, doku: saved })
+    await store.hydrateFromStorage()
+    expect(store.doku.textAreaBlocks.intoxikation.details.substances.alcohol.testResult).toBe('')
+    expect(store.doku.textAreaBlocks.intoxikation.details.substances.cannabis.reasons)
+      .toEqual(['Gerötete Augen', 'Fremdanamnestischer Hinweis'])
+  })
+
+  test('renders optional alcohol results and clears them when changing basis or deselecting', () => {
+    const store = useDokuStore()
+    store.setIntoxicationAssessed(true)
+    store.setIntoxicationSubstance('alcohol', true)
+    store.setIntoxicationBasis('alcohol', 'positive')
+    const alcohol = store.doku.textAreaBlocks.intoxikation.details.substances.alcohol
+    expect(store.textAreaBlocks[0].text).toBe('Alkohol: Test positiv.')
+    alcohol.testResult = ' 1,2 Promille '
+    expect(store.textAreaBlocks[0].text).toBe('Alkohol: Test positiv, 1,2 Promille.')
+    expect(store.intoxicationSummary).toBe('Alkohol')
+    store.setIntoxicationBasis('alcohol', 'confirmed')
+    expect(alcohol.testResult).toBe('')
+    alcohol.testResult = 'stale'
+    expect(store.textAreaBlocks[0].text).not.toContain('stale')
+    store.setIntoxicationBasis('alcohol', 'suspected')
+    expect(alcohol.testResult).toBe('')
+    store.setIntoxicationBasis('alcohol', 'positive')
+    alcohol.testResult = '120 mg/dl'
+    store.setIntoxicationSubstance('alcohol', false)
+    expect(store.doku.textAreaBlocks.intoxikation.details.substances.alcohol.testResult).toBe('')
+    store.setIntoxicationSubstance('cannabis', true)
+    store.setIntoxicationBasis('cannabis', 'positive')
+    store.doku.textAreaBlocks.intoxikation.details.substances.cannabis.testResult = 'stale'
+    expect(store.textAreaBlocks[0].text).toBe('Cannabis: Test positiv.')
+  })
+
+  test('inserts and replaces units without changing the value, including keyboard activation', async () => {
+    const store = useDokuStore()
+    store.setIntoxicationSubstance('alcohol', true)
+    store.setIntoxicationBasis('alcohol', 'positive')
+    const modal = shallowMount(BlockIntoxikationCard, { global: { renderStubDefaultSlot: true } })
+    const alcohol = store.doku.textAreaBlocks.intoxikation.details.substances.alcohol
+    const chips = modal.findAll('ion-chip-stub')
+    expect(chips.map(chip => chip.text())).toEqual(['mg/dl', 'Promille'])
+    const input = modal.getComponent(DodoInputText)
+    expect(input.props('label')).toBe('Testergebnis')
+    input.vm.$emit('update:modelValue', '1,2')
+    await chips[1].trigger('click')
+    expect(alcohol.testResult).toBe('1,2 Promille')
+    await chips[1].trigger('click')
+    expect(alcohol.testResult).toBe('1,2 Promille')
+    await chips[0].trigger('keydown', { key: 'Enter' })
+    expect(alcohol.testResult).toBe('1,2 mg/dl')
+    await chips[1].trigger('keydown', { key: ' ' })
+    expect(alcohol.testResult).toBe('1,2 Promille')
+    input.vm.$emit('update:modelValue', '')
+    await chips[0].trigger('click')
+    expect(alcohol.testResult).toBe('mg/dl')
+  })
+
+  test('focuses the matching substance only on activation or after a selection closes', async () => {
+    const focus = vi.fn()
+    const TextStub = defineComponent({
+      props: ['modelValue', 'label'],
+      setup(props, { expose }) {
+        expose({ setFocus: () => focus(props.label, props.modelValue) })
+      },
+      template: '<input />',
+    })
+    const store = useDokuStore()
+    store.setIntoxicationSubstance('alcohol', true)
+    store.doku.textAreaBlocks.intoxikation.details.substances.alcohol.reasons = ['Alkoholhinweis']
+    const modal = shallowMount(BlockIntoxikationCard, {
+      global: { renderStubDefaultSlot: true, stubs: { DodoInputText: TextStub } },
+    })
+    await nextTick()
+    expect(focus).not.toHaveBeenCalled()
+    const cannabis = modal.findAllComponents(DodoToggleChip).find(chip => chip.text() === 'Cannabis')!
+    cannabis.vm.$emit('update:modelValue', true)
+    await nextTick()
+    expect(focus).toHaveBeenCalledExactlyOnceWith('Verdachtshinweise', '')
+    focus.mockClear()
+    const bases = modal.findAllComponents(DodoInputSelect)
+    bases[0].vm.$emit('ionDismiss')
+    await nextTick()
+    expect(focus).not.toHaveBeenCalled()
+    for (const [index, basis, label] of [
+      [1, 'confirmed', 'Menge'], [0, 'positive', 'Testergebnis'], [1, 'suspected', 'Verdachtshinweise'],
+    ] as const) {
+      bases[index].vm.$emit('update:modelValue', basis)
+      await nextTick()
+      expect(focus).not.toHaveBeenCalled()
+      bases[index].vm.$emit('ionDismiss')
+      await nextTick()
+      expect(focus).toHaveBeenCalledExactlyOnceWith(label, '')
+      focus.mockClear()
+    }
+    bases[1].vm.$emit('update:modelValue', 'positive')
+    bases[1].vm.$emit('ionDismiss')
+    await nextTick()
+    expect(focus).not.toHaveBeenCalled()
+    expect(modal.findAllComponents(DodoInputText).filter(input => input.props('label') === 'Testergebnis')).toHaveLength(1)
+    bases[1].vm.$emit('update:modelValue', 'suspected')
+    cannabis.vm.$emit('update:modelValue', false)
+    bases[1].vm.$emit('ionDismiss')
+    await nextTick()
+    expect(focus).not.toHaveBeenCalled()
   })
 })
 

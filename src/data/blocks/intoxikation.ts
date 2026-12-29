@@ -21,29 +21,8 @@ export const intoxicationBasisOptions: readonly { value: IntoxicationBasis; labe
   { value: 'confirmed', label: 'Konsum bestätigt' },
 ]
 
-const generalReasons = ['Fremdanamnestischer Hinweis', 'Substanz aufgefunden', 'Konsumutensilien aufgefunden']
-const stimulantReasons = [
-  ['Mydriasis', 'Tachykardie', 'Schwitzen'],
-  ['Unruhe', 'Hyperthermie', 'Krampfanfälle'],
-  generalReasons,
-]
-
-// Dokumentationsvorschläge, keine automatische Befund- oder Diagnoseableitung.
-// https://pmc.ncbi.nlm.nih.gov/articles/PMC10096213/
-// https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/general-principles-of-poisoning
-export const intoxicationReasonRows: Record<IntoxicationSubstance, readonly (readonly string[])[]> = {
-  alcohol: [['Alkoholgeruch', 'Verwaschene Sprache', 'Gangunsicherheit'], ['Enthemmung', 'Vigilanzminderung'], generalReasons],
-  cannabis: [['Gerötete Augen', 'Mundtrockenheit', 'Tachykardie'], ['Verlangsamte Reaktion', 'Angst', 'Unruhe'], generalReasons],
-  opioids: [['Miosis', 'Atemdepression', 'Vigilanzminderung'], ['Verwaschene Sprache', 'Psychomotorische Verlangsamung'], generalReasons],
-  amphetamine: stimulantReasons,
-  methamphetamine: stimulantReasons,
-  ecstasy: stimulantReasons,
-  cocaine: stimulantReasons,
-  other: [generalReasons],
-}
-
 export function createIntoxicationSubstanceDetails(): IntoxicationSubstanceDetails {
-  return { enabled: false, basis: 'suspected', reasons: [], amount: '' }
+  return { enabled: false, basis: 'suspected', reasons: [], amount: '', testResult: '' }
 }
 
 export function createIntoxicationBlockState(): IntoxicationBlockSourceState {
@@ -90,7 +69,9 @@ export function renderIntoxicationText(details: IntoxicationDetails): string {
   for (const substance of substances) {
     const extra = substance.basis === 'suspected'
       ? substance.reasons.map(reason => reason.trim()).filter(Boolean).join(', ')
-      : substance.basis === 'positive' ? 'Test positiv' : substance.amount.trim() || 'Konsum bestätigt'
+      : substance.basis === 'positive'
+        ? ['Test positiv', substance.key === 'alcohol' ? substance.testResult.trim() : ''].filter(Boolean).join(', ')
+        : substance.amount.trim() || 'Konsum bestätigt'
     if (!extra) continue
     const abbreviation = substance.key === 'other' ? substance.name : substanceAbbreviations[substance.key]
     const group = groups.find(group => group.basis === substance.basis && group.extra === extra)

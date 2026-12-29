@@ -1084,6 +1084,7 @@ export const useDokuStore = defineStore('doku', {
       substance.basis = option.value
       if (option.value !== 'suspected') substance.reasons = []
       if (option.value !== 'confirmed') substance.amount = ''
+      if (key !== 'alcohol' || option.value !== 'positive') substance.testResult = ''
     },
     setHeadache(value: boolean, assess = true) {
       if (assess) this.doku.xabcDe.assessment.headache = 'active'
