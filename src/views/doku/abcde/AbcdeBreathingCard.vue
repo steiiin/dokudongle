@@ -116,20 +116,24 @@
 
     <DodoExaminationItem v-if="!store.context.isTrauma" id="jugularVenousDistension" label="Halsvenenstauung"
       v-model:assessed="store.doku.xaBcde.jugularVenousDistension.assessed"
+      @update:assessed="store.doku.stu.automaticSharedAssessments.jugularVenousDistension = false"
       show-line="full"
       @select="store.doku.xaBcde.jugularVenousDistension.value = true"
       @remove="store.doku.xaBcde.jugularVenousDistension.value = false">
-      <DodoInputToggle lines="none" v-model="store.doku.xaBcde.jugularVenousDistension.value">
+      <DodoInputToggle lines="none" v-model="store.doku.xaBcde.jugularVenousDistension.value"
+        @update:model-value="store.doku.stu.automaticSharedAssessments.jugularVenousDistension = false">
         Halsvenenstauung?
       </DodoInputToggle>
     </DodoExaminationItem>
 
     <DodoExaminationItem v-if="!store.context.isTrauma" id="emphysema" label="Subkutanes Emphysem"
       v-model:assessed="store.doku.xaBcde.emphysema.assessed"
+      @update:assessed="store.doku.stu.automaticSharedAssessments.emphysema = false"
       show-line="full"
       @select="store.doku.xaBcde.emphysema.value = true"
       @remove="store.doku.xaBcde.emphysema.value = false">
-      <DodoInputToggle lines="none" v-model="store.doku.xaBcde.emphysema.value">
+      <DodoInputToggle lines="none" v-model="store.doku.xaBcde.emphysema.value"
+        @update:model-value="store.doku.stu.automaticSharedAssessments.emphysema = false">
         Subkutanes Emphysem?
       </DodoInputToggle>
     </DodoExaminationItem>

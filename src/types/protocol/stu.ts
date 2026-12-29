@@ -26,6 +26,8 @@ const sides = <T>(value: T) => AssessedValue.assessed({ left: value, right: valu
 /** Additional STU findings. Existing ABCDE/SAMPLE findings remain at their canonical paths. */
 export class StuExamination {
   initialized = false
+  // Keep ownership across flavor switches and reloads until the user edits a finding.
+  automaticSharedAssessments = { trachealDeviation: false, jugularVenousDistension: false, emphysema: false }
   limbInjuriesVersion = 1
   regions: Record<StuRegion, StuStatus> = {
     head: 'examined', neck: 'examined', thorax: 'examined', abdomen: 'examined',
@@ -55,13 +57,40 @@ export function sharedStuFindingActive(protocol: ExamProtocol, finding: 'neck' |
   return protocol.stu.emphysemaLocations.some(site => protocol.stu.regions[site] === 'examined')
 }
 
-/** Called once on activation, never from a getter or component mount. */
+export type SharedStuFinding = keyof StuExamination['automaticSharedAssessments']
+
+export function sharedStuFindings(protocol: ExamProtocol) {
+  return {
+    trachealDeviation: protocol.xAbcde.trachealDeviation,
+    jugularVenousDistension: protocol.xaBcde.jugularVenousDistension,
+    emphysema: protocol.xaBcde.emphysema,
+  }
+}
+
+/** Initialize once; later activations restore only defaults still owned by Trauma. */
 export function initializeStu(protocol: ExamProtocol): void {
-  if (protocol.stu.initialized) return
-  for (const value of [protocol.xAbcde.trachealDeviation, protocol.xaBcde.jugularVenousDistension, protocol.xaBcde.emphysema]) {
-    if (!value.assessed && !value.value) value.assessed = true
+  const automatic = protocol.stu.automaticSharedAssessments
+  const findings = sharedStuFindings(protocol)
+  for (const key of Object.keys(findings) as SharedStuFinding[]) {
+    const finding = findings[key]
+    if (finding.value) {
+      automatic[key] = false
+    } else if ((!protocol.stu.initialized || automatic[key]) && !finding.assessed) {
+      finding.assessed = true
+      automatic[key] = true
+    }
   }
   protocol.stu.initialized = true
+}
+
+export function deactivateStu(protocol: ExamProtocol): void {
+  const automatic = protocol.stu.automaticSharedAssessments
+  const findings = sharedStuFindings(protocol)
+  for (const key of Object.keys(findings) as SharedStuFinding[]) {
+    const finding = findings[key]
+    if (finding.value) automatic[key] = false
+    else if (automatic[key]) finding.assessed = false
+  }
 }
 
 function hasStuHeadSigns(stu: ExamProtocol['stu']): boolean {

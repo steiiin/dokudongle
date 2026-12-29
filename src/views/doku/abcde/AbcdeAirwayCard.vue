@@ -67,9 +67,11 @@
 
     <DodoExaminationItem v-if="!store.context.isTrauma" id="trachealDeviation" label="Trachealverschiebung"
       v-model:assessed="store.doku.xAbcde.trachealDeviation.assessed"
+      @update:assessed="store.doku.stu.automaticSharedAssessments.trachealDeviation = false"
       @select="store.doku.xAbcde.trachealDeviation.value = true"
       @remove="store.doku.xAbcde.trachealDeviation.value = false">
-      <DodoInputToggle lines="none" v-model="store.doku.xAbcde.trachealDeviation.value">
+      <DodoInputToggle lines="none" v-model="store.doku.xAbcde.trachealDeviation.value"
+        @update:model-value="store.doku.stu.automaticSharedAssessments.trachealDeviation = false">
         Trachealverschiebung?
       </DodoInputToggle>
     </DodoExaminationItem>

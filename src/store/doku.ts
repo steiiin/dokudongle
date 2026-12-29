@@ -47,7 +47,7 @@ import { Device, DeviceConnection, DongleConfig, DONGLE_NAME_PREFIX, ServiceUUID
 import { Protocol, ProtocolContext, ProtocolCourse, ProtocolFlavors, ProtocolVerbosity, resetProtocol } from '@/types/protocol'
 import { DisabilityNeuro, DisabilityPsych, DisabilityVision, ExposureAbdominal, ExposureExcretions } from '@/types/protocol/abcde'
 import { isNonVerbalProtocol } from '@/types/protocol/assessment'
-import { evaluateStu, initializeStu, migrateStu } from '@/types/protocol/stu'
+import { deactivateStu, evaluateStu, initializeStu, migrateStu } from '@/types/protocol/stu'
 import { EnhanceableText } from '@/types/protocol/input'
 import { TreatmentRedflags } from '@/types/protocol/treatment/treatmentRedflags'
 import { SampleContactsItem, SampleMedicationItem, spineCriterionPriority, type SpineCriterion } from '@/types/protocol/sample'
@@ -1204,6 +1204,7 @@ export const useDokuStore = defineStore('doku', {
       }
     },
     setFlavor(key: keyof ProtocolFlavors, enabled: boolean) {
+      if (key === 'trauma' && this.doku.flavors.trauma === enabled) return
       if (key === 'reanimation') {
         setReanimation(this.doku, enabled)
       } else {
@@ -1213,6 +1214,7 @@ export const useDokuStore = defineStore('doku', {
       if (key === 'trauma' && enabled) initializeStu(this.doku)
 
       if (key === 'trauma' && !enabled) {
+        deactivateStu(this.doku)
         const details = this.doku.textAreaBlocks.kopfschmerz.details
         details.location = details.location.filter(location => location !== WOUND_LOCATION)
       }
