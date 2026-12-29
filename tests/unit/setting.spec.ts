@@ -110,21 +110,45 @@ describe('setting forced entry', () => {
 
   test('selects an organization or custom text and clears the protocol text', async () => {
     const store = useDokuStore()
-    const wrapper = shallowMount(SettingCard, {
-      global: { renderStubDefaultSlot: true },
+    const open = vi.fn()
+    const wrapper = mount(SettingCard, {
+      attachTo: document.body,
+      global: {
+        renderStubDefaultSlot: true,
+        stubs: {
+          ...Object.fromEntries(Object.keys(Ionic).filter(key => key.startsWith('Ion')).map(key => [key, true])),
+          DodoInputSelect: {
+            ...DodoInputSelect,
+            setup: undefined,
+            render: undefined,
+            template: '<div />',
+            methods: { open },
+          },
+          DodoInputSelectChips: true,
+        },
+      },
     })
+    const row = () => wrapper.get('[data-examination="forcedEntryBy"]')
+    expect(row().classes()).toContain('examination-inactive')
+    expect(row().text()).toBe('Türöffnung')
+    expect(row().findComponent(DodoInputSelect).exists()).toBe(false)
+    expect(store.doku.setting.isEmpty).toBe(true)
+    expect(store.doku.setting.generateText()).toBe('')
+
+    await row().get('.activate-examination').trigger('click')
+    await flushPromises()
+    expect(open).toHaveBeenCalledOnce()
+    expect(row().classes()).not.toContain('examination-inactive')
     const select = wrapper.findAllComponents(DodoInputSelect)
       .find(select => select.props('label') === 'Türöffnung')!
     expect(select.props()).toMatchObject({
-      modelValue: '',
+      modelValue: 'Feuerwehr',
       options: ['Feuerwehr', 'Polizei', 'Rettungsdienst', 'Pflegedienst'],
-      emptyLabel: 'Keine Angabe',
+      emptyLabel: undefined,
       allowCustom: true,
       customLabel: 'Durch wen?',
       customPlaceholder: 'z.B. Schlüsseldienst',
     })
-    expect(store.doku.setting.isEmpty).toBe(true)
-    expect(store.doku.setting.generateText()).toBe('')
 
     for (const value of ['Feuerwehr', 'Polizei', 'Rettungsdienst', 'Pflegedienst', '  Schlüsseldienst  ']) {
       select.vm.$emit('update:modelValue', value)
@@ -135,13 +159,14 @@ describe('setting forced entry', () => {
       expect(store.generatedProtocol).toContain(`Türöffnung durch ${value.trim()}`)
     }
 
-    for (const value of ['', ' \t ']) {
-      select.vm.$emit('update:modelValue', value)
-      await nextTick()
-      expect(store.doku.setting.isEmpty).toBe(true)
-      expect(store.doku.setting.generateText()).toBe('')
-      expect(store.generatedProtocol).not.toContain('Türöffnung')
-    }
+    await row().get('.remove-examination').trigger('click')
+    await flushPromises()
+    expect(store.doku.setting.forcedEntryBy).toBe('')
+    expect(store.doku.setting.isEmpty).toBe(true)
+    expect(store.doku.setting.generateText()).toBe('')
+    expect(store.generatedProtocol).not.toContain('Türöffnung')
+    expect(row().classes()).toContain('examination-inactive')
+    expect(document.activeElement).toBe(row().get('.activate-examination').element)
   })
 
   test.each(['Feuerwehr', 'Schlüsseldienst'])('persists, restores, resets and recovers %s from history', async value => {
@@ -245,19 +270,19 @@ describe('setting optional toggles', () => {
     const location = wrapper.findAllComponents(DodoInputSelect)
       .find(select => select.props('label') === 'Einsatzort')!
     location.vm.$emit('update:modelValue', 'Häuslichkeit')
-    expect(order()).toEqual(['Einsatzort', 'Mobilität', 'Vor Ort', 'isAlone', 'Türöffnung', 'isBgCase'])
+    expect(order()).toEqual(['Einsatzort', 'Mobilität', 'Vor Ort', 'isAlone', 'forcedEntryBy', 'isBgCase'])
     expect(toggles().at(-1)!.props('lines')).toBe('none')
 
     store.doku.setting.isBgCase = true
     await nextTick()
-    expect(order()).toEqual(['Einsatzort', 'Mobilität', 'Vor Ort', 'isAlone', 'Türöffnung', 'isBgCase'])
+    expect(order()).toEqual(['Einsatzort', 'Mobilität', 'Vor Ort', 'isAlone', 'isBgCase', 'forcedEntryBy'])
     expect(wrapper.get('[data-examination="isBgCase"]').getComponent(IonToggle).props('modelValue')).toBe(true)
     expect(toggles().find(toggle => toggle.props('id') === 'isAlone')!.props('lines')).toBe('full')
-    expect(toggles().at(-1)!.props('lines')).toBe('none')
+    expect(toggles().at(-1)!.props('lines')).toBe('full')
 
     store.doku.setting.isAlone = false
     await nextTick()
-    expect(order()).toEqual(['Einsatzort', 'Mobilität', 'Vor Ort', 'Türöffnung', 'isBgCase', 'isAlone'])
+    expect(order()).toEqual(['Einsatzort', 'Mobilität', 'Vor Ort', 'isBgCase', 'isAlone', 'forcedEntryBy'])
     expect(wrapper.get('[data-examination="isAlone"]').classes()).toContain('examination-inactive')
     toggles().forEach(toggle => expect(toggle.vm.$).toBe(original.get(toggle.props('id'))))
     expect(wrapper.findAllComponents(DodoInputSelect).find(select => select.props('label') === 'Einsatzort')!.vm.$).toBe(location.vm.$)
