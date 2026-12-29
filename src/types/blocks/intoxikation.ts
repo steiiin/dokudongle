@@ -9,6 +9,7 @@ export interface IntoxicationSubstanceDetails {
   basis: IntoxicationBasis
   reasons: string[]
   amount: string
+  testResult: string
 }
 
 export interface IntoxicationDetails {

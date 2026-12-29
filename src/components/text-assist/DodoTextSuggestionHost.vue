@@ -1,6 +1,7 @@
 <template>
   <DodoTextSuggestionPanel
     :suggestions="scope?.suggestions.value ?? []"
+    :loading="scope?.loading.value ?? false"
     @select="scope?.select($event)"
   />
 </template>

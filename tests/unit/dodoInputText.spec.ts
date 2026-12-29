@@ -14,6 +14,9 @@ import DodoTextSuggestionHost from '@/components/text-assist/DodoTextSuggestionH
 import DodoTextSuggestionPanel from '@/components/text-assist/DodoTextSuggestionPanel.vue'
 import { setInputSuggestionsDisabled, setInputSuggestionsOwner, clearInputSuggestionsOwner } from '@/plugins/input-suggestions'
 import { textAssistService, type ImeDictionary, type ImeMode, type TextSuggestion } from '@/services/text-assist'
+import { useProofreadingSettingsStore } from '@/store/proofreading-settings'
+import { useDokuStore } from '@/store/doku'
+import AbcdeDisabilityCard from '@/views/doku/abcde/AbcdeDisabilityCard.vue'
 import { provideTextSuggestionScope } from '@/services/text-assist/text-suggestions'
 
 vi.mock('@/services/proofreading/ProofreadingManager', async () => {
@@ -92,7 +95,7 @@ const mountInput = (imeDictionary?: ImeDictionary) => shallowMount(DodoInputText
 
 const AssistedInputHarness = defineComponent({
   components: { DodoInputText, DodoTextSuggestionHost },
-  props: { imeDictionary: Object, imeMode: String },
+  props: { imeDictionary: Object, imeMode: String, suggestionSymbols: Array },
   setup() {
     provideTextSuggestionScope()
     const value = ref('')
@@ -103,15 +106,16 @@ const AssistedInputHarness = defineComponent({
       v-model="value"
       :ime-dictionary="imeDictionary"
       :ime-mode="imeMode"
+      :suggestion-symbols="suggestionSymbols"
       assist-context-id="test.single-line"
     />
     <DodoTextSuggestionHost />
   `,
 })
 
-const mountAssistedInput = (imeMode?: ImeMode) => mount(AssistedInputHarness, {
+const mountAssistedInput = (imeMode?: ImeMode, suggestionSymbols?: string[]) => mount(AssistedInputHarness, {
   attachTo: document.body,
-  props: imeMode ? { imeMode } : { imeDictionary: {} },
+  props: { ...(imeMode ? { imeMode } : { imeDictionary: {} }), suggestionSymbols },
   global: { stubs: { IonInput: IonInputStub } },
 })
 
@@ -137,6 +141,136 @@ afterEach(() => {
   vi.restoreAllMocks()
   vi.mocked(setInputSuggestionsDisabled).mockClear()
   document.body.innerHTML = ''
+})
+
+describe('DodoInputText symbol suggestions', () => {
+  beforeAll(() => textAssistService.initialize())
+  beforeEach(() => {
+    vi.spyOn(textAssistService.suggestions, 'getSuggestions').mockResolvedValue([])
+  })
+
+  test('offers + without word suggestions and concatenates names while preserving focus', async () => {
+    const wrapper = mountAssistedInput(undefined, ['+'])
+    await wrapper.setProps({ imeDictionary: { autocorrect: ['capitalize'] } })
+    await flushPromises()
+    const input = wrapper.get<HTMLInputElement>('input').element
+    input.focus()
+    await flushPromises()
+    const panel = wrapper.getComponent(DodoTextSuggestionPanel)
+    expect(panel.props('suggestions')).toMatchObject([{ type: 'symbol', label: '+' }])
+
+    insertText(input, '', 'Mama', 'Mama')
+    await flushPromises()
+    const learn = vi.spyOn(textAssistService.learning, 'recordSequence')
+    await panel.get('button').trigger('pointerdown')
+    await panel.get('button').trigger('click')
+    await flushPromises()
+    expect(input.value).toBe('Mama+')
+    expect(input.selectionStart).toBe(5)
+    expect(input.selectionEnd).toBe(5)
+    expect(document.activeElement).toBe(input)
+    expect(learn).not.toHaveBeenCalled()
+
+    insertText(input, 'Mama+', 'Mama+Onkel', 'Onkel')
+    await flushPromises()
+    expect(input.value).toBe('Mama+Onkel')
+    expect(wrapper.getComponent(DodoInputText).props('modelValue')).toBe('Mama+Onkel')
+    wrapper.unmount()
+  })
+
+  test.each([
+    ['', 0, 0, '+', 1],
+    ['MamaOnkel', 4, 4, 'Mama+Onkel', 5],
+    ['Mama und Onkel', 4, 9, 'Mama+Onkel', 5],
+    ['Mama ', 5, 5, 'Mama +', 6],
+  ])('inserts into the live selection in %j', async (text, start, end, expected, cursor) => {
+    const wrapper = mountAssistedInput(undefined, ['+'])
+    await flushPromises()
+    const input = wrapper.get<HTMLInputElement>('input').element
+    input.focus()
+    await flushPromises()
+    // Keep the suggestion's original range: selection must be resolved at click time.
+    input.value = text
+    input.setSelectionRange(start, end)
+    await wrapper.getComponent(DodoTextSuggestionPanel).get('button').trigger('click')
+    await flushPromises()
+    expect(input.value).toBe(expected)
+    expect(wrapper.getComponent(DodoInputText).props('modelValue')).toBe(expected)
+    expect(input.selectionStart).toBe(cursor)
+    expect(input.selectionEnd).toBe(cursor)
+    expect(document.activeElement).toBe(input)
+    wrapper.unmount()
+  })
+
+  test('hides symbols during composition and on blur, rejecting a stale composition click', async () => {
+    const wrapper = mountAssistedInput(undefined, ['+'])
+    await flushPromises()
+    const input = wrapper.get<HTMLInputElement>('input').element
+    input.focus()
+    await flushPromises()
+    const panel = wrapper.getComponent(DodoTextSuggestionPanel)
+    const symbol = panel.props('suggestions')[0]
+    input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
+    await flushPromises()
+    expect(panel.props('suggestions')).toEqual([])
+    panel.vm.$emit('select', symbol)
+    await flushPromises()
+    expect(input.value).toBe('')
+    input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '' }))
+    await flushPromises()
+    expect(panel.props('suggestions')).toMatchObject([{ type: 'symbol', label: '+' }])
+
+    let finish!: (suggestions: TextSuggestion[]) => void
+    vi.mocked(textAssistService.suggestions.getSuggestions).mockImplementationOnce(() =>
+      new Promise(resolve => { finish = resolve }))
+    insertText(input, '', 'Mama', 'Mama')
+    await flushPromises()
+    input.blur()
+    finish([])
+    await flushPromises()
+    expect(panel.props('suggestions')).toEqual([])
+    wrapper.unmount()
+  })
+
+  test('prepends + while preserving word completion after the separator', async () => {
+    vi.mocked(textAssistService.suggestions.getSuggestions).mockResolvedValue([{
+      id: 'word:onkel', label: 'Onkel', replacement: 'Onkel', type: 'word', source: 'learned',
+      score: 1, start: 5, end: 8,
+    }])
+    const wrapper = mountAssistedInput(undefined, ['+'])
+    await flushPromises()
+    const input = wrapper.get<HTMLInputElement>('input').element
+    input.focus()
+    insertText(input, '', 'Mama+Onk', 'Mama+Onk')
+    await flushPromises()
+    const panel = wrapper.getComponent(DodoTextSuggestionPanel)
+    expect(panel.findAll('button').map(button => button.text())).toEqual(['+', 'Onkel'])
+    await panel.findAll('button')[1].trigger('click')
+    await flushPromises()
+    expect(input.value).toBe('Mama+Onkel')
+    expect(input.selectionStart).toBe(10)
+    wrapper.unmount()
+  })
+
+  test('only shows explicitly configured symbols and supports changing them on a focused field', async () => {
+    const wrapper = mountAssistedInput()
+    await flushPromises()
+    const input = wrapper.get<HTMLInputElement>('input').element
+    input.focus()
+    await flushPromises()
+    const panel = wrapper.getComponent(DodoTextSuggestionPanel)
+    expect(panel.props('suggestions')).toEqual([])
+    await wrapper.setProps({ imeDictionary: undefined, suggestionSymbols: ['+'] })
+    await flushPromises()
+    expect(panel.props('suggestions')).toMatchObject([{ type: 'symbol', label: '+' }])
+    await wrapper.setProps({ imeMode: 'locations' })
+    await flushPromises()
+    expect(panel.props('suggestions').some(suggestion => suggestion.type === 'symbol')).toBe(false)
+    await wrapper.setProps({ imeMode: undefined, suggestionSymbols: [] })
+    await flushPromises()
+    expect(panel.props('suggestions')).toEqual([])
+    wrapper.unmount()
+  })
 })
 
 describe('DodoInputText location IME', () => {
@@ -577,11 +711,107 @@ describe('DodoInputText single-line IME', () => {
   })
 })
 
+describe('explicit single-line proofreading', () => {
+  test.each([true, false, undefined])('respects proofreading=%s without a dictionary', async proofreading => {
+    const wrapper = mountInput()
+    await wrapper.setProps({ proofreading })
+    await flushPromises()
+    const input = wrapper.get<HTMLInputElement>('input').element
+    input.focus()
+    await flushPromises()
+    insertText(input, '', 'Krankehaus ', 'Krankehaus ')
+    await flushPromises()
+    const proof = wrapper.getComponent(DodoProofreading)
+    expect(proof.props('active')).toBe(proofreading === true)
+    expect(proof.props('issues')).toHaveLength(proofreading === true ? 1 : 0)
+    expect(wrapper.getComponent(IonInputStub).props('spellcheck')).toBe(proofreading !== true)
+    wrapper.unmount()
+  })
+
+  test('keeps explicit opt-in inactive in system mode and opt-out inactive with a dictionary', async () => {
+    const settings = useProofreadingSettingsStore()
+    await settings.hydrate()
+    await settings.setMode('system')
+    const wrapper = mountInput()
+    try {
+      await wrapper.setProps({ proofreading: true })
+      await flushPromises()
+      const input = wrapper.get<HTMLInputElement>('input').element
+      input.focus()
+      insertText(input, '', 'Krankehaus ', 'Krankehaus ')
+      await flushPromises()
+      expect(wrapper.getComponent(DodoProofreading).props('active')).toBe(false)
+      expect(wrapper.getComponent(IonInputStub).props('spellcheck')).toBe(true)
+      await wrapper.setProps({ proofreading: false, imeDictionary: {} })
+      await settings.setMode('app')
+      await flushPromises()
+      expect(wrapper.getComponent(DodoProofreading).props('active')).toBe(false)
+      expect(wrapper.getComponent(DodoProofreading).props('issues')).toEqual([])
+    } finally { wrapper.unmount(); await settings.setMode('app') }
+  })
+
+  test.each(['sensitivity', 'paraesthesia'] as const)('corrects and undoes %s without changing its assessment', async field => {
+    const store = useDokuStore()
+    store.doku.xabcDe.neuro.assessed = true
+    store.doku.xabcDe.neuro.value.assessment[field] = 'inactive'
+    const wrapper = shallowMount(AbcdeDisabilityCard, {
+      attachTo: document.body,
+      global: {
+        renderStubDefaultSlot: true,
+        stubs: { DodoExaminationItem: false, DodoInputTextOptional: false, DodoInputText: false, IonInput: IonInputStub },
+      },
+    })
+    try {
+      const row = wrapper.get(`[data-examination="${field}"]`)
+      await row.get('.activate-examination').trigger('click')
+      await flushPromises()
+      const text = row.getComponent(DodoInputText)
+      expect(text.props('proofreading')).toBe(true)
+      expect(text.props('imeDictionary')).toBeUndefined()
+      const input = text.get<HTMLInputElement>('input').element
+      input.focus()
+      await flushPromises()
+      insertText(input, '', 'Krankehaus ', 'Krankehaus ')
+      await flushPromises()
+      const proof = text.getComponent(DodoProofreading)
+      expect(proof.props('issues')).toHaveLength(1)
+      proof.vm.$emit('replace', proof.props('issues')[0], 'Krankenhaus')
+      await flushPromises()
+      const neuro = store.doku.xabcDe.neuro.value
+      expect(neuro[field].value).toBe('Krankenhaus ')
+      expect(neuro[field].active).toBe(true)
+      expect(neuro.assessment[field]).toBe('active')
+      expect(document.activeElement).toBe(input)
+      input.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'z', ctrlKey: true }))
+      await flushPromises()
+      expect(neuro[field].value).toBe('Krankehaus ')
+      expect(neuro[field].active).toBe(true)
+      expect(neuro.assessment[field]).toBe('active')
+    } finally { wrapper.unmount() }
+  })
+})
+
 describe('single-line IME dictionary forwarding', () => {
   const dictionary: ImeDictionary = {
     words: ['DokuDongle'],
     shortcuts: { dd: 'DokuDongle' },
   }
+
+  test.each([true, false, undefined])('forwards proofreading=%s through field wrappers', async proofreading => {
+    const wrappers = [
+      shallowMount(DodoInputSelect, { props: { modelValue: 'custom', label: 'Selection', options: ['known'], allowCustom: true, proofreading }, global: { renderStubDefaultSlot: true } }),
+      shallowMount(DodoInputTextOptional, { props: { toggleLabel: 'Enabled', toggle: true, text: '', proofreading }, global: { renderStubDefaultSlot: true } }),
+      shallowMount(DodoInputSelectOptional, { props: { toggleLabel: 'Enabled', toggle: true, text: '', options: ['known'], proofreading }, global: { renderStubDefaultSlot: true } }),
+      shallowMount(DodoInputQuick, { props: { modelValue: '', label: 'Quick', icon: 'test-icon', placeholder: 'Quick input', proofreading }, global: { renderStubDefaultSlot: true } }),
+    ]
+    try {
+      await wrappers[3].get('ion-item-stub').trigger('click')
+      await flushPromises()
+      for (const [index, wrapper] of wrappers.entries()) {
+        expect(wrapper.getComponent(index === 2 ? DodoInputSelect : DodoInputText).props('proofreading')).toBe(proofreading)
+      }
+    } finally { wrappers.forEach(wrapper => wrapper.unmount()) }
+  })
 
   test('forwards the dictionary from DodoInputSelect to its custom text input', async () => {
     const wrapper = shallowMount(DodoInputSelect, {

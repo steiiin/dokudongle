@@ -2,9 +2,8 @@
   <div ref="layer" class="dd-proofreading" @keydown.esc.stop="close()">
     <span v-for="(mark, index) in marks" :key="index" class="dd-proofreading-mark" aria-hidden="true"
       :style="{ left: `${mark.left}px`, top: `${mark.top}px`, width: `${mark.width}px` }" />
-    <div v-if="active" class="dd-proofreading-tools">
-      <span v-if="status === 'loading'" role="status">Textprüfung lädt …</span>
-      <button v-else-if="status === 'error'" type="button" tabindex="-1" @pointerdown.prevent @click="$emit('retry')">Textprüfung erneut laden</button>
+    <div v-if="active && status !== 'loading' && (status === 'error' || issues.length)" class="dd-proofreading-tools">
+      <button v-if="status === 'error'" type="button" tabindex="-1" @pointerdown.prevent @click="$emit('retry')">Textprüfung erneut laden</button>
       <button v-else-if="issues.length" type="button" tabindex="-1" @pointerdown.prevent @click="open(issues[0])"
         :aria-expanded="!!selected" aria-label="Textkorrekturen anzeigen (Alt+P)">{{ issues.length }} Hinweise</button>
     </div>

@@ -1,10 +1,11 @@
 import { deferred } from './helpers/protocol-stream'
-import { IonContent, IonFabButton } from '@ionic/vue'
+import { IonContent, IonFabButton, IonSegment } from '@ionic/vue'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import { reactive } from 'vue'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import DodoProtocolCheckModal from '@/components/protocol/DodoProtocolCheckModal.vue'
+import DodoPreviewEditor from '@/components/protocol/DodoPreviewEditor.vue'
 import protocolCheckService, { type ProtocolCheckResult } from '@/services/protocol-check'
 import TabPagePreview from '@/views/TabPagePreview.vue'
 
@@ -38,6 +39,22 @@ const mountPreview = () => shallowMount(TabPagePreview, {
 const successfulResult: ProtocolCheckResult = { status: 'ok', issues: [] }
 
 describe('TabPagePreview protocol check', () => {
+  test('defaults to editing and disables mode switching during composition', async () => {
+    const wrapper = mountPreview()
+    const editor = wrapper.getComponent(DodoPreviewEditor)
+    const segment = wrapper.getComponent(IonSegment)
+    expect(editor.props('mode')).toBe('edit')
+    expect(segment.props('disabled')).toBe(false)
+    editor.vm.$emit('composition-change', true)
+    await wrapper.vm.$nextTick()
+    expect(segment.props('disabled')).toBe(true)
+    editor.vm.$emit('composition-change', false)
+    await wrapper.vm.$nextTick()
+    expect(segment.props('disabled')).toBe(false)
+    segment.vm.$emit('update:modelValue', 'changes')
+    await wrapper.vm.$nextTick()
+    expect(editor.props('mode')).toBe('changes')
+  })
   beforeEach(() => {
     vi.mocked(protocolCheckService.checkProtocol).mockReset()
     vi.mocked(protocolCheckService.getCachedResult).mockReset().mockResolvedValue(null)
