@@ -25,7 +25,7 @@ export type {
 } from '../types/redflags.js'
 
 // ---------------------------------------------------------------------------
-// Zentrale Warnzeichen
+// Warnzeichen
 // ---------------------------------------------------------------------------
 
 export const DATA_Signals: readonly RedflagSignal[] = [
@@ -1267,10 +1267,24 @@ export const DATA_Signals: readonly RedflagSignal[] = [
     id: 'neuro__neue_stand_gangunsicherheit',
     text: 'neu auftretender deutlicher Unsicherheit beim Stehen oder Gehen',
   },
+  {
+    id: 'uro__neue_flankenschmerzen',
+    text: 'neu auftretenden Schmerzen seitlich am Rücken unterhalb der Rippen',
+  },
+  {
+    id: 'uro__anhaltendes_brennen_beim_wasserlassen',
+    text: 'anhaltendem Brennen oder Schmerzen beim Wasserlassen',
+  },
+  {
+    id: 'uro__anhaltender_haeufiger_harndrang',
+    text: 'anhaltend häufigem Harndrang mit kleinen Urinmengen',
+  },
+  {
+    id: 'ruecken__anhaltende_leichte_nackenschmerzen',
+    text: 'anhaltenden leichten Nackenschmerzen',
+  },
 ]
 
-// Die gemeinsamen Warnzeichen bleiben in der bisherigen Brechdurchfall-Reihenfolge.
-// Dadurch liefert auch Gastrobeschwerden + Durchfall exakt dieselben aufgelösten Inhalte.
 const GASTRO_COMMON_MAJOR_SIGNAL_IDS: RedflagContent['majorSignalIds'] = [
   'abdomen__starker_durchfall_mit_blut',
   'abdomen__blutiges_erbrechen',
@@ -1288,10 +1302,7 @@ const DURCHFALL_CONTENT: RedflagContent = {
 }
 
 // ---------------------------------------------------------------------------
-// Pflegeliste: Hauptszenario, danach seine Unterszenarien.
-// name_alt enthält kommagetrennte Suchbegriffe.
-// Die Auswahl eines Bausteins setzt die fallbezogene rettungsdienstliche Beurteilung voraus.
-// Die exportierten DATA_Scenarios und DATA_Subscenarios stehen am Dateiende.
+// Liste mit Szenarios
 // ---------------------------------------------------------------------------
 
 const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
@@ -1780,27 +1791,6 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Allergische Bindehautentzündung [BvO]
-  // -------------------------------------------------------------------------
-
-  {
-    id: 'allergische-konjunktivitis-bekannt-bvo',
-    name: 'Allergische Bindehautentzündung',
-    name_alt: 'Allergische Konjunktivitis, Augenallergie, Heuschnupfen am Auge, allergisches Augenjucken',
-    application: 'BvO',
-    category: 'augen',
-    majorSignalIds: [
-      'augen__starke_augenschmerzen', 'sehstoerung__rasche_sehverschlechterung', 'augen__lichtscheu',
-    ],
-    minorSignalIds: [
-      'augen__juckreiz_traenenfluss',
-      'augen__eitriges_sekret',
-    ],
-    diagnoses: ['Allergische Konjunktivitis', 'Keratitis', 'Uveitis'],
-    consequences: ['einer übersehenen Hornhautentzündung, anhaltenden Beschwerden oder bleibender Sehverschlechterung'],
-  },
-
-  // -------------------------------------------------------------------------
   // Allergische Hautreaktion [BvO]
   // -------------------------------------------------------------------------
 
@@ -2069,6 +2059,28 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     ],
     diagnoses: ['Balanoposthitis', 'Paraphimose', 'Harnverhalt'],
     consequences: ['einer fortschreitenden Entzündung, Vorhautverengung, Einklemmung der Vorhaut oder Harnverhalt'],
+  },
+
+
+  // -------------------------------------------------------------------------
+  // Bindehautentzündung [BvO]
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'konjunktivitis-bekannt-bvo',
+    name: 'Bindehautentzündung',
+    name_alt: 'Allergische Konjunktivitis, Augenallergie, Heuschnupfen am Auge',
+    application: 'BvO',
+    category: 'augen',
+    majorSignalIds: [
+      'augen__starke_augenschmerzen', 'sehstoerung__rasche_sehverschlechterung', 'augen__lichtscheu',
+    ],
+    minorSignalIds: [
+      'augen__juckreiz_traenenfluss',
+      'augen__eitriges_sekret',
+    ],
+    diagnoses: ['Konjunktivitis', 'Keratitis', 'Uveitis'],
+    consequences: ['einer übersehenen Hornhautentzündung, anhaltenden Beschwerden oder bleibender Sehverschlechterung'],
   },
 
   // -------------------------------------------------------------------------
@@ -3395,6 +3407,32 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
     consequences: [
       'erneutem Harnverhalt, schmerzhafter Blasenüberdehnung oder einer aufsteigenden Harnwegsinfektion',
     ],
+  },
+
+  // -------------------------------------------------------------------------
+  // Harnwegsinfekt [BvO]
+  // Fachliche Orientierung, abgerufen am 29.12.2026:
+  // https://www.gesundheitsinformation.de/akute-blasenentzuendung.html
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'harnwegsinfekt-bvo',
+    name: 'Harnwegsinfekt',
+    name_alt: 'HWI, Harnwegsinfektion, Blasenentzündung, Zystitis, Cystitis, Dysurie, Brennen beim Wasserlassen',
+    application: 'BvO',
+    category: 'uro',
+    majorSignalIds: [
+      'infekt__fieber_schuettelfrost', 'uro__neue_flankenschmerzen', 'abdomen__anhaltendes_erbrechen',
+      'uro__harndrang_ohne_entleerung', 'uro__gerinnsel_im_urin', 'neuro__neue_verwirrtheit',
+      'kreislauf__neue_probleme',
+    ],
+    minorSignalIds: [
+      'uro__anhaltendes_brennen_beim_wasserlassen', 'uro__anhaltender_haeufiger_harndrang',
+      'uro__geringe_blutspuren_urin',
+    ],
+    minorSpecialist: 'Urologen',
+    diagnoses: ['Harnwegsinfekt', 'Zystitis', 'Pyelonephritis'],
+    consequences: [],
   },
 
   // -------------------------------------------------------------------------
@@ -5119,6 +5157,29 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
   },
 
   // -------------------------------------------------------------------------
+  // Schleudertrauma [BvO]
+  // Fachliche Orientierung, abgerufen am 29.12.2026:
+  // https://www.nhs.uk/conditions/whiplash/
+  // https://www.pah.nhs.uk/resources/whiplash/
+  // -------------------------------------------------------------------------
+
+  {
+    id: 'schleudertrauma-bvo',
+    name: 'Schleudertrauma',
+    name_alt: 'HWS-Distorsion, HWS Distorsion, Halswirbelsäulendistorsion, Beschleunigungstrauma, Whiplash',
+    application: 'BvO',
+    category: 'trauma',
+    majorSignalIds: [
+      'ruecken__starke_schmerzen', 'extremitaet__sensomotorikstoerung', 'neuro__neue_stand_gangunsicherheit',
+      'neuro__blasen_darmstoerung', 'kopf__starke_zunehmende_schmerzen', 'neuro__bewusstseinsstoerung',
+    ],
+    minorSignalIds: ['ruecken__anhaltende_leichte_nackenschmerzen', 'neuro__anhaltende_leichte_kopfschmerzen'],
+    minorSpecialist: 'Unfallchirurgen',
+    diagnoses: ['HWS-Distorsion', 'Bandverletzung der Halswirbelsäule', 'Halswirbelsäulenfraktur'],
+    consequences: [],
+  },
+
+  // -------------------------------------------------------------------------
   // Schmerzhaft gerötetes Auge [Verweigerung]
   // -------------------------------------------------------------------------
 
@@ -6296,8 +6357,7 @@ const SCENARIO_ENTRIES: readonly (RedflagScenario | RedflagSubscenario)[] = [
 ]
 
 // ---------------------------------------------------------------------------
-// Öffentliche Schnittstelle: flache Listen ohne Datenduplikation.
-// filter erhält die Reihenfolge und die Referenzen auf die Originalobjekte.
+// Öffentliche Schnittstelle
 // ---------------------------------------------------------------------------
 
 export const DATA_Scenarios: readonly RedflagScenario[] = SCENARIO_ENTRIES.filter(
@@ -6308,7 +6368,6 @@ export const DATA_Subscenarios: readonly RedflagSubscenario[] = SCENARIO_ENTRIES
   (entry): entry is RedflagSubscenario => 'parentId' in entry,
 )
 
-/** Ein gemeinsamer Einstiegspunkt, ohne die Listen zu duplizieren. */
 export const DATA_Redflags: RedflagCatalog = {
   signals: DATA_Signals,
   scenarios: DATA_Scenarios,

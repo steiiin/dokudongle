@@ -21,8 +21,8 @@ const catalog: RedflagCatalog = {
 
 describe('RedFlags catalog and resolver', () => {
   test('loads the complete replacement catalog with valid stable references', () => {
-    expect(DATA_Signals).toHaveLength(309)
-    expect(DATA_Scenarios).toHaveLength(173)
+    expect(DATA_Signals).toHaveLength(313)
+    expect(DATA_Scenarios).toHaveLength(175)
     expect(DATA_Subscenarios).toHaveLength(58)
     expect(DATA_Redflags.scenarios).toBe(DATA_Scenarios)
     expect(DATA_Redflags.subscenarios).toBe(DATA_Subscenarios)

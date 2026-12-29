@@ -41,6 +41,7 @@ describe('BvO catalog coverage', () => {
     ['schwindel-bvo', 'neuro'], ['gastrobeschwerden-bvo', 'gastro'], ['interkostalneuralgie-bvo', 'neuro'],
     ['hyperventilation-panikattacke-bvo', 'psych'], ['gastritis-bvo', 'gastro'],
     ['verkehrsunfall-ohne-beschwerden-bvo', 'trauma'],
+    ['harnwegsinfekt-bvo', 'uro'], ['schleudertrauma-bvo', 'trauma'],
   ])('offers %s only for BvO in the intended category', (id, category) => {
     expect(DATA_Scenarios.find(entry => entry.id === id)).toMatchObject({ application: 'BvO', category })
   })
@@ -81,8 +82,46 @@ describe('BvO catalog coverage', () => {
   test.each([
     ['Gastritis', 'gastritis-bvo'], ['Intercostalneuralgie', 'interkostalneuralgie-bvo'],
     ['Durchfall', 'gastrobeschwerden-bvo-durchfall'], ['Bus', 'verkehrsunfall-ohne-beschwerden-bvo'],
+    ['Harnwegsinfekt', 'harnwegsinfekt-bvo'], ['Harnwegsinfektion', 'harnwegsinfekt-bvo'],
+    ['HWI', 'harnwegsinfekt-bvo'], ['Blasenentzündung', 'harnwegsinfekt-bvo'],
+    ['Zystitis', 'harnwegsinfekt-bvo'], ['Cystitis', 'harnwegsinfekt-bvo'],
+    ['Schleudertrauma', 'schleudertrauma-bvo'], ['HWS-Distorsion', 'schleudertrauma-bvo'],
+    ['HWS Distorsion', 'schleudertrauma-bvo'], ['Whiplash', 'schleudertrauma-bvo'],
   ])('ranks the intended result first for %s', (query, expectedId) => {
     expect(searchRedflagEntries(searchEntries, query)[0]?.id).toBe(expectedId)
+  })
+
+  test.each([
+    {
+      id: 'harnwegsinfekt-bvo',
+      urgent: ['Fieber/Schüttelfrost', 'Schmerzen seitlich am Rücken', 'Harndrang ohne Blasenentleerung'],
+      followUp: ['Brennen oder Schmerzen beim Wasserlassen', 'häufigem Harndrang'],
+      specialist: 'Urologen',
+    },
+    {
+      id: 'schleudertrauma-bvo',
+      urgent: ['starken Nacken-/Rückenschmerzen', 'Gefühls- oder Bewegungsstörungen', 'Unsicherheit beim Stehen oder Gehen'],
+      followUp: ['leichten Nackenschmerzen', 'leichten Kopfschmerzen'],
+      specialist: 'Unfallchirurgen',
+    },
+  ])('separates urgent symptoms from follow-up advice in the BvO text for $id', ({ id, urgent, followUp, specialist }) => {
+    const flags = new TreatmentRedflags()
+    flags.noTransportType = 'BvO'
+    flags.scenarioSelections = [{ scenarioId: id, subscenarioMode: 'selected', subscenarioIds: [] }]
+    const text = flags.getRedflagBlock()
+    const urgentLine = text.split('\n').find(line => line.includes('erneut Notruf/Vorstellung NFA'))!
+    const followUpLine = text.split('\n').find(line => line.includes('Rücksprache'))!
+    expect(urgentLine).toBeDefined()
+    expect(followUpLine).toContain(`Hausarzt/${specialist}`)
+    for (const symptom of urgent) {
+      expect(urgentLine).toContain(symptom)
+      expect(followUpLine).not.toContain(symptom)
+    }
+    for (const symptom of followUp) {
+      expect(followUpLine).toContain(symptom)
+      expect(urgentLine).not.toContain(symptom)
+    }
+    expect(text).not.toContain('Transport nicht gewünscht')
   })
 
   test.each(groups)('supports all, parent-only and direct child selection for $id', ({ id, children }) => {
