@@ -103,7 +103,7 @@ describe('STU head findings', () => {
     if (finding === 'ear') head.ear.value.left = 'bloody'
     if (finding === 'nose') head.nose.value = { left: 'clear', right: 'clear' }
     if (finding === 'injury') store.doku.stu.injuries.push({ region: 'head', kinds: ['Wunde'], description: 'Stirn' })
-    expect(store.stuResult.hasPositiveFindings).toBe(true)
+    expect(store.stuResult.hasPositiveFindings).toBe(finding !== 'injury')
     expect(store.doku.sampler.symptoms.trauma.head.generateText()).not.toContain('keine plausible Kopfverletzung')
   })
 

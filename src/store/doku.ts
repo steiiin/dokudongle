@@ -47,7 +47,7 @@ import { Device, DeviceConnection, DongleConfig, DONGLE_NAME_PREFIX, ServiceUUID
 import { Protocol, ProtocolContext, ProtocolCourse, ProtocolFlavors, ProtocolVerbosity, resetProtocol } from '@/types/protocol'
 import { DisabilityNeuro, DisabilityPsych, DisabilityVision, ExposureAbdominal, ExposureExcretions } from '@/types/protocol/abcde'
 import { isNonVerbalProtocol } from '@/types/protocol/assessment'
-import { deactivateStu, evaluateStu, initializeStu, migrateStu } from '@/types/protocol/stu'
+import { deactivateStu, evaluateStu, hasInjuryEntries, initializeStu, injurySymptomsText, migrateStu } from '@/types/protocol/stu'
 import { EnhanceableText } from '@/types/protocol/input'
 import { TreatmentRedflags } from '@/types/protocol/treatment/treatmentRedflags'
 import { SampleContactsItem, SampleMedicationItem, spineCriterionPriority, type SpineCriterion } from '@/types/protocol/sample'
@@ -1548,7 +1548,8 @@ export const useDokuStore = defineStore('doku', {
         && !state.doku.xabcDe.needTreatment
         && !this.intoxicationSummary
         && !state.doku.xabcdE.needTreatment
-        && !(requireABCDE && state.doku.flavors.trauma && evaluateStu(state.doku).hasPositiveFindings)
+        && !(requireABCDE && state.doku.flavors.trauma
+          && (evaluateStu(state.doku).hasPositiveFindings || hasInjuryEntries(state.doku)))
       )
 
       const gcs: number = state.doku.xabcDe.gcsScore
@@ -1694,6 +1695,7 @@ export const useDokuStore = defineStore('doku', {
         if (this.context.isTrauma) {
           add('sampler', breakDoku([
             state.doku.sampler.symptoms.trauma.head.generateText(),
+            injurySymptomsText(state.doku),
             state.doku.sampler.symptoms.trauma.spine.generateText(),
           ], true))
         }

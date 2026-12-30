@@ -76,7 +76,8 @@ describe('STU reporting', () => {
     store.doku.stu.backLevels.injury = ['LWS', 'obere BWS']
     store.doku.stu.back.guarding.value = true
     store.doku.stu.backLevels.guarding = ['LWS']
-    expect(store.stuResult.text).toBe(`Rücken/WS: Wunde: ${description}; Verletzungshöhe: obere BWS, LWS; Muskelhartspann LWS.`)
+    expect(store.stuResult.text).toBe('Rücken/WS: Muskelhartspann LWS.')
+    expect(outputBlock(store, 'sampler')).toContain(`Rücken/WS: Wunde: ${description}; Verletzungshöhe: obere BWS, LWS.`)
     expect(store.stuResult.regions.back.summary.length).toBeLessThanOrEqual(110)
     expect(store.stuResult.regions.back.summary.endsWith('…')).toBe(true)
     expect(store.stuResult.text).not.toContain('…')
@@ -165,7 +166,8 @@ describe('STU reporting', () => {
     expect(store.stuResult.regions.thorax.text).toContain('luftsaugende Thoraxwunde')
     expect(store.stuResult.regions.thorax.text).not.toContain('offene Thoraxwunde')
     store.doku.stu.injuries.push({ region: 'back', kinds: ['Wunde'], description: 'rechts paravertebral' })
-    expect(store.stuResult.regions.back.text).toContain('rechts paravertebral')
+    expect(outputBlock(store, 'sampler')).toContain('Rücken/WS: Wunde: rechts paravertebral.')
+    expect(store.stuResult.regions.back.text).toBe('')
     expect(store.stuResult.regions.back.text).not.toContain('keine sichtbare Verletzung')
   })
 
@@ -275,11 +277,12 @@ describe('STU reporting', () => {
     store.setLimbInjured('armLeft', true)
     limbs.armLeft.dms.state = 'gestoert'
     limbs.armLeft.dms.deficit = 'Taubheit'
-    expect(store.stuResult.regions.limbs.text).toContain('Arm li.: Verletzung; Arm li.: pDMS gestört (Taubheit)')
-    expect(store.stuResult.hasPositiveFindings).toBe(true)
+    expect(outputBlock(store, 'sampler')).toContain('Arm li.: Verletzung\nArm li.: pDMS gestört (Taubheit)')
+    expect(store.stuResult.regions.limbs.summary).toContain('Arm li.: Verletzung; Arm li.: pDMS gestört (Taubheit)')
+    expect(store.stuResult.hasPositiveFindings).toBe(false)
     limbs.armLeft.dms.state = ''
-    expect(store.stuResult.regions.limbs.text).not.toContain('pDMS nicht anwendbar')
-    expect(store.stuResult.regions.limbs.text).not.toContain('Taubheit')
+    expect(store.generatedProtocol).not.toContain('pDMS nicht anwendbar')
+    expect(store.generatedProtocol).not.toContain('Taubheit')
     store.setLimbInjured('armLeft', false)
     expect(store.stuResult.hasPositiveFindings).toBe(false)
     expect(store.stuResult.regions.limbs.text).toBe('')
@@ -434,7 +437,8 @@ describe('STU persistence and migration', () => {
     } })
     const store = useDokuStore()
     await store.hydrateFromStorage()
-    expect(store.stuResult.regions.limbs.text).toBe('Arm li.: Verletzung')
+    expect(store.stuResult.regions.limbs.text).toBe('')
+    expect(outputBlock(store, 'sampler')).toContain('Arm li.: Verletzung')
     expect(store.generatedProtocol).not.toContain('pDMS')
   })
 })

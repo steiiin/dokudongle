@@ -42,6 +42,30 @@ describe('STU on mobile', () => {
     cy.get('[data-stu-region="back"]').should('contain.text', 'Unauffällig')
   })
 
+  it('prints an ordinary head injury in Symptoms and keeps structured findings between C and D', () => {
+    openInjuries()
+    cy.get('ion-modal:visible ion-input input').type('Platzwunde')
+    cy.get('ion-modal:visible ion-select').click()
+    cy.contains('ion-popover:visible ion-item', 'Kopf/Gesicht').click()
+    cy.get('ion-popover:visible').should('not.exist')
+    cy.contains('ion-modal:visible ion-chip', /^Blutung$/).click()
+    cy.get('ion-modal:visible [data-injury-save]').click()
+    cy.get('ion-modal:visible').should('not.exist')
+    cy.get('#report').invoke('text').then(text => {
+      expect(text).not.to.contain('STU')
+      expect(text).to.contain('D: Wach, ZOPS orientiert; kein Schwindel.\nE: Temp. iO; keine Übelkeit.')
+      expect(text).to.contain('Kopf: Verletzung, Blutung: Platzwunde.\nWS: ImmoAmpel Grün - keine Immobilisation erforderlich.')
+      expect(text.match(/Platzwunde/g)).to.have.length(1)
+    })
+    openRegion('back')
+    cy.get('ion-modal:visible #stu-back-guarding ion-toggle').click()
+    cy.get('#report').invoke('text').then(text => {
+      expect(text.slice(text.indexOf('STU:'), text.indexOf('D:')).trim()).to.equal('STU:\nRücken/WS: Muskelhartspann.')
+      expect(text.indexOf('Kopf: Verletzung')).to.be.greaterThan(text.indexOf('E:'))
+      expect(text.match(/Platzwunde/g)).to.have.length(1)
+    })
+  })
+
   it('opens all seven region modals and returns to the card without horizontal overflow', () => {
     cy.get('[data-testid="stu-card"]').then($card => $card[0].scrollIntoView({ block: 'start' }))
     cy.get('[data-testid="stu-card"]').should('be.visible')
@@ -386,7 +410,7 @@ describe('STU on mobile', () => {
     cy.get('[data-examination="stu-limb-armLeft"] .activate-examination').click()
     cy.contains('ion-modal:visible ion-select', 'pDMS').click()
     cy.contains('ion-popover:visible ion-item', 'Gestört').click()
-    cy.get('#report').should('contain.text', 'Arm li.: Verletzung; Arm li.: pDMS gestört')
+    cy.get('#report').should('contain.text', 'Arm li.: Verletzung\nArm li.: pDMS gestört').and('not.contain.text', 'STU:')
     closeModal()
     openRegion('back')
     cy.get('ion-modal:visible #stu-back-tenderness ion-toggle').click()

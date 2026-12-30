@@ -16,7 +16,7 @@ function outputBlock(store: ReturnType<typeof setup>, block: string) {
 }
 
 describe('shared extremity findings', () => {
-  test.each(limbKeys)('%s places intact pDMS only in symptoms and abnormal pDMS only in STU', key => {
+  test.each(limbKeys)('%s places injuries and both intact and abnormal pDMS only in symptoms', key => {
     const store = setup()
     store.setLimbInjured(key, true)
     const limb = store.doku.sampler.symptoms.trauma.limbs[key]
@@ -26,15 +26,18 @@ describe('shared extremity findings', () => {
     expect(outputBlock(store, 'sampler')).toContain('Eigener Text bleibt.')
     expect(outputBlock(store, 'abcde')).not.toContain('pDMS')
     expect(store.generatedProtocol.match(/pDMS distal intakt/g)).toHaveLength(1)
-    expect(store.textAreaBlocks.find(block => block.id === `${injurySourceIds[key]}.findings`)?.text)
-      .toBe(store.stuResult.regions.limbs.text)
+    expect(store.textAreaBlocks.find(block => block.id === `${injurySourceIds[key]}.findings`))
+      .toMatchObject({ target: 'sampler.symptoms.additionalSymptoms', text: `${label}: Verletzung` })
+    expect(store.stuResult.regions.limbs.text).toBe('')
+    expect(store.stuResult.regions.limbs.summary).toContain(`${label}: Verletzung`)
+    expect(store.generatedProtocol).not.toContain('STU:')
     const intactBlock = () => store.textAreaBlocks.find(block => block.id === `${injurySourceIds[key]}.dmsIntact`)
     expect(intactBlock()).toMatchObject({ target: 'sampler.symptoms.additionalSymptoms', text: `${label}: pDMS distal intakt` })
 
     limb.dms.state = 'gestoert'
     limb.dms.deficit = 'Taubheit'
-    expect(outputBlock(store, 'abcde')).toContain(`${label}: pDMS gestört (Taubheit)`)
-    expect(outputBlock(store, 'sampler')).not.toContain('pDMS')
+    expect(outputBlock(store, 'sampler')).toContain(`${label}: Verletzung\n${label}: pDMS gestört (Taubheit)`)
+    expect(outputBlock(store, 'abcde')).not.toContain('pDMS')
     expect(store.generatedProtocol.match(/pDMS gestört/g)).toHaveLength(1)
     expect(intactBlock()).toBeUndefined()
 
@@ -59,8 +62,8 @@ describe('shared extremity findings', () => {
     const blockId = `${injurySourceIds.armLeft}.dmsIntact`
     store.setTextAreaBlockActive(blockId, false)
     expect(store.generatedProtocol).not.toContain('pDMS')
-    expect(outputBlock(store, 'abcde')).toContain('Arm li.: Verletzung')
-    expect(outputBlock(store, 'sampler')).not.toContain('Verletzung')
+    expect(outputBlock(store, 'sampler')).toContain('Arm li.: Verletzung')
+    expect(outputBlock(store, 'abcde')).not.toContain('Verletzung')
     await store.persistToStorage()
     vi.mocked(loadDokuState).mockResolvedValue(vi.mocked(saveDokuState).mock.lastCall![0])
     setActivePinia(createPinia())

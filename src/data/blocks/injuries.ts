@@ -83,16 +83,16 @@ export function renderLimbDms(dms: InjuryLimb['dms']): string {
   return 'pDMS nicht anwendbar'
 }
 
-export function renderInjuredLimb(key: LimbKey, limb: InjuryLimb): string {
+export function renderInjuredLimb(key: LimbKey, limb: InjuryLimb, separator = '; '): string {
   if (!limb.isInjured) return ''
   const injuries = limb.injuries.map(injury => renderLimbInjury(key, injury))
   return [
     ...(injuries.length ? injuries : [`${shortLimbLabel(key)}: Verletzung`]),
     limb.dms.state === 'gestoert' ? `${shortLimbLabel(key)}: ${renderLimbDms(limb.dms)}` : '',
-  ].filter(Boolean).join('; ')
+  ].filter(Boolean).join(separator)
 }
 
-/** Normal pDMS belongs to symptoms; abnormal pDMS stays with the STU findings. */
+/** Intact pDMS keeps its separately switchable Symptoms block. Abnormal pDMS accompanies the injury. */
 export function renderIntactLimbDms(key: LimbKey, limb: InjuryLimb): string {
   return limb.isInjured && limb.dms.state === 'iO' ? `${shortLimbLabel(key)}: ${renderLimbDms(limb.dms)}` : ''
 }

@@ -48,6 +48,7 @@ export class StuExamination {
 }
 
 type ExamProtocol = Pick<UnwrapRef<Protocol>, 'stu' | 'flavors' | 'xAbcde' | 'xaBcde' | 'xabcDe' | 'xabcdE' | 'sampler' | 'textAreaBlocks'>
+/** Text/positive describe STU examination output; card summaries also retain injury entries. */
 export interface StuRegionResult { text: string; summary: string; positive: boolean }
 export interface StuResult { hasPositiveFindings: boolean; text: string; regions: Record<StuRegion, StuRegionResult> }
 
@@ -93,7 +94,7 @@ export function deactivateStu(protocol: ExamProtocol): void {
   }
 }
 
-function hasStuHeadSigns(stu: ExamProtocol['stu']): boolean {
+export function hasStuHeadSigns(stu: ExamProtocol['stu']): boolean {
   if (stu.regions.head !== 'examined') return false
   const head = stu.head
   return head.skullDeformity.matches(true)
@@ -112,6 +113,40 @@ export function hasStuHeadFindings(protocol: ExamProtocol): boolean {
     || (protocol.stu.regions.head === 'examined' && protocol.stu.injuries.some(injury => injury.region === 'head'))
 }
 
+/** Injury entries keep their existing assessment gates, independently of STU output. */
+export function regionalInjuryText(protocol: ExamProtocol, region: StuRegion): string {
+  if (region !== 'limbs' && protocol.stu.regions[region] !== 'examined') return ''
+  const parts = protocol.stu.injuries.filter(injury => injury.region === region).map(injuryText)
+  if (parts.length && region === 'back') {
+    const levels = stuBackLevels.filter(level => protocol.stu.backLevels.injury.includes(level)).join(', ')
+    if (levels) parts.push(`Verletzungshöhe: ${levels}`)
+  }
+  return parts.join('; ')
+}
+
+/** Head entries are merged with head history; detailed limbs use their existing text blocks. */
+export function injurySymptomsText(protocol: ExamProtocol): string {
+  const additional = [
+    ...protocol.stu.injuries.filter(injury => injury.region === 'unspecified').map(injuryText),
+    ...protocol.sampler.symptoms.trauma.injuries.filter(text => text.trim()),
+  ]
+  return [
+    ...Object.entries(stuRegions).filter(([region]) => region !== 'head').map(([region, label]) => {
+      const text = regionalInjuryText(protocol, region as StuRegion)
+      return text ? finishStuLine(`${region === 'back' ? 'Rücken/WS' : label}: ${text}`) : ''
+    }),
+    additional.length ? finishStuLine(`Weitere Verletzungen: ${additional.join('; ')}`) : '',
+  ].filter(Boolean).join('\n')
+}
+
+/** Preserve injury-associated verbosity even though injury entries no longer trigger STU. */
+export function hasInjuryEntries(protocol: ExamProtocol): boolean {
+  return protocol.stu.injuries.some(injury => injury.region === 'unspecified' || injury.region === 'limbs'
+    || protocol.stu.regions[injury.region] === 'examined')
+    || protocol.sampler.symptoms.trauma.injuries.some(text => text.trim())
+    || limbKeys.some(key => protocol.sampler.symptoms.trauma.limbs[key].isInjured)
+}
+
 /** Pure evaluation: never reads store.context, which itself depends on these findings. */
 export function evaluateStu(protocol: ExamProtocol): StuResult {
   const stu = protocol.stu
@@ -128,17 +163,17 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
     const abnormalParts: string[] = []
     let positive = false
     let incomplete = false
-    const add = (text: string, abnormal = false) => {
-      if (abnormal && text) parts.push(text)
+    const add = (text: string, abnormal = false, report = true) => {
+      if (abnormal && text && report) parts.push(text)
       if (abnormal && text) abnormalParts.push(text)
-      positive ||= abnormal
+      positive ||= abnormal && report
     }
     const bool = (value: AssessedValue<boolean>, yes: string) => {
       if (value.assessed) add(yes, value.value)
       else incomplete = true
     }
     for (const injury of stu.injuries.filter(value => value.region === region)) {
-      add(injuryText(injury), true)
+      add(injuryText(injury), true, false)
     }
     if (region === 'head') {
       for (const [label, value] of [['Ohr', stu.head.ear], ['Nase', stu.head.nose]] as const) {
@@ -200,7 +235,7 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
     if (region === 'pelvis') {
       const pelvis = trauma.pelvis
       const injury = pelvis.hasObviousInjuries || stu.injuries.some(value => value.region === 'pelvis')
-      add('sichtbare Verletzung', injury)
+      add('sichtbare Verletzung', injury, pelvis.hasObviousInjuries)
       add('Spontanschmerz', pelvis.spontaneousPain)
       add('Druckschmerz', pelvis.pressurePain)
       add('Schock', pelvis.hasHemodynamicInstability)
@@ -212,7 +247,7 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
       positive ||= positiveSkips
     }
     if (region === 'limbs') {
-      for (const key of limbKeys) add(renderInjuredLimb(key, trauma.limbs[key]), trauma.limbs[key].isInjured)
+      for (const key of limbKeys) add(renderInjuredLimb(key, trauma.limbs[key]), trauma.limbs[key].isInjured, false)
     }
     if (region === 'back') {
       for (const [key, label] of [
@@ -223,7 +258,11 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
       ] as const) {
         const levels = stuBackLevels.filter(level => stu.backLevels[key].includes(level)).join(', ')
         if (key === 'injury' && stu.injuries.some(injury => injury.region === 'back')) {
-          if (levels) add(`Verletzungshöhe: ${levels}`, true)
+          if (levels) add(`Verletzungshöhe: ${levels}`, true, false)
+          if (stu.back.injury.matches(true)) {
+            parts.push(`${label}${levels ? ` ${levels}` : ''}`)
+            positive = true
+          }
         } else bool(stu.back[key], `${label}${levels ? ` ${levels}` : ''}`)
       }
     }
@@ -233,17 +272,12 @@ export function evaluateStu(protocol: ExamProtocol): StuResult {
       summary: summary ? summary.length > 110 ? `${summary.slice(0, 107)}…` : summary : incomplete ? 'Teilweise untersucht / nicht beurteilbar' : 'Unauffällig',
     }
   }
-  const additional = [
-    ...stu.injuries.filter(injury => injury.region === 'unspecified').map(injuryText),
-    ...trauma.injuries.filter(text => text.trim()),
-  ]
   return {
-    hasPositiveFindings: Object.values(regions).some(region => region.positive) || additional.length > 0,
+    hasPositiveFindings: Object.values(regions).some(region => region.positive),
     regions,
     text: [
       ...Object.entries(stuRegions).filter(([key]) => regions[key as StuRegion].positive)
         .map(([key, label]) => finishStuLine(`${key === 'back' ? 'Rücken/WS' : label}: ${regions[key as StuRegion].text}`)),
-      additional.length ? finishStuLine(`Weitere Verletzungen: ${additional.join('; ')}`) : '',
     ].filter(Boolean).join('\n'),
   }
 }

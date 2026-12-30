@@ -4,7 +4,7 @@ import { ProtocolStateValue, PSV, SIV, StateItemValue } from "../input"
 import type { LimbInjury, LimbDmsState } from '@/data/blocks/injuries'
 import { renderLimbDms } from '@/data/blocks/injuries'
 import { WOUND_LOCATION } from '@/data/blocks/kopfschmerz'
-import { hasImplicitHeadInjury, hasStuHeadFindings } from '../stu'
+import { hasImplicitHeadInjury, hasStuHeadFindings, hasStuHeadSigns, regionalInjuryText } from '../stu'
 
 import { useDokuStore } from "@/store/doku"
 function getCtx() { return useDokuStore().context }
@@ -97,7 +97,7 @@ export class SstHead {
   {
 
     const store = useDokuStore()
-    const stuHeadPositive = store.context.isTrauma && hasStuHeadFindings(store.doku)
+    const stuHeadPositive = store.context.isTrauma && hasStuHeadSigns(store.doku.stu)
 
     if (this.isInjuryPlausible)
     {
@@ -158,7 +158,7 @@ export class SstHead {
         )
       }
 
-      return PSV('kein Anhalt SHT')
+      return PSV(hasStuHeadFindings(store.doku) ? '' : 'kein Anhalt SHT')
 
     }
 
@@ -178,6 +178,7 @@ export class SstHead {
   {
     const store = useDokuStore()
     const state = [
+      store.context.isTrauma ? regionalInjuryText(store.doku, 'head') : '',
       this.documentNegatives.injuryPlausible && !this.isInjured && !hasStuHeadFindings(store.doku)
         ? 'keine plausible Kopfverletzung' : '',
       this.documentNegatives.initiallyUnconscious && this.isInjuryPlausible && !this.wasInitiallyUnconscious

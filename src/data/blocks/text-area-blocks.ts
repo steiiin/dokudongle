@@ -118,13 +118,13 @@ export const TEXT_AREA_BLOCK_SOURCES: readonly TextAreaBlockSource[] = [
     isAvailable: (protocol: BlockSourceProtocol) => protocol.flavors.trauma && protocol.sampler.symptoms.trauma.limbs[key].isInjured,
     resolveState: (protocol: BlockSourceProtocol) => ({
       values: {
-        INJURY: renderInjuredLimb(key, protocol.sampler.symptoms.trauma.limbs[key]),
+        INJURY: renderInjuredLimb(key, protocol.sampler.symptoms.trauma.limbs[key], '\n'),
         INTACT_DMS: renderIntactLimbDms(key, protocol.sampler.symptoms.trauma.limbs[key]),
       },
       active: protocol.textAreaBlocks[injurySourceIds[key]].active,
     }),
     outputs: [
-      new TextAreaBlock(`${injurySourceIds[key]}.findings`, injurySourceIds[key], 'stu.limbs',
+      new TextAreaBlock(`${injurySourceIds[key]}.findings`, injurySourceIds[key], 'sampler.symptoms.additionalSymptoms',
         '<INJURY>', [{ key: 'INJURY' }], false, 'warning'),
       new TextAreaBlock(`${injurySourceIds[key]}.dmsIntact`, injurySourceIds[key], 'sampler.symptoms.additionalSymptoms',
         '<INTACT_DMS>', [{ key: 'INTACT_DMS' }], false, 'warning'),
